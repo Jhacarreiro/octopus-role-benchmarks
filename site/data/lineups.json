@@ -1,11 +1,11 @@
 {
-  "schemaVersion": 20,
+  "schemaVersion": 21,
   "snapshotDate": "2026-12-03",
   "generatedAt": "2026-12-03T14:28:37.480Z",
   "policy": {
     "latestGenerationOnly": false,
     "roleCandidateScope": "all-active-after-price",
-    "priceReferenceLatestGenerationOnly": true,
+    "priceReferenceLatestGenerationOnly": false,
     "poolPrecheck": {
       "minFamilies": 5,
       "floorStep": 0.005
@@ -2214,13 +2214,13 @@
             "Claude Fable 5.1"
           ]
         },
-        "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 28,
-        "referenceFamilies": 16,
+        "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+        "referenceModels": 69,
+        "referenceFamilies": 26,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 1.010982,
-        "populationStdDevCostPerTaskUsd": 1.363134,
-        "cutoffCostPerTaskUsd": 3.73725,
+        "meanCostPerTaskUsd": 0.865046,
+        "populationStdDevCostPerTaskUsd": 1.175639,
+        "cutoffCostPerTaskUsd": 3.216323,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
@@ -3876,13 +3876,13 @@
             "GPT-6.2 Astra"
           ]
         },
-        "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 27,
-        "referenceFamilies": 16,
+        "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+        "referenceModels": 68,
+        "referenceFamilies": 26,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 0.840544,
-        "populationStdDevCostPerTaskUsd": 1.055264,
-        "cutoffCostPerTaskUsd": 2.951073,
+        "meanCostPerTaskUsd": 0.795226,
+        "populationStdDevCostPerTaskUsd": 1.032516,
+        "cutoffCostPerTaskUsd": 2.860258,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {

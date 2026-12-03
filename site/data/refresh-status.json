@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "status": "success",
-  "attemptedAt": "2026-12-03T15:17:17.065Z",
+  "attemptedAt": "2026-12-03T15:26:40.589Z",
   "lastSuccessfulSnapshot": {
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -18,7 +18,7 @@
     "generatedAt": "2026-12-03T14:28:37.480Z"
   },
   "mode": "policy-replay",
-  "message": "Rebuilt portfolios with one catalog-wide generation filter per series and verified all surviving candidates for every role.",
+  "message": "Recomputed portfolio price limits from every candidate remaining after the highest price levels were removed.",
   "stage": null,
   "errorSummary": null,
   "validationIssues": [],

@@ -89,16 +89,16 @@ const base=latest.models.filter(m=>
   m.roleScores
 );
 const referenceBase=base.filter(m=>Number.isFinite(intelligence(m))&&(!m.approximation||Number.isFinite(m.aaModel?.intelligenceIndex)));
-const generationEligible=(policy.priceReferenceLatestGenerationOnly??policy.latestGenerationOnly)
+const intelligenceReference=policy.latestGenerationOnly
   ? referenceBase.filter(m=>isLatestGenerationModel(m,referenceBase,{scoredOnly:true}))
-  : referenceBase.slice();
+  : base;
 
 function generationEligibleForRole(model,role){
   if(allRoleCandidates||!policy.latestGenerationOnly)return true;
   return isLatestGenerationOrBeatsLatest(model,referenceBase,m=>roleQuality(m,role),{scoredOnly:true});
 }
 
-if(!generationEligible.length)fail('no scored models with AA Intelligence Index');
+if(!base.length)fail('no eligible portfolio candidates');
 if(latest.routeCoverageVersion){
   const missing=latest.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&!base.includes(m));
   if(missing.length)throw Error('Models missing from portfolio consideration: '+missing.map(m=>m.name).join(', '));
@@ -107,7 +107,11 @@ for(const m of base){
   billingCategory(m);
   if(!Number.isFinite(creditBurn(m))||creditBurn(m)<0)fail(`${m.name}: missing task credit burn`);
 }
-const bestIntelligence=Math.max(...generationEligible.map(intelligence));
+function bestIntelligenceOf(models){
+  const values=models.map(intelligence).filter(Number.isFinite);
+  return values.length?Math.max(...values):null;
+}
+const bestIntelligence=bestIntelligenceOf(intelligenceReference);
 
 function prepareModeUniverse(modeId,mode,requested){
   let universe=base.slice();
@@ -119,12 +123,12 @@ function prepareModeUniverse(modeId,mode,requested){
     if(mode.priceRankFilter&&(mode.priceRankFilter.method!=='highest-distinct-cost-levels'||mode.priceRankFilter.costMetric!==metric||!Number.isInteger(mode.priceRankFilter.excludeHighestPriceLevels)||mode.priceRankFilter.excludeHighestPriceLevels<1))fail(`${modeId}: ranked price filter requires a positive level count and the same cost metric as the statistical filter`);
     const costFn=metric==='planAdjustedCostPerTaskUsd'?planAdjustedCost:creditBurn;
     const sigma=Number(mode.priceOutlierFilter.standardDeviations);
-    const filtered=filterPortfolioPrices(universe,generationEligible,{highestPriceLevels:mode.priceRankFilter?.excludeHighestPriceLevels??0,standardDeviations:sigma},costFn);
-    const {mean,sd,cutoff,referencePool,latestSurvivors}=filtered;
+    const filtered=filterPortfolioPrices(universe,{highestPriceLevels:mode.priceRankFilter?.excludeHighestPriceLevels??0,standardDeviations:sigma},costFn);
+    const {mean,sd,cutoff,referencePool}=filtered;
     universe=filtered.models;
     const requiredFamilies=Number(policy.poolPrecheck?.minFamilies??5);
-    if(familyCount(latestSurvivors)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(latestSurvivors)} latest-generation families (precheck requires ${requiredFamilies})`);
-    modeBestIntelligence=Math.max(...latestSurvivors.map(intelligence));
+    if(familyCount(universe)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(universe)} families (precheck requires ${requiredFamilies})`);
+    modeBestIntelligence=bestIntelligenceOf(universe);
     priceFilter={
       method:mode.priceOutlierFilter.method,
       costMetric:metric,
@@ -141,14 +145,14 @@ function prepareModeUniverse(modeId,mode,requested){
         excludedPriceLevels:filtered.excludedPriceLevels,
         excluded:filtered.rankedOut.map(m=>m.name)
       },
-      referencePopulation:'latest-generation-scored-universe-after-ranked-price-exclusions',
+      referencePopulation:'all-portfolio-candidates-after-ranked-price-exclusions',
       referenceModels:referencePool.length,
       referenceFamilies:familyCount(referencePool),
-      preFilterBestEligibleIntelligenceIndex:round(bestIntelligence,4),
+      preFilterBestEligibleIntelligenceIndex:bestIntelligence==null?null:round(bestIntelligence,4),
       meanCostPerTaskUsd:round(mean,6),
       populationStdDevCostPerTaskUsd:round(sd,6),
       cutoffCostPerTaskUsd:round(cutoff,6),
-      postFilterBestEligibleIntelligenceIndex:round(modeBestIntelligence,4),
+      postFilterBestEligibleIntelligenceIndex:modeBestIntelligence==null?null:round(modeBestIntelligence,4),
       excluded:[...filtered.rankedOut,...filtered.outliers].map(m=>({
         model:m.name,
         reason:filtered.rankedOut.includes(m)?'highest-price-level':'statistical-outlier',
@@ -500,6 +504,7 @@ function solveMode(modeId,mode){
   if(!Number.isFinite(step)||step<=0)fail('invalid poolPrecheck.floorStep');
 
   const prepared=prepareModeUniverse(modeId,mode,requested);
+  if(requested>0&&prepared.bestEligibleIntelligence==null)fail(modeId+': no measured Intelligence for the requested floor');
   let effective=requested;
   while(effective>=0){
     const threshold=prepared.bestEligibleIntelligence*effective;
@@ -534,7 +539,7 @@ const out={
   generatedAt:latest.generatedAt,
   policy:{
     latestGenerationOnly:policy.latestGenerationOnly===true,
-    ...(allRoleCandidates?{roleCandidateScope:policy.roleCandidateScope,priceReferenceLatestGenerationOnly:policy.priceReferenceLatestGenerationOnly}:{previousGenerationRoleException:'allow when absolute role quality exceeds the best latest-generation peer in the same series'}),
+    ...(allRoleCandidates?{roleCandidateScope:policy.roleCandidateScope,priceReferenceLatestGenerationOnly:false}:{previousGenerationRoleException:'allow when absolute role quality exceeds the best latest-generation peer in the same series'}),
     poolPrecheck:policy.poolPrecheck,
     minFamilies:policy.minFamilies,
     modeMinFamilies:Object.fromEntries(Object.entries(policy.modes).map(([id,mode])=>[id,Number(mode.minFamilies??policy.minFamilies??1)])),
@@ -589,7 +594,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
     minFamilies:Number(mode.minFamilies??policy.minFamilies??1),
     requestedIntelligenceFloor:poolInfo.requested,
     effectiveIntelligenceFloor:poolInfo.effective,
-    bestEligibleIntelligenceIndex:round(poolInfo.bestEligibleIntelligence,4),
+    bestEligibleIntelligenceIndex:poolInfo.bestEligibleIntelligence==null?null:round(poolInfo.bestEligibleIntelligence,4),
     intelligenceThreshold:poolInfo.threshold,
     candidateModels:poolInfo.pool.length,
     ...(poolInfo.candidatesByRole?{candidatesByRole:poolInfo.candidatesByRole}:{}),

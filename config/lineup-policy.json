@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 20,
+  "schemaVersion": 21,
   "poolPrecheck": {
     "minFamilies": 5,
     "floorStep": 0.005
@@ -118,6 +118,5 @@
     ],
     "description": "Placement breaks exact quality ties in initial Quality-first portfolios; it cannot sacrifice quality. Subsequent Balanced/Budget exchanges follow their explicit rates."
   },
-  "roleCandidateScope": "all-active-after-price",
-  "priceReferenceLatestGenerationOnly": true
+  "roleCandidateScope": "all-active-after-price"
 }

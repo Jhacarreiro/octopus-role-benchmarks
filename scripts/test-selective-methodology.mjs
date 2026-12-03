@@ -255,6 +255,15 @@ try{
     assert.ok(heavy.roleScores.implementer.rankingQuality+1e-6>=impl.roleScores.implementer.rankingQuality+2,'Heavy must improve the Implementer score by two points');
     const excluded=new Set((mode.priceFilter?.excluded??[]).map(row=>row.model));
     const expected=snapshot.models.filter(m=>m.modelEligibility.eligible&&!excluded.has(m.name)).map(m=>m.name).sort();
+    if(mode.priceFilter){
+      const rankExcluded=new Set(mode.priceFilter.rankFilter.excluded);
+      const reference=snapshot.models.filter(m=>m.modelEligibility.eligible&&!rankExcluded.has(m.name));
+      const prices=reference.map(m=>Number(m.taskEfficiency.planAdjustedCostPerTaskUsd.toFixed(6)));
+      const mean=prices.reduce((sum,cost)=>sum+cost,0)/prices.length;
+      const variance=prices.reduce((sum,cost)=>sum+(cost-mean)**2,0)/prices.length;
+      assert.equal(mode.priceFilter.referenceModels,prices.length);
+      assert.ok(Math.abs(mode.priceFilter.cutoffCostPerTaskUsd-(mean+2*Math.sqrt(variance)))<1e-6);
+    }
     for(const role of snapshot.roles){
       assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
       if(mode.postSelectionOptimization)assert.equal(mode.postSelectionOptimization.consideredByRole[role.id],expected.length);

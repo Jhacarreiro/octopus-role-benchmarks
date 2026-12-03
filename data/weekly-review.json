@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T15:17:17.193Z",
+  "generatedAt": "2026-12-03T15:26:40.716Z",
   "snapshotDate": "2026-12-03",
   "refresh": {
     "schemaVersion": 3,
     "status": "success",
-    "attemptedAt": "2026-12-03T15:17:17.065Z",
+    "attemptedAt": "2026-12-03T15:26:40.589Z",
     "lastSuccessfulSnapshot": {
       "date": "2026-12-03",
       "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -22,32 +22,13 @@
       "generatedAt": "2026-12-03T14:28:37.480Z"
     },
     "mode": "policy-replay",
-    "message": "Rebuilt portfolios with one catalog-wide generation filter per series and verified all surviving candidates for every role.",
+    "message": "Recomputed portfolio price limits from every candidate remaining after the highest price levels were removed.",
     "stage": null,
     "errorSummary": null,
     "validationIssues": [],
     "runUrl": null
   },
   "materialChanges": true,
-  "coverageChanges": [
-    {
-      "name": "Qwen 3.7 Plus",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    },
-    {
-      "name": "GPT-6 Luna",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    },
-    {
-      "name": "Gemini 3.5 Flash Lite",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    }
-  ],
-  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · policy-replay — Rebuilt portfolios with one catalog-wide generation filter per series and verified all surviving candidates for every role.\n\nFora da comparação: Qwen 3.7 Plus, GPT-6 Luna, Gemini 3.5 Flash Lite\nhttps://benchmark.gallivanter.biz/data/weekly-review.json\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
+  "coverageChanges": [],
+  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · policy-replay — Recomputed portfolio price limits from every candidate remaining after the highest price levels were removed.\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
 }
