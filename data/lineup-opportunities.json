@@ -44,9 +44,9 @@
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
           "referenceModels": 70,
-          "referencePriceLevels": 67,
+          "referencePriceLevels": 69,
           "excludedPriceLevels": [
-            26.597819
+            26.5147
           ],
           "excluded": [
             "Claude Fable 5.2"
@@ -56,9 +56,9 @@
         "referenceModels": 69,
         "referenceFamilies": 26,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.445405,
-        "populationStdDevCostPerTaskUsd": 3.246264,
-        "cutoffCostPerTaskUsd": 8.937934,
+        "meanCostPerTaskUsd": 2.51717,
+        "populationStdDevCostPerTaskUsd": 3.287435,
+        "cutoffCostPerTaskUsd": 9.092039,
         "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
           {
@@ -66,32 +66,32 @@
             "reason": "highest-price-level",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 26.597819,
-            "planAdjustedCostPerTaskUsd": 26.597819
+            "creditBurnPerTaskUsd": 26.5147,
+            "planAdjustedCostPerTaskUsd": 26.5147
           },
           {
             "model": "Qwen 3.8 Max Prime",
             "reason": "statistical-outlier",
             "family": "Qwen",
             "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 17.078601,
-            "planAdjustedCostPerTaskUsd": 11.385734
+            "creditBurnPerTaskUsd": 21.716086,
+            "planAdjustedCostPerTaskUsd": 14.477391
           },
           {
             "model": "Claude Fable 5.1",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.112241,
-            "planAdjustedCostPerTaskUsd": 13.112241
+            "creditBurnPerTaskUsd": 13.051379,
+            "planAdjustedCostPerTaskUsd": 13.051379
           },
           {
             "model": "Claude Opus 5.5",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.036204,
-            "planAdjustedCostPerTaskUsd": 10.036204
+            "creditBurnPerTaskUsd": 10.036202,
+            "planAdjustedCostPerTaskUsd": 10.036202
           },
           {
             "model": "Claude Opus 5",
@@ -106,8 +106,8 @@
             "reason": "statistical-outlier",
             "family": "Fugu",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.171811,
-            "planAdjustedCostPerTaskUsd": 13.171811
+            "creditBurnPerTaskUsd": 10.586203,
+            "planAdjustedCostPerTaskUsd": 10.586203
           }
         ]
       },
@@ -131,10 +131,10 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 53,
+        "visitedNodes": 54,
         "initialCostUsd": 32.017231,
-        "optimizedCostUsd": 12.01116,
-        "savingPercent": 62.485325,
+        "optimizedCostUsd": 12.018003,
+        "savingPercent": 62.463954,
         "positivePointLoss": 16.760736,
         "meanPositivePointLoss": 2.095092,
         "intelligenceExceptions": [],
@@ -203,8 +203,8 @@
             "quality": 50.215,
             "pointLoss": 6.111667,
             "initialCostUsd": 3.997906,
-            "costUsd": 0.042574,
-            "savingPercent": 98.935093,
+            "costUsd": 0.045995,
+            "savingPercent": 98.849514,
             "requiredSavingPercent": 91.675005,
             "observedIntelligence": null,
             "roleEvidence": "valid"
@@ -217,8 +217,8 @@
             "quality": 52.979436,
             "pointLoss": 2.500926,
             "initialCostUsd": 2.457075,
-            "costUsd": 0.042574,
-            "savingPercent": 98.26729,
+            "costUsd": 0.045995,
+            "savingPercent": 98.128045,
             "requiredSavingPercent": 37.51389,
             "observedIntelligence": null,
             "roleEvidence": "valid"
@@ -295,64 +295,56 @@
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
           "referenceModels": 70,
-          "referencePriceLevels": 67,
+          "referencePriceLevels": 69,
           "excludedPriceLevels": [
-            26.597819,
-            13.171811
+            26.5147,
+            14.477391
           ],
           "excluded": [
-            "Claude Fable 5.2",
-            "Fugu Ultra"
+            "Qwen 3.8 Max Prime",
+            "Claude Fable 5.2"
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
         "referenceModels": 68,
-        "referenceFamilies": 25,
+        "referenceFamilies": 26,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.287664,
-        "populationStdDevCostPerTaskUsd": 2.996052,
-        "cutoffCostPerTaskUsd": 8.279768,
+        "meanCostPerTaskUsd": 2.341285,
+        "populationStdDevCostPerTaskUsd": 2.971799,
+        "cutoffCostPerTaskUsd": 8.284883,
         "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
+          {
+            "model": "Qwen 3.8 Max Prime",
+            "reason": "highest-price-level",
+            "family": "Qwen",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 21.716086,
+            "planAdjustedCostPerTaskUsd": 14.477391
+          },
           {
             "model": "Claude Fable 5.2",
             "reason": "highest-price-level",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 26.597819,
-            "planAdjustedCostPerTaskUsd": 26.597819
-          },
-          {
-            "model": "Fugu Ultra",
-            "reason": "highest-price-level",
-            "family": "Fugu",
-            "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.171811,
-            "planAdjustedCostPerTaskUsd": 13.171811
-          },
-          {
-            "model": "Qwen 3.8 Max Prime",
-            "reason": "statistical-outlier",
-            "family": "Qwen",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 17.078601,
-            "planAdjustedCostPerTaskUsd": 11.385734
+            "creditBurnPerTaskUsd": 26.5147,
+            "planAdjustedCostPerTaskUsd": 26.5147
           },
           {
             "model": "Claude Fable 5.1",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.112241,
-            "planAdjustedCostPerTaskUsd": 13.112241
+            "creditBurnPerTaskUsd": 13.051379,
+            "planAdjustedCostPerTaskUsd": 13.051379
           },
           {
             "model": "Claude Opus 5.5",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.036204,
-            "planAdjustedCostPerTaskUsd": 10.036204
+            "creditBurnPerTaskUsd": 10.036202,
+            "planAdjustedCostPerTaskUsd": 10.036202
           },
           {
             "model": "Claude Opus 5",
@@ -361,6 +353,22 @@
             "billingCategory": "premium",
             "creditBurnPerTaskUsd": 11.821496,
             "planAdjustedCostPerTaskUsd": 11.821496
+          },
+          {
+            "model": "Claude Sonnet 5",
+            "reason": "statistical-outlier",
+            "family": "Claude",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 9.043635,
+            "planAdjustedCostPerTaskUsd": 9.043635
+          },
+          {
+            "model": "Fugu Ultra",
+            "reason": "statistical-outlier",
+            "family": "Fugu",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 10.586203,
+            "planAdjustedCostPerTaskUsd": 10.586203
           }
         ]
       },
@@ -373,21 +381,21 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 64,
-          "strategist": 64,
-          "security-reviewer": 64,
-          "code-reviewer": 64,
-          "implementer": 64,
-          "implementer-heavy": 64,
-          "synthesizer": 64,
-          "researcher": 64
+          "architect": 63,
+          "strategist": 63,
+          "security-reviewer": 63,
+          "code-reviewer": 63,
+          "implementer": 63,
+          "implementer-heavy": 63,
+          "synthesizer": 63,
+          "researcher": 63
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 180,
+        "visitedNodes": 120,
         "initialCostUsd": 32.017231,
-        "optimizedCostUsd": 7.226145,
-        "savingPercent": 77.430449,
+        "optimizedCostUsd": 7.157033,
+        "savingPercent": 77.64631,
         "positivePointLoss": 39.64779,
         "meanPositivePointLoss": 4.955974,
         "intelligenceExceptions": [],
@@ -428,8 +436,8 @@
             "quality": 56.065602,
             "pointLoss": 7.999506,
             "initialCostUsd": 2.454133,
-            "costUsd": 0.171453,
-            "savingPercent": 93.013691,
+            "costUsd": 0.097812,
+            "savingPercent": 96.014397,
             "requiredSavingPercent": 79.99506,
             "observedIntelligence": 29.9402883598371,
             "roleEvidence": "valid"
@@ -470,8 +478,8 @@
             "quality": 50.215,
             "pointLoss": 6.111667,
             "initialCostUsd": 3.997906,
-            "costUsd": 0.042574,
-            "savingPercent": 98.935093,
+            "costUsd": 0.045995,
+            "savingPercent": 98.849514,
             "requiredSavingPercent": 61.11667,
             "observedIntelligence": null,
             "roleEvidence": "valid"
@@ -484,8 +492,8 @@
             "quality": 45.765918,
             "pointLoss": 9.714444,
             "initialCostUsd": 2.457075,
-            "costUsd": 0.037739,
-            "savingPercent": 98.464055,
+            "costUsd": 0.038847,
+            "savingPercent": 98.418988,
             "requiredSavingPercent": 97.14444,
             "observedIntelligence": null,
             "roleEvidence": "estimated"

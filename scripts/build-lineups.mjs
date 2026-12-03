@@ -552,7 +552,7 @@ const out={
   },
   modes:{}
 };
-if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(latest.costBasis?.id==='per-model-aa-tokens-v1')out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
+if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2'].includes(latest.costBasis?.id))out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
 
 for(const [modeId,mode] of Object.entries(policy.modes)){
   const {poolInfo,result,postSelectionOptimization}=solveMode(modeId,mode);

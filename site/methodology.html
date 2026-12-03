@@ -46,7 +46,7 @@
 <section id="coverage" class="methodology"></section>
 <section class="methodology prose">
   <h2>CommandCode cost per Intelligence Index task</h2>
-  <p>Use the weighted-average Intelligence Index task at the selected model and reasoning effort. Artificial Analysis reports output tokens and input/cache cost components. We reconstruct token quantities from the source rates and whole-index totals, then apply CommandCode rates and plan allowances. Missing quantities are labeled estimates, with the evidence shown beside Cost / Task. This benchmark average is shared across roles; actual costs vary with the task.</p>
+  <p>Use the weighted-average Intelligence Index task at the selected model and reasoning effort. Each evaluation contributes its published weight times the tokens per task. Output includes answer and reasoning tokens. For cached workloads, cache reads use the measured cacheable input and hit rate. The remaining input is charged at the write rate. We retain direct measurements and fill individual gaps from identified references with the same reasoning mode. Cost / Task shows the target setting, coverage and source of each estimate. CommandCode rates and plan allowances determine the final price. This benchmark average is shared across roles; actual costs vary with the task.</p>
   <code class="formula-code">task cost = model-specific task token quantities × CommandCode input/cache/output prices</code>
   <p>If CommandCode exposes no separate cache rate, normal input price is used. Active CommandCode promotions are retained.</p>
 </section>

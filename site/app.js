@@ -81,7 +81,17 @@ function taskCostNote(m){
   const t=m.taskEfficiency,e=t?.tokenEvidence;
   if(!e)return '';
   const estimated=e.estimatedBuckets.length>0;
-  const message=(estimated?'Estimated token quantities for '+e.estimatedBuckets.join(', ')+' ('+e.basis+'). ':'Model and reasoning effort matched to Artificial Analysis. ')+Object.entries(t.costTokenProfile).map(([k,v])=>k+': '+Math.round(v).toLocaleString('en-US')).join(' · ');
+  let message=(estimated?'Estimated token quantities for '+e.estimatedBuckets.join(', ')+' ('+e.basis+'). ':'Model and reasoning effort matched to Artificial Analysis. ')+Object.entries(t.costTokenProfile).map(([k,v])=>k+': '+Math.round(v).toLocaleString('en-US')).join(' · ');
+  if(e.tests){
+    const setting=r=>(r.effort??'unspecified')+' / '+(r.reasoning?'reasoning':'non-reasoning');
+    message+=' · Target: '+(e.requestedEffort??'fixed')+' / '+(e.requestedReasoning?'reasoning':'non-reasoning')+'. '+e.exactTests+' of '+Object.keys(e.tests).length+' tests fully measured at target.';
+    if(e.linked)message+=' Directory match: '+e.linked.slug+' ('+setting(e.linked)+').';
+    for(const test of state.data.costBasis.suite){
+      const parts=e.tests[test.key].parts.filter(p=>p.kind!=='observed');
+      if(parts.length)message+=' '+test.slug+': '+parts.map(p=>p.kind+' '+p.slugs.join(', ')+(parts.length>1?' ['+p.buckets.join(', ')+']':'')).join(' / ')+'.';
+    }
+    if(e.references.length)message+=' Reference settings: '+e.references.map(r=>r.slug+' ('+setting(r)+')').join(', ')+'.';
+  }
   return ' <button type="button" class="estimate-icon" data-estimate="'+esc(message)+'" aria-label="'+esc(message)+'">'+(estimated?'EST.':INFO_SVG)+'</button>';
 }
 function costDisplay(m){const c=m.taskEfficiency?.planAdjustedCostPerTaskUsd;return Number.isFinite(c)?(m.taskEfficiency?.commandCodeCostPerTaskUsd===0?'FREE':'$'+fmt(c)):'—'}

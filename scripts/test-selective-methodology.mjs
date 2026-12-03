@@ -1,4 +1,5 @@
 import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
+import './test-benchmark-task-cost.mjs';
 import {readTaskTelemetry,repriceTask,applyModelTaskCosts} from './lib/model-task-cost.mjs';
 import {planEconomics} from './lib/plan-economics.mjs';
 import assert from 'node:assert/strict';

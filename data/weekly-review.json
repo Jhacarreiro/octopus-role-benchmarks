@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T16:15:18.539Z",
+  "generatedAt": "2026-12-03T16:46:49.246Z",
   "snapshotDate": "2026-12-03",
   "refresh": {
     "schemaVersion": 3,
     "status": "success",
-    "attemptedAt": "2026-12-03T16:15:18.430Z",
+    "attemptedAt": "2026-12-03T16:46:49.130Z",
     "lastSuccessfulSnapshot": {
       "date": "2026-12-03",
       "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -15,14 +15,14 @@
       "generatedAt": "2026-12-03T14:28:37.480Z",
       "benchmarkDate": "2026-12-03",
       "benchmarkGeneratedAt": "2026-12-03T14:28:37.480Z",
-      "lineupInputsRefreshedAt": "2026-12-03T16:13:49.494Z"
+      "lineupInputsRefreshedAt": "2026-12-03T16:41:27.914Z"
     },
     "lastValidatedBenchmark": {
       "date": "2026-12-03",
       "generatedAt": "2026-12-03T14:28:37.480Z"
     },
     "mode": "evidence-refresh",
-    "message": "Repriced each model using observed or explicitly estimated Intelligence Index task token usage.",
+    "message": "Repriced individual benchmark tasks using measured quantities and same-mode references.",
     "stage": null,
     "errorSummary": null,
     "validationIssues": [],
@@ -30,5 +30,5 @@
   },
   "materialChanges": true,
   "coverageChanges": [],
-  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · evidence-refresh — Repriced each model using observed or explicitly estimated Intelligence Index task token usage.\n\nPREÇOS / CRÉDITOS\n• Claude Fable 5: créditos/task $8.61→$41.10 (+378%); custo ajustado $8.61→$41.10 (+378%)\n• Claude Fable 5.1: créditos/task $6.22→$13.11 (+111%); custo ajustado $6.22→$13.11 (+111%)\n• Claude Fable 5.2: créditos/task $4.98→$26.60 (+434%); custo ajustado $4.98→$26.60 (+434%)\n• Claude Haiku 4.5: créditos/task $0.86→$0.53 (-38%); custo ajustado $0.86→$0.53 (-38%)\n• Claude Haiku 5.5: créditos/task $0.0861→$0.41 (+378%); custo ajustado $0.0574→$0.27 (+378%)\n• Claude Opus 4.7: créditos/task $4.30→$20.55 (+378%); custo ajustado $4.30→$20.55 (+378%)\n• Claude Opus 4.8: créditos/task $4.30→$20.55 (+378%); custo ajustado $4.30→$20.55 (+378%)\n• Claude Opus 5: créditos/task $4.30→$11.82 (+175%); custo ajustado $4.30→$11.82 (+175%)\n• Claude Opus 5.5: créditos/task $2.81→$10.04 (+258%); custo ajustado $2.81→$10.04 (+258%)\n• Claude Sonnet 4.6: créditos/task $2.58→$12.33 (+378%); custo ajustado $2.58→$12.33 (+378%)\n• Claude Sonnet 5: créditos/task $1.72→$8.22 (+378%); custo ajustado $1.72→$8.22 (+378%)\n• Claude Sonnet 5.5: créditos/task $1.40→$10.02 (+614%); custo ajustado $0.94→$6.68 (+614%)\n… +92 alterações adicionais\n\nLINEUPS\n• balanced/architect: Muse Spark 1.3 Contributor → Qwen 4 Max\n• balanced/strategist: Qwen 4 Max → Gemini 4 Carbon\n• balanced/code-reviewer: Gemini 4 Carbon → Kimi K3.1 Pro\n• balanced/researcher: Qwen 4 Max → Muse Spark 1.3 Contributor\n• budget/strategist: Qwen 4 Max → Kimi K3.1 Pro\n• budget/security-reviewer: DeepSeek V4.1 Flash (latest) → MiMo V2.6 Pro\n• budget/code-reviewer: Gemini 4 Carbon → Kimi K3.1 Pro\n• budget/implementer: Qwen 4 Max → GPT-6.1 Terra\n• budget/researcher: Muse Spark 1.3 Contributor → Muse Spark 1.2 Contributor"
+  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · evidence-refresh — Repriced individual benchmark tasks using measured quantities and same-mode references.\n\nPREÇOS / CRÉDITOS\n• Claude Fable 5: créditos/task $41.10→$26.82 (-35%); custo ajustado $41.10→$26.82 (-35%)\n• Claude Haiku 4.5: créditos/task $0.53→$1.34 (+153%); custo ajustado $0.53→$1.34 (+153%)\n• Claude Opus 4.7: créditos/task $20.55→$14.28 (-31%); custo ajustado $20.55→$14.28 (-31%)\n• Claude Opus 4.8: créditos/task $20.55→$13.10 (-36%); custo ajustado $20.55→$13.10 (-36%)\n• Claude Sonnet 4.6: créditos/task $12.33→$7.69 (-38%); custo ajustado $12.33→$7.69 (-38%)\n• Claude Sonnet 5: créditos/task $8.22→$9.04 (+10%); custo ajustado $8.22→$9.04 (+10%)\n• DeepSeek V4 Flash (latest): créditos/task $0.24→$0.26 (+10%); custo ajustado $0.16→$0.17 (+10%)\n• DeepSeek V4 Flash Vision (exp): créditos/task $0.24→$0.27 (+15%); custo ajustado $0.16→$0.18 (+15%)\n• DeepSeek V4.1 Flash Ultrafast: créditos/task $3.81→$4.82 (+27%); custo ajustado $2.54→$3.21 (+27%)\n• Fugu Ultra: créditos/task $13.17→$10.59 (-20%); custo ajustado $13.17→$10.59 (-20%)\n• GLM-5: créditos/task $3.84→$2.06 (-46%); custo ajustado $2.56→$1.38 (-46%)\n• GLM-5.1: créditos/task $5.05→$2.71 (-46%); custo ajustado $3.37→$1.81 (-46%)\n… +36 alterações adicionais\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
 }

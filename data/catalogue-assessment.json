@@ -36,6 +36,18 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "inkling-small",
+          "nvidia-nemotron-3-ultra-550b-a55b"
         ]
       },
       "reason": null,
@@ -434,6 +446,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "qwen3-8-27b"
         ]
       },
       "reason": null,
@@ -817,7 +840,16 @@
         "planAdjustedUsd": 0.037467,
         "creditBurnUsd": 0.056201,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "tencent-hy4-flash",
@@ -1139,6 +1171,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "tencent-hy4"
         ]
       },
       "reason": null,
@@ -1526,14 +1569,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.446463,
-        "creditBurnUsd": 0.669695,
+        "planAdjustedUsd": 0.783227,
+        "creditBurnUsd": 1.17484,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "glm-5-3"
         ]
       },
       "reason": null,
@@ -1920,14 +1974,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.275825,
-        "creditBurnUsd": 0.413737,
+        "planAdjustedUsd": 0.194884,
+        "creditBurnUsd": 0.292326,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": null,
+        "references": [
+          "tencent-hy4",
+          "tencent-hy4-flash"
         ]
       },
       "reason": null,
@@ -2202,7 +2268,16 @@
         "planAdjustedUsd": 2.454133,
         "creditBurnUsd": 3.6812,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "kimi-k3-1-pro",
@@ -2444,14 +2519,25 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.579183,
-        "creditBurnUsd": 2.368774,
+        "planAdjustedUsd": 3.263243,
+        "creditBurnUsd": 4.894865,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 7,
+        "measuredPercent": {
+          "nonCacheInput": 70,
+          "cacheRead": 70,
+          "cacheWrite": 70,
+          "output": 70
+        },
+        "requestedEffort": "max",
+        "references": [
+          "kimi-k3-low"
         ]
       },
       "reason": null,
@@ -2722,14 +2808,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.795247,
-        "creditBurnUsd": 2.692871,
+        "planAdjustedUsd": 0.978843,
+        "creditBurnUsd": 1.468264,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": null,
+        "references": [
+          "kimi-k3-1-pro",
+          "kimi-k3-low"
         ]
       },
       "reason": "Historical generation",
@@ -3001,14 +3099,26 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 3.590495,
-        "creditBurnUsd": 5.385742,
+        "planAdjustedUsd": 1.957685,
+        "creditBurnUsd": 2.936527,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": null,
+        "references": [
+          "kimi-k3-1-pro",
+          "kimi-k3-low"
         ]
       },
       "reason": "Historical generation",
@@ -3286,14 +3396,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.585041,
-        "creditBurnUsd": 2.377562,
+        "planAdjustedUsd": 1.154471,
+        "creditBurnUsd": 1.731706,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -3646,14 +3771,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.016515,
-        "creditBurnUsd": 1.524773,
+        "planAdjustedUsd": 0.734207,
+        "creditBurnUsd": 1.101311,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -4000,14 +4140,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 3.366708,
-        "creditBurnUsd": 5.050062,
+        "planAdjustedUsd": 3.393905,
+        "creditBurnUsd": 5.090858,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "glm-5-3-flash"
         ]
       },
       "reason": null,
@@ -4394,7 +4545,16 @@
         "planAdjustedUsd": 0.388873,
         "creditBurnUsd": 0.58331,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "glm-5-3-flash",
@@ -4633,7 +4793,16 @@
         "planAdjustedUsd": 0.971299,
         "creditBurnUsd": 1.456948,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "glm-5-3-flash",
@@ -4878,7 +5047,16 @@
         "planAdjustedUsd": 3.33951,
         "creditBurnUsd": 5.009265,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "glm-5-3",
@@ -5120,14 +5298,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.366708,
-        "creditBurnUsd": 5.050062,
+        "planAdjustedUsd": 2.722392,
+        "creditBurnUsd": 4.083588,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 6,
+        "measuredPercent": {
+          "nonCacheInput": 60,
+          "cacheRead": 60,
+          "cacheWrite": 60,
+          "output": 60
+        },
+        "requestedEffort": "max",
+        "references": [
+          "glm-5-3",
+          "glm-5-3-flash"
         ]
       },
       "reason": "Historical generation",
@@ -5371,14 +5561,29 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 6.67837,
-        "creditBurnUsd": 10.017555,
+        "planAdjustedUsd": 3.558392,
+        "creditBurnUsd": 5.337588,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -5731,14 +5936,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.366708,
-        "creditBurnUsd": 5.050062,
+        "planAdjustedUsd": 1.807676,
+        "creditBurnUsd": 2.711514,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -6091,14 +6311,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.560947,
-        "creditBurnUsd": 3.84142,
+        "planAdjustedUsd": 1.376223,
+        "creditBurnUsd": 2.064334,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -6445,14 +6680,26 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.345648,
-        "creditBurnUsd": 2.018472,
+        "planAdjustedUsd": 1.341325,
+        "creditBurnUsd": 2.011987,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "deepseek-v4-1-flash-1017",
+          "glm-5-3-flash"
         ]
       },
       "reason": null,
@@ -6664,7 +6911,16 @@
         "planAdjustedUsd": 0.328021,
         "creditBurnUsd": 0.492032,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "minimax-m3-1-flash",
@@ -6926,6 +7182,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "minimax-m3"
         ]
       },
       "reason": "Historical generation",
@@ -7250,14 +7517,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.830897,
-        "creditBurnUsd": 1.246346,
+        "planAdjustedUsd": 0.418558,
+        "creditBurnUsd": 0.627837,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -7535,14 +7817,29 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.512459,
-        "creditBurnUsd": 0.768688,
+        "planAdjustedUsd": 0.242851,
+        "creditBurnUsd": 0.364277,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": "Historical generation",
@@ -7897,6 +8194,18 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "nemotron-3-5-super-vl",
+          "qwen3-8-27b"
         ]
       },
       "reason": null,
@@ -8273,7 +8582,16 @@
         "planAdjustedUsd": 0.589711,
         "creditBurnUsd": 0.884567,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "deepseek-v4-pro",
@@ -8522,14 +8840,28 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.158584,
-        "creditBurnUsd": 0.237876,
+        "planAdjustedUsd": 0.174575,
+        "creditBurnUsd": 0.261862,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "max",
+        "references": [
+          "deepseek-v4-1-flash",
+          "deepseek-v4-1-flash-1017",
+          "deepseek-v4-flash-vision",
+          "deepseek-v4-pro"
         ]
       },
       "reason": null,
@@ -8807,14 +9139,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.158584,
-        "creditBurnUsd": 0.237876,
+        "planAdjustedUsd": 0.181817,
+        "creditBurnUsd": 0.272725,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": "max",
+        "references": [
+          "deepseek-v4-1-flash",
+          "deepseek-v4-1-flash-1017",
+          "deepseek-v4-pro"
         ]
       },
       "reason": null,
@@ -9086,14 +9431,28 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.330877,
-        "creditBurnUsd": 1.996316,
+        "planAdjustedUsd": 1.267364,
+        "creditBurnUsd": 1.901046,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "max",
+        "references": [
+          "deepseek-v4-1-flash",
+          "deepseek-v4-1-flash-1017",
+          "deepseek-v4-flash-vision",
+          "deepseek-v4-pro"
         ]
       },
       "reason": null,
@@ -9374,7 +9733,16 @@
         "planAdjustedUsd": 0.200702,
         "creditBurnUsd": 0.301053,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "deepseek-v4-1-flash-1017",
@@ -9613,7 +9981,16 @@
         "planAdjustedUsd": 0.461969,
         "creditBurnUsd": 0.692953,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "deepseek-v4-1-flash-1017",
@@ -9849,14 +10226,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.537349,
-        "creditBurnUsd": 3.806023,
+        "planAdjustedUsd": 3.211227,
+        "creditBurnUsd": 4.816841,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "deepseek-v4-1-flash-1017"
         ]
       },
       "reason": null,
@@ -10178,7 +10566,16 @@
         "planAdjustedUsd": 2.457075,
         "creditBurnUsd": 3.685613,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "qwen4-max",
@@ -10487,14 +10884,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.359689,
-        "creditBurnUsd": 0.539533,
+        "planAdjustedUsd": 0.381036,
+        "creditBurnUsd": 0.571554,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "qwen3-8-flash-next"
         ]
       },
       "reason": null,
@@ -10875,14 +11283,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 11.385734,
-        "creditBurnUsd": 17.078601,
+        "planAdjustedUsd": 14.477391,
+        "creditBurnUsd": 21.716086,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "qwen3-8-max"
         ]
       },
       "reason": null,
@@ -11210,7 +11629,16 @@
         "planAdjustedUsd": 6.685643,
         "creditBurnUsd": 10.028465,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "qwen3-8-max",
@@ -11471,14 +11899,26 @@
         "effortBasis": "declared"
       },
       "taskCost": {
-        "planAdjustedUsd": 5.692867,
-        "creditBurnUsd": 8.539301,
+        "planAdjustedUsd": 5.406131,
+        "creditBurnUsd": 8.109197,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "qwen3-8-max",
+          "qwen3-8-max-0803"
         ]
       },
       "reason": null,
@@ -11838,7 +12278,16 @@
         "planAdjustedUsd": 1.612853,
         "creditBurnUsd": 2.41928,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "qwen3-8-27b",
@@ -12080,14 +12529,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 5.937913,
-        "creditBurnUsd": 8.90687,
+        "planAdjustedUsd": 5.836092,
+        "creditBurnUsd": 8.754138,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "glm-5-3-flash",
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "qwen3-8-27b"
         ]
       },
       "reason": "Historical generation",
@@ -12440,14 +12902,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.242065,
-        "creditBurnUsd": 3.363098,
+        "planAdjustedUsd": 1.984829,
+        "creditBurnUsd": 2.977244,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "glm-5-3-flash",
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "qwen3-8-27b"
         ]
       },
       "reason": "Historical generation",
@@ -12800,14 +13275,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 10.677989,
-        "creditBurnUsd": 16.016983,
+        "planAdjustedUsd": 8.353719,
+        "creditBurnUsd": 12.530578,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": null,
+        "references": [
+          "gemini-3-8-flash",
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "qwen3-8-27b"
         ]
       },
       "reason": "Historical generation",
@@ -13085,14 +13573,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.747658,
-        "creditBurnUsd": 2.621487,
+        "planAdjustedUsd": 1.363976,
+        "creditBurnUsd": 2.045964,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": null,
+        "references": [
+          "gemini-3-8-flash",
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "qwen3-8-27b"
         ]
       },
       "reason": "Historical generation",
@@ -13377,6 +13878,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "qwen3-8-flash-next"
         ]
       },
       "reason": null,
@@ -13796,14 +14308,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.809898,
-        "creditBurnUsd": 1.214847,
+        "planAdjustedUsd": 0.61674,
+        "creditBurnUsd": 0.92511,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 45,
+          "cacheRead": 45,
+          "cacheWrite": 45,
+          "output": 45
+        },
+        "requestedEffort": null,
+        "references": [
+          "gemini-3-8-flash",
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "qwen3-8-27b"
         ]
       },
       "reason": null,
@@ -14088,6 +14613,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "ling-3-1-flash"
         ]
       },
       "reason": null,
@@ -14417,14 +14953,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.618618,
-        "creditBurnUsd": 0.927927,
+        "planAdjustedUsd": 1.763227,
+        "creditBurnUsd": 2.644841,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "ling-3-1-flash",
+          "ling-3-1-flash-1001"
         ]
       },
       "reason": null,
@@ -14805,6 +15353,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "step-5"
         ]
       },
       "reason": null,
@@ -15198,14 +15757,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.352519,
-        "creditBurnUsd": 0.528779,
+        "planAdjustedUsd": 0.552293,
+        "creditBurnUsd": 0.82844,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "step-5",
+          "step-5-preview"
         ]
       },
       "reason": null,
@@ -15547,14 +16118,26 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.164306,
-        "creditBurnUsd": 0.246459,
+        "planAdjustedUsd": 0.252187,
+        "creditBurnUsd": 0.378281,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "step-5",
+          "step-5-preview"
         ]
       },
       "reason": "Historical generation",
@@ -15907,10 +16490,30 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.171453,
-        "creditBurnUsd": 0.25718,
-        "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "planAdjustedUsd": 0.097812,
+        "creditBurnUsd": 0.146718,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
+        ]
       },
       "reason": null,
       "aaSlug": "mimo-v2-6-pro",
@@ -16146,10 +16749,30 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.714536,
-        "creditBurnUsd": 2.571804,
-        "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "planAdjustedUsd": 0.978118,
+        "creditBurnUsd": 1.467177,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
+        ]
       },
       "reason": null,
       "aaSlug": "mimo-v2-6-pro",
@@ -16391,10 +17014,30 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.085687,
-        "creditBurnUsd": 0.12853,
-        "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "planAdjustedUsd": 0.041093,
+        "creditBurnUsd": 0.06164,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
+        ]
       },
       "reason": null,
       "aaSlug": "mimo-v2-6-flash",
@@ -16646,7 +17289,16 @@
         "planAdjustedUsd": 1.81767,
         "creditBurnUsd": 2.726505,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": null,
+        "references": []
       },
       "reason": null,
       "aaSlug": "nvidia-nemotron-3-ultra-550b-a55b",
@@ -16891,7 +17543,16 @@
         "planAdjustedUsd": 0.410811,
         "creditBurnUsd": 0.616217,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "nemotron-3-5-super-vl",
@@ -17134,14 +17795,19 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 26.597819,
-        "creditBurnUsd": 26.597819,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite"
-        ]
+        "planAdjustedUsd": 26.5147,
+        "creditBurnUsd": 26.5147,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-fable-5-2",
@@ -17390,14 +18056,19 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 13.112241,
-        "creditBurnUsd": 13.112241,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite"
-        ]
+        "planAdjustedUsd": 13.051379,
+        "creditBurnUsd": 13.051379,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-fable-5-1",
@@ -17639,14 +18310,32 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 41.100989,
-        "creditBurnUsd": 41.100989,
+        "planAdjustedUsd": 26.820726,
+        "creditBurnUsd": 26.820726,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "max",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-5-5",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5"
         ]
       },
       "reason": "Historical generation",
@@ -17924,14 +18613,19 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 10.036204,
-        "creditBurnUsd": 10.036204,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite"
-        ]
+        "planAdjustedUsd": 10.036202,
+        "creditBurnUsd": 10.036202,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-opus-5-5",
@@ -18176,7 +18870,16 @@
         "planAdjustedUsd": 11.821496,
         "creditBurnUsd": 11.821496,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-opus-5",
@@ -18425,14 +19128,32 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 20.550495,
-        "creditBurnUsd": 20.550495,
+        "planAdjustedUsd": 13.095838,
+        "creditBurnUsd": 13.095838,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "max",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-5-5",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5"
         ]
       },
       "reason": "Historical generation",
@@ -18710,14 +19431,36 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 20.550495,
-        "creditBurnUsd": 20.550495,
+        "planAdjustedUsd": 14.278995,
+        "creditBurnUsd": 14.278995,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 1,
+        "measuredPercent": {
+          "nonCacheInput": 15,
+          "cacheRead": 15,
+          "cacheWrite": 15,
+          "output": 15
+        },
+        "requestedEffort": "max",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-4-5-sonnet-thinking",
+          "claude-fable-5",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-5-5",
+          "claude-opus-4-8",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-4-6-adaptive",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5"
         ]
       },
       "reason": "Historical generation",
@@ -19055,7 +19798,16 @@
         "planAdjustedUsd": 6.680414,
         "creditBurnUsd": 10.020621,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-sonnet-5-5",
@@ -19304,14 +20056,31 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 8.220198,
-        "creditBurnUsd": 8.220198,
+        "planAdjustedUsd": 9.043635,
+        "creditBurnUsd": 9.043635,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 5,
+        "measuredPercent": {
+          "nonCacheInput": 50,
+          "cacheRead": 50,
+          "cacheWrite": 50,
+          "output": 50
+        },
+        "requestedEffort": "max",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-5-5",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
         ]
       },
       "reason": null,
@@ -19589,14 +20358,32 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 12.330297,
-        "creditBurnUsd": 12.330297,
+        "planAdjustedUsd": 7.69335,
+        "creditBurnUsd": 7.69335,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "max",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-fable-5-1",
+          "claude-fable-5-2",
+          "claude-haiku-5-5",
+          "claude-opus-5",
+          "claude-opus-5-5",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5"
         ]
       },
       "reason": "Historical generation",
@@ -19877,7 +20664,16 @@
         "planAdjustedUsd": 0.274005,
         "creditBurnUsd": 0.411007,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "claude-haiku-5-5",
@@ -20126,14 +20922,30 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.531777,
-        "creditBurnUsd": 0.531777,
+        "planAdjustedUsd": 1.344787,
+        "creditBurnUsd": 1.344787,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": null,
+        "references": [
+          "claude-opus-4-7-non-reasoning",
+          "deepseek-v4-1-flash-1017-non-reasoning",
+          "deepseek-v4-pro-non-reasoning",
+          "gpt-6-1-terra-non-reasoning",
+          "gpt-6-luna-non-reasoning",
+          "qwen3-8-27b-non-reasoning"
         ]
       },
       "reason": null,
@@ -20483,7 +21295,16 @@
         "planAdjustedUsd": 6.244667,
         "creditBurnUsd": 6.244667,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-astra",
@@ -20736,7 +21557,16 @@
         "planAdjustedUsd": 3.997906,
         "creditBurnUsd": 3.997906,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gpt-6-2-astra",
@@ -21010,7 +21840,16 @@
         "planAdjustedUsd": 1.01438,
         "creditBurnUsd": 1.01438,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gpt-6-2-sol",
@@ -21276,7 +22115,16 @@
         "planAdjustedUsd": 1.272063,
         "creditBurnUsd": 1.272063,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gpt-6-1-sol",
@@ -21522,7 +22370,16 @@
         "planAdjustedUsd": 0.961108,
         "creditBurnUsd": 0.961108,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gpt-6-1-terra",
@@ -21774,7 +22631,16 @@
         "planAdjustedUsd": 2.4658,
         "creditBurnUsd": 2.4658,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-sol",
@@ -22019,7 +22885,16 @@
         "planAdjustedUsd": 0.101304,
         "creditBurnUsd": 0.151956,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-luna",
@@ -22261,14 +23136,36 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 4.391575,
-        "creditBurnUsd": 6.587362,
+        "planAdjustedUsd": 4.036337,
+        "creditBurnUsd": 6.054506,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 6,
+        "measuredPercent": {
+          "nonCacheInput": 60,
+          "cacheRead": 60,
+          "cacheWrite": 60,
+          "output": 60
+        },
+        "requestedEffort": "max",
+        "references": [
+          "gpt-5-5-instant-06-26",
+          "gpt-5-6-luna",
+          "gpt-5-6-terra",
+          "gpt-6-1-sol",
+          "gpt-6-1-terra",
+          "gpt-6-2-astra",
+          "gpt-6-2-sol",
+          "gpt-6-astra",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
         ]
       },
       "reason": "Historical generation",
@@ -22549,7 +23446,16 @@
         "planAdjustedUsd": 3.734902,
         "creditBurnUsd": 3.734902,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-6-terra",
@@ -22801,7 +23707,16 @@
         "planAdjustedUsd": 0.220842,
         "creditBurnUsd": 0.331263,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-6-luna",
@@ -23050,14 +23965,40 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 6.383113,
-        "creditBurnUsd": 6.383113,
+        "planAdjustedUsd": 3.58134,
+        "creditBurnUsd": 3.58134,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "gpt-5",
+          "gpt-5-5-instant-06-26",
+          "gpt-5-6-luna",
+          "gpt-5-6-sol",
+          "gpt-5-6-terra",
+          "gpt-5-6-terra-xhigh",
+          "gpt-6-1-sol-xhigh",
+          "gpt-6-1-terra-xhigh",
+          "gpt-6-2-astra-xhigh",
+          "gpt-6-2-sol-xhigh",
+          "gpt-6-astra-xhigh",
+          "gpt-6-luna-xhigh",
+          "gpt-6-sol",
+          "gpt-6-sol-xhigh",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
         ]
       },
       "reason": "Historical generation",
@@ -23335,14 +24276,47 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.191557,
-        "creditBurnUsd": 3.191557,
+        "planAdjustedUsd": 1.462191,
+        "creditBurnUsd": 1.462191,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "gpt-5",
+          "gpt-5-3-codex",
+          "gpt-5-4-mini",
+          "gpt-5-4-nano",
+          "gpt-5-5",
+          "gpt-5-5-instant-06-26",
+          "gpt-5-6-luna",
+          "gpt-5-6-luna-xhigh",
+          "gpt-5-6-sol",
+          "gpt-5-6-sol-xhigh",
+          "gpt-5-6-terra",
+          "gpt-5-6-terra-xhigh",
+          "gpt-5-mini",
+          "gpt-6-1-sol-xhigh",
+          "gpt-6-1-terra-xhigh",
+          "gpt-6-2-astra-xhigh",
+          "gpt-6-2-sol-xhigh",
+          "gpt-6-astra-xhigh",
+          "gpt-6-luna-xhigh",
+          "gpt-6-sol",
+          "gpt-6-sol-xhigh",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
         ]
       },
       "reason": "Historical generation",
@@ -23700,14 +24674,41 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.957467,
-        "creditBurnUsd": 0.957467,
+        "planAdjustedUsd": 0.417817,
+        "creditBurnUsd": 0.417817,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "gpt-5",
+          "gpt-5-4-mini",
+          "gpt-5-5-instant-06-26",
+          "gpt-5-6-luna",
+          "gpt-5-6-sol",
+          "gpt-5-6-terra",
+          "gpt-5-6-terra-high",
+          "gpt-6-1-sol-high",
+          "gpt-6-1-terra-high",
+          "gpt-6-2-astra-high",
+          "gpt-6-2-sol-high",
+          "gpt-6-astra-high",
+          "gpt-6-luna-high",
+          "gpt-6-sol",
+          "gpt-6-sol-high",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
         ]
       },
       "reason": "Historical generation",
@@ -24114,14 +25115,46 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 4.57039,
-        "creditBurnUsd": 4.57039,
+        "planAdjustedUsd": 1.984438,
+        "creditBurnUsd": 1.984438,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 1,
+        "measuredPercent": {
+          "nonCacheInput": 15,
+          "cacheRead": 15,
+          "cacheWrite": 15,
+          "output": 15
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "gpt-5",
+          "gpt-5-4-mini",
+          "gpt-5-4-nano",
+          "gpt-5-5",
+          "gpt-5-5-instant-06-26",
+          "gpt-5-6-luna",
+          "gpt-5-6-luna-xhigh",
+          "gpt-5-6-sol",
+          "gpt-5-6-sol-xhigh",
+          "gpt-5-6-terra",
+          "gpt-5-6-terra-xhigh",
+          "gpt-5-mini",
+          "gpt-6-1-sol-xhigh",
+          "gpt-6-1-terra-xhigh",
+          "gpt-6-2-astra-xhigh",
+          "gpt-6-2-sol-xhigh",
+          "gpt-6-astra-xhigh",
+          "gpt-6-luna-xhigh",
+          "gpt-6-sol",
+          "gpt-6-sol-xhigh",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
         ]
       },
       "reason": "Historical generation",
@@ -24460,7 +25493,16 @@
         "planAdjustedUsd": 2.585182,
         "creditBurnUsd": 3.877773,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gemini-4-carbon",
@@ -24748,7 +25790,16 @@
         "planAdjustedUsd": 6.444838,
         "creditBurnUsd": 6.444838,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gemini-4-neon",
@@ -25021,7 +26072,16 @@
         "planAdjustedUsd": 3.530825,
         "creditBurnUsd": 3.530825,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gemini-4-argon",
@@ -25273,7 +26333,16 @@
         "planAdjustedUsd": 4.028964,
         "creditBurnUsd": 6.043446,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "gemini-3-8-flash",
@@ -25515,14 +26584,35 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.563341,
-        "creditBurnUsd": 2.345012,
+        "planAdjustedUsd": 1.236968,
+        "creditBurnUsd": 1.855452,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 1,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 5,
+          "cacheWrite": 5,
+          "output": 35
+        },
+        "requestedEffort": "high",
+        "references": [
+          "gemini-2-5-pro",
+          "gemini-3-1-flash-lite-preview",
+          "gemini-3-1-pro-preview",
+          "gemini-3-5-flash",
+          "gemini-3-5-flash-lite",
+          "gemini-3-6-flash",
+          "gemini-3-8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen-high",
+          "gemini-4-neon-high"
         ]
       },
       "reason": "Historical generation",
@@ -25800,14 +26890,32 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.483304,
-        "creditBurnUsd": 3.483304,
+        "planAdjustedUsd": 4.341147,
+        "creditBurnUsd": 4.341147,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "high",
+        "references": [
+          "gemini-3-1-flash-lite-preview",
+          "gemini-3-1-pro-preview",
+          "gemini-3-5-flash-lite",
+          "gemini-3-8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen-high",
+          "gemini-4-neon-high"
         ]
       },
       "reason": "Historical generation",
@@ -26085,14 +27193,32 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.631713,
-        "creditBurnUsd": 3.631713,
+        "planAdjustedUsd": 4.607824,
+        "creditBurnUsd": 4.607824,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "high",
+        "references": [
+          "gemini-3-1-flash-lite-preview",
+          "gemini-3-1-pro-preview",
+          "gemini-3-5-flash-lite",
+          "gemini-3-8-flash",
+          "gemini-4-argon",
+          "gemini-4-carbon",
+          "gemini-4-hydrogen-high",
+          "gemini-4-neon-high"
         ]
       },
       "reason": "Historical generation",
@@ -26373,7 +27499,16 @@
         "planAdjustedUsd": 0.692902,
         "creditBurnUsd": 0.692902,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-5-flash-lite",
@@ -26625,7 +27760,16 @@
         "planAdjustedUsd": 0.208445,
         "creditBurnUsd": 0.208445,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-1-flash-lite-preview",
@@ -26868,14 +28012,33 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 13.171811,
-        "creditBurnUsd": 13.171811,
+        "planAdjustedUsd": 10.586203,
+        "creditBurnUsd": 10.586203,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "claude-4-5-haiku-reasoning",
+          "claude-fable-5",
+          "claude-fable-5-1-xhigh",
+          "claude-fable-5-2-xhigh",
+          "claude-haiku-5-5-xhigh",
+          "claude-opus-5",
+          "claude-opus-5-5-xhigh",
+          "claude-sonnet-5",
+          "claude-sonnet-5-5-xhigh"
         ]
       },
       "reason": null,
@@ -27275,6 +28438,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "muse-wonder-high"
         ]
       },
       "reason": null,
@@ -27665,7 +28839,16 @@
         "planAdjustedUsd": 0.090624,
         "creditBurnUsd": 0.135936,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "muse-ember",
@@ -27983,7 +29166,16 @@
         "planAdjustedUsd": 1.590521,
         "creditBurnUsd": 2.385781,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "max",
+        "references": []
       },
       "reason": null,
       "aaSlug": "muse-spark-1-3",
@@ -28226,14 +29418,25 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.042574,
-        "creditBurnUsd": 0.063861,
+        "planAdjustedUsd": 0.045995,
+        "creditBurnUsd": 0.068993,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 7,
+        "measuredPercent": {
+          "nonCacheInput": 75,
+          "cacheRead": 75,
+          "cacheWrite": 75,
+          "output": 75
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "muse-spark-1-3"
         ]
       },
       "reason": null,
@@ -28489,6 +29692,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "high",
+        "references": [
+          "muse-spark-open"
         ]
       },
       "reason": null,
@@ -28813,14 +30027,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.177117,
-        "creditBurnUsd": 1.765676,
+        "planAdjustedUsd": 1.399229,
+        "creditBurnUsd": 2.098844,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "muse-spark-1-3",
+          "muse-spark-1-3-xhigh",
+          "muse-spark-open"
         ]
       },
       "reason": null,
@@ -29092,14 +30319,27 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.037739,
-        "creditBurnUsd": 0.056609,
+        "planAdjustedUsd": 0.038847,
+        "creditBurnUsd": 0.05827,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "muse-spark-1-3",
+          "muse-spark-1-3-xhigh",
+          "muse-spark-open"
         ]
       },
       "reason": null,
@@ -29377,14 +30617,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.765676,
-        "creditBurnUsd": 1.765676,
+        "planAdjustedUsd": 2.460922,
+        "creditBurnUsd": 2.460922,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "xhigh",
+        "references": [
+          "muse-spark-1-3",
+          "muse-spark-1-3-xhigh",
+          "muse-spark-open"
         ]
       },
       "reason": "Historical generation",
@@ -29665,7 +30918,16 @@
         "planAdjustedUsd": 5.181026,
         "creditBurnUsd": 7.771539,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "grok-4-7",
@@ -29910,7 +31172,16 @@
         "planAdjustedUsd": 3.119979,
         "creditBurnUsd": 4.679968,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "xhigh",
+        "references": []
       },
       "reason": null,
       "aaSlug": "grok-4-6-xhigh",
@@ -30159,14 +31430,27 @@
         "usage": "Historical provider report; never used as a current observation"
       },
       "taskCost": {
-        "planAdjustedUsd": 4.150503,
-        "creditBurnUsd": 6.225754,
+        "planAdjustedUsd": 2.909543,
+        "creditBurnUsd": 4.364314,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 4,
+        "measuredPercent": {
+          "nonCacheInput": 35,
+          "cacheRead": 35,
+          "cacheWrite": 35,
+          "output": 35
+        },
+        "requestedEffort": "high",
+        "references": [
+          "grok-4-6",
+          "grok-4-6-xhigh",
+          "grok-4-7-high"
         ]
       },
       "reason": "Historical generation",
@@ -30447,7 +31731,16 @@
         "planAdjustedUsd": 2.705678,
         "creditBurnUsd": 4.058517,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": "high",
+        "references": []
       },
       "reason": null,
       "aaSlug": "mistral-large-4",
@@ -30762,6 +32055,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "amazon-ergo"
         ]
       },
       "reason": null,
@@ -31162,6 +32466,17 @@
           "cacheRead",
           "cacheWrite",
           "output"
+        ],
+        "exactTests": 0,
+        "measuredPercent": {
+          "nonCacheInput": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 0
+        },
+        "requestedEffort": "max",
+        "references": [
+          "inkling-2-mini"
         ]
       },
       "reason": null,
@@ -31558,7 +32873,16 @@
         "planAdjustedUsd": 0.901305,
         "creditBurnUsd": 1.351958,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": null,
+        "references": []
       },
       "reason": null,
       "aaSlug": "inkling",
@@ -31810,7 +33134,16 @@
         "planAdjustedUsd": 0.206152,
         "creditBurnUsd": 0.309228,
         "tokenBasis": "observed_model_task_tokens",
-        "estimatedBuckets": []
+        "estimatedBuckets": [],
+        "exactTests": 9,
+        "measuredPercent": {
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
+        },
+        "requestedEffort": null,
+        "references": []
       },
       "reason": null,
       "aaSlug": "inkling-small",

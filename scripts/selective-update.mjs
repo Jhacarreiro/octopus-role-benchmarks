@@ -1,3 +1,5 @@
+import {collectTaskChart} from './lib/aa-task-chart.mjs';
+import {taskSuite} from './lib/benchmark-task-cost.mjs';
 import {collectKaggleSciCode,collectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
 import {collectDiagnostics} from './lib/own-evaluation.mjs';
@@ -107,11 +109,7 @@ async function collect(root,config){
     if(discrepancies.length)throw Error(discrepancies.join(', '));
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
-  const taskReferences=new Map();
-  for(const rows of byPage.values())for(const row of rows){
-    if(row.taskTelemetry&&row.id&&!chosen.has(row.slug))taskReferences.set(row.id,{slug:row.slug,id:row.id,release:row.release,effort:row.effort,sourceUrl:row.sourceUrl,taskTelemetry:row.taskTelemetry});
-  }
-  const taskUsage={version:1,capturedAt:generatedAt,references:[...taskReferences.values()].sort((a,b)=>a.slug.localeCompare(b.slug))};
+  const taskUsage=await collectTaskChart(taskSuite.map(t=>t.key));
   return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
