@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T15:55:48.466Z",
+  "generatedAt": "2026-12-03T16:15:18.539Z",
   "snapshotDate": "2026-12-03",
   "refresh": {
     "schemaVersion": 3,
     "status": "success",
-    "attemptedAt": "2026-12-03T15:55:48.348Z",
+    "attemptedAt": "2026-12-03T16:15:18.430Z",
     "lastSuccessfulSnapshot": {
       "date": "2026-12-03",
       "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -15,14 +15,14 @@
       "generatedAt": "2026-12-03T14:28:37.480Z",
       "benchmarkDate": "2026-12-03",
       "benchmarkGeneratedAt": "2026-12-03T14:28:37.480Z",
-      "lineupInputsRefreshedAt": "2026-12-03T14:28:37.480Z"
+      "lineupInputsRefreshedAt": "2026-12-03T16:13:49.494Z"
     },
     "lastValidatedBenchmark": {
       "date": "2026-12-03",
       "generatedAt": "2026-12-03T14:28:37.480Z"
     },
     "mode": "evidence-refresh",
-    "message": "Added Kaggle AA-LCR observations and verified complete measured or estimated inputs for every active role.",
+    "message": "Repriced each model using observed or explicitly estimated Intelligence Index task token usage.",
     "stage": null,
     "errorSummary": null,
     "validationIssues": [],
@@ -30,5 +30,5 @@
   },
   "materialChanges": true,
   "coverageChanges": [],
-  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · evidence-refresh — Added Kaggle AA-LCR observations and verified complete measured or estimated inputs for every active role.\n\nLINEUPS\n• quality/architect: Kimi K3.1 Pro → Claude Fable 5.2\n• quality/code-reviewer: Gemini 4 Argon → Kimi K3.1 Pro\n• quality/implementer: Claude Opus 5 → Gemini 4 Argon\n• quality/implementer-heavy: GPT-6.1 Sol → GPT-6.2 Astra\n• quality/synthesizer: GPT-6.1 Sol → GPT-6.2 Astra\n• balanced/architect: Claude Sonnet 5.5 → Muse Spark 1.3 Contributor\n• balanced/code-reviewer: Kimi K3.1 Pro → Gemini 4 Carbon\n• balanced/implementer: DeepSeek V4.1 Flash (latest) → GPT-6.1 Terra\n• balanced/implementer-heavy: GPT-6.1 Terra → GPT-6.2 Sol\n• balanced/researcher: Claude Sonnet 5.5 → Qwen 4 Max\n• budget/architect: Claude Haiku 5.5 → Muse Ember\n• budget/code-reviewer: Kimi K3.1 Pro → Gemini 4 Carbon\n• budget/implementer: DeepSeek V4.1 Flash (latest) → Qwen 4 Max\n• budget/implementer-heavy: GPT-6.1 Terra → GPT-6.2 Sol\n• budget/synthesizer: Claude Haiku 5.5 → Muse Spark 1.3 Contributor"
+  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · evidence-refresh — Repriced each model using observed or explicitly estimated Intelligence Index task token usage.\n\nPREÇOS / CRÉDITOS\n• Claude Fable 5: créditos/task $8.61→$41.10 (+378%); custo ajustado $8.61→$41.10 (+378%)\n• Claude Fable 5.1: créditos/task $6.22→$13.11 (+111%); custo ajustado $6.22→$13.11 (+111%)\n• Claude Fable 5.2: créditos/task $4.98→$26.60 (+434%); custo ajustado $4.98→$26.60 (+434%)\n• Claude Haiku 4.5: créditos/task $0.86→$0.53 (-38%); custo ajustado $0.86→$0.53 (-38%)\n• Claude Haiku 5.5: créditos/task $0.0861→$0.41 (+378%); custo ajustado $0.0574→$0.27 (+378%)\n• Claude Opus 4.7: créditos/task $4.30→$20.55 (+378%); custo ajustado $4.30→$20.55 (+378%)\n• Claude Opus 4.8: créditos/task $4.30→$20.55 (+378%); custo ajustado $4.30→$20.55 (+378%)\n• Claude Opus 5: créditos/task $4.30→$11.82 (+175%); custo ajustado $4.30→$11.82 (+175%)\n• Claude Opus 5.5: créditos/task $2.81→$10.04 (+258%); custo ajustado $2.81→$10.04 (+258%)\n• Claude Sonnet 4.6: créditos/task $2.58→$12.33 (+378%); custo ajustado $2.58→$12.33 (+378%)\n• Claude Sonnet 5: créditos/task $1.72→$8.22 (+378%); custo ajustado $1.72→$8.22 (+378%)\n• Claude Sonnet 5.5: créditos/task $1.40→$10.02 (+614%); custo ajustado $0.94→$6.68 (+614%)\n… +92 alterações adicionais\n\nLINEUPS\n• balanced/architect: Muse Spark 1.3 Contributor → Qwen 4 Max\n• balanced/strategist: Qwen 4 Max → Gemini 4 Carbon\n• balanced/code-reviewer: Gemini 4 Carbon → Kimi K3.1 Pro\n• balanced/researcher: Qwen 4 Max → Muse Spark 1.3 Contributor\n• budget/strategist: Qwen 4 Max → Kimi K3.1 Pro\n• budget/security-reviewer: DeepSeek V4.1 Flash (latest) → MiMo V2.6 Pro\n• budget/code-reviewer: Gemini 4 Carbon → Kimi K3.1 Pro\n• budget/implementer: Qwen 4 Max → GPT-6.1 Terra\n• budget/researcher: Muse Spark 1.3 Contributor → Muse Spark 1.2 Contributor"
 }

@@ -6,15 +6,15 @@
   "roles": {
     "architect": {
       "provider": "commandcode",
-      "model": "meta/muse-spark-1.3-contributor",
-      "benchmarkModel": "Muse Spark 1.3 Contributor",
+      "model": "Qwen/Qwen4-Max",
+      "benchmarkModel": "Qwen 4 Max",
       "reasoningEffort": "xhigh"
     },
     "strategist": {
       "provider": "commandcode",
-      "model": "Qwen/Qwen4-Max",
-      "benchmarkModel": "Qwen 4 Max",
-      "reasoningEffort": "xhigh"
+      "model": "google/gemini-4-carbon",
+      "benchmarkModel": "Gemini 4 Carbon",
+      "reasoningEffort": "high"
     },
     "security-reviewer": {
       "provider": "commandcode",
@@ -24,9 +24,9 @@
     },
     "code-reviewer": {
       "provider": "commandcode",
-      "model": "google/gemini-4-carbon",
-      "benchmarkModel": "Gemini 4 Carbon",
-      "reasoningEffort": "high"
+      "model": "moonshotai/kimi-k3.1-pro",
+      "benchmarkModel": "Kimi K3.1 Pro",
+      "reasoningEffort": "max"
     },
     "implementer": {
       "provider": "codex",
@@ -47,8 +47,8 @@
     },
     "researcher": {
       "provider": "commandcode",
-      "model": "Qwen/Qwen4-Max",
-      "benchmarkModel": "Qwen 4 Max",
+      "model": "meta/muse-spark-1.3-contributor",
+      "benchmarkModel": "Muse Spark 1.3 Contributor",
       "reasoningEffort": "xhigh"
     }
   }

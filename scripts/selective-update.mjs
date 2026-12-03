@@ -107,7 +107,12 @@ async function collect(root,config){
     if(discrepancies.length)throw Error(discrepancies.join(', '));
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
-  return {offers,observations,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
+  const taskReferences=new Map();
+  for(const rows of byPage.values())for(const row of rows){
+    if(row.taskTelemetry&&row.id&&!chosen.has(row.slug))taskReferences.set(row.id,{slug:row.slug,id:row.id,release:row.release,effort:row.effort,sourceUrl:row.sourceUrl,taskTelemetry:row.taskTelemetry});
+  }
+  const taskUsage={version:1,capturedAt:generatedAt,references:[...taskReferences.values()].sort((a,b)=>a.slug.localeCompare(b.slug))};
+  return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};

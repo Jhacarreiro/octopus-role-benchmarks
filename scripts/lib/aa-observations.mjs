@@ -1,3 +1,4 @@
+import {readTaskTelemetry} from './model-task-cost.mjs';
 import {declaredSuite} from './aa-index.mjs';
 export {intelligenceEvidence} from './aa-index.mjs';
 
@@ -34,7 +35,8 @@ function resolveMetadata(row,slug,suite){
   }))??[];
   if(!Array.isArray(evaluations)||evaluations.some(e=>typeof e?.slug!=='string'))throw new Error(`Invalid Intelligence evaluation metadata for ${slug}`);
   const ordered=evaluations.map(canonical).sort((a,b)=>a.slug.localeCompare(b.slug)||JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  return {briefcaseElo:briefcase[0]??null,intelligenceIndexEvaluations:ordered,release:row.release?.slug??null,effort:row.effort?.slug??null,deprecated:row.deprecated===true};
+  const taskTelemetry=readTaskTelemetry(row);
+  return {...(taskTelemetry?{taskTelemetry}:{}),briefcaseElo:briefcase[0]??null,intelligenceIndexEvaluations:ordered,release:row.release?.slug??null,effort:row.effort?.slug??null,deprecated:row.deprecated===true};
 }
 export function parseModelObservations(html,slug){
   const text=flightText(html);

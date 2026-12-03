@@ -37,7 +37,7 @@ The source contract and reviewed coverage additions are documented in [the Novem
 
 The ranking table retains pure Quality, 75%/25% Balanced and 40%/60% Budget views. Recommended portfolios are selected separately: all start from pure role quality. Balanced and Budget then apply their score/price exchanges. Estimated rows do not change measured percentile reference populations.
 
-All current offers are repriced on the same fixed reference token workload. CommandCode supplies effective prices, discounts, billing categories and included credits. Actual task cost varies with task size and usage; these comparative estimates are not invoices or subscription prices. Historical comparison reports freeze existing costs explicitly and must not be confused with a fresh common-workload refresh.
+Each model uses its own Artificial Analysis Intelligence Index task consumption at the selected reasoning effort. Reprice the input, cache read, cache write and output quantities using CommandCode rates and plan allowances. Deduce unlisted AA cache-write rates from full-index token counts and costs when the source reconciles. For missing buckets, retain available measurements and estimate the rest using the same release, family, documented analogues or the observed cohort. Estimates and their source models are identified in the snapshot and the dashboard. Older snapshots preserve their original cost basis.
 
 ## Portfolios
 

@@ -1,3 +1,4 @@
+import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
 import {maximumEffort} from './route-evidence.mjs';
 import {applyDiagnostics} from './own-evaluation.mjs';
@@ -27,8 +28,10 @@ export function assessCatalogue(snapshot,offers){
       const proof=m.benchmarkProvenance[metric];
       if(proof?.implementation==='Kaggle Benchmarks')alternateMeasurements[field]={value:m.benchmarks[metric],source:proof.implementation,url:proof.sourceUrl,effort:proof.effort,effortBasis:proof.effortBasis};
     }
+    const task=m.taskEfficiency;
+    const cost=task?.tokenEvidence?{planAdjustedUsd:task.planAdjustedCostPerTaskUsd,creditBurnUsd:task.commandCodeCostPerTaskUsd,tokenBasis:task.costBasis,estimatedBuckets:task.tokenEvidence.estimatedBuckets}:null;
     const status=m.mapping.identityStatus==='external_verified_noncomparable'?'non-comparable':complete?(statuses.includes('estimated')?'complete-with-estimates':'complete-observed'):statuses.some(s=>s!=='unavailable')?'partial':'unavailable';
-    return {offer:index+1,name:m.name,free:!!m.free,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,...(snapshot.routeCoverageVersion?{portfolioConsidered:!!m.modelEligibility?.eligible,portfolioIntelligence:finite(portfolioIntelligence(m))?portfolioIntelligence(m):null,portfolioIntelligenceKind:finite(m.aaModel?.intelligenceIndex)?'observed':m.approximation?.intelligence.status??'unavailable',effort:m.aaModel?.effort??null,...(snapshot.routeCoverageVersion===2?{targetReasoningEffort:m.targetReasoningEffort,reference:m.effortReference??null,historicalCatalogueIntelligence:m.routeCapabilities.catalogueIntelligence??null}:{})}:{}),...alternateMeasurements,reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
+    return {offer:index+1,name:m.name,free:!!m.free,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,...(snapshot.routeCoverageVersion?{portfolioConsidered:!!m.modelEligibility?.eligible,portfolioIntelligence:finite(portfolioIntelligence(m))?portfolioIntelligence(m):null,portfolioIntelligenceKind:finite(m.aaModel?.intelligenceIndex)?'observed':m.approximation?.intelligence.status??'unavailable',effort:m.aaModel?.effort??null,...(snapshot.routeCoverageVersion===2?{targetReasoningEffort:m.targetReasoningEffort,reference:m.effortReference??null,historicalCatalogueIntelligence:m.routeCapabilities.catalogueIntelligence??null}:{})}:{}),...alternateMeasurements,...(cost?{taskCost:cost}:{}),reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
   });
   const counts=Object.fromEntries(['complete-observed','complete-with-estimates','partial','unavailable','non-comparable','superseded'].map(s=>[s,entries.filter(e=>e.status===s).length]));
   return {schemaVersion:1,generatedAt:snapshot.generatedAt,methodologyVersion:snapshot.methodologyVersion,rawOffers:offers.length,assessedOffers:entries.length,counts,entries};
@@ -114,7 +117,7 @@ function snapshotApproximationPolicy(config){
   const policy=config.approximations;
   return policy?.enabled?{enabled:true,method:policy.method,maxSeatsPerPortfolio:policy.maxSeatsPerPortfolio,...(policy.roleRanking?{roleRanking:policy.roleRanking}:{})}:{enabled:false};
 }
-export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null}){
+export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
   validateRoleConfig(config);
   const sources=new Map();
   for(const row of observations){if(sources.has(row.slug))throw new Error(`Duplicate AA identity ${row.slug}`);sources.set(row.slug,row);}
@@ -179,13 +182,6 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
       const score=scoreRole(role,m.benchmarks);m.roleScores[role.id]=score;
       if(score.status!=='valid'&&generation?.eligible!==false)validationIssues.push({targetSlug:source.slug,benchmark:role.id,status:score.completeness,missingComponents:score.missingComponents,reason:'Incomplete role; complete roles remain independently scoreable'});
     }
-    const frozen=frozenCosts?.[m.name];
-    if(frozen){m.taskEfficiency=structuredClone(frozen);}
-    else{
-      if(!finite(m.inputPerM)||!finite(m.outputPerM)||m.inputPerM<0||m.outputPerM<0)throw new Error(`Invalid task pricing for ${m.name}`);
-      const burn=round((profile.nonCacheInput*m.inputPerM+profile.cacheRead*(m.cacheReadPerM??m.inputPerM)+profile.cacheWrite*(m.cacheWritePerM??m.inputPerM)+profile.output*m.outputPerM)/1e6);
-      m.taskEfficiency={commandCodeCostPerTaskUsd:burn,planAdjustedCostPerTaskUsd:round(planAdjustedTaskCost(burn,m,economics)),costBasis:'normalized_reference_v1',costTokenProfile:profile,normalizedTokenProfile:profile,observedTaskTokenProfile:null};
-    }
     m.mapping.status=Object.values(m.roleScores).every(s=>s.status==='valid')?'exact':Object.values(m.roleScores).some(s=>s.status==='valid')?'partial_scored':'source_incomplete';
     return m;
   });
@@ -200,9 +196,10 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     if(issue.benchmark==='identity')issue.reason=`Direct AA identity unavailable; documented role analogies cover: ${estimatedRoles.join(', ')}`;
     else if(model.roleScores[issue.benchmark]?.status==='estimated'){issue.status='estimated';issue.reason='Missing observed components remain absent; this role uses a documented conservative analogy';}
   }
-  for(const m of models.filter(m=>m.approximation)){
-    const burn=round((profile.nonCacheInput*m.inputPerM+profile.cacheRead*(m.cacheReadPerM??m.inputPerM)+profile.cacheWrite*(m.cacheWritePerM??m.inputPerM)+profile.output*m.outputPerM)/1e6);
-    if(!finite(burn)||burn<0)throw new Error('Invalid approximation pricing');
+  if(taskUsage&&(!finite(Date.parse(taskUsage.capturedAt))||taskUsage.version!==1||!Array.isArray(taskUsage.references)))throw Error('Invalid task telemetry capture');
+  if(taskUsage&&!frozenCosts)applyModelTaskCosts(models,sources,taskUsage.references,policy,economics,taskUsage.capturedAt);
+  else for(const m of models.filter(m=>m.aaModel||m.approximation)){
+    const burn=repriceTask(profile,m);
     m.taskEfficiency=frozenCosts?.[m.name]?structuredClone(frozenCosts[m.name]):{commandCodeCostPerTaskUsd:burn,planAdjustedCostPerTaskUsd:round(planAdjustedTaskCost(burn,m,economics)),costBasis:'normalized_reference_v1',costTokenProfile:profile,normalizedTokenProfile:profile,observedTaskTokenProfile:null};
   }
   const observationGaps=validationIssues.splice(0);
@@ -222,7 +219,7 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
   const coverage=Object.fromEntries(Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental).map(k=>[k,{total:unique(mapped),present:unique(mapped.filter(m=>finite(m.benchmarks[k]))),missing:[...new Set(mapped.filter(m=>!finite(m.benchmarks[k])).map(m=>m.aaModel.slug))]}]));
   for(const c of Object.values(coverage))c.ratio=c.total?c.present/c.total:0;
   const modelCoverage={policy:'all-eight-roles-v1',activeOffers:models.filter(m=>m.generationEligibility?.eligible!==false).length,completeOffers:models.filter(m=>m.modelEligibility?.eligible).length,observedCompleteOffers:models.filter(m=>m.modelEligibility?.eligible&&config.roles.every(r=>m.roleScores[r.id].status==='valid')).length,excludedOffers:models.filter(m=>m.generationEligibility?.eligible!==false&&m.modelEligibility?.eligible===false).length};
-  return {...(kaggleSciCode?{kaggleSciCode}:{}),...(kaggleLcr?{kaggleLcr}:{}),...(routeCoverageVersion?{routeCoverageVersion,recipeReviews,ownEvaluation,...(routeCoverageVersion===2?{effortReferences}:{})}:{}),schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy,approximationPolicy:snapshotApproximationPolicy(config),costBasis:{id:frozenCosts?'frozen-comparison':'normalized_reference_v1'},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
+  return {...(kaggleSciCode?{kaggleSciCode}:{}),...(kaggleLcr?{kaggleLcr}:{}),...(routeCoverageVersion?{routeCoverageVersion,recipeReviews,ownEvaluation,...(routeCoverageVersion===2?{effortReferences}:{})}:{}),schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:taskUsage&&Date.parse(taskUsage.capturedAt)>Date.parse(generatedAt)?taskUsage.capturedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy,approximationPolicy:snapshotApproximationPolicy(config),costBasis:{id:frozenCosts?'frozen-comparison':taskUsage?'per-model-aa-tokens-v1':'normalized_reference_v1',...(taskUsage&&!frozenCosts?{capturedAt:taskUsage.capturedAt,economics}:{})},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
     sources:{commandCodeMax:{rows:rawOfferCount,...(providerModels?{providerModels}:{}),url:'https://commandcode.ai/docs/plans/max'},artificialAnalysis:{parserVersion:5,intelligenceIndexVersion:indexVersion,url:'https://artificialanalysis.ai/'}},
     counts:{commandCodeRows:rawOfferCount,retainedRows:models.length,activeRows:models.filter(m=>m.generationEligibility?.eligible!==false).length,historicalRows:models.filter(m=>m.generationEligibility?.eligible===false).length,approximatedRows:models.filter(m=>m.approximation).length,approximationPortfolioCandidates:models.filter(m=>m.approximation?.intelligence.status==='estimated').length,mappedRows:mapped.length,mappedFamilies:unique(mapped),observedOnlyRows:scored.filter(m=>!m.approximation).length,hybridRows:models.filter(m=>m.aaModel&&m.approximation).length,scoredRows:scored.length,scoredFamilies:unique(scored),partialScoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='partial_scored').length,partialRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status!=='exact').length,sourceIncompleteRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='source_incomplete').length,unmatchedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel).length,unscoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel&&!m.approximation).length,unrankedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&(m.modelEligibility?.eligible===false||!Object.values(m.roleScores).some(s=>Number.isFinite(s.rankingQuality)))).length},
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:models.flatMap(m=>['scicode','lcr'].filter(metric=>m.benchmarkProvenance[metric]?.implementation==='Kaggle Benchmarks').map(benchmark=>({model:m.name,benchmark,source:'Kaggle Benchmarks',effortBasis:m.benchmarkProvenance[benchmark].effortBasis})))};
@@ -295,6 +292,15 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
       }
     }
     if(m.aaModel||m.approximation){
+      if(snapshot.costBasis?.id==='per-model-aa-tokens-v1'){
+        const t=m.taskEfficiency,e=t?.tokenEvidence,profile=t?.costTokenProfile;
+        if(!e||e.capturedAt!==snapshot.costBasis.capturedAt||!Array.isArray(e.estimatedBuckets)||!Array.isArray(e.references))throw Error('Missing token provenance for '+m.name);
+        const missing=taskBuckets.filter(k=>!Number.isFinite(e.exact?.tokens[k]));
+        if(JSON.stringify(missing)!==JSON.stringify(e.estimatedBuckets)||missing.length&&!e.references.length||e.exact&&e.exact.modelUuid!==m.aaModel?.id)throw Error('Invalid token provenance for '+m.name);
+        if(t.costBasis!==(missing.length?'estimated_model_task_tokens':'observed_model_task_tokens')||JSON.stringify(t.observedTaskTokenProfile)!==JSON.stringify(e.exact?.tokens??null)||taskBuckets.some(k=>!missing.includes(k)&&profile[k]!==e.exact.tokens[k]))throw Error('Invalid measured task quantities for '+m.name);
+        const gross=repriceTask(profile,m);
+        if(t.commandCodeCostPerTaskUsd!==gross||t.planAdjustedCostPerTaskUsd!==round(planAdjustedTaskCost(gross,m,snapshot.costBasis.economics)))throw Error('Incorrect task cost for '+m.name);
+      }
       if(!finite(m.taskEfficiency?.planAdjustedCostPerTaskUsd)||m.taskEfficiency.planAdjustedCostPerTaskUsd<0||!finite(m.taskEfficiency?.commandCodeCostPerTaskUsd)||m.taskEfficiency.commandCodeCostPerTaskUsd<0)throw new Error(`Invalid cost for ${m.name}`);
     }
     if(Object.keys(m.roleScores).length!==Object.keys(projected.roleScores).length)throw new Error('Invalid approximation role scope');

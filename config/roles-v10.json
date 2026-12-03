@@ -2,7 +2,8 @@
   "schemaVersion": 10,
   "coveragePolicy": 1.0,
   "costBasis": {
-    "default": "normalizedTask",
+    "default": "modelTask",
+    "modelTask": {"label": "Cost per Intelligence Index task at CommandCode prices", "formula": "observed or explicitly estimated model-specific task tokens times effective CommandCode rates"},
     "input": {
       "label": "Input, per 1M tokens",
       "formula": "input_per_m"

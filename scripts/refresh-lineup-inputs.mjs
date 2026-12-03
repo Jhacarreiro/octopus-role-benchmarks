@@ -16,6 +16,7 @@ const economics=planEconomics(lineupPolicy);
 const balancedWeights=lineupPolicy.modes?.balanced?.percentileWeights??{quality:0.75,affordability:0.25};
 const snapshotPath=path.join(root,'data','latest.json');
 const snapshot=JSON.parse(fs.readFileSync(snapshotPath,'utf8'));
+if(snapshot.methodologyVersion>=10)throw Error('The active methodology refreshes model-specific task costs through scripts/update.mjs');
 
 function round(n,d=4){const p=10**d;return Math.round((n+Number.EPSILON)*p)/p}
 function runOpenCLI(args){

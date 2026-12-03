@@ -27,6 +27,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0,
+        "creditBurnUsd": 0,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -414,6 +425,17 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0,
+        "creditBurnUsd": 0,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -791,6 +813,12 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.037467,
+        "creditBurnUsd": 0.056201,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "tencent-hy4-flash",
       "intelligence": 24.3039032635036,
@@ -1102,6 +1130,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.687404,
+        "creditBurnUsd": 1.031106,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -1486,6 +1525,17 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.446463,
+        "creditBurnUsd": 0.669695,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -1869,6 +1919,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.275825,
+        "creditBurnUsd": 0.413737,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "hy3",
       "intelligence": null,
@@ -2137,6 +2198,12 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 2.454133,
+        "creditBurnUsd": 3.6812,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "kimi-k3-1-pro",
       "intelligence": 46.553633775429,
@@ -2375,6 +2442,17 @@
         "sourceUrl": "https://commandcode.ai/models/kimi-k3",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.579183,
+        "creditBurnUsd": 2.368774,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": "kimi-k3",
@@ -2642,6 +2720,17 @@
         "sourceUrl": "https://commandcode.ai/models/kimi-k2-7-code",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.795247,
+        "creditBurnUsd": 2.692871,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "kimi-k2-7-code",
@@ -2911,6 +3000,17 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 3.590495,
+        "creditBurnUsd": 5.385742,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "kimi-k2-7-code",
       "intelligence": null,
@@ -3184,6 +3284,17 @@
         "sourceUrl": "https://commandcode.ai/models/kimi-k2-6",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.585041,
+        "creditBurnUsd": 2.377562,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "kimi-k2-6-non-reasoning",
@@ -3534,6 +3645,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.016515,
+        "creditBurnUsd": 1.524773,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "kimi-k2-5-non-reasoning",
       "intelligence": null,
@@ -3877,6 +3999,17 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 3.366708,
+        "creditBurnUsd": 5.050062,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -4257,6 +4390,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.388873,
+        "creditBurnUsd": 0.58331,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "glm-5-3-flash",
       "intelligence": 27.742995221489,
@@ -4490,6 +4629,12 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.971299,
+        "creditBurnUsd": 1.456948,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "glm-5-3-flash",
       "intelligence": 27.742995221489,
@@ -4729,6 +4874,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 3.33951,
+        "creditBurnUsd": 5.009265,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "glm-5-3",
       "intelligence": 31.5523717428719,
@@ -4967,6 +5118,17 @@
         "sourceUrl": "https://commandcode.ai/models/glm-5-2",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.366708,
+        "creditBurnUsd": 5.050062,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "glm-5-2",
@@ -5208,6 +5370,17 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 6.67837,
+        "creditBurnUsd": 10.017555,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "glm-5-2-non-reasoning",
       "intelligence": null,
@@ -5556,6 +5729,17 @@
         "sourceUrl": "https://commandcode.ai/models/glm-5-1",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.366708,
+        "creditBurnUsd": 5.050062,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "glm-5-1-non-reasoning",
@@ -5906,6 +6090,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 2.560947,
+        "creditBurnUsd": 3.84142,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "glm-5-non-reasoning",
       "intelligence": null,
@@ -6249,6 +6444,17 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 1.345648,
+        "creditBurnUsd": 2.018472,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -6453,6 +6659,12 @@
         "sourceUrl": "https://commandcode.ai/models/minimax-m3-1-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.328021,
+        "creditBurnUsd": 0.492032,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "minimax-m3-1-flash",
@@ -6704,6 +6916,17 @@
         "sourceUrl": "https://commandcode.ai/models/minimax-m3",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.830897,
+        "creditBurnUsd": 1.246346,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": null,
@@ -7026,6 +7249,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.830897,
+        "creditBurnUsd": 1.246346,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "minimax-m2-7",
       "intelligence": null,
@@ -7299,6 +7533,17 @@
         "sourceUrl": "https://commandcode.ai/models/minimax-m2-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.512459,
+        "creditBurnUsd": 0.768688,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "minimax-m2-5",
@@ -7643,6 +7888,17 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.474033,
+        "creditBurnUsd": 0.71105,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -8013,6 +8269,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.589711,
+        "creditBurnUsd": 0.884567,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "deepseek-v4-pro",
       "intelligence": 23.0632981493003,
@@ -8258,6 +8520,17 @@
         "sourceUrl": "https://commandcode.ai/models/deepseek-v4-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.158584,
+        "creditBurnUsd": 0.237876,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": "deepseek-v4-flash",
@@ -8533,6 +8806,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.158584,
+        "creditBurnUsd": 0.237876,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "deepseek-v4-flash-vision",
       "intelligence": null,
@@ -8801,6 +9085,17 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 1.330877,
+        "creditBurnUsd": 1.996316,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "deepseek-v4-flash",
       "intelligence": null,
@@ -9075,6 +9370,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.200702,
+        "creditBurnUsd": 0.301053,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "deepseek-v4-1-flash-1017",
       "intelligence": 32.4041772319906,
@@ -9308,6 +9609,12 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.461969,
+        "creditBurnUsd": 0.692953,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "deepseek-v4-1-flash-1017",
       "intelligence": 32.4041772319906,
@@ -9541,6 +9848,17 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 2.537349,
+        "creditBurnUsd": 3.806023,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -9856,6 +10174,12 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 2.457075,
+        "creditBurnUsd": 3.685613,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "qwen4-max",
       "intelligence": 42.7904442277464,
@@ -10162,6 +10486,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.359689,
+        "creditBurnUsd": 0.539533,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -10539,6 +10874,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 11.385734,
+        "creditBurnUsd": 17.078601,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -10860,6 +11206,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 6.685643,
+        "creditBurnUsd": 10.028465,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "qwen3-8-max",
       "intelligence": 33.6861915246676,
@@ -11117,6 +11469,17 @@
         "url": "https://www.kaggle.com/benchmarks/artificial-analysis/aa-lcr/versions/1",
         "effort": "xhigh",
         "effortBasis": "declared"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 5.692867,
+        "creditBurnUsd": 8.539301,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": null,
@@ -11471,6 +11834,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.612853,
+        "creditBurnUsd": 2.41928,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "qwen3-8-27b",
       "intelligence": 20.1068756031705,
@@ -11709,6 +12078,17 @@
         "sourceUrl": "https://commandcode.ai/models/qwen3-6-max-preview",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 5.937913,
+        "creditBurnUsd": 8.90687,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "qwen3-6-max",
@@ -12059,6 +12439,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 2.242065,
+        "creditBurnUsd": 3.363098,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "qwen3-6-plus",
       "intelligence": null,
@@ -12408,6 +12799,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 10.677989,
+        "creditBurnUsd": 16.016983,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "qwen3-7-max",
       "intelligence": null,
@@ -12682,6 +13084,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.747658,
+        "creditBurnUsd": 2.621487,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "qwen3-7-plus",
       "intelligence": null,
@@ -12955,6 +13368,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.384363,
+        "creditBurnUsd": 0.576545,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -13371,6 +13795,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.809898,
+        "creditBurnUsd": 1.214847,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "longcat-2-0",
       "intelligence": null,
@@ -13644,6 +14079,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 2.12343,
+        "creditBurnUsd": 3.185145,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -13969,6 +14415,17 @@
         "sourceUrl": "https://commandcode.ai/models/ling-3-1-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.618618,
+        "creditBurnUsd": 0.927927,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": null,
@@ -14339,6 +14796,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.985245,
+        "creditBurnUsd": 1.477868,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -14729,6 +15197,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.352519,
+        "creditBurnUsd": 0.528779,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "step-3-7-flash",
       "intelligence": null,
@@ -15066,6 +15545,17 @@
         "sourceUrl": "https://commandcode.ai/models/step-3-5-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.164306,
+        "creditBurnUsd": 0.246459,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "step-3-5-flash",
@@ -15416,6 +15906,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.171453,
+        "creditBurnUsd": 0.25718,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "mimo-v2-6-pro",
       "intelligence": 29.9402883598371,
@@ -15649,6 +16145,12 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 1.714536,
+        "creditBurnUsd": 2.571804,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "mimo-v2-6-pro",
       "intelligence": 29.9402883598371,
@@ -15887,6 +16389,12 @@
         "sourceUrl": "https://commandcode.ai/models/mimo-v2-6-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.085687,
+        "creditBurnUsd": 0.12853,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "mimo-v2-6-flash",
@@ -16134,6 +16642,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.81767,
+        "creditBurnUsd": 2.726505,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "nvidia-nemotron-3-ultra-550b-a55b",
       "intelligence": 11.7592726308177,
@@ -16372,6 +16886,12 @@
         "sourceUrl": "https://commandcode.ai/models/nemotron-3-5-super-vl",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.410811,
+        "creditBurnUsd": 0.616217,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "nemotron-3-5-super-vl",
@@ -16613,6 +17133,16 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 26.597819,
+        "creditBurnUsd": 26.597819,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite"
+        ]
+      },
       "reason": null,
       "aaSlug": "claude-fable-5-2",
       "intelligence": 64.7656159586463,
@@ -16859,6 +17389,16 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 13.112241,
+        "creditBurnUsd": 13.112241,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite"
+        ]
+      },
       "reason": null,
       "aaSlug": "claude-fable-5-1",
       "intelligence": 49.2782199915657,
@@ -17097,6 +17637,17 @@
         "sourceUrl": "https://commandcode.ai/models/claude-fable-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 41.100989,
+        "creditBurnUsd": 41.100989,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "claude-fable-5",
@@ -17372,6 +17923,16 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 10.036204,
+        "creditBurnUsd": 10.036204,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite"
+        ]
+      },
       "reason": null,
       "aaSlug": "claude-opus-5-5",
       "intelligence": 59.1249717392035,
@@ -17610,6 +18171,12 @@
         "sourceUrl": "https://commandcode.ai/models/claude-opus-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 11.821496,
+        "creditBurnUsd": 11.821496,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "claude-opus-5",
@@ -17856,6 +18423,17 @@
         "sourceUrl": "https://commandcode.ai/models/claude-opus-4-8",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 20.550495,
+        "creditBurnUsd": 20.550495,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "claude-opus-4-8",
@@ -18130,6 +18708,17 @@
         "sourceUrl": "https://commandcode.ai/models/claude-opus-4-7",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 20.550495,
+        "creditBurnUsd": 20.550495,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "claude-opus-4-7",
@@ -18462,6 +19051,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 6.680414,
+        "creditBurnUsd": 10.020621,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "claude-sonnet-5-5",
       "intelligence": 54.7282014953324,
@@ -18707,6 +19302,17 @@
         "sourceUrl": "https://commandcode.ai/models/claude-sonnet-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 8.220198,
+        "creditBurnUsd": 8.220198,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": "claude-sonnet-5",
@@ -18982,6 +19588,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 12.330297,
+        "creditBurnUsd": 12.330297,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "claude-sonnet-4-6-adaptive",
       "intelligence": null,
@@ -19256,6 +19873,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.274005,
+        "creditBurnUsd": 0.411007,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "claude-haiku-5-5",
       "intelligence": 36.5350486385192,
@@ -19501,6 +20124,17 @@
         "sourceUrl": "https://commandcode.ai/models/claude-haiku-4-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.531777,
+        "creditBurnUsd": 0.531777,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": "claude-4-5-haiku",
@@ -19845,6 +20479,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 6.244667,
+        "creditBurnUsd": 6.244667,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-astra",
       "intelligence": 56.8538559596797,
@@ -20091,6 +20731,12 @@
         "url": "https://www.kaggle.com/benchmarks/artificial-analysis/aa-lcr/versions/1",
         "effort": "max",
         "effortBasis": "assumed-route-maximum"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.997906,
+        "creditBurnUsd": 3.997906,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "gpt-6-2-astra",
@@ -20360,6 +21006,12 @@
         "effort": "max",
         "effortBasis": "assumed-route-maximum"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.01438,
+        "creditBurnUsd": 1.01438,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gpt-6-2-sol",
       "intelligence": 57.2576209885477,
@@ -20620,6 +21272,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.272063,
+        "creditBurnUsd": 1.272063,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gpt-6-1-sol",
       "intelligence": 54.6592388643199,
@@ -20860,6 +21518,12 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.961108,
+        "creditBurnUsd": 0.961108,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gpt-6-1-terra",
       "intelligence": 51.3907865344692,
@@ -21106,6 +21770,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 2.4658,
+        "creditBurnUsd": 2.4658,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-sol",
       "intelligence": 44.1049959799214,
@@ -21345,6 +22015,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.101304,
+        "creditBurnUsd": 0.151956,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-6-luna",
       "intelligence": 27.8552004938153,
@@ -21583,6 +22259,17 @@
         "sourceUrl": "https://commandcode.ai/models/gpt-5-6-sol",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 4.391575,
+        "creditBurnUsd": 6.587362,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-6-sol",
@@ -21858,6 +22545,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 3.734902,
+        "creditBurnUsd": 3.734902,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-6-terra",
       "intelligence": 32.242346264636,
@@ -22104,6 +22797,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.220842,
+        "creditBurnUsd": 0.331263,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-6-luna",
       "intelligence": 23.7902433286348,
@@ -22349,6 +23048,17 @@
         "sourceUrl": "https://commandcode.ai/models/gpt-5-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 6.383113,
+        "creditBurnUsd": 6.383113,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-5",
@@ -22623,6 +23333,17 @@
         "sourceUrl": "https://commandcode.ai/models/gpt-5-4",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.191557,
+        "creditBurnUsd": 3.191557,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-4",
@@ -22977,6 +23698,17 @@
         "sourceUrl": "https://commandcode.ai/models/gpt-5-4-mini",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.957467,
+        "creditBurnUsd": 0.957467,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": null,
@@ -23381,6 +24113,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 4.57039,
+        "creditBurnUsd": 4.57039,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "gpt-5-3-codex",
       "intelligence": null,
@@ -23713,6 +24456,12 @@
         "effort": "high",
         "effortBasis": "declared"
       },
+      "taskCost": {
+        "planAdjustedUsd": 2.585182,
+        "creditBurnUsd": 3.877773,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gemini-4-carbon",
       "intelligence": 60.1267489305361,
@@ -23995,6 +24744,12 @@
         "effort": "xhigh",
         "effortBasis": "assumed-route-maximum"
       },
+      "taskCost": {
+        "planAdjustedUsd": 6.444838,
+        "creditBurnUsd": 6.444838,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gemini-4-neon",
       "intelligence": 61.5497642907825,
@@ -24262,6 +25017,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 3.530825,
+        "creditBurnUsd": 3.530825,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gemini-4-argon",
       "intelligence": 50.513203691549,
@@ -24508,6 +25269,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 4.028964,
+        "creditBurnUsd": 6.043446,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "gemini-3-8-flash",
       "intelligence": 30.695296844214,
@@ -24746,6 +25513,17 @@
         "sourceUrl": "https://commandcode.ai/models/gemini-3-7-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.563341,
+        "creditBurnUsd": 2.345012,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-7-flash",
@@ -25021,6 +25799,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 3.483304,
+        "creditBurnUsd": 3.483304,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-6-flash",
       "intelligence": null,
@@ -25294,6 +26083,17 @@
         "sourceUrl": "https://commandcode.ai/models/gemini-3-5-flash",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.631713,
+        "creditBurnUsd": 3.631713,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-5-flash",
@@ -25569,6 +26369,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.692902,
+        "creditBurnUsd": 0.692902,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-5-flash-lite",
       "intelligence": 11.6563462044212,
@@ -25815,6 +26621,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.208445,
+        "creditBurnUsd": 0.208445,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": "Historical generation",
       "aaSlug": "gemini-3-1-flash-lite-preview",
       "intelligence": 6.15684082814488,
@@ -26055,6 +26867,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 13.171811,
+        "creditBurnUsd": 13.171811,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -26443,6 +27266,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 4.560546,
+        "creditBurnUsd": 4.560546,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -26827,6 +27661,12 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.090624,
+        "creditBurnUsd": 0.135936,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "muse-ember",
       "intelligence": 36.0920058571983,
@@ -27139,6 +27979,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.590521,
+        "creditBurnUsd": 2.385781,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "muse-spark-1-3",
       "intelligence": 36.6172039139368,
@@ -27379,6 +28225,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.042574,
+        "creditBurnUsd": 0.063861,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "muse-spark-1-3-xhigh",
       "intelligence": null,
@@ -27622,6 +28479,17 @@
         "sourceUrl": "https://commandcode.ai/models/muse-spark-open",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.177117,
+        "creditBurnUsd": 1.765676,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": null,
       "aaSlug": null,
@@ -27944,6 +28812,17 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 1.177117,
+        "creditBurnUsd": 1.765676,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "muse-spark-1-2",
       "intelligence": null,
@@ -28212,6 +29091,17 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.037739,
+        "creditBurnUsd": 0.056609,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": "muse-spark-1-2",
       "intelligence": null,
@@ -28485,6 +29375,17 @@
         "sourceUrl": "https://commandcode.ai/models/muse-spark-1-1",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 1.765676,
+        "creditBurnUsd": 1.765676,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "muse-spark-1-1",
@@ -28760,6 +29661,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 5.181026,
+        "creditBurnUsd": 7.771539,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "grok-4-7",
       "intelligence": 35.3663261006589,
@@ -28998,6 +29905,12 @@
         "sourceUrl": "https://commandcode.ai/models/grok-4-6",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 3.119979,
+        "creditBurnUsd": 4.679968,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "grok-4-6-xhigh",
@@ -29244,6 +30157,17 @@
         "sourceUrl": "https://commandcode.ai/models/grok-4-5",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 4.150503,
+        "creditBurnUsd": 6.225754,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
       },
       "reason": "Historical generation",
       "aaSlug": "grok-4-5",
@@ -29518,6 +30442,12 @@
         "sourceUrl": "https://commandcode.ai/models/mistral-large-4",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 2.705678,
+        "creditBurnUsd": 4.058517,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "mistral-large-4",
@@ -29823,6 +30753,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 1.11637,
+        "creditBurnUsd": 1.674555,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -30212,6 +31153,17 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "taskCost": {
+        "planAdjustedUsd": 0.342346,
+        "creditBurnUsd": 0.513519,
+        "tokenBasis": "estimated_model_task_tokens",
+        "estimatedBuckets": [
+          "nonCacheInput",
+          "cacheRead",
+          "cacheWrite",
+          "output"
+        ]
+      },
       "reason": null,
       "aaSlug": null,
       "intelligence": null,
@@ -30602,6 +31554,12 @@
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
       },
+      "taskCost": {
+        "planAdjustedUsd": 0.901305,
+        "creditBurnUsd": 1.351958,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
+      },
       "reason": null,
       "aaSlug": "inkling",
       "intelligence": 12.5286749220451,
@@ -30847,6 +31805,12 @@
         "sourceUrl": "https://commandcode.ai/models/inkling-small",
         "effort": null,
         "usage": "Historical provider report; never used as a current observation"
+      },
+      "taskCost": {
+        "planAdjustedUsd": 0.206152,
+        "creditBurnUsd": 0.309228,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": []
       },
       "reason": null,
       "aaSlug": "inkling-small",

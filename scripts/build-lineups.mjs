@@ -552,7 +552,7 @@ const out={
   },
   modes:{}
 };
-if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
+if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(latest.costBasis?.id==='per-model-aa-tokens-v1')out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
 
 for(const [modeId,mode] of Object.entries(policy.modes)){
   const {poolInfo,result,postSelectionOptimization}=solveMode(modeId,mode);
@@ -566,6 +566,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:executionEffort(m)}:{}),
       quality:round(roleQuality(m,role),3),
       costPerTaskUsd:round(creditBurn(m),6),
+      ...(m.taskEfficiency?.tokenEvidence?{taskTokenBasis:m.taskEfficiency.costBasis}:{}),
       creditBurnPerTaskUsd:round(creditBurn(m),6),
       planAdjustedCostPerTaskUsd:round(planAdjustedCost(m),6),
       billingCategory:billingCategory(m),

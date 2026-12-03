@@ -1,4 +1,6 @@
 import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
+import {readTaskTelemetry,repriceTask,applyModelTaskCosts} from './lib/model-task-cost.mjs';
+import {planEconomics} from './lib/plan-economics.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,6 +15,28 @@ const root=path.resolve(import.meta.dirname,'..');
 const inputs=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-10-28-selective-inputs.json')));
 const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
+// The same questions and unit prices can produce different task costs. AA's
+// cache-write premium must be removed before CommandCode's rates are applied.
+{
+  const raw={price1mInputTokens:2,cacheHitPrice:1,price1mOutputTokens:10,
+    intelligenceIndexOutputTokensPerTask:{output:10000},intelligenceIndexCostPerTask:{cost:{nonCacheInput:.04,cacheRead:.12,cacheWrite:.20,output:.10,total:.46}},
+    canonicalIntelligenceIndexTokenCount:{input:220000,output:10000},intelligenceIndexCost:{nonCacheInput:.04,cacheRead:.12,cacheWrite:.20,output:.10}};
+  const base=readTaskTelemetry(raw);
+  assert.deepEqual(base.tokens,{nonCacheInput:20000,cacheRead:120000,cacheWrite:80000,output:10000});
+  const faster={...base,tokens:{...base.tokens,output:1000}};
+  const rates={inputPerM:2,cacheReadPerM:.5,cacheWritePerM:3,outputPerM:10};
+  assert.equal(repriceTask(base.tokens,rates),.44);
+  assert.equal(repriceTask(faster.tokens,rates),.35);
+  const ownPartial=readTaskTelemetry({...raw,intelligenceIndexCost:null});
+  const sample=(slug,id,taskTelemetry)=>({slug,id,release:'test-release',effort:slug==='a'?'max':'high',sourceUrl:'https://example.test/'+slug,taskTelemetry});
+  const sources=new Map([['a',sample('a','1',ownPartial)],['b',sample('b','2',faster)]]);
+  const m={...rates,name:'test',aaModel:sources.get('a'),billingCategory:'premium',max10MonthlyUsageLimitUsd:policy.planEconomics.premiumMonthlyUsageLimitUsd,max20MonthlyUsageLimitUsd:policy.planEconomics.premiumMonthlyUsageLimitUsd*policy.planEconomics.max20Scale,targetReasoningEffort:'max'};
+  applyModelTaskCosts([m],sources,[],policy,planEconomics(policy),'2026-12-03T00:00:00Z');
+  assert.equal(m.taskEfficiency.costTokenProfile.output,10000);
+  assert.deepEqual(m.taskEfficiency.tokenEvidence.estimatedBuckets,['nonCacheInput','cacheRead','cacheWrite']);
+  assert.equal(m.taskEfficiency.tokenEvidence.references[0].modelUuid,'2');
+  assert.equal(m.taskEfficiency.costBasis,'estimated_model_task_tokens');
+}
 const build=(data=inputs,c=config)=>buildRoleSnapshot({...data,config:c,policy});
 const snapshot=build();
 validateRoleSnapshot(snapshot,config);
