@@ -91,6 +91,7 @@ if(isSelective){
     const expected=snapshot.models.filter(m=>m.modelEligibility?.eligible).length;
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
+      if(role.weights?.scicode && snapshot.models.some(m=>m.modelEligibility?.eligible && m.benchmarkProvenance.scicode?.effortBasis==='assumed-route-maximum') && !one('#rows').innerHTML.includes('Maximum effort assumed'))throw Error('Missing Kaggle effort disclosure on the ranked role');
       if((one('#rows').innerHTML.match(/<tr>/g)||[]).length!==expected)throw new Error('A model disappeared when switching role: '+role.id);
     }
     one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:'implementer'}})}});

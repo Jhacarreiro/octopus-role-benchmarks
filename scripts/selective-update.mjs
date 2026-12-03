@@ -1,3 +1,4 @@
+import {collectKaggleSciCode} from './lib/kaggle-scicode.mjs';
 import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
 import {collectDiagnostics} from './lib/own-evaluation.mjs';
 import {collectRouteDirectory,selectRouteObservation,maximumEffort,effortReference} from './lib/route-evidence.mjs';
@@ -105,7 +106,8 @@ async function collect(root,config){
     const discrepancies=[...rows.filter(row=>!offers.some(o=>o.name===row.name)).map(row=>row.name+' absent from Max'),...offers.filter(o=>o.mapping.identityStatus!=='external_verified_noncomparable'&&!(providerModels[o.name]===o.routeCapabilities.id||providerModels[o.name]?.slice(0,-9)===o.routeCapabilities.id&&/-\d{8}$/.test(providerModels[o.name]))).map(o=>o.name+' missing or ambiguous in API')];
     if(discrepancies.length)throw Error(discrepancies.join(', '));
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
-  return {offers,observations,providerModels,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
+  const kaggleSciCode=await collectKaggleSciCode(generatedAt);
+  return {offers,observations,providerModels,kaggleSciCode,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};

@@ -25,6 +25,10 @@ For a new Balanced selection without a configured execution identity, the routin
 
 Every refresh publishes [`catalogue-assessment.json`](https://benchmark.gallivanter.biz/data/catalogue-assessment.json), accounting for every raw offer and all eight roles as observed, estimated or unavailable. Complete profiles with analogies remain distinct from complete observations. Historical generations also receive complete labeled profiles where evidence suffices, but remain outside current rankings and cannot anchor profile completion; decision models are non-comparable; a paid duplicate superseded by a free offer is recorded explicitly. Full catalogue assessment does not mean every offer has eight measured benchmark results.
 
+When Artificial Analysis has no SciCode result for a route, the refresh checks Kaggle's [SciCode Subproblem With Background](https://www.kaggle.com/benchmarks/open-benchmarks/scicode-subproblem-with-background). An explicit maximum-effort observation takes precedence over an unspecified run. For an unspecified run on a configurable route, the ranking assumes the route's highest reasoning effort. The dashboard identifies this assumption. Fixed routes keep their fixed setting. The snapshot records the Kaggle model, task revision, evaluation date and original result alongside the missing primary observation. An ambiguous model, a different task or an explicit lower setting cannot supply the fallback.
+
+If the initial 16-task diagnostic ties an uncovered model with both measured references on every answer, the same three routes receive a second, versioned set of 16 tasks at their original settings. Each follow-up task is sent separately with a 4,096-token output budget. A provider-confirmed token cap counts as unanswered and is flagged by task number. Transport failures abort the evaluation. The grader stores correctness bits and token-cap flags. An unresolved second tie blocks the catalogue update.
+
 The source contract and reviewed coverage additions are documented in [the November repair](methodology/source-contract-2026-11-10.md).
 
 ## Quality and cost
@@ -52,7 +56,7 @@ npm run build:octopus-routing
 npm run check:octopus-routing
 ```
 
-`npm run update` follows the active v10 configuration, collects public sources, builds the complete snapshot/portfolios/routing in ignored staging storage, validates them, and then promotes the coherent artifact set with backups. Infrastructure-wide extraction failures or infeasible portfolios preserve the preceding publication. Core artifact and source hashes are saved in `data/deployment-validation.json`. No model inference is involved.
+`npm run update` follows the active v10 configuration, collects public sources, builds the complete snapshot/portfolios/routing in ignored staging storage, validates them, and then promotes the coherent artifact set with backups. Infrastructure-wide extraction failures or infeasible portfolios preserve the preceding publication. Core artifact and source hashes are saved in `data/deployment-validation.json`. Only the fallback diagnostic for an uncovered active model requires model inference.
 
 The existing deterministic scheduler invokes `scripts/run-scheduled-weekly.sh`. The manual GitHub Actions fallback is `.github/workflows/weekly.yml`; Pages deploys `site/` after eligible pushes to main. Refresh status and weekly-review artifacts distinguish partial evidence coverage from a terminal collection failure. No new scheduled job is introduced by v10.
 

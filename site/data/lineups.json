@@ -1,7 +1,7 @@
 {
   "schemaVersion": 19,
   "snapshotDate": "2026-12-03",
-  "generatedAt": "2026-12-03T13:42:34.971Z",
+  "generatedAt": "2026-12-03T14:28:37.480Z",
   "policy": {
     "latestGenerationOnly": true,
     "previousGenerationRoleException": "allow when absolute role quality exceeds the best latest-generation peer in the same series",
@@ -240,25 +240,25 @@
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "claude-opus-5-5",
               "kimi-k3-1-pro",
+              "claude-opus-5-5",
               "claude-fable-5-1"
             ],
             "evidenceIds": [
               "aa:gemini-4-neon",
-              "aa:claude-opus-5-5",
               "aa:kimi-k3-1-pro",
+              "aa:claude-opus-5-5",
               "aa:claude-fable-5-1"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-03"
               },
@@ -294,6 +294,7 @@
                 "gdpPdfAllPass": 28,
                 "automationBenchPartialScore": 79.338044,
                 "terminalBench40": 63.636364,
+                "scicode": 58.075601,
                 "omniscience": 77.383333
               },
               "seedIdentities": [
@@ -301,35 +302,38 @@
               ],
               "anchors": [
                 {
-                  "slug": "claude-opus-5-5",
-                  "distance": 4.779187,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 4.892329,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
                     "terminalBench40",
+                    "scicode",
                     "omniscience"
                   ]
                 },
                 {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 5.333137,
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.45308,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
                     "terminalBench40",
+                    "scicode",
                     "omniscience"
                   ]
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 7.809158,
+                  "distance": 7.341482,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
                     "terminalBench40",
+                    "scicode",
                     "omniscience"
                   ]
                 }
@@ -405,7 +409,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:42:34.971Z",
+            "capturedAt": "2026-12-03T14:28:37.480Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -1626,7 +1630,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:42:34.971Z",
+            "capturedAt": "2026-12-03T14:28:37.480Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -2745,7 +2749,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:42:34.971Z",
+            "capturedAt": "2026-12-03T14:28:37.480Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -3270,7 +3274,7 @@
     }
   },
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-12-03T13:42:34.971Z",
+  "snapshotGeneratedAt": "2026-12-03T14:28:37.480Z",
   "intelligenceIndexVersion": "5.0.2",
   "approximationPolicy": {
     "enabled": true,

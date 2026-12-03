@@ -1,3 +1,4 @@
+import {parseKaggleSciCode,selectKaggleSciCode} from './lib/kaggle-scicode.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -354,6 +355,35 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
   const uninformative=structuredClone(observations);
   for(const row of uninformative.anchors)row.correct=[...uninformative.runs[0].correct];
   assert.throws(()=>build({...fixture,ownEvaluation:uninformative}),/did not distinguish/);
+  const {tieBreakCases}=await import('./lib/diagnostic-tiebreak.mjs');
+  const hardPrompts=new Map();
+  const tiedRequest=async(url,{body})=>{
+    const payload=JSON.parse(body),prompt=payload.messages[0].content;
+    const batch=tieBreakCases.filter(([,question])=>prompt.includes(question));
+    if(batch.length)hardPrompts.set(prompt,(hardPrompts.get(prompt)??0)+1);
+    const answers=batch.length?batch.map(([,q,answer])=>payload.model===refs[0].name?answer:'unknown'):Array(16).fill('unknown');
+    if(batch.length){
+      assert.equal(payload.stream,true);
+      assert.equal(payload.max_tokens,4096);
+      const capped=payload.model===refs[0].name && batch[0]===tieBreakCases[0];
+      const events=[{choices:[{delta:{reasoning_content:'ungraded'}}]},
+        {choices:[{delta:{content:capped?'':JSON.stringify(answers)},finish_reason:capped?'length':'stop'}]}];
+      const wire=events.map(event=>'data: '+JSON.stringify(event)+'\n\n').join('')+'data: [DONE]\n\n';
+      return new Response(wire,{headers:{'Content-Type':'text/event-stream'}});
+    }
+    return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(answers)}}]})};
+  };
+  const secondary=await collectDiagnostics(initial,{token:'fixture',request:tiedRequest});
+  assert.deepEqual([...hardPrompts.values()],Array(16).fill(3),'All three routes must see each task with a separate token budget');
+  assert.deepEqual(secondary.anchors.find(ref=>ref.model===refs[0].name).tieBreak.tokenLimitTasks,[1]);
+  const secondSnapshot=build({...fixture,ownEvaluation:secondary});
+  validateRoleSnapshot(secondSnapshot,config);
+  assert.equal(secondSnapshot.models.find(m=>m.name==='New diagnostic model').approximation.method,'matched-role-diagnostics-tiebreak-v1');
+  const doubleTie=structuredClone(secondary);
+  for(const a of doubleTie.anchors)a.tieBreak.correct=[...doubleTie.runs[0].tieBreak.correct];
+  assert.throws(()=>build({...fixture,ownEvaluation:doubleTie}),/did not distinguish/);
+  const damagedSecond=structuredClone(secondary);damagedSecond.runs[0].tieBreak.version='different tasks';
+  assert.throws(()=>build({...fixture,ownEvaluation:damagedSecond}),/Inconsistent second diagnostic/);
   const damaged=structuredClone(observations);damaged.anchors[0].providerId='other';
   assert.throws(()=>build({...fixture,ownEvaluation:damaged}),/Inconsistent role diagnostic/);
   const source={...inputs.observations.find(o=>o.slug===refs[0].aaModel.slug),release:'fixture',effort:'max'};
@@ -370,4 +400,55 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
 
   assert.equal(selectRouteObservation(source,[source],{reasoning:true,efforts:['low']}),null);
   assert.equal(selectRouteObservation({...source,deprecated:true},[source],{reasoning:true,efforts:['max']})?.slug,source.slug);
+}
+
+{
+// Exercise the live parser and selection path with deliberately different scores per task and setting.
+const capturedAt=inputs.generatedAt;
+const taskPath='/benchmarks/open-benchmarks/scicode-subproblem-with-background/versions/1';
+function kaggleRow(slug,name,value){
+  const task={benchmarkTaskSlug:taskPath,taskVersion:3,displayType:'PERCENTAGES',
+    result:{evaluationDate:capturedAt,numericResult:{value,confidenceInterval:0.05}}};
+  return {candidateClass:'BENCHMARK_CANDIDATE_CLASS_MODEL_VERSION',modelVersionSlug:slug,modelVersionName:name,
+    taskResults:[{...task,benchmarkTaskSlug:taskPath.replace('subproblem','main'),result:{...task.result,numericResult:{value:.99}}},task]};
+}
+const routeData=structuredClone(inputs);
+const routed=routeData.offers.find(o=>o.name==='GPT-6.1 Sol');
+const routeId='gpt-6.1-sol';
+routed.routeCapabilities={id:routeId,efforts:['high','max'],reasoning:true};
+routed.targetReasoningEffort='max';
+routeData.providerModels={...routeData.providerModels,[routed.name]:routeId};
+const unknown=kaggleRow(routeId,routed.name,.58),maximum=kaggleRow(routeId+'-max',routed.name+' (Max)',0);
+const lower=kaggleRow(routeId+'-high',routed.name+' (High)',.89);
+const board=(...rows)=>parseKaggleSciCode({rows},capturedAt);
+const pick=(...rows)=>selectKaggleSciCode(routed,board(...rows),routeId);
+assert.equal(pick(lower),null);
+assert.equal(pick(unknown,unknown),null);
+assert.equal(pick(kaggleRow(routeId+'-preview',routed.name,.99)),null);
+assert.equal(pick(lower,unknown).effortBasis,'assumed-route-maximum');
+assert.equal(pick(unknown,maximum,lower).rawValue,0);
+assert.equal(pick(unknown,maximum).effortBasis,'declared');
+assert.equal(selectKaggleSciCode({...routed,targetReasoningEffort:null},board(unknown),routeId).effortBasis,'fixed-route');
+assert.throws(()=>board({...unknown,taskResults:[unknown.taskResults[0]]}),/Empty/);
+routeData.kaggleSciCode=board(unknown);
+const source=routeData.observations.find(row=>row.slug===routed.mapping.slug);
+source.scicode=0;
+assert.equal(build(routeData).models.find(m=>m.name===routed.name).benchmarkProvenance.scicode.implementation,'Artificial Analysis');
+source.scicode=null;
+const supplemented=build(routeData), scored=supplemented.models.find(m=>m.name===routed.name);
+assert.equal(scored.benchmarks.scicode,58);
+assert.equal(scored.benchmarkProvenance.scicode.primaryObservation.rawValue,null);
+validateRoleSnapshot(supplemented,config);
+const tampered=structuredClone(supplemented);
+tampered.models.find(m=>m.name===routed.name).benchmarkProvenance.scicode.effortBasis='declared';
+assert.throws(()=>validateRoleSnapshot(tampered,config),/Kaggle/);
+const external=routeData.offers.find(o=>o.name==='Fugu Ultra');
+external.routeCapabilities={id:'fugu-ultra',efforts:[],reasoning:true};
+routeData.providerModels[external.name]='sakana/fugu-ultra';
+routeData.kaggleSciCode=board(unknown,kaggleRow('fugu-ultra',external.name,.42));
+const mixed=build(routeData), mixedTarget=mixed.models.find(m=>m.name===external.name);
+assert.equal(mixedTarget.aaModel,null);
+assert.equal(mixedTarget.benchmarks.scicode,42);
+assert.ok(mixedTarget.roleScores['code-reviewer'].provenance.observedComponents.includes('scicode'));
+validateRoleSnapshot(mixed,config);
 }

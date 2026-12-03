@@ -36,7 +36,7 @@ export function applyRoleApproximations(models,policy,generatedAt,roles=[],refer
     for(const role of recipe.roles){
       const scores=anchors.map(a=>a.roleScores[role]);
       if(scores.some(s=>s?.completeness!=='complete'||!finite(s.rankingQuality)))continue;
-      if(partial){
+      if(partial||m.roleScores[role]?.coverageWeight>0){
         if(m.roleScores[role]?.completeness==='complete')continue;
         const spec=roles.find(r=>r.id===role);if(!spec?.weights)continue;
         let central=0,low=0,high=0;const observed=[],estimated={};

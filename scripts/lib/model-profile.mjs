@@ -19,6 +19,7 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
       // observed reference models supply a profile, never fabricated raw data.
       const seeds=m.aaModel?[m]:m.approximation.anchors.map(slug=>evidence.find(a=>a.aaModel?.slug===slug));
       const features=Object.fromEntries(keys.flatMap(k=>{
+        if(finite(m.benchmarks[k]))return [[k,m.benchmarks[k]]];
         const values=seeds.map(a=>a?.benchmarks[k]);
         return values.length&&values.every(finite)?[[k,Math.min(...values)]]:[];
       }));
@@ -64,6 +65,7 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
       const p=m.approximation??{status:'estimated',method:'observed-profile-policy-floor-v1',kind:'portfolio-intelligence-only',anchors:[],evidenceIds:['aa:'+m.aaModel.slug],margin:policy.margin,sources:[],reviewAfter:new Date(Date.parse(generatedAt)+policy.reviewDays*86400000).toISOString().slice(0,10),scope:[],reason:'All observed role scores are retained. The analogy supplies only the portfolio policy input.',portfolioAllowed:true};
       const seedRows=m.aaModel?[m]:p.anchors.map(slug=>evidence.find(a=>a.aaModel?.slug===slug));
       const features=Object.fromEntries(keys.flatMap(key=>{
+        if(finite(m.benchmarks[key]))return [[key,m.benchmarks[key]]];
         const values=seedRows.map(a=>a?.benchmarks[key]);
         return values.length&&values.every(finite)?[[key,Math.min(...values)]]:[];
       }));

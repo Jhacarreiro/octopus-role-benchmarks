@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T13:42:41.838Z",
+  "generatedAt": "2026-12-03T14:50:22.241Z",
   "snapshotDate": "2026-12-03",
   "refresh": {
     "schemaVersion": 3,
     "status": "success",
-    "attemptedAt": "2026-12-03T13:42:41.734Z",
+    "attemptedAt": "2026-12-03T14:50:22.134Z",
     "lastSuccessfulSnapshot": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:42:34.971Z"
+      "generatedAt": "2026-12-03T14:28:37.480Z"
     },
     "lastPublishedSnapshot": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:42:34.971Z",
+      "generatedAt": "2026-12-03T14:28:37.480Z",
       "benchmarkDate": "2026-12-03",
-      "benchmarkGeneratedAt": "2026-12-03T13:42:34.971Z",
-      "lineupInputsRefreshedAt": "2026-12-03T13:42:34.971Z"
+      "benchmarkGeneratedAt": "2026-12-03T14:28:37.480Z",
+      "lineupInputsRefreshedAt": "2026-12-03T14:28:37.480Z"
     },
     "lastValidatedBenchmark": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:42:34.971Z"
+      "generatedAt": "2026-12-03T14:28:37.480Z"
     },
     "mode": "full",
     "message": null,
@@ -29,6 +29,19 @@
     "runUrl": null
   },
   "materialChanges": true,
-  "coverageChanges": [],
-  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · full\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
+  "coverageChanges": [
+    {
+      "name": "MiniMax M3",
+      "status": "lost",
+      "considered": false,
+      "reason": "Historical generation"
+    },
+    {
+      "name": "MiniMax M4",
+      "status": "new",
+      "considered": true,
+      "reason": "Documented analogy and complete roles"
+    }
+  ],
+  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · full\n\nEntraram na comparação: MiniMax M4\nFora da comparação: MiniMax M3\nhttps://benchmark.gallivanter.biz/data/weekly-review.json\n\nMODELOS\nEntraram:\n+ MiniMax M4\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
 }
