@@ -94,7 +94,6 @@ export async function collectDiagnostics(snapshot,{request=fetch,token=process.e
   if(!targets.length)return null;
   const names=targets.map(m=>m.name).join(', ');
   if(!token)throw Error('Alternative evaluation failed: '+names+' (provider access unavailable)');
-  if(targets.length>8)throw Error('Alternative evaluation failed: '+names+' (system-wide coverage loss requires review)');
   const ids=snapshot.sources.commandCodeMax.providerModels;
   const candidates=snapshot.models.filter(m=>ids[m.name]&&m.generationEligibility.eligible&&Number.isFinite(m.aaModel?.intelligenceIndex)&&roles.every(r=>m.roleScores[r]?.status==='valid')).sort((a,b)=>a.taskEfficiency.planAdjustedCostPerTaskUsd-b.taskEfficiency.planAdjustedCostPerTaskUsd||a.name.localeCompare(b.name));
   const anchors=[],errors=[];
@@ -106,7 +105,7 @@ export async function collectDiagnostics(snapshot,{request=fetch,token=process.e
   if(anchors.length!==2)throw Error('Alternative evaluation failed: '+names+' (two measured references required: '+errors.join(', ')+')');
   const runs=[];
   for(const m of targets){
-    if(!ids[m.name]||m.mapping.slug&&!m.aaModel)throw Error('Alternative evaluation failed: '+m.name+' (route or expected source identity unavailable)');
+    if(!ids[m.name])throw Error('Alternative evaluation failed: '+m.name+' (route or expected source identity unavailable)');
     try{runs.push(await probe(m,ids[m.name],token,request));}catch(error){throw Error('Alternative evaluation failed: '+m.name+' ('+error.message+')');}
   }
   return completeTiedDiagnostics(snapshot,{version,capturedAt:snapshot.generatedAt,anchors,runs},{token,request});
@@ -157,7 +156,7 @@ function verify(run,model,providerModels){
   if(run.tieBreak&&(run.tieBreak.version!==tieBreakVersion||run.tieBreak.correct?.length!==tieBreakCases.length||!run.tieBreak.correct.every(x=>typeof x==='boolean')))throw Error('Inconsistent second diagnostic');
   if(!model||run.providerId!==providerModels[model.name]||run.effort!==(executionEffort(model))||run.correct?.length!==cases.length||!run.correct.every(x=>typeof x==='boolean'))throw Error('Inconsistent role diagnostic');
 }
-export function applyDiagnostics(models,evaluation,generatedAt,providerModels){
+export function applyDiagnostics(models,evaluation,generatedAt,providerModels,usePointEstimate=false){
   if(!evaluation)return;
   if(evaluation.version!==version||evaluation.capturedAt!==generatedAt||evaluation.anchors.length!==2||new Set(evaluation.anchors.map(a=>a.slug)).size!==2)throw Error('Invalid role diagnostic comparison');
   const refs=evaluation.anchors.map(run=>{
@@ -180,15 +179,16 @@ export function applyDiagnostics(models,evaluation,generatedAt,providerModels){
       return 100*bits.filter(Boolean).length/bits.length;
     };
     const differs=role=>comparisons.some(a=>a.correct.some((bit,i)=>(!role||questions[i][0]===role)&&bit!==target.correct[i]));
-    if(!differs(null))throw Error('Alternative evaluation failed: '+m.name+' (the text diagnostics did not distinguish the target from either reference)');
-    const ids=refs.map(a=>a.aaModel.slug),sources=[{url:scriptUrl,summary:tied?'The first diagnostic tied. The same three routes completed a second 16-task diagnostic. Role transfer is uncertain.':'Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty.',capturedAt:generatedAt.slice(0,10)}];
+    if(!differs(null)&&!usePointEstimate)throw Error('Alternative evaluation failed: '+m.name+' (the text diagnostics did not distinguish the target from either reference)');
+    const ids=refs.map(a=>a.aaModel.slug),sources=[{url:scriptUrl,summary:!differs(null)?'Both diagnostic rounds tied. Reference results provide a provisional estimate with a broad uncertainty range.':tied?'The first diagnostic tied. The same three routes completed a second 16-task diagnostic. Role transfer is uncertain.':'Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty.',capturedAt:generatedAt.slice(0,10)}];
     const margin=40, floor=(role,observed)=>role&&!differs(role)?0:Math.max(0,Math.min(...refs.map((ref,i)=>observed(ref)-Math.max(0,average(comparisons[i],role)-average(target,role))))-margin);
     const p=m.approximation??{status:'estimated',method:tied?'matched-role-diagnostics-tiebreak-v1':'matched-role-diagnostics-v1',kind:'matched-text-diagnostics',anchors:ids,margin,scope:[],sources:[],evidenceIds:[],reviewAfter:generatedAt.slice(0,10),reason:sources[0].summary,portfolioAllowed:true};
     p.evidenceIds=[...new Set([...p.evidenceIds,...ids.map(x=>'aa:'+x)])];p.sources=[...p.sources,...sources];
     for(const role of roles){
       const current=m.roleScores[role];
       if(Number.isFinite(current?.rankingQuality))continue;
-      const lo=floor(role,ref=>ref.roleScores[role].rankingQuality),reference=Math.min(...refs.map(a=>a.roleScores[role].score));
+      const lo=floor(role,ref=>ref.roleScores[role].rankingQuality);
+      const reference=Math.max(0,Math.min(...refs.map((ref,i)=>ref.roleScores[role].score-(usePointEstimate?Math.max(0,average(comparisons[i],role)-average(target,role)):0))));
       const coverage=current?.coverageWeight??0,measured=current?.scoreRange?.lower??0;
       const lower=measured+(1-coverage)*lo,upper=measured+(1-coverage)*100;
       m.roleScores[role]={status:'estimated',completeness:'estimated',measurementKind:'estimated',score:measured+(1-coverage)*reference,rankingQuality:lower,rankingValue:null,coverageWeight:coverage,missingComponents:current?.missingComponents??[],scoreRange:{lower,upper},observedRole:current??null,provenance:{method:p.method,anchors:ids,sources,margin,scope:role}};

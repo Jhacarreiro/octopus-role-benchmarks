@@ -1,4 +1,4 @@
-import {parseKaggleSciCode,selectKaggleSciCode} from './lib/kaggle-scicode.mjs';
+import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -168,7 +168,7 @@ const prime=snapshot.models.find(m=>m.name==='Qwen 3.8 Max Prime');
 assert.equal(prime.aaModel,null,'An approximation must not create an AA identity');
 assert.deepEqual(prime.benchmarks,{},'No raw AA benchmark may be invented');
 assert.ok(portfolioIntelligence(prime)<prime.approximation.intelligence.estimate);
-assert.ok(portfolioRoleQuality(prime,'implementer')<prime.roleScores.implementer.score);
+assert.equal(portfolioRoleQuality(prime,'implementer'),prime.roleScores.implementer.score);
 assert.ok(Number.isFinite(portfolioRoleQuality(prime,'security-reviewer')));
 assert.equal(prime.roleScores['security-reviewer'].status,'estimated');
 assert.equal(prime.benchmarks.cyberIndex,undefined,'Security analogy must not invent Cyber Index');
@@ -251,7 +251,7 @@ try{
     assert.notEqual(picks.implementer.benchmarkIdentity,picks['implementer-heavy'].benchmarkIdentity);
     const impl=snapshot.models.find(m=>m.name===picks.implementer.model),heavy=snapshot.models.find(m=>m.name===picks['implementer-heavy'].model);
     const reviewer=snapshot.models.find(m=>m.name===picks['code-reviewer'].model);
-    for(const worker of [impl,heavy])assert.ok(portfolioRoleQuality(reviewer,'code-reviewer')+1e-6>=worker.roleScores['code-reviewer'].scoreRange.upper+2,'Reviewer must exceed both workers on the same reviewer metric');
+    for(const worker of [impl,heavy])assert.ok(portfolioRoleQuality(reviewer,'code-reviewer')+1e-6>=portfolioRoleQuality(worker,'code-reviewer')+2,'Reviewer must exceed both workers on the same reviewer metric');
     assert.ok(heavy.roleScores.implementer.rankingQuality+1e-6>=impl.roleScores.implementer.rankingQuality+2,'Heavy must improve the Implementer score by two points');
     const excluded=new Set((mode.priceFilter?.excluded??[]).map(row=>row.model));
     const expected=snapshot.models.filter(m=>m.modelEligibility.eligible&&!excluded.has(m.name)).map(m=>m.name).sort();
@@ -270,8 +270,7 @@ try{
     }
   }
   // A deliberately strong hypothetical candidate proves that estimates can
-  // actually be selected, while a second attractive estimate cannot take a
-  // second seat. These values are test inputs, not published model claims.
+  // actually be selected for multiple roles in the same portfolio. These values are test inputs, not published model claims.
   const stress=structuredClone(snapshot);
   for(const [i,name] of ['Hypothetical candidate A','Hypothetical candidate B'].entries()){
     const m=structuredClone(prime);m.name=name;m.free=true;m.billingCategory='free';
@@ -280,7 +279,7 @@ try{
     m.approximation.intelligence.cutoffLowerBound=58;
     m.approximation.scope=['architect','strategist','synthesizer','researcher'];
     m.approximation.evidenceIds=['test-independent-evidence-'+i];
-    m.roleScores={...m.roleScores,...Object.fromEntries(m.approximation.scope.map(role=>[role,{status:'estimated',completeness:'estimated',measurementKind:'estimated',rankingQuality:95,rankingValue:100,balancedQualityPercentile:100,balancedAffordabilityPercentile:100,scoreRange:{lower:95,upper:100}}]))};
+    m.roleScores={...m.roleScores,...Object.fromEntries(m.approximation.scope.map(role=>[role,{status:'estimated',completeness:'estimated',measurementKind:'estimated',rankingBasis:'point-estimate',score:95,rankingQuality:95,rankingValue:100,balancedQualityPercentile:100,balancedAffordabilityPercentile:100,scoreRange:{lower:40,upper:100}}]))};
     m.approximation.scope=stress.roles.map(r=>r.id);
     stress.models.push(m);
   }
@@ -290,10 +289,10 @@ try{
   assert.equal(stressRun.status,0,stressRun.stderr);
   for(const mode of Object.values(JSON.parse(fs.readFileSync(stressOutput)).modes)){
     const picks=Object.values(mode.selections).filter(s=>s.measurementKind==='estimated');
-    assert.equal(picks.length,1,'A qualifying estimate can win, but never two seats');
-    assert.equal(picks[0].source,'conservative-role-approximation');
-    assert.equal(picks[0].intelligenceIndex,58,'Portfolio uses the conservative value');
-    assert.ok(mode.selections['security-reviewer'].measurementKind!=='estimated');
+    assert.ok(picks.filter(p=>p.model.startsWith('Hypothetical candidate')).length>=2,'Two strong estimated seats must be able to win together');
+    assert.ok(picks.every(p=>p.source==='estimated-role-quality'));
+    assert.equal(picks.find(p=>p.model.startsWith('Hypothetical candidate')).intelligenceIndex,58);
+
   }
   // A missing general Intelligence index cannot hide a stronger role specialist.
   const qualityFirstStress=structuredClone(snapshot);
@@ -391,7 +390,9 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
   assert.equal(secondSnapshot.models.find(m=>m.name==='New diagnostic model').approximation.method,'matched-role-diagnostics-tiebreak-v1');
   const doubleTie=structuredClone(secondary);
   for(const a of doubleTie.anchors)a.tieBreak.correct=[...doubleTie.runs[0].tieBreak.correct];
-  assert.throws(()=>build({...fixture,ownEvaluation:doubleTie}),/did not distinguish/);
+  const tiedSnapshot=build({...fixture,ownEvaluation:doubleTie});
+  validateRoleSnapshot(tiedSnapshot,config);
+  assert.ok(tiedSnapshot.models.at(-1).approximation.sources.some(s=>s.summary.includes('Both diagnostic rounds tied')));
   const damagedSecond=structuredClone(secondary);damagedSecond.runs[0].tieBreak.version='different tasks';
   assert.throws(()=>build({...fixture,ownEvaluation:damagedSecond}),/Inconsistent second diagnostic/);
   const damaged=structuredClone(observations);damaged.anchors[0].providerId='other';
@@ -445,8 +446,22 @@ const source=routeData.observations.find(row=>row.slug===routed.mapping.slug);
 source.scicode=0;
 assert.equal(build(routeData).models.find(m=>m.name===routed.name).benchmarkProvenance.scicode.implementation,'Artificial Analysis');
 source.scicode=null;
+const lcrRow={...unknown,taskResults:[{benchmarkTaskName:'(Overall)',taskVersion:1,displayType:'PERCENTAGES',result:{numericResult:{value:.856},evaluationDate:capturedAt}},
+  ...Array.from({length:100},(_,i)=>({benchmarkTaskName:'aa-lcr/task-'+String(i+1).padStart(3,'0'),taskVersion:7,displayType:'PERCENTAGES',result:{numericResult:{value:i===0?0:1}}}))]};
+const lcrBoard=parseKaggleLcr({rows:[lcrRow]},capturedAt);
+assert.equal(selectKaggleLcr(routed,lcrBoard,routeId).rawValue,.856);
+const partialRow={...lcrRow,modelVersionName:'Partial',modelVersionSlug:'partial',taskResults:lcrRow.taskResults.slice(0,-1)};
+assert.deepEqual(parseKaggleLcr({rows:[partialRow,lcrRow]},capturedAt),lcrBoard,'An incomplete third-party run cannot hide a valid measurement');
+const configured={...lcrRow,candidateClass:'BENCHMARK_CANDIDATE_CLASS_MODEL_VERSION_CONFIG',modelVersionConfigName:routed.name+' High Reasoning',modelVersionConfigSlug:routeId+'-high-reasoning'};
+assert.equal(selectKaggleLcr(routed,parseKaggleLcr({rows:[configured]},capturedAt),routeId),null);
+routeData.kaggleLcr=lcrBoard;
+source.lcr=0;
+assert.equal(build(routeData).models.find(m=>m.name===routed.name).benchmarks.lcr,0);
+source.lcr=null;
 const supplemented=build(routeData), scored=supplemented.models.find(m=>m.name===routed.name);
 assert.equal(scored.benchmarks.scicode,58);
+assert.equal(scored.benchmarks.lcr,85.6);
+assert.equal(scored.roleScores.synthesizer.status,'valid');
 assert.equal(scored.benchmarkProvenance.scicode.primaryObservation.rawValue,null);
 validateRoleSnapshot(supplemented,config);
 const tampered=structuredClone(supplemented);

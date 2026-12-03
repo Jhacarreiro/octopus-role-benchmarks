@@ -84,8 +84,10 @@ for(const button of lineupButtons){
 }
 one('.lineup-modes').trigger('click',{target:{closest:()=>lineupButtons[1]}});
 if(isSelective){
-  if(!one('#status').innerHTML.includes('estimators disabled'))throw new Error('v10 status/provenance not shown');
   const snapshot=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
+  const general=snapshot.models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping?.identityStatus!=='external_verified_noncomparable');
+  const complete=general.filter(m=>snapshot.roles.every(r=>Number.isFinite(m.roleScores[r.id]?.rankingQuality))&&m.modelEligibility?.eligible);
+  if(!one('#status').innerHTML.includes(complete.length+'/'+general.length+' active general-purpose offers'))throw new Error('Dashboard coverage does not match the general-purpose catalogue');
   if(snapshot.routeCoverageVersion===2){
     const first=snapshot.models.find(m=>m.modelEligibility?.eligible&&m.targetReasoningEffort==='max');
     const $=load('<table>'+one('#rows').innerHTML+'</table>');
@@ -99,6 +101,7 @@ if(isSelective){
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
       if(role.weights?.scicode && snapshot.models.some(m=>m.modelEligibility?.eligible && m.benchmarkProvenance.scicode?.effortBasis==='assumed-route-maximum') && !one('#rows').innerHTML.includes('Maximum effort assumed'))throw Error('Missing Kaggle effort disclosure on the ranked role');
+      if(role.weights?.lcr&&snapshot.models.some(m=>m.modelEligibility?.eligible&&m.benchmarkProvenance.lcr?.implementation==='Kaggle Benchmarks')&&!one('#rows').innerHTML.includes('AA-LCR v1.1'))throw Error('Missing AA-LCR evidence in role view');
       if((one('#rows').innerHTML.match(/<tr>/g)||[]).length!==expected)throw new Error('A model disappeared when switching role: '+role.id);
     }
     one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:'implementer'}})}});

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "status": "success",
-  "attemptedAt": "2026-12-03T15:26:40.589Z",
+  "attemptedAt": "2026-12-03T15:55:48.348Z",
   "lastSuccessfulSnapshot": {
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -17,8 +17,8 @@
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
   },
-  "mode": "policy-replay",
-  "message": "Recomputed portfolio price limits from every candidate remaining after the highest price levels were removed.",
+  "mode": "evidence-refresh",
+  "message": "Added Kaggle AA-LCR observations and verified complete measured or estimated inputs for every active role.",
   "stage": null,
   "errorSummary": null,
   "validationIssues": [],

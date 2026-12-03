@@ -1,5 +1,5 @@
 import {compatibleIndexFamily} from './aa-index.mjs';
-import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,reviewerQualityPasses} from './role-approximations.mjs';
+import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,workerComparisonQuality,reviewerQualityPasses} from './role-approximations.mjs';
 
 const EPS=1e-9;
 const round=n=>Math.round(n*1e6)/1e6;
@@ -39,7 +39,7 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
     const impl=assign.get('implementer'),heavy=assign.get('implementer-heavy'),reviewer=assign.get('code-reviewer');
     if(impl&&heavy){
       if(constraints.heavyDifferentFromImplementer!==false&&!independentEvidence(heavy,impl,'implementer-heavy','implementer'))return false;
-      const upper=impl.approximation?impl.roleScores.implementer.scoreRange.upper:portfolioRoleQuality(impl,'implementer');
+      const upper=workerComparisonQuality(impl,'implementer');
       if(!(portfolioRoleQuality(heavy,'implementer')+EPS>=upper+constraints.heavyMinimumImplementerQualityDelta))return false;
     }
     if(reviewer&&!reviewerQualityPasses(reviewer,[impl,heavy],constraints.reviewerMinimumReviewerQualityDelta))return false;

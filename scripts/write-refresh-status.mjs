@@ -36,7 +36,7 @@ function summarizeLog(file){
       .map(s=>s.trim())
       .filter(Boolean);
     const candidates=clean.filter(s=>/^(error:|error\b|.*failed\b|.*failure\b|.*coverage\b|.*row count\b|.*quality floor\b)/i.test(s));
-    const coverage=clean.find(s=>s.startsWith('Error: Incomplete active role candidates:')||s.startsWith('Error: Provider/catalogue discrepancy:')||s.startsWith('Error: Alternative evaluation failed:')||s.startsWith('Error: Kaggle SciCode collection failed:'));
+    const coverage=clean.find(s=>s.startsWith('Error: Incomplete active role candidates:')||s.startsWith('Error: Provider/catalogue discrepancy:')||s.startsWith('Error: Alternative evaluation failed:')||s.startsWith('Error: Kaggle SciCode collection failed:')||s.startsWith('Error: Kaggle AA-LCR collection failed:'));
     const line=(coverage||candidates.at(-1)||clean.at(-1)||'').replace(/\s+/g,' ').trim();
     return line?line.slice(0,coverage?2600:280):null;
   }catch{return null}

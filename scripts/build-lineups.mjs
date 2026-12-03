@@ -2,7 +2,7 @@ import {executionEffort} from './lib/route-evidence.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,reviewerQualityPasses} from './lib/role-approximations.mjs';
+import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,workerComparisonQuality,reviewerQualityPasses} from './lib/role-approximations.mjs';
 import { isLatestGenerationModel, isLatestGenerationOrBeatsLatest, modelFamily } from './lib/model-family.mjs';
 import { planEconomics, billingCategory as validatedBillingCategory, planAdjustedTaskCost, monthlyUtilization as planMonthlyUtilization } from './lib/plan-economics.mjs';
 import {filterPortfolioPrices} from './lib/portfolio-price-filter.mjs';
@@ -25,11 +25,11 @@ function benchmarkIdentity(m){return m.aaModel?.slug?`aa:${m.aaModel.slug}`:`mod
 const intelligence=portfolioIntelligence;
 function creditBurn(m){return Number(m.taskEfficiency?.commandCodeCostPerTaskUsd)}
 const roleQuality=portfolioRoleQuality;
-const estimatedLimit=latest.approximationPolicy?.enabled?latest.approximationPolicy.maxSeatsPerPortfolio:0;
-if(latest.methodologyVersion>=10&&estimatedLimit!==0&&estimatedLimit!==1)fail('Invalid approximation seat limit');
+const estimatedLimit=latest.approximationPolicy?.enabled?(latest.approximationPolicy.maxSeatsPerPortfolio??roles.length):0;
+if(latest.methodologyVersion>=10&&(!Number.isInteger(estimatedLimit)||estimatedLimit<0||estimatedLimit>roles.length))fail('Invalid approximation seat limit');
 const withinApproximationLimit=assign=>approximationSeats(assign)<=estimatedLimit;
 const stateKey=(counts,assign)=>counts.join(',')+(estimatedLimit?'|'+approximationSeats(assign):'');
-const implementerUpper=m=>m.approximation?m.roleScores?.implementer?.scoreRange?.upper:roleQuality(m,'implementer');
+const implementerUpper=m=>workerComparisonQuality(m,'implementer');
 function roleBalanced(m,role){const n=m.roleScores?.[role]?.rankingValue;return Number.isFinite(n)?n:NaN}
 function roleBudget(m,role){const s=m.roleScores?.[role];return Number.isFinite(s?.balancedQualityPercentile)&&Number.isFinite(s?.balancedAffordabilityPercentile)?0.4*s.balancedQualityPercentile+0.6*s.balancedAffordabilityPercentile:NaN}
 function familyOf(m){return modelFamily(m,policy)}
@@ -573,7 +573,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       max20MonthlyUsageLimitUsd:m.max20MonthlyUsageLimitUsd??null,
       intelligenceIndex:Number.isFinite(intelligence(m))?round(intelligence(m),4):null,
       ...(m.approximation?{measurementKind:m.roleScores[role].status==='estimated'?'estimated':'observed',approximation:m.approximation,roleEstimate:m.roleScores[role]}:{}),
-      source:m.roleScores[role]?.status==='estimated'?'conservative-role-approximation':role==='security-reviewer'?(latest.methodologyVersion>=10?'cyberIndex':'cyberbench'):'scored',
+      source:m.roleScores[role]?.status==='estimated'?(m.roleScores[role].rankingBasis==='point-estimate'?'estimated-role-quality':'conservative-role-approximation'):role==='security-reviewer'?(latest.methodologyVersion>=10?'cyberIndex':'cyberbench'):'scored',
       benchmarkProvenance:role==='security-reviewer'?(latest.methodologyVersion>=10?m.benchmarkProvenance?.cyberIndex??null:m.benchmarkProvenance?.cyberbench??null):null,
       free:m.free===true,
       discountPercent:m.discountPercent??null,

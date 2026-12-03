@@ -6,9 +6,9 @@
   "roles": {
     "architect": {
       "provider": "commandcode",
-      "model": "claude-sonnet-5-5",
-      "benchmarkModel": "Claude Sonnet 5.5",
-      "reasoningEffort": "max"
+      "model": "meta/muse-spark-1.3-contributor",
+      "benchmarkModel": "Muse Spark 1.3 Contributor",
+      "reasoningEffort": "xhigh"
     },
     "strategist": {
       "provider": "commandcode",
@@ -24,20 +24,20 @@
     },
     "code-reviewer": {
       "provider": "commandcode",
-      "model": "moonshotai/kimi-k3.1-pro",
-      "benchmarkModel": "Kimi K3.1 Pro",
-      "reasoningEffort": "max"
+      "model": "google/gemini-4-carbon",
+      "benchmarkModel": "Gemini 4 Carbon",
+      "reasoningEffort": "high"
     },
     "implementer": {
-      "provider": "commandcode",
-      "model": "deepseek/deepseek-v4.1-flash",
-      "benchmarkModel": "DeepSeek V4.1 Flash (latest)",
-      "reasoningEffort": "max"
-    },
-    "implementer-heavy": {
       "provider": "codex",
       "model": "gpt-6.1-terra",
       "benchmarkModel": "GPT-6.1 Terra"
+    },
+    "implementer-heavy": {
+      "provider": "commandcode",
+      "model": "gpt-6.2-sol",
+      "benchmarkModel": "GPT-6.2 Sol",
+      "reasoningEffort": "max"
     },
     "synthesizer": {
       "provider": "commandcode",
@@ -47,9 +47,9 @@
     },
     "researcher": {
       "provider": "commandcode",
-      "model": "claude-sonnet-5-5",
-      "benchmarkModel": "Claude Sonnet 5.5",
-      "reasoningEffort": "max"
+      "model": "Qwen/Qwen4-Max",
+      "benchmarkModel": "Qwen 4 Max",
+      "reasoningEffort": "xhigh"
     }
   }
 }

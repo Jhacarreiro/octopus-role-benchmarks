@@ -369,8 +369,9 @@
   "approximations": {
     "enabled": true,
     "method": "anchor-envelope-v1",
-    "maxSeatsPerPortfolio": 1,
-    "note": "User-authorized isolated v10 analogies, also available to portfolios with conservative values. Residual Intelligence estimator remains disabled. Margins are policy haircuts, not calibrated error bounds.",
+    "maxSeatsPerPortfolio": null,
+    "roleRanking": "point-estimate",
+    "note": "Each eligible role uses its observed score or its documented point estimate. Margins describe heuristic uncertainty. The residual Intelligence estimator remains disabled.",
     "recipes": [
       {
         "model": "Qwen 3.8 Max Prime",
