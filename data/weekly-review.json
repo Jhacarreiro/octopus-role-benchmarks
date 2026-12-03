@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T13:24:30.311Z",
+  "generatedAt": "2026-12-03T13:42:41.838Z",
   "snapshotDate": "2026-12-03",
   "refresh": {
     "schemaVersion": 3,
     "status": "success",
-    "attemptedAt": "2026-12-03T13:24:30.207Z",
+    "attemptedAt": "2026-12-03T13:42:41.734Z",
     "lastSuccessfulSnapshot": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:24:23.304Z"
+      "generatedAt": "2026-12-03T13:42:34.971Z"
     },
     "lastPublishedSnapshot": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:24:23.304Z",
+      "generatedAt": "2026-12-03T13:42:34.971Z",
       "benchmarkDate": "2026-12-03",
-      "benchmarkGeneratedAt": "2026-12-03T13:24:23.304Z",
-      "lineupInputsRefreshedAt": "2026-12-03T13:24:23.304Z"
+      "benchmarkGeneratedAt": "2026-12-03T13:42:34.971Z",
+      "lineupInputsRefreshedAt": "2026-12-03T13:42:34.971Z"
     },
     "lastValidatedBenchmark": {
       "date": "2026-12-03",
-      "generatedAt": "2026-12-03T13:24:23.304Z"
+      "generatedAt": "2026-12-03T13:42:34.971Z"
     },
     "mode": "full",
     "message": null,
@@ -29,211 +29,6 @@
     "runUrl": null
   },
   "materialChanges": true,
-  "coverageChanges": [
-    {
-      "name": "Tencent Hy3",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Kimi K3",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "DeepSeek V4 Flash (latest)",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "DeepSeek V4 Flash Vision (exp)",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "DeepSeek V4 Flash Fast",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Qwen 3.8 Omni Flash",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Qwen 3.7 Plus",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Qwen 3.8 Flash",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Qwen 3.7 Flash",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    },
-    {
-      "name": "LongCat 2.0",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Ling 3.1 Flash",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Step 5 Preview",
-      "status": "removed",
-      "considered": false,
-      "reason": "Removed from the verified provider catalog"
-    },
-    {
-      "name": "Claude Sonnet 5",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "GPT-6 Astra",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    },
-    {
-      "name": "GPT-6 Sol",
-      "status": "lost",
-      "considered": false,
-      "reason": "Historical generation"
-    },
-    {
-      "name": "Gemini 3.5 Flash Lite",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Fugu Ultra",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Muse Spark 1.3",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Muse Spark 1.3 Contributor",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Muse Spark 1.2",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Muse Spark 1.2 Contributor",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Grok 4.6",
-      "status": "recovered",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Flint",
-      "status": "new",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Tencent Hy4 Flash",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Tencent Hy4",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "GLM-5.4",
-      "status": "new",
-      "considered": true,
-      "reason": "Documented analogy and complete roles"
-    },
-    {
-      "name": "Qwen 4 Max",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Step 5",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "GPT-6.2 Astra",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "GPT-6.2 Sol",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Gemini 4 Carbon",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Gemini 4 Neon",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Ergo 1.0",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    },
-    {
-      "name": "Inkling 2 Mini",
-      "status": "new",
-      "considered": true,
-      "reason": "Observed current Intelligence and complete roles"
-    }
-  ],
-  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-11-10 → 2026-12-03\n✅ Refresh: success · full\n\nEntraram na comparação: Tencent Hy3, Kimi K3, DeepSeek V4 Flash (latest), DeepSeek V4 Flash Vision (exp), DeepSeek V4 Flash Fast, Qwen 3.8 Omni Flash, Qwen 3.7 Plus, Qwen 3.8 Flash, LongCat 2.0, Ling 3.1 Flash, Claude Sonnet 5, Gemini 3.5 Flash Lite, Fugu Ultra, Muse Spark 1.3, Muse Spark 1.3 Contributor, Muse Spark 1.2, Muse Spark 1.2 Contributor, Grok 4.6, Flint, Tencent Hy4 Flash, Tencent Hy4, GLM-5.4, Qwen 4 Max, Step 5, GPT-6.2 Astra, GPT-6.2 Sol, Gemini 4 Carbon, Gemini 4 Neon, Ergo 1.0, Inkling 2 Mini\nFora da comparação: Qwen 3.7 Flash, Step 5 Preview, GPT-6 Astra, GPT-6 Sol\nhttps://benchmark.gallivanter.biz/data/weekly-review.json\n\nMODELOS\nEntraram:\n+ Ergo 1.0\n+ Flint\n+ GLM-5.4\n+ GPT-6.2 Astra\n+ GPT-6.2 Sol\n+ Gemini 4 Carbon\n+ Gemini 4 Neon\n+ Inkling 2 Mini\n+ Qwen 4 Max\n+ Step 5\n… +2 adicionais\nSaíram:\n- Step 5 Preview\n\nLINEUPS\n• quality/architect: Muse Wonder → Claude Fable 5.2\n• quality/strategist: Claude Fable 5.2 → Gemini 4 Neon\n• quality/implementer: Muse Wonder → Muse Spark 1.3\n• quality/implementer-heavy: GPT-6 Astra → Gemini 4 Argon\n• balanced/strategist: Claude Sonnet 5.5 → Qwen 4 Max\n• balanced/implementer: Muse Wonder → DeepSeek V4.1 Flash (latest)\n• balanced/researcher: GPT-6.1 Sol → Claude Sonnet 5.5\n• budget/architect: DeepSeek V4.1 Flash (latest) → Claude Haiku 5.5\n• budget/strategist: Claude Sonnet 5.5 → Qwen 4 Max\n• budget/implementer: MiMo V2.6 Pro → MiniMax M3.1 Flash\n• budget/implementer-heavy: GPT-6.1 Terra → DeepSeek V4.1 Flash (latest)\n• budget/researcher: MiMo V2.6 Pro → Muse Spark 1.3"
+  "coverageChanges": [],
+  "message": "🧭 Octopus benchmark — revisão semanal\nSnapshot: 2026-12-03 → 2026-12-03\n✅ Refresh: success · full\n\nLINEUPS\n• Nenhuma alteração efectiva nas lineups."
 }

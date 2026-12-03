@@ -1,3 +1,4 @@
+import {executionEffort} from './lib/route-evidence.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -548,7 +549,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       model:m.name,
       family:familyOf(m),
       benchmarkIdentity:benchmarkIdentity(m),
-      ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:m.routeCapabilities.efforts.includes(m.aaModel?.effort)?m.aaModel.effort:null}:{}),
+      ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:executionEffort(m)}:{}),
       quality:round(roleQuality(m,role),3),
       costPerTaskUsd:round(creditBurn(m),6),
       creditBurnPerTaskUsd:round(creditBurn(m),6),

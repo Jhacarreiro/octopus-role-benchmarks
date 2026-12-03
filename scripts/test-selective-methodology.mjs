@@ -320,7 +320,7 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
 // injected transport. Both references and target must receive identical tasks.
 {
   const {collectDiagnostics}=await import('./lib/own-evaluation.mjs');
-  const {selectRouteObservation}=await import('./lib/route-evidence.mjs');
+  const {selectRouteObservation,maximumEffort,effortReference,executionEffort}=await import('./lib/route-evidence.mjs');
   const measured=snapshot.models.filter(m=>Number.isFinite(m.aaModel?.intelligenceIndex)&&config.roles.every(r=>m.roleScores[r.id]?.status==='valid'));
   const refs=[measured[0],measured.find(m=>m.aaModel.slug!==measured[0].aaModel.slug)];
   const offers=refs.map(m=>({...structuredClone(inputs.offers.find(o=>o.name===m.name)),routeCapabilities:{id:m.name,efforts:[],reasoning:true}}));
@@ -343,6 +343,14 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
   assert.ok(Number.isFinite(portfolioIntelligence(fallback)));
   assert.ok(config.roles.every(r=>Number.isFinite(portfolioRoleQuality(fallback,r.id))));
   await assert.rejects(collectDiagnostics(initial,{token:'fixture',request:async()=>({ok:false,status:403})}),/New diagnostic model.*two measured references/);
+  const exactOffers=offers.slice(0,2).map(o=>({...o,targetReasoningEffort:null}));
+  const wrongMode=build({...fixture,offers:exactOffers,rawOfferCount:2,routeCoverageVersion:2});
+  validateRoleSnapshot(wrongMode,config);
+  const first=wrongMode.models[0];
+  first.routeCapabilities.efforts=['low','max'];
+  first.targetReasoningEffort='max';
+  first.aaModel.effort='low';
+  assert.throws(()=>validateRoleSnapshot(wrongMode,config),/Maximum reasoning effort mismatch/);
   const uninformative=structuredClone(observations);
   for(const row of uninformative.anchors)row.correct=[...uninformative.runs[0].correct];
   assert.throws(()=>build({...fixture,ownEvaluation:uninformative}),/did not distinguish/);
@@ -351,6 +359,15 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
   const source={...inputs.observations.find(o=>o.slug===refs[0].aaModel.slug),release:'fixture',effort:'max'};
   const low={...source,slug:'fixture-low',effort:'low'};
   assert.equal(selectRouteObservation(source,[source,low],{reasoning:true,efforts:['low']})?.slug,low.slug);
+  const maxMissing={...source,intelligenceIndex:null};
+  const route={reasoning:true,efforts:['max','low','high']};
+  assert.equal(maximumEffort(route),'max');
+  assert.equal(selectRouteObservation(low,[low,maxMissing],route),maxMissing,'Keep measured Max components even when only Low has a composite');
+  assert.equal(selectRouteObservation(low,[low],route),null,'No lower effort may be reported as a target observation');
+  assert.equal(effortReference(low,[low],route),low);
+  assert.equal(executionEffort({targetReasoningEffort:'max',routeCapabilities:route,aaModel:null}),'max');
+  assert.throws(()=>maximumEffort({id:'new',efforts:['new-effort','low']}),/Unrecognized reasoning/);
+
   assert.equal(selectRouteObservation(source,[source],{reasoning:true,efforts:['low']}),null);
   assert.equal(selectRouteObservation({...source,deprecated:true},[source],{reasoning:true,efforts:['max']})?.slug,source.slug);
 }

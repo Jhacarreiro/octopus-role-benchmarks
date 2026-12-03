@@ -58,7 +58,13 @@ function costOptimizationNote(mode){
   const largest=Math.max(0,...p.changes.map(c=>c.pointLoss));
   return ` Saves ${fmt(p.savingPercent)}% versus the initial lineup ($${fmt(p.initialCostUsd)}); largest role-score loss ${fmt(largest)}/100.`;
 }
-function renderLineup(){const mode=state.lineups?.modes?.[state.lineupMode];if(!mode)return;$('#lineupCosts').innerHTML=lineupCostInfo(mode);const stale=state.lineups?.snapshotDate!==state.data?.date;$('#lineupNote').textContent=mode.description+costOptimizationNote(mode)+(stale?` · Approved lineup is from snapshot ${state.lineups.snapshotDate}; current benchmark snapshot is ${state.data.date}.`:'');$('#lineup').innerHTML=state.data.roles.map(r=>{const pick=mode.selections[r.id],badges=(pick?.badges||[]).map(b=>`<span class="lineup-badge ${b==='FREE'?'free':''}">${esc(b)}</span>`).join('');return `<div class="lineup-item"><span class="lineup-role">${esc(r.label)}</span><span class="lineup-model-label"><strong>${esc(pick?.model||'—')}</strong>${estimateIcon(state.data.models.find(m=>m.name===pick?.model),r.id)}</span>${badges?`<span class="lineup-badges">${badges}</span>`:''}</div>`}).join('');document.querySelectorAll('[data-lineup-mode]').forEach(b=>b.classList.toggle('active',b.dataset.lineupMode===state.lineupMode))}
+function effortLabel(model){
+  const effort=model?.targetReasoningEffort;
+  if(!effort)return '';
+  const label=effort==='xhigh'?'Xhigh':effort[0].toUpperCase()+effort.slice(1);
+  return ' <small title="Maximum reasoning effort on this route">'+esc(label)+'</small>';
+}
+function renderLineup(){const mode=state.lineups?.modes?.[state.lineupMode];if(!mode)return;$('#lineupCosts').innerHTML=lineupCostInfo(mode);const stale=state.lineups?.snapshotDate!==state.data?.date;$('#lineupNote').textContent=mode.description+costOptimizationNote(mode)+(stale?` · Approved lineup is from snapshot ${state.lineups.snapshotDate}; current benchmark snapshot is ${state.data.date}.`:'');$('#lineup').innerHTML=state.data.roles.map(r=>{const pick=mode.selections[r.id],badges=(pick?.badges||[]).map(b=>`<span class="lineup-badge ${b==='FREE'?'free':''}">${esc(b)}</span>`).join('');return `<div class="lineup-item"><span class="lineup-role">${esc(r.label)}</span><span class="lineup-model-label"><strong>${esc(pick?.model||'—')}</strong>${effortLabel(state.data.models.find(m=>m.name===pick?.model))}${estimateIcon(state.data.models.find(m=>m.name===pick?.model),r.id)}</span>${badges?`<span class="lineup-badges">${badges}</span>`:''}</div>`}).join('');document.querySelectorAll('[data-lineup-mode]').forEach(b=>b.classList.toggle('active',b.dataset.lineupMode===state.lineupMode))}
 function renderRoles(){$('#roles').innerHTML=state.data.roles.map(r=>`<button data-role="${esc(r.id)}">${esc(r.label)}</button>`).join('');$('#roles').addEventListener('click',e=>{const b=e.target.closest('button[data-role]');if(!b)return;state.role=b.dataset.role;state.sort='value';state.dir=-1;render()})}
 function metricValue(m){if(m.generationEligibility?.eligible===false||m.modelEligibility?.eligible===false)return null;const s=m.roleScores?.[state.role];if(state.mode==='quality')return s?.rankingQuality??null;if(state.mode==='budget')return Number.isFinite(s?.balancedQualityPercentile)&&Number.isFinite(s?.balancedAffordabilityPercentile)?0.4*s.balancedQualityPercentile+0.6*s.balancedAffordabilityPercentile:null;return s?.rankingValue??null}
 function metricDisplay(m){if(state.mode==='balanced'&&m.roleScores?.[state.role]&&m.taskEfficiency?.commandCodeCostPerTaskUsd===0)return 'FREE';return fmt(metricValue(m))}
@@ -84,7 +90,7 @@ function render(){
   const globalRank=new Map(state.data.models.filter(m=>metricValue(m)!=null).sort((a,b)=>metricValue(b)-metricValue(a)).map((m,i)=>[m,i+1]));
   renderUnranked();
   const rs=sortedRows();$('#empty').hidden=rs.length>0;
-  $('#rows').innerHTML=rs.map(m=>`<tr><td class="num rank">${globalRank.get(m)}</td><td><span class="model">${esc(m.name)}</span>${estimateIcon(m)}</td><td class="num value-main">${metricDisplay(m)}</td><td class="num">${costDisplay(m)}</td><td>${noteHtml(m)}</td></tr>`).join('');
+  $('#rows').innerHTML=rs.map(m=>`<tr><td class="num rank">${globalRank.get(m)}</td><td><span class="model">${esc(m.name)}</span>${effortLabel(m)}${estimateIcon(m)}</td><td class="num value-main">${metricDisplay(m)}</td><td class="num">${costDisplay(m)}</td><td>${noteHtml(m)}</td></tr>`).join('');
 }
 $('#search').addEventListener('input',e=>{state.query=e.target.value;render()});
 document.querySelector('.ranking-modes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;state.mode=b.dataset.mode;state.sort='value';state.dir=-1;render()});

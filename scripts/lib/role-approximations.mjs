@@ -15,23 +15,24 @@ export function validateApproximationPolicy(policy,roles){
     if(recipe.targetSlug&&(!recipe.requiredObserved?.length||recipe.requiredObserved.length<2))throw new Error('Partial AA analogies require observed target evidence');
   }
 }
-export function applyRoleApproximations(models,policy,generatedAt,roles=[]){
+export function applyRoleApproximations(models,policy,generatedAt,roles=[],referenceModels=[]){
   if(!policy?.enabled)return models;
+  const evidence=[...models,...referenceModels];
   for(const m of models){
     const recipe=policy.recipes.find(r=>r.model===m.name);
     // An AA/source extraction failure must never silently become a proxy.
-    if(!recipe||m.generationEligibility?.eligible===false)continue;
+    if(!recipe||m.generationEligibility?.eligible===false&&recipe.kind!=='same-release-effort')continue;
     const partial=!!recipe.targetSlug;
     if(partial){
       if(m.aaModel?.slug!==recipe.targetSlug||m.mapping?.slug!==recipe.targetSlug||recipe.requiredObserved.some(key=>!finite(m.benchmarks[key])||m.benchmarkProvenance[key]?.measurementKind!=='observed'))continue;
     }else if(m.aaModel||m.mapping?.slug)continue;
     if(generatedAt.slice(0,10)>recipe.reviewAfter){m.approximationUnavailableReason='Evidence review expired';continue;}
-    const anchors=recipe.anchors.map(slug=>models.find(a=>a.aaModel?.slug===slug&&!a.approximation&&(a.generationEligibility?.eligible!==false||recipe.anchorGenerationPolicy==='historical-evidence-only')));
+    const anchors=recipe.anchors.map(slug=>evidence.find(a=>a.aaModel?.slug===slug&&!a.approximation&&(a.generationEligibility?.eligible!==false||recipe.anchorGenerationPolicy==='historical-evidence-only'||recipe.kind==='same-release-effort')));
     if(anchors.some(a=>!a)) {m.approximationUnavailableReason='An observed anchor is unavailable or historical';continue;}
     const intel=anchors.map(a=>a.aaModel.intelligenceIndex);
     const completeIntelligence=intel.every(finite);
     const lower=completeIntelligence?round(clamp(Math.min(...intel)-recipe.margin)):null;
-    m.approximation={status:'estimated',method:policy.method,kind:recipe.kind,anchors:recipe.anchors,evidenceIds:[...(partial?['aa:'+m.aaModel.slug]:[]),...recipe.anchors.map(s=>'aa:'+s)],...(recipe.evidenceFamilies?{evidenceFamilies:recipe.evidenceFamilies}:{}),margin:recipe.margin,sources:recipe.sources,reviewAfter:recipe.reviewAfter,scope:recipe.roles,reason:recipe.reason,portfolioAllowed:true,intelligence:{status:completeIntelligence?'estimated':'unavailable',referenceVersion:models.find(a=>a.aaModel?.intelligenceIndexVersion)?.aaModel.intelligenceIndexVersion??'5.0',estimate:completeIntelligence?round(Math.min(...intel)):null,cutoffLowerBound:lower,reason:completeIntelligence?'Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound':'All anchor Intelligence observations must be available; no residual estimator or cross-version substitution'}};
+    m.approximation={status:'estimated',method:policy.method,kind:recipe.kind,anchors:recipe.anchors,evidenceIds:[...(partial?['aa:'+m.aaModel.slug]:[]),...recipe.anchors.map(s=>'aa:'+s)],...(recipe.evidenceFamilies?{evidenceFamilies:recipe.evidenceFamilies}:{}),margin:recipe.margin,sources:recipe.sources,reviewAfter:recipe.reviewAfter,scope:recipe.roles,reason:recipe.reason,portfolioAllowed:m.generationEligibility?.eligible!==false,intelligence:{status:completeIntelligence?'estimated':'unavailable',referenceVersion:models.find(a=>a.aaModel?.intelligenceIndexVersion)?.aaModel.intelligenceIndexVersion??'5.0',estimate:completeIntelligence?round(Math.min(...intel)):null,cutoffLowerBound:lower,reason:completeIntelligence?'Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound':'All anchor Intelligence observations must be available; no residual estimator or cross-version substitution'}};
     for(const role of recipe.roles){
       const scores=anchors.map(a=>a.roleScores[role]);
       if(scores.some(s=>s?.completeness!=='complete'||!finite(s.rankingQuality)))continue;
@@ -57,7 +58,7 @@ export function applyRoleApproximations(models,policy,generatedAt,roles=[]){
       const range={lower:round(clamp(central-recipe.margin)),upper:round(clamp(Math.max(...values)+recipe.margin))};
       m.roleScores[role]={status:'estimated',completeness:'estimated',measurementKind:'estimated',score:central,rankingQuality:range.lower,rankingValue:null,scoreRange:range,missingComponents:[],provenance:{method:policy.method,anchors:recipe.anchors,sources:recipe.sources,margin:recipe.margin,interpretation:'Heuristic role analogy. Ranking uses the lower policy value. No raw benchmark is imputed; range is not a confidence interval.'}};
     }
-    if(Object.values(m.roleScores).some(s=>s.status==='estimated')){m.mapping.status=partial?'partial_approximated':'approximated';m.mapping.reason=recipe.reason;}
+    if(recipe.kind==='same-release-effort'||Object.values(m.roleScores).some(s=>s.status==='estimated')){m.mapping.status=partial?'partial_approximated':'approximated';m.mapping.reason=recipe.reason;}
     else {delete m.approximation;m.approximationUnavailableReason='No complete observed anchor role';}
   }
   return models;

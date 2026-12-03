@@ -5,18 +5,19 @@ const clamp=n=>Math.max(0,Math.min(100,n));
 const round=n=>Math.round(n*1e6)/1e6;
 const available=s=>['valid','estimated'].includes(s?.status)&&finite(s.rankingQuality);
 
-export function applyModelProfiles(models,config,generatedAt,routeCoverageVersion=null){
+export function applyModelProfiles(models,config,generatedAt,routeCoverageVersion=null,referenceModels=[]){
   const policy=config.profileCompletion;
   if(!policy?.enabled)return models;
   const roles=config.roles,keys=Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental&&k!=='cyberIndex');
   const anchors=[...new Map(models.filter(m=>m.generationEligibility?.eligible!==false&&m.aaModel&&roles.every(r=>m.roleScores[r.id]?.status==='valid')).map(m=>[m.aaModel.slug,m])).values()].sort((a,b)=>a.aaModel.slug.localeCompare(b.aaModel.slug));
+  const evidence=[...models,...referenceModels];
   for(const m of models){
     const active=m.generationEligibility?.eligible!==false;
     let missing=roles.filter(r=>!available(m.roleScores[r.id])).map(r=>r.id);
     if((active||policy.assessHistorical===true)&&missing.length&&(m.aaModel||m.approximation)){
       // External targets must first pass their reviewed evidence recipe. Their
       // observed reference models supply a profile, never fabricated raw data.
-      const seeds=m.aaModel?[m]:m.approximation.anchors.map(slug=>models.find(a=>a.aaModel?.slug===slug));
+      const seeds=m.aaModel?[m]:m.approximation.anchors.map(slug=>evidence.find(a=>a.aaModel?.slug===slug));
       const features=Object.fromEntries(keys.flatMap(k=>{
         const values=seeds.map(a=>a?.benchmarks[k]);
         return values.length&&values.every(finite)?[[k,Math.min(...values)]]:[];
@@ -61,7 +62,7 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
     // target Intelligence and the observed benchmark columns remain separate.
     if(routeCoverageVersion&&active&&!finite(m.aaModel?.intelligenceIndex)&&(m.approximation||m.aaModel)&&m.approximation?.intelligence.status!=='estimated'){
       const p=m.approximation??{status:'estimated',method:'observed-profile-policy-floor-v1',kind:'portfolio-intelligence-only',anchors:[],evidenceIds:['aa:'+m.aaModel.slug],margin:policy.margin,sources:[],reviewAfter:new Date(Date.parse(generatedAt)+policy.reviewDays*86400000).toISOString().slice(0,10),scope:[],reason:'All observed role scores are retained. The analogy supplies only the portfolio policy input.',portfolioAllowed:true};
-      const seedRows=m.aaModel?[m]:p.anchors.map(slug=>models.find(a=>a.aaModel?.slug===slug));
+      const seedRows=m.aaModel?[m]:p.anchors.map(slug=>evidence.find(a=>a.aaModel?.slug===slug));
       const features=Object.fromEntries(keys.flatMap(key=>{
         const values=seedRows.map(a=>a?.benchmarks[key]);
         return values.length&&values.every(finite)?[[key,Math.min(...values)]]:[];

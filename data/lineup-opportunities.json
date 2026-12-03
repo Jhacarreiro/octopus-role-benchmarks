@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "snapshotDate": "2026-12-03",
-  "generatedAt": "2026-12-03T13:24:23.304Z",
+  "generatedAt": "2026-12-03T13:42:34.971Z",
   "policySchemaVersion": 19,
   "applyAutomatically": false,
   "scope": "regenerate-full-portfolio",
@@ -53,12 +53,12 @@
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 34,
-        "referenceFamilies": 20,
+        "referenceModels": 28,
+        "referenceFamilies": 16,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 0.949304,
-        "populationStdDevCostPerTaskUsd": 1.297051,
-        "cutoffCostPerTaskUsd": 3.543406,
+        "meanCostPerTaskUsd": 1.010982,
+        "populationStdDevCostPerTaskUsd": 1.363134,
+        "cutoffCostPerTaskUsd": 3.73725,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
@@ -113,12 +113,12 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 39,
+        "visitedNodes": 35,
         "initialCostUsd": 13.326094,
         "optimizedCostUsd": 6.668946,
         "savingPercent": 49.95573,
-        "positivePointLoss": 16.249269,
-        "meanPositivePointLoss": 2.031159,
+        "positivePointLoss": 16.258044,
+        "meanPositivePointLoss": 2.032255,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -138,13 +138,13 @@
             "role": "strategist",
             "from": "Gemini 4 Neon",
             "to": "Qwen 4 Max",
-            "initialQuality": 59.906273,
+            "initialQuality": 59.915048,
             "quality": 55.547904,
-            "pointLoss": 4.358369,
+            "pointLoss": 4.367144,
             "initialCostUsd": 1.944116,
             "costUsd": 0.598285,
             "savingPercent": 69.225842,
-            "requiredSavingPercent": 65.375535,
+            "requiredSavingPercent": 65.50716,
             "observedIntelligence": 42.7904442277464
           },
           {
@@ -195,7 +195,7 @@
           },
           "strategist": {
             "model": "Gemini 4 Neon",
-            "quality": 59.906273,
+            "quality": 59.915048,
             "costUsd": 1.944116
           },
           "security-reviewer": {
@@ -269,12 +269,12 @@
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 33,
-        "referenceFamilies": 20,
+        "referenceModels": 27,
+        "referenceFamilies": 16,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 0.807986,
-        "populationStdDevCostPerTaskUsd": 1.026798,
-        "cutoffCostPerTaskUsd": 2.861583,
+        "meanCostPerTaskUsd": 0.840544,
+        "populationStdDevCostPerTaskUsd": 1.055264,
+        "cutoffCostPerTaskUsd": 2.951073,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
@@ -329,12 +329,12 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 140,
+        "visitedNodes": 135,
         "initialCostUsd": 13.326094,
         "optimizedCostUsd": 2.621323,
         "savingPercent": 80.329399,
-        "positivePointLoss": 52.486111,
-        "meanPositivePointLoss": 6.560764,
+        "positivePointLoss": 52.494886,
+        "meanPositivePointLoss": 6.561861,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -354,13 +354,13 @@
             "role": "strategist",
             "from": "Gemini 4 Neon",
             "to": "Qwen 4 Max",
-            "initialQuality": 59.906273,
+            "initialQuality": 59.915048,
             "quality": 55.547904,
-            "pointLoss": 4.358369,
+            "pointLoss": 4.367144,
             "initialCostUsd": 1.944116,
             "costUsd": 0.598285,
             "savingPercent": 69.225842,
-            "requiredSavingPercent": 43.58369,
+            "requiredSavingPercent": 43.67144,
             "observedIntelligence": 42.7904442277464
           },
           {
@@ -437,7 +437,7 @@
           },
           "strategist": {
             "model": "Gemini 4 Neon",
-            "quality": 59.906273,
+            "quality": 59.915048,
             "costUsd": 1.944116
           },
           "security-reviewer": {

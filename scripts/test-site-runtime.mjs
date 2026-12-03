@@ -1,3 +1,4 @@
+import {load} from 'cheerio';
 
 import fs from 'node:fs';
 
@@ -78,6 +79,12 @@ if(one('#rows').innerHTML.length<100) throw new Error('ranking table did not ren
 if(isSelective){
   if(!one('#status').innerHTML.includes('estimators disabled'))throw new Error('v10 status/provenance not shown');
   const snapshot=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
+  if(snapshot.routeCoverageVersion===2){
+    const first=snapshot.models.find(m=>m.modelEligibility?.eligible&&m.targetReasoningEffort==='max');
+    const $=load('<table>'+one('#rows').innerHTML+'</table>');
+    const labels=$('tr').toArray().map(row=>$(row).children('td').eq(1).text());
+    if(first&&!labels.some(label=>label.startsWith(first.name+' Max')))throw Error('Ranking row omitted the maximum reasoning setting');
+  }
   for(const m of snapshot.models.filter(m=>m.generationEligibility?.eligible===false))if(one('#rows').innerHTML.includes(`>${m.name}</span>`))throw new Error('Historical model leaked into current ranking');
   if(snapshot.models.some(m=>m.roleScores.implementer?.status==='estimated')&&(!one('#rows').innerHTML.includes('ESTIMATED')||!one('#rows').innerHTML.includes('Benchmark provenance: estimated role analogy')))throw new Error('Role approximations must retain their label and explanation');
   if(snapshot.coverageScope==='all-roles'){

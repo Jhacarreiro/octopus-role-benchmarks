@@ -1,7 +1,7 @@
 {
   "schemaVersion": 19,
   "snapshotDate": "2026-12-03",
-  "generatedAt": "2026-12-03T13:24:23.304Z",
+  "generatedAt": "2026-12-03T13:42:34.971Z",
   "policy": {
     "latestGenerationOnly": true,
     "previousGenerationRoleException": "allow when absolute role quality exceeds the best latest-generation peer in the same series",
@@ -47,12 +47,12 @@
       "effectiveIntelligenceFloor": 0.565,
       "bestEligibleIntelligenceIndex": 64.7656,
       "intelligenceThreshold": 36.592573,
-      "candidateModels": 18,
-      "candidateFamilies": 9,
+      "candidateModels": 15,
+      "candidateFamilies": 6,
       "priceFilter": null,
       "familyCount": 5,
-      "totalRoleQuality": 478.364,
-      "totalBalanced": 597.879,
+      "totalRoleQuality": 478.373,
+      "totalBalanced": 596.273,
       "placementInversionCost": 25.681386,
       "placementInversionCount": 13,
       "pureBalancedOptimum": null,
@@ -200,7 +200,7 @@
             "completeness": "complete",
             "score": 58.968016,
             "rankingQuality": 58.968016,
-            "rankingValue": 75.53191489361703,
+            "rankingValue": 75.5952380952381,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
@@ -208,7 +208,7 @@
               "upper": 58.968016
             },
             "balancedQualityPercentile": 100,
-            "balancedAffordabilityPercentile": 2.127659574468088
+            "balancedAffordabilityPercentile": 2.3809523809523836
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -226,7 +226,7 @@
           "benchmarkIdentity": "aa:gemini-4-neon",
           "benchmarkReasoningEffort": "xhigh",
           "selectableReasoningEffort": "xhigh",
-          "quality": 59.906,
+          "quality": 59.915,
           "costPerTaskUsd": 1.944116,
           "creditBurnPerTaskUsd": 1.944116,
           "planAdjustedCostPerTaskUsd": 1.944116,
@@ -290,7 +290,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 59.842,
+                "briefcase": 59.8615,
                 "gdpPdfAllPass": 28,
                 "automationBenchPartialScore": 79.338044,
                 "terminalBench40": 63.636364,
@@ -302,7 +302,7 @@
               "anchors": [
                 {
                   "slug": "claude-opus-5-5",
-                  "distance": 4.783087,
+                  "distance": 4.779187,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -313,7 +313,7 @@
                 },
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 5.329237,
+                  "distance": 5.333137,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -324,7 +324,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 7.805258,
+                  "distance": 7.809158,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -352,17 +352,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 59.906273,
-            "rankingQuality": 59.906273,
-            "rankingValue": 76.53061224489795,
+            "score": 59.915048,
+            "rankingQuality": 59.915048,
+            "rankingValue": 76.25,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 59.906273,
-              "upper": 59.906273
+              "lower": 59.915048,
+              "upper": 59.915048
             },
-            "balancedQualityPercentile": 97.95918367346938,
-            "balancedAffordabilityPercentile": 12.244897959183676
+            "balancedQualityPercentile": 97.5,
+            "balancedAffordabilityPercentile": 12.5
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -405,7 +405,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:24:23.304Z",
+            "capturedAt": "2026-12-03T13:42:34.971Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -574,15 +574,15 @@
             "completeness": "complete",
             "score": 48.055375,
             "rankingQuality": 48.055375,
-            "rankingValue": 64.09574468085107,
+            "rankingValue": 62.202380952380956,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 48.055375,
               "upper": 48.055375
             },
-            "balancedQualityPercentile": 72.3404255319149,
-            "balancedAffordabilityPercentile": 39.36170212765957
+            "balancedQualityPercentile": 69.04761904761905,
+            "balancedAffordabilityPercentile": 41.666666666666664
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -728,15 +728,15 @@
             "completeness": "complete",
             "score": 58.823077,
             "rankingQuality": 58.823077,
-            "rankingValue": 70.21276595744682,
+            "rankingValue": 69.64285714285714,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 58.823077,
               "upper": 58.823077
             },
-            "balancedQualityPercentile": 87.2340425531915,
-            "balancedAffordabilityPercentile": 19.14893617021277
+            "balancedQualityPercentile": 85.71428571428571,
+            "balancedAffordabilityPercentile": 21.42857142857143
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -882,15 +882,15 @@
             "completeness": "complete",
             "score": 56.005,
             "rankingQuality": 56.005,
-            "rankingValue": 77.77777777777777,
+            "rankingValue": 77.34375,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 56.005,
               "upper": 56.005
             },
-            "balancedQualityPercentile": 97.22222222222221,
-            "balancedAffordabilityPercentile": 19.444444444444443
+            "balancedQualityPercentile": 96.875,
+            "balancedAffordabilityPercentile": 18.75
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1036,7 +1036,7 @@
             "completeness": "complete",
             "score": 63.795515,
             "rankingQuality": 63.795515,
-            "rankingValue": 75.69444444444444,
+            "rankingValue": 75.78125,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
@@ -1044,7 +1044,7 @@
               "upper": 63.795515
             },
             "balancedQualityPercentile": 100,
-            "balancedAffordabilityPercentile": 2.777777777777779
+            "balancedAffordabilityPercentile": 3.125
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1094,12 +1094,12 @@
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 34,
-        "referenceFamilies": 20,
+        "referenceModels": 28,
+        "referenceFamilies": 16,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 0.949304,
-        "populationStdDevCostPerTaskUsd": 1.297051,
-        "cutoffCostPerTaskUsd": 3.543406,
+        "meanCostPerTaskUsd": 1.010982,
+        "populationStdDevCostPerTaskUsd": 1.363134,
+        "cutoffCostPerTaskUsd": 3.73725,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
@@ -1154,12 +1154,12 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 39,
+        "visitedNodes": 35,
         "initialCostUsd": 13.326094,
         "optimizedCostUsd": 6.668946,
         "savingPercent": 49.95573,
-        "positivePointLoss": 16.249269,
-        "meanPositivePointLoss": 2.031159,
+        "positivePointLoss": 16.258044,
+        "meanPositivePointLoss": 2.032255,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -1179,13 +1179,13 @@
             "role": "strategist",
             "from": "Gemini 4 Neon",
             "to": "Qwen 4 Max",
-            "initialQuality": 59.906273,
+            "initialQuality": 59.915048,
             "quality": 55.547904,
-            "pointLoss": 4.358369,
+            "pointLoss": 4.367144,
             "initialCostUsd": 1.944116,
             "costUsd": 0.598285,
             "savingPercent": 69.225842,
-            "requiredSavingPercent": 65.375535,
+            "requiredSavingPercent": 65.50716,
             "observedIntelligence": 42.7904442277464
           },
           {
@@ -1236,7 +1236,7 @@
           },
           "strategist": {
             "model": "Gemini 4 Neon",
-            "quality": 59.906273,
+            "quality": 59.915048,
             "costUsd": 1.944116
           },
           "security-reviewer": {
@@ -1273,7 +1273,7 @@
       },
       "familyCount": 6,
       "totalRoleQuality": 461.297,
-      "totalBalanced": 603.071,
+      "totalBalanced": 597.493,
       "placementInversionCost": 4.374032,
       "placementInversionCount": 10,
       "pureBalancedOptimum": null,
@@ -1421,15 +1421,15 @@
             "completeness": "complete",
             "score": 57.967438,
             "rankingQuality": 57.967438,
-            "rankingValue": 79.25531914893617,
+            "rankingValue": 79.16666666666666,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 57.967438,
               "upper": 57.967438
             },
-            "balancedQualityPercentile": 95.74468085106383,
-            "balancedAffordabilityPercentile": 29.78723404255319
+            "balancedQualityPercentile": 95.23809523809523,
+            "balancedAffordabilityPercentile": 30.952380952380953
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1575,15 +1575,15 @@
             "completeness": "complete",
             "score": 55.547904,
             "rankingQuality": 55.547904,
-            "rankingValue": 75,
+            "rankingValue": 73.75,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 55.547904,
               "upper": 55.547904
             },
-            "balancedQualityPercentile": 83.6734693877551,
-            "balancedAffordabilityPercentile": 48.97959183673469
+            "balancedQualityPercentile": 80,
+            "balancedAffordabilityPercentile": 55.00000000000001
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1626,7 +1626,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:24:23.304Z",
+            "capturedAt": "2026-12-03T13:42:34.971Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -1819,15 +1819,15 @@
             "completeness": "complete",
             "score": 58.823077,
             "rankingQuality": 58.823077,
-            "rankingValue": 70.21276595744682,
+            "rankingValue": 69.64285714285714,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 58.823077,
               "upper": 58.823077
             },
-            "balancedQualityPercentile": 87.2340425531915,
-            "balancedAffordabilityPercentile": 19.14893617021277
+            "balancedQualityPercentile": 85.71428571428571,
+            "balancedAffordabilityPercentile": 21.42857142857143
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1973,15 +1973,15 @@
             "completeness": "complete",
             "score": 52.971667,
             "rankingQuality": 52.971667,
-            "rankingValue": 75.00000000000001,
+            "rankingValue": 74.21875,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 52.971667,
               "upper": 52.971667
             },
-            "balancedQualityPercentile": 86.11111111111111,
-            "balancedAffordabilityPercentile": 41.666666666666664
+            "balancedQualityPercentile": 84.375,
+            "balancedAffordabilityPercentile": 43.75
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2127,15 +2127,15 @@
             "completeness": "complete",
             "score": 55.706659,
             "rankingQuality": 55.706659,
-            "rankingValue": 70.83333333333334,
+            "rankingValue": 69.53125,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 55.706659,
               "upper": 55.706659
             },
-            "balancedQualityPercentile": 83.33333333333334,
-            "balancedAffordabilityPercentile": 33.333333333333336
+            "balancedQualityPercentile": 81.25,
+            "balancedAffordabilityPercentile": 34.375
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2187,12 +2187,12 @@
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 33,
-        "referenceFamilies": 20,
+        "referenceModels": 27,
+        "referenceFamilies": 16,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 0.807986,
-        "populationStdDevCostPerTaskUsd": 1.026798,
-        "cutoffCostPerTaskUsd": 2.861583,
+        "meanCostPerTaskUsd": 0.840544,
+        "populationStdDevCostPerTaskUsd": 1.055264,
+        "cutoffCostPerTaskUsd": 2.951073,
         "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
@@ -2247,12 +2247,12 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 140,
+        "visitedNodes": 135,
         "initialCostUsd": 13.326094,
         "optimizedCostUsd": 2.621323,
         "savingPercent": 80.329399,
-        "positivePointLoss": 52.486111,
-        "meanPositivePointLoss": 6.560764,
+        "positivePointLoss": 52.494886,
+        "meanPositivePointLoss": 6.561861,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -2272,13 +2272,13 @@
             "role": "strategist",
             "from": "Gemini 4 Neon",
             "to": "Qwen 4 Max",
-            "initialQuality": 59.906273,
+            "initialQuality": 59.915048,
             "quality": 55.547904,
-            "pointLoss": 4.358369,
+            "pointLoss": 4.367144,
             "initialCostUsd": 1.944116,
             "costUsd": 0.598285,
             "savingPercent": 69.225842,
-            "requiredSavingPercent": 43.58369,
+            "requiredSavingPercent": 43.67144,
             "observedIntelligence": 42.7904442277464
           },
           {
@@ -2355,7 +2355,7 @@
           },
           "strategist": {
             "model": "Gemini 4 Neon",
-            "quality": 59.906273,
+            "quality": 59.915048,
             "costUsd": 1.944116
           },
           "security-reviewer": {
@@ -2392,7 +2392,7 @@
       },
       "familyCount": 6,
       "totalRoleQuality": 425.06,
-      "totalBalanced": 596.345,
+      "totalBalanced": 584.463,
       "placementInversionCost": 4.054497,
       "placementInversionCount": 12,
       "pureBalancedOptimum": null,
@@ -2540,15 +2540,15 @@
             "completeness": "complete",
             "score": 50.253704,
             "rankingQuality": 50.253704,
-            "rankingValue": 82.18085106382978,
+            "rankingValue": 78.27380952380952,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 50.253704,
               "upper": 50.253704
             },
-            "balancedQualityPercentile": 80.85106382978722,
-            "balancedAffordabilityPercentile": 86.17021276595744
+            "balancedQualityPercentile": 76.19047619047619,
+            "balancedAffordabilityPercentile": 84.52380952380952
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2694,15 +2694,15 @@
             "completeness": "complete",
             "score": 55.547904,
             "rankingQuality": 55.547904,
-            "rankingValue": 75,
+            "rankingValue": 73.75,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 55.547904,
               "upper": 55.547904
             },
-            "balancedQualityPercentile": 83.6734693877551,
-            "balancedAffordabilityPercentile": 48.97959183673469
+            "balancedQualityPercentile": 80,
+            "balancedAffordabilityPercentile": 55.00000000000001
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2745,7 +2745,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
             "effort": "max",
-            "capturedAt": "2026-12-03T13:24:23.304Z",
+            "capturedAt": "2026-12-03T13:42:34.971Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -2914,15 +2914,15 @@
             "completeness": "complete",
             "score": 42.565374,
             "rankingQuality": 42.565374,
-            "rankingValue": 61.70212765957447,
+            "rankingValue": 61.30952380952381,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 42.565374,
               "upper": 42.565374
             },
-            "balancedQualityPercentile": 55.319148936170215,
-            "balancedAffordabilityPercentile": 80.85106382978724
+            "balancedQualityPercentile": 54.761904761904766,
+            "balancedAffordabilityPercentile": 80.95238095238095
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -3092,15 +3092,15 @@
             "completeness": "complete",
             "score": 46.871667,
             "rankingQuality": 46.871667,
-            "rankingValue": 68.40277777777779,
+            "rankingValue": 64.453125,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 46.871667,
               "upper": 46.871667
             },
-            "balancedQualityPercentile": 61.111111111111114,
-            "balancedAffordabilityPercentile": 90.27777777777779
+            "balancedQualityPercentile": 56.25,
+            "balancedAffordabilityPercentile": 89.0625
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -3246,15 +3246,15 @@
             "completeness": "complete",
             "score": 53.7705,
             "rankingQuality": 53.7705,
-            "rankingValue": 67.36111111111111,
+            "rankingValue": 65.625,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 53.7705,
               "upper": 53.7705
             },
-            "balancedQualityPercentile": 75,
-            "balancedAffordabilityPercentile": 44.44444444444444
+            "balancedQualityPercentile": 71.875,
+            "balancedAffordabilityPercentile": 46.875
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -3270,7 +3270,7 @@
     }
   },
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-12-03T13:24:23.304Z",
+  "snapshotGeneratedAt": "2026-12-03T13:42:34.971Z",
   "intelligenceIndexVersion": "5.0.2",
   "approximationPolicy": {
     "enabled": true,

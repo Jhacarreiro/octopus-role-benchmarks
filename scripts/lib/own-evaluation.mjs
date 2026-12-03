@@ -1,3 +1,4 @@
+import {executionEffort} from './route-evidence.mjs';
 // Small, reproducible text diagnostics for previously uncovered offers. Probe
 // results have their own scale. They never populate Artificial Analysis fields.
 import {createHash} from 'node:crypto';
@@ -30,7 +31,7 @@ function scores(answers){
   return Object.fromEntries(roles.map(role=>[role,50*cases.filter(([r,q,expected],i)=>r===role&&normalize(answers[i])===normalize(expected)).length]));
 }
 async function probe(model,providerId,token,request){
-  const effort=model.routeCapabilities.efforts.includes(model.aaModel?.effort)?model.aaModel.effort:null;
+  const effort=executionEffort(model);
   const prompt='Return only a JSON array of 16 short answer strings in order. Use the spelling requested. No explanations.\n'+cases.map(([,q],i)=>(i+1)+'. '+q).join('\n');
   const endpoints=model.routeCapabilities.endpoints??['/chat/completions'];
   const endpoint=['/chat/completions','/responses','/messages'].find(e=>endpoints.includes(e));
@@ -72,7 +73,7 @@ export async function collectDiagnostics(snapshot,{request=fetch,token=process.e
   return {version,capturedAt:snapshot.generatedAt,anchors,runs};
 }
 function verify(run,model,providerModels){
-  if(!model||run.providerId!==providerModels[model.name]||run.effort!==(model.routeCapabilities.efforts.includes(model.aaModel?.effort)?model.aaModel.effort:null)||run.correct?.length!==cases.length||!run.correct.every(x=>typeof x==='boolean'))throw Error('Inconsistent role diagnostic');
+  if(!model||run.providerId!==providerModels[model.name]||run.effort!==(executionEffort(model))||run.correct?.length!==cases.length||!run.correct.every(x=>typeof x==='boolean'))throw Error('Inconsistent role diagnostic');
 }
 export function applyDiagnostics(models,evaluation,generatedAt,providerModels){
   if(!evaluation)return;

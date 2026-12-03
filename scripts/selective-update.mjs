@@ -1,6 +1,6 @@
 import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
 import {collectDiagnostics} from './lib/own-evaluation.mjs';
-import {collectRouteDirectory,selectRouteObservation} from './lib/route-evidence.mjs';
+import {collectRouteDirectory,selectRouteObservation,maximumEffort,effortReference} from './lib/route-evidence.mjs';
 import {reviewSources,routeRecipes} from './lib/recipe-review.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,13 +57,19 @@ async function collect(root,config){
     const route=routes.get(offer.name);
     if(!route)throw Error('Missing advertised route for '+offer.name);
     offer.routeCapabilities=route;
+    offer.targetReasoningEffort=maximumEffort(route);
     const slug=offer.mapping.slug;
     if(!slug)continue;
     const variants=byPage.get(slug),base=variants[0];
     if(offer.mapping.verifiedModelUuid&&base.id&&base.id!==offer.mapping.verifiedModelUuid)throw Error('Release identity changed for '+offer.name);
     const selected=selectRouteObservation(base,variants,route);
     if(!selected){
-      offer.mapping={status:'unscored',reason:'No observed effort matches the advertised route',incompatibleSource:slug};
+      const reference=effortReference(base,variants,route);
+      if(reference){
+        chosen.set(reference.slug,reference);
+        offer.effortReference={slug:reference.slug,id:reference.id,release:base.release,effort:reference.effort};
+      }
+      offer.mapping={status:'unscored',reason:'No observation at the maximum advertised reasoning effort',incompatibleSource:slug};
     }else{
       chosen.set(selected.slug,selected);
       if(selected.slug!==slug)offer.mapping={...offer.mapping,slug:selected.slug,verifiedModelUuid:selected.id,releaseSlug:base.release,originalSlug:slug};
@@ -99,7 +105,7 @@ async function collect(root,config){
     const discrepancies=[...rows.filter(row=>!offers.some(o=>o.name===row.name)).map(row=>row.name+' absent from Max'),...offers.filter(o=>o.mapping.identityStatus!=='external_verified_noncomparable'&&!(providerModels[o.name]===o.routeCapabilities.id||providerModels[o.name]?.slice(0,-9)===o.routeCapabilities.id&&/-\d{8}$/.test(providerModels[o.name]))).map(o=>o.name+' missing or ambiguous in API')];
     if(discrepancies.length)throw Error(discrepancies.join(', '));
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
-  return {offers,observations,providerModels,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:1,cyberSourceIssue};
+  return {offers,observations,providerModels,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};
