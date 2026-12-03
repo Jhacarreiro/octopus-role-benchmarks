@@ -126,7 +126,7 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
   const economics=planEconomics(policy),profile=config.costBasis.normalizedTask.referenceTokenProfile;
   const freeNames=new Set(offers.filter(o=>o.free).map(o=>o.name));
   const retained=offers.filter(o=>o.free||!freeNames.has(o.name));
-  const generationPolicy={...config.generationPolicy,...(routeCoverageVersion?{retainLatestCommercialLine:true}:{})};
+  const generationPolicy=config.generationPolicy;
   const windows=generationPolicy.enabled?generationWindows(retained,generationPolicy):null;
   const validationIssues=[];
   const models=retained.map(offer=>{
@@ -213,13 +213,15 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     counts:{commandCodeRows:rawOfferCount,retainedRows:models.length,activeRows:models.filter(m=>m.generationEligibility?.eligible!==false).length,historicalRows:models.filter(m=>m.generationEligibility?.eligible===false).length,approximatedRows:models.filter(m=>m.approximation).length,approximationPortfolioCandidates:models.filter(m=>m.approximation?.intelligence.status==='estimated').length,mappedRows:mapped.length,mappedFamilies:unique(mapped),observedOnlyRows:scored.filter(m=>!m.approximation).length,hybridRows:models.filter(m=>m.aaModel&&m.approximation).length,scoredRows:scored.length,scoredFamilies:unique(scored),partialScoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='partial_scored').length,partialRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status!=='exact').length,sourceIncompleteRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='source_incomplete').length,unmatchedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel).length,unscoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel&&!m.approximation).length,unrankedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&(m.modelEligibility?.eligible===false||!Object.values(m.roleScores).some(s=>Number.isFinite(s.rankingQuality)))).length},
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:models.filter(m=>m.benchmarkProvenance.scicode?.implementation==='Kaggle Benchmarks').map(m=>({model:m.name,benchmark:'scicode',source:'Kaggle Benchmarks',effortBasis:m.benchmarkProvenance.scicode.effortBasis}))};
 }
-export function validateRoleSnapshot(snapshot,config){
+export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
   validateRoleConfig(config);
   if(snapshot.methodologyVersion!==10||snapshot.intelligenceEstimator?.enabled!==false||snapshot.caiEstimator?.enabled!==false)throw new Error('Invalid v10 estimator state');
   if(snapshot.coverageScope!==config.coverageScope)throw new Error('Invalid model coverage scope');
   const expectedApproximationPolicy=config.approximations?.enabled?{enabled:true,method:config.approximations.method,maxSeatsPerPortfolio:1}:{enabled:false};
   if(JSON.stringify(snapshot.approximationPolicy)!==JSON.stringify(expectedApproximationPolicy))throw new Error('Inconsistent approximation policy');
-  const generationPolicy={...config.generationPolicy,...(snapshot.routeCoverageVersion?{retainLatestCommercialLine:true}:{})};
+  const generationPolicy=archived&&snapshot.generationPolicy?.retainLatestCommercialLine===true
+    ? {...config.generationPolicy,retainLatestCommercialLine:true}
+    : config.generationPolicy;
   const windows=generationPolicy.enabled?generationWindows(snapshot.models,generationPolicy):null;
   const expected=snapshot.models.map(m=>{
     const copy=structuredClone(m);delete copy.approximation;

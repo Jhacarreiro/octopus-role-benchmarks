@@ -363,6 +363,7 @@
   "generationPolicy": {
     "enabled": true,
     "retainedGenerations": 2,
+    "retainLatestCommercialLine": false,
     "referenceUniverse": "full-retained-catalog"
   },
   "approximations": {

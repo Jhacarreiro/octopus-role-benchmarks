@@ -78,7 +78,7 @@ async function collect(root,config){
   }
   observations.push(...chosen.values());
   const generatedAt=new Date().toISOString();
-  const generations={...config.generationPolicy,retainLatestCommercialLine:true};
+  const generations=config.generationPolicy;
   const windows=generationWindows(offers,generations);
   const recentOffers=offers.filter(o=>generationEligibility(o,windows,generations).eligible);
   const recipeReviews=await reviewSources(routeRecipes(config.approximations),recentOffers,generatedAt);

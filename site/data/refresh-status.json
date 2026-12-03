@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "status": "success",
-  "attemptedAt": "2026-12-03T15:13:32.594Z",
+  "attemptedAt": "2026-12-03T15:17:17.065Z",
   "lastSuccessfulSnapshot": {
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -18,7 +18,7 @@
     "generatedAt": "2026-12-03T14:28:37.480Z"
   },
   "mode": "policy-replay",
-  "message": "Rebuilt portfolios with the validated benchmark capture and checked every eligible model for all eight roles.",
+  "message": "Rebuilt portfolios with one catalog-wide generation filter per series and verified all surviving candidates for every role.",
   "stage": null,
   "errorSummary": null,
   "validationIssues": [],

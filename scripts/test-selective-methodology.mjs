@@ -151,6 +151,12 @@ assert.equal(generationEligibility(catalog[1],windows).eligible,true);
 assert.equal(generationEligibility(catalog[4],windows).eligible,true);
 assert.equal(generationEligibility(catalog[1],generationWindows([...catalog,{name:'GPT-6.2 Unmeasured',mapping:{status:'unscored'}}])).eligible,false);
 assert.equal(generationEligibility({name:'Unversioned public model'},windows).eligible,true);
+// An unmatched product tier ages out when its series gains a second successor.
+const tierOffers=['GPT-6 Luna','GPT-6.1 Sol','GPT-6.2 Astra'].map(name=>({...inputs.offers[0],name}));
+const tierSnapshot=build({...inputs,offers:[...inputs.offers.filter(o=>!o.name.startsWith('GPT-')), ...tierOffers],routeCoverageVersion:1});
+assert.deepEqual(tierSnapshot.models.filter(m=>m.name.startsWith('GPT-')).map(m=>[m.name,m.generationEligibility.eligible]),[
+  ['GPT-6 Luna',false],['GPT-6.1 Sol',true],['GPT-6.2 Astra',true]
+]);
 const old=snapshot.models.find(m=>m.name==='GPT-5.4');
 assert.equal(old.generationEligibility.eligible,false);
 assert.ok(config.roles.every(r=>['valid','estimated'].includes(old.roleScores[r.id]?.status)),'Historical models are assessed in every role where profile evidence suffices');

@@ -43,8 +43,8 @@
           "requestedPriceLevels": 1,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 73,
-          "referencePriceLevels": 61,
+          "referenceModels": 70,
+          "referencePriceLevels": 59,
           "excludedPriceLevels": [
             6.221286
           ],
@@ -112,14 +112,14 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 68,
-          "strategist": 68,
-          "security-reviewer": 68,
-          "code-reviewer": 68,
-          "implementer": 68,
-          "implementer-heavy": 68,
-          "synthesizer": 68,
-          "researcher": 68
+          "architect": 65,
+          "strategist": 65,
+          "security-reviewer": 65,
+          "code-reviewer": 65,
+          "implementer": 65,
+          "implementer-heavy": 65,
+          "synthesizer": 65,
+          "researcher": 65
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
@@ -286,8 +286,8 @@
           "requestedPriceLevels": 2,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 73,
-          "referencePriceLevels": 61,
+          "referenceModels": 70,
+          "referencePriceLevels": 59,
           "excludedPriceLevels": [
             6.221286,
             5.612799
@@ -357,14 +357,14 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 68,
-          "strategist": 68,
-          "security-reviewer": 68,
-          "code-reviewer": 68,
-          "implementer": 68,
-          "implementer-heavy": 68,
-          "synthesizer": 68,
-          "researcher": 68
+          "architect": 65,
+          "strategist": 65,
+          "security-reviewer": 65,
+          "code-reviewer": 65,
+          "implementer": 65,
+          "implementer-heavy": 65,
+          "synthesizer": 65,
+          "researcher": 65
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
