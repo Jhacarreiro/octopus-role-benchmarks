@@ -1,3 +1,4 @@
+import {vendorKey,withinVendorLimit} from './lib/provider-catalogue.mjs';
 import {executionEffort} from './lib/route-evidence.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,8 +28,11 @@ function creditBurn(m){return Number(m.taskEfficiency?.commandCodeCostPerTaskUsd
 const roleQuality=portfolioRoleQuality;
 const estimatedLimit=latest.approximationPolicy?.enabled?(latest.approximationPolicy.maxSeatsPerPortfolio??roles.length):0;
 if(latest.methodologyVersion>=10&&(!Number.isInteger(estimatedLimit)||estimatedLimit<0||estimatedLimit>roles.length))fail('Invalid approximation seat limit');
-const withinApproximationLimit=assign=>approximationSeats(assign)<=estimatedLimit;
-const stateKey=(counts,assign)=>counts.join(',')+(estimatedLimit?'|'+approximationSeats(assign):'');
+const withinSeatLimits=assign=>approximationSeats(assign)<=estimatedLimit&&withinVendorLimit(assign,vendorLimit);
+function stateKey(counts,assign){
+  const vendors=vendorLimit?[...assign.values()].map(vendorKey).sort():[];
+  return JSON.stringify([counts,estimatedLimit?approximationSeats(assign):0,vendors]);
+}
 const implementerUpper=m=>workerComparisonQuality(m,'implementer');
 function roleBalanced(m,role){const n=m.roleScores?.[role]?.rankingValue;return Number.isFinite(n)?n:NaN}
 function roleBudget(m,role){const s=m.roleScores?.[role];return Number.isFinite(s?.balancedQualityPercentile)&&Number.isFinite(s?.balancedAffordabilityPercentile)?0.4*s.balancedQualityPercentile+0.6*s.balancedAffordabilityPercentile:NaN}
@@ -88,6 +92,14 @@ const base=latest.models.filter(m=>
   (allRoleCandidates||Number.isFinite(intelligence(m))) &&
   m.roleScores
 );
+// Isolated comparisons may replay an archived snapshot recorded before vendor capture.
+const archivedWithoutVendors=snapshotPath&&!latest.models.some(m=>m.routeCapabilities?.vendor);
+const vendorLimit=archivedWithoutVendors?null:policy.maxSeatsPerVendor;
+if(!archivedWithoutVendors){
+  if(!Number.isInteger(vendorLimit)||vendorLimit<1)fail('Invalid maximum seats per vendor');
+  const missing=base.filter(m=>!vendorKey(m));
+  if(missing.length)fail('Missing Command Code vendors: '+missing.map(m=>m.name).join(', '));
+}
 const referenceBase=base.filter(m=>Number.isFinite(intelligence(m))&&(!m.approximation||Number.isFinite(m.aaModel?.intelligenceIndex)));
 const intelligenceReference=policy.latestGenerationOnly
   ? referenceBase.filter(m=>isLatestGenerationModel(m,referenceBase,{scoredOnly:true}))
@@ -288,7 +300,7 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
       const family=familyOf(model),count=counts.get(family)??0;
       if(count>=seats)continue;
       assign.set(role,model);counts.set(family,count+1);
-      if(counts.size<=max&&withinApproximationLimit(assign)&&validCoding())search(index+1,quality+roleQuality(model,role));
+      if(counts.size<=max&&withinSeatLimits(assign)&&validCoding())search(index+1,quality+roleQuality(model,role));
       assign.delete(role);if(count)counts.set(family,count);else counts.delete(family);
     }
   }
@@ -329,7 +341,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
 
   function buildCandidate(assign){
     const selected=roles.map(r=>assign.get(r));
-    if(!withinApproximationLimit(assign))return null;
+    if(!withinSeatLimits(assign))return null;
     const famCount=familyCount(selected);
     if(famCount<minFamilies||famCount>maxFamilies)return null;
     return {...summarizeAssign(assign),assign,familyCount:famCount,signature:signature(assign)};
@@ -338,7 +350,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
   function buildCandidatePartial(assign){return summarizeAssign(assign)}
 
   function fillStandard(initialCounts,initialAssign){
-    if(!withinApproximationLimit(initialAssign))return;
+    if(!withinSeatLimits(initialAssign))return;
     if(modeId==='budget'){
       let states=new Map([[stateKey(initialCounts,initialAssign),[{counts:initialCounts,assign:initialAssign,partial:buildCandidatePartial(initialAssign)}]]]);
       for(const role of standardRoles){
@@ -352,7 +364,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
               counts[idx]++;
               const assign=new Map(st.assign);
               assign.set(role,m);
-              if(!withinApproximationLimit(assign))continue;
+              if(!withinSeatLimits(assign))continue;
               const key=stateKey(counts,assign);
               const state={counts,assign,partial:buildCandidatePartial(assign)};
               next.set(key,insertBudgetState(next.get(key)||[],state));
@@ -382,7 +394,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
           counts[idx]++;
           const assign=new Map(st.assign);
           assign.set(role,m);
-          if(!withinApproximationLimit(assign))continue;
+          if(!withinSeatLimits(assign))continue;
           const key=stateKey(counts,assign);
           const candidate=buildCandidatePartial(assign);
           const prev=next.get(key);
@@ -468,7 +480,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
         if(idx==null||counts[idx]>=maxSeats)continue;
         const nextCounts=counts.slice();nextCounts[idx]++;
         const nextAssign=new Map(assign);nextAssign.set(role,m);
-        if(!withinApproximationLimit(nextAssign))continue;
+        if(!withinSeatLimits(nextAssign))continue;
         recurseStandard(index+1,nextCounts,nextAssign,partialBalanced+roleBalanced(m,role));
       }
     }
@@ -522,7 +534,7 @@ function solveMode(modeId,mode){
       if(result){
         poolInfo.candidatesByRole=result.candidatesByRole;
         if(latest.methodologyVersion>=10&&mode.postSelectionOptimization?.enabled){
-          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit});
+          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit,vendorLimit});
           return {poolInfo,result:refined.result,postSelectionOptimization:refined.report};
         }
         return {poolInfo,result,postSelectionOptimization:null};
@@ -545,6 +557,7 @@ const out={
     modeMinFamilies:Object.fromEntries(Object.entries(policy.modes).map(([id,mode])=>[id,Number(mode.minFamilies??policy.minFamilies??1)])),
     maxFamilies:policy.maxFamilies,
     maxSeatsPerFamily:policy.maxSeatsPerFamily,
+    ...(vendorLimit?{maxSeatsPerVendor:vendorLimit}:{}),
     allowRepeatedModel:policy.allowRepeatedModel===true,
     allowRepeatedBenchmarkIdentity:policy.allowRepeatedBenchmarkIdentity===true,
     codingConstraints:policy.codingConstraints,
@@ -556,12 +569,14 @@ if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersi
 
 for(const [modeId,mode] of Object.entries(policy.modes)){
   const {poolInfo,result,postSelectionOptimization}=solveMode(modeId,mode);
+  if(!withinVendorLimit(result.assign,vendorLimit))fail(modeId+': final portfolio exceeds the vendor seat limit');
   const selections={};
   for(const role of roles){
     const m=result.assign.get(role);
     selections[role]={
       model:m.name,
       family:familyOf(m),
+      ...(vendorLimit?{vendor:m.routeCapabilities.vendor}:{}),
       benchmarkIdentity:benchmarkIdentity(m),
       ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:executionEffort(m)}:{}),
       quality:round(roleQuality(m,role),3),

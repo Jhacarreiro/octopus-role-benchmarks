@@ -104,6 +104,19 @@ assert.equal(joint.report.optimizedCostUsd,6.9);
 assert.equal(joint.result.assign.get('architect').name,'cheaper-architect');
 assert.equal(joint.result.assign.get('researcher').name,'free-researcher');
 
+// Three distinct families make attractive swaps, but they share one vendor.
+const sharedVendor=setup();
+sharedVendor.policy.maxSeatsPerVendor=2;
+for(const m of sharedVendor.originals)m.routeCapabilities={vendor:m.name};
+for(const [role,cost,vendor] of [['architect',0,'Meta'],['strategist',.03,'META'],['researcher',.08,'Meta']]){
+  const m=model('alternative-'+role,role,{cost});
+  m.routeCapabilities={vendor};sharedVendor.pool.push(m);
+}
+const limited=optimizePostSelectionCost(sharedVendor);
+assert.equal(limited.result.assign.get('architect').name,'alternative-architect');
+assert.equal(limited.result.assign.get('strategist').name,'alternative-strategist');
+assert.equal(limited.result.assign.get('researcher').name,'initial-researcher');
+
 const structural=setup();
 const weakHeavy=model('weak-heavy','implementer-heavy',{cost:0});weakHeavy.roleScores.implementer.rankingQuality=0;
 structural.pool.push(weakHeavy,model('dependent-reviewer','code-reviewer',{cost:0,family:'initial-implementer'}));

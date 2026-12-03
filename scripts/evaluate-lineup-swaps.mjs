@@ -18,7 +18,7 @@ const out={
   policySchemaVersion:policy.schemaVersion,
   applyAutomatically:policy.swapEvaluation?.applyAutomatically===true,
   scope:policy.swapEvaluation?.scope||'regenerate-full-portfolio',
-  repetitionRule:'models and benchmark identities may repeat subject to family seat limits and coding-independence rules',
+  repetitionRule:'models and benchmark identities may repeat subject to family and vendor seat limits and coding-independence rules',
   diversityRule:'final lineup uses per-mode minimum families (falling back to the global minimum), with the global maximum and family seat cap',
   modes:{}
 };

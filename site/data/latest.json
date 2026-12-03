@@ -11043,7 +11043,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Stealth"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": null,
@@ -12533,7 +12534,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Recursive"
       },
       "targetReasoningEffort": null,
       "aaModel": null,
@@ -13883,7 +13885,8 @@
         "sourceUrl": "https://commandcode.ai/models/hy4-flash",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Tencent"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -15472,7 +15475,8 @@
         "sourceUrl": "https://commandcode.ai/models/hy4",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Tencent"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -16866,7 +16870,8 @@
         "sourceUrl": "https://commandcode.ai/models/hy4-preview",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Tencent"
       },
       "targetReasoningEffort": "high",
       "aaModel": null,
@@ -18222,7 +18227,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Tencent"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -19687,7 +19693,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -20685,7 +20692,8 @@
           "/chat/completions",
           "/responses",
           "/messages"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -22129,7 +22137,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -23508,7 +23517,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -24896,7 +24906,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -26615,7 +26626,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Moonshot AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -28328,7 +28340,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": null,
@@ -29680,7 +29693,8 @@
         "endpoints": [
           "/chat/completions",
           "/messages"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -30671,7 +30685,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -31668,7 +31683,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -32664,7 +32680,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -33787,7 +33804,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -35506,7 +35524,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -37225,7 +37244,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Z AI"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -38939,7 +38959,8 @@
         "sourceUrl": "https://commandcode.ai/models/minimax-m4",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "MiniMax"
       },
       "targetReasoningEffort": "max",
       "aaModel": null,
@@ -39745,7 +39766,8 @@
         },
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "MiniMax"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -40916,7 +40938,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "MiniMax"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -41903,7 +41926,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "MiniMax"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -43324,7 +43348,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "MiniMax"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -45043,7 +45068,8 @@
         "sourceUrl": "https://commandcode.ai/models/ornith-1-5-122b",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Ornith"
       },
       "targetReasoningEffort": null,
       "aaModel": null,
@@ -46358,7 +46384,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -47529,7 +47556,8 @@
           "/chat/completions",
           "/responses",
           "/messages"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -49020,7 +49048,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -50493,7 +50522,8 @@
         "sourceUrl": "https://commandcode.ai/models/deepseek-v4-flash-fast",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -51988,7 +52018,8 @@
           "/chat/completions",
           "/responses",
           "/messages"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -52982,7 +53013,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -53973,7 +54005,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "DeepSeek"
       },
       "targetReasoningEffort": "max",
       "aaModel": null,
@@ -54993,7 +55026,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -56587,7 +56621,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": null,
@@ -57937,7 +57972,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": null,
@@ -58964,7 +59000,8 @@
         },
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -60135,7 +60172,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "effortReference": {
@@ -61598,7 +61636,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -62598,7 +62637,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -64282,7 +64322,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -65966,7 +66007,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -67364,7 +67406,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -68757,7 +68800,8 @@
         "sourceUrl": "https://commandcode.ai/models/qwen3-8-flash",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": "xhigh",
       "effortReference": {
@@ -69758,7 +69802,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Alibaba"
       },
       "targetReasoningEffort": null,
       "aaModel": null,
@@ -69846,7 +69891,8 @@
         },
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Meituan"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -71321,7 +71367,8 @@
         "sourceUrl": "https://commandcode.ai/models/ling-3-1-flash-1019",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "inclusionAI"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -72325,7 +72372,8 @@
         },
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "inclusionAI"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -73672,7 +73720,8 @@
         "sourceUrl": "https://commandcode.ai/models/step-5",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "StepFun"
       },
       "targetReasoningEffort": "max",
       "effortReference": {
@@ -75062,7 +75111,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "StepFun"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -76803,7 +76853,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "StepFun"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -78471,7 +78522,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Xiaomi"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -79517,7 +79569,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Xiaomi"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -80569,7 +80622,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Xiaomi"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -81795,7 +81849,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "NVIDIA"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -82792,7 +82847,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "NVIDIA"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -83956,7 +84012,8 @@
         "sourceUrl": "https://commandcode.ai/models/claude-fable-5-2",
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -85127,7 +85184,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -86125,7 +86183,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -87584,7 +87643,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -88582,7 +88642,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -89753,7 +89814,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -91212,7 +91274,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -92980,7 +93043,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -94151,7 +94215,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -95686,7 +95751,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -97145,7 +97211,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -98311,7 +98378,8 @@
         },
         "endpoints": [
           "/messages"
-        ]
+        ],
+        "vendor": "Anthropic"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -100116,7 +100184,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -101092,7 +101161,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -102436,7 +102506,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -103787,7 +103858,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -104952,7 +105024,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -106124,7 +106197,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -107107,7 +107181,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -108090,7 +108165,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -109576,7 +109652,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -110732,7 +110809,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -111887,7 +111965,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -113421,7 +113500,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -115347,7 +115427,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -116951,7 +117032,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "OpenAI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -118815,7 +118897,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -120258,7 +120341,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -121668,7 +121752,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -122838,7 +122923,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -123834,7 +123920,8 @@
         },
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -125367,7 +125454,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -126825,7 +126913,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -128283,7 +128372,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -129438,7 +129528,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Google"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -130589,7 +130680,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Sakana AI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": null,
@@ -132163,7 +132255,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "xhigh",
       "effortReference": {
@@ -133552,7 +133645,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -135153,7 +135247,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "max",
       "aaModel": {
@@ -136325,7 +136420,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -137452,7 +137548,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "high",
       "effortReference": {
@@ -138460,7 +138557,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -139936,7 +140034,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -141418,7 +141517,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Meta"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -142816,7 +142916,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "xAI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -143817,7 +143918,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "xAI"
       },
       "targetReasoningEffort": "xhigh",
       "aaModel": {
@@ -144987,7 +145089,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "xAI"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -146384,7 +146487,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Mistral AI"
       },
       "targetReasoningEffort": "high",
       "aaModel": {
@@ -147912,7 +148016,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Amazon"
       },
       "targetReasoningEffort": "max",
       "effortReference": {
@@ -149297,7 +149402,8 @@
         "sourceUrl": "https://commandcode.ai/models/inkling-2-mini",
         "endpoints": [
           "/chat/completions"
-        ]
+        ],
+        "vendor": "Thinking Machines"
       },
       "targetReasoningEffort": "max",
       "effortReference": {
@@ -150687,7 +150793,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Thinking Machines"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -151850,7 +151957,8 @@
         "endpoints": [
           "/chat/completions",
           "/responses"
-        ]
+        ],
+        "vendor": "Thinking Machines"
       },
       "targetReasoningEffort": null,
       "aaModel": {
@@ -153007,7 +153115,8 @@
         "id": "typesafe/jev",
         "reasoning": false,
         "efforts": [],
-        "sourceUrl": "https://commandcode.ai/models/jev"
+        "sourceUrl": "https://commandcode.ai/models/jev",
+        "vendor": "TypeSafe"
       },
       "targetReasoningEffort": null,
       "aaModel": null,
@@ -153087,7 +153196,8 @@
         "id": "typesafe/jev-1.14.0",
         "reasoning": false,
         "efforts": [],
-        "sourceUrl": "https://commandcode.ai/models/jev-1-14-0"
+        "sourceUrl": "https://commandcode.ai/models/jev-1-14-0",
+        "vendor": "TypeSafe"
       },
       "targetReasoningEffort": null,
       "aaModel": null,

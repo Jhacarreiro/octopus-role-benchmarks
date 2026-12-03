@@ -14,7 +14,8 @@ export function routeDirectory(html){
         const row=Object.fromEntries(Object.entries(entry).map(([k,v])=>[pool[Number(k.slice(1))],v>=0?pool[v]:null]));
         if(!row.id||!Array.isArray(row.reasoningEfforts)||typeof row.reasoning!=='boolean')continue;
         const name=row.name??row.displayName;
-        const route={id:row.id,reasoning:row.reasoning,efforts:row.reasoningEfforts.map(i=>pool[i]),sourceUrl:'https://commandcode.ai/models/'+row.slug};
+        if(typeof row.vendor!=='string'||!row.vendor.trim())throw Error('Missing Command Code vendor for '+name);
+        const route={id:row.id,vendor:row.vendor.trim(),reasoning:row.reasoning,efforts:row.reasoningEfforts.map(i=>pool[i]),sourceUrl:'https://commandcode.ai/models/'+row.slug};
         if(Number.isFinite(row.intelligenceIndex)&&revision)route.catalogueIntelligence={value:row.intelligenceIndex,revision,sourceUrl:route.sourceUrl,effort:null,usage:'Historical provider report; never used as a current observation'};
         if(models.has(name)&&JSON.stringify(models.get(name))!==JSON.stringify(route))throw Error('Ambiguous Command Code route: '+name);
         models.set(name,route);

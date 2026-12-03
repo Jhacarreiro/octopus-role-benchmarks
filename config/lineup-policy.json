@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 21,
+  "schemaVersion": 22,
   "poolPrecheck": {
     "minFamilies": 5,
     "floorStep": 0.005
@@ -7,6 +7,7 @@
   "minFamilies": 4,
   "maxFamilies": 8,
   "maxSeatsPerFamily": 2,
+  "maxSeatsPerVendor": 2,
   "allowRepeatedModel": true,
   "allowRepeatedBenchmarkIdentity": true,
   "codingConstraints": {

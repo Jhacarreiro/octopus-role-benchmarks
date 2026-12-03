@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync,execFileSync} from 'node:child_process';
+import {vendorKey} from './lib/provider-catalogue.mjs';
 import {runSelectiveUpdate} from './selective-update.mjs';
 import {validateRoleSnapshot,assessCatalogue} from './lib/role-scoring.mjs';
 
@@ -18,6 +19,7 @@ export async function runPublicRefresh(root,args=[]){
   const {snapshot}=await runSelectiveUpdate(root,options);
   validateRoleSnapshot(snapshot,config);
   if(snapshot.costBasis?.id!=='per-benchmark-aa-tokens-v2')throw Error('Missing per-model task token capture; previous publication preserved');
+  if(snapshot.models.some(m=>!vendorKey(m)))throw Error('Missing Command Code vendor capture; previous publication preserved');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.date)||!Number.isFinite(Date.parse(snapshot.generatedAt)))throw new Error('Invalid publication date');
   const collected=JSON.parse(fs.readFileSync(path.join(stage,'inputs.json')));
   const failedSources=collected.observations.filter(r=>r.sourceUnavailableReason).length;

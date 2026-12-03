@@ -1,3 +1,4 @@
+import {withinVendorLimit} from './provider-catalogue.mjs';
 import {compatibleIndexFamily} from './aa-index.mjs';
 import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,workerComparisonQuality,reviewerQualityPasses} from './role-approximations.mjs';
 
@@ -10,9 +11,10 @@ export function scorePriceExchange(initialQuality,quality,initialCost,cost,savin
   const requiredSavingPercent=pointLoss*savingPercentPerPoint;
   return {allowed:savingPercent+EPS>=requiredSavingPercent,pointLoss,savingPercent,requiredSavingPercent};
 }
-export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,intelligenceThreshold,generationEligibleForRole,costOf,familyOf,summarizeAssign,estimatedLimit}){
+export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,intelligenceThreshold,generationEligibleForRole,costOf,familyOf,summarizeAssign,estimatedLimit,vendorLimit=policy.maxSeatsPerVendor}){
   const settings=policy.modes[modeId].postSelectionOptimization;
   if(!settings?.enabled)return {result:initial,report:null};
+  if(!withinVendorLimit(initial.assign,vendorLimit))throw Error('Initial portfolio exceeds the vendor seat limit');
   const versions=[...new Set(pool.filter(m=>m.benchmarkProvenance?.intelligenceIndex?.status==='observed'&&Number.isFinite(m.aaModel?.intelligenceIndex)&&compatibleIndexFamily(m.aaModel.intelligenceIndexVersion)).map(m=>m.aaModel.intelligenceIndexVersion))];
   if(versions.length>1)throw new Error('Mixed Intelligence revisions in cost optimization');
   const indexVersion=versions[0];
@@ -67,7 +69,7 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
     for(const r of candidates[role]){
       const family=familyOf(r.model);if((counts.get(family)??0)>=maxSeats)continue;
       assign.set(role,r.model);counts.set(family,(counts.get(family)??0)+1);
-      if(counts.size<=maxFamilies&&approximationSeats(assign)<=estimatedLimit&&codingValid())search(index+1,cost+r.cost,loss+r.loss,changes+Number(r.changed));
+      if(counts.size<=maxFamilies&&approximationSeats(assign)<=estimatedLimit&&withinVendorLimit(assign,vendorLimit)&&codingValid())search(index+1,cost+r.cost,loss+r.loss,changes+Number(r.changed));
       counts.set(family,counts.get(family)-1);if(!counts.get(family))counts.delete(family);assign.delete(role);
       if(!completed)return;
     }
