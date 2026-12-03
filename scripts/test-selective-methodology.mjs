@@ -230,8 +230,7 @@ try{
     assert.equal(Object.keys(mode.selections).length,8);
     for(const [role,pick]of Object.entries(mode.selections)){
       const model=snapshot.models.find(m=>m.name===pick.model);
-      assert.ok(Number.isFinite(model.aaModel.intelligenceIndex));
-      assert.equal(model.aaModel.intelligenceIndexVersion,'5.0');
+      if(Number.isFinite(model.aaModel?.intelligenceIndex))assert.equal(model.aaModel.intelligenceIndexVersion,'5.0');
       assert.ok(['complete','estimated'].includes(model.roleScores[role].completeness));
       assert.equal(model.modelEligibility.eligible,true);
       assert.ok(snapshot.roles.every(r=>Number.isFinite(portfolioRoleQuality(model,r.id))));
@@ -248,18 +247,11 @@ try{
     const reviewer=snapshot.models.find(m=>m.name===picks['code-reviewer'].model);
     for(const worker of [impl,heavy])assert.ok(portfolioRoleQuality(reviewer,'code-reviewer')+1e-6>=worker.roleScores['code-reviewer'].scoreRange.upper+2,'Reviewer must exceed both workers on the same reviewer metric');
     assert.ok(heavy.roleScores.implementer.rankingQuality+1e-6>=impl.roleScores.implementer.rankingQuality+2,'Heavy must improve the Implementer score by two points');
-    for(const [role,p]of Object.entries(picks)){
-      if(p.intelligenceIndex+1e-4>=mode.intelligenceThreshold)continue;
-      const refinement=mode.postSelectionOptimization;
-      assert.equal(refinement?.status,'applied','Only the second cost pass can admit an Intelligence exception');
-      assert.ok(refinement.intelligenceExceptions.some(e=>e.role===role&&e.model===p.model));
-      const model=snapshot.models.find(m=>m.name===p.model),before=refinement.initialSelections[role];
-      assert.equal(model.roleScores[role].status,'valid');
-      assert.equal(model.aaModel.intelligenceIndexVersion,'5.0');
-      const loss=Math.max(0,before.quality-model.roleScores[role].rankingQuality);
-      const saving=before.costUsd>0?100*(1-p.planAdjustedCostPerTaskUsd/before.costUsd):0;
-      assert.ok(saving+1e-3>=loss*refinement.savingPercentPerPoint,'An Intelligence exception must pay the required per-role price reduction');
-      assert.ok(!mode.priceFilter.excluded.some(e=>e.model===p.model),'An Intelligence exception cannot bypass price exclusions');
+    const excluded=new Set((mode.priceFilter?.excluded??[]).map(row=>row.model));
+    const expected=snapshot.models.filter(m=>m.modelEligibility.eligible&&!excluded.has(m.name)).map(m=>m.name).sort();
+    for(const role of snapshot.roles){
+      assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
+      if(mode.postSelectionOptimization)assert.equal(mode.postSelectionOptimization.consideredByRole[role.id],expected.length);
     }
   }
   // A deliberately strong hypothetical candidate proves that estimates can
@@ -288,8 +280,7 @@ try{
     assert.equal(picks[0].intelligenceIndex,58,'Portfolio uses the conservative value');
     assert.ok(mode.selections['security-reviewer'].measurementKind!=='estimated');
   }
-  // A low-Intelligence specialist with stronger quality must seed both modes,
-  // even against a free competitor with higher price-weighted ranking values.
+  // A missing general Intelligence index cannot hide a stronger role specialist.
   const qualityFirstStress=structuredClone(snapshot);
   const seed=snapshot.models.find(m=>Number.isFinite(m.aaModel?.intelligenceIndex)&&snapshot.roles.every(r=>m.roleScores[r.id]?.status==='valid'));
   for(const [name,iq,quality,cost,weighted]of [['Low Intelligence quality specialist',1,99,.01,0],['Free weaker quality specialist',1,90,0,100],['Unknown Intelligence specialist',null,100,0,100]]){
@@ -305,12 +296,16 @@ try{
   const lowRun=spawnSync(process.execPath,[path.join(root,'scripts/build-lineups.mjs'),'--snapshot',lowFile,'--output',lowOutput],{encoding:'utf8',timeout:45000});
   assert.equal(lowRun.status,0,lowRun.stderr);
   const lowModes=JSON.parse(fs.readFileSync(lowOutput)).modes;
-  for(const id of ['balanced','budget']){
-    assert.equal(lowModes[id].intelligenceThreshold,0);
-    assert.equal(lowModes[id].postSelectionOptimization.initialSelections.architect.model,'Low Intelligence quality specialist','Initial selection must maximize quality without the old Intelligence floor or price weights');
-    assert.ok(Object.values(lowModes[id].selections).every(p=>p.model!=='Unknown Intelligence specialist'),'Known Intelligence remains required');
+  for(const mode of Object.values(lowModes)){
+    assert.equal(mode.intelligenceThreshold,0);
+    const initial=mode.postSelectionOptimization?.initialSelections??mode.selections;
+    assert.equal(initial.architect.model,'Unknown Intelligence specialist');
+    assert.equal(mode.selections.architect.intelligenceIndex,null);
+    for(const candidates of Object.values(mode.candidatesByRole)){
+      assert.ok(candidates.includes('Unknown Intelligence specialist'));
+      assert.ok(candidates.includes('Low Intelligence quality specialist'));
+    }
   }
-  assert.notEqual(lowModes.quality.selections.architect.model,'Low Intelligence quality specialist','Quality retains its original Intelligence eligibility');
 }finally{assert.equal(path.dirname(path.resolve(temp)),path.resolve(os.tmpdir()));fs.rmSync(temp,{recursive:true,force:true});}
 console.log('ok: complete model profiles, versions, scales, identity, disabled estimators, free offers, isolated output and portfolio eligibility');
 

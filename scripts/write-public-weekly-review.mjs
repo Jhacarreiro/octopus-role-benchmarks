@@ -18,13 +18,13 @@ const oldR=show("data/refresh-status.json"),newR=read("data/refresh-status.json"
 const a=mapModels(oldD),b=mapModels(newD);
 const added=[...b.keys()].filter(n=>!a.has(n)).sort();
 const removed=[...a.keys()].filter(n=>!b.has(n)).sort();
-const considered=m=>!!m?.modelEligibility?.eligible&&(Number.isFinite(m.aaModel?.intelligenceIndex)||m.approximation?.intelligence?.status==='estimated');
+const considered=m=>!!m?.modelEligibility?.eligible;
 const coverageChanges=[];
 for(const name of new Set([...a.keys(),...b.keys()])){
   const old=a.get(name),current=b.get(name);
   if(!old||!current||considered(old)!==considered(current)){
     const status=!current?'removed':!old?'new':considered(current)?'recovered':'lost';
-    const reason=!current?'Removed from the verified provider catalog':current.modelEligibility?.reason??(Number.isFinite(current.aaModel?.intelligenceIndex)?'Observed current Intelligence and complete roles':'Documented analogy and complete roles');
+    const reason=!current?'Removed from the verified provider catalog':current.modelEligibility?.reason??'Complete eight-role profile';
     coverageChanges.push({name,status,considered:considered(current),reason});
   }
 }

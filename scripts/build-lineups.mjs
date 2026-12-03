@@ -79,21 +79,22 @@ function portfolioUtilization(standardBurn,premiumBurn){
   return planMonthlyUtilization(standardBurn,premiumBurn,economics);
 }
 
+const allRoleCandidates=policy.roleCandidateScope==='all-active-after-price';
 const base=latest.models.filter(m=>
   m.generationEligibility?.eligible!==false &&
   m.modelEligibility?.eligible!==false &&
   m.mapping?.status!=='unscored' &&
   m.mapping?.status!=='source_incomplete' &&
-  Number.isFinite(intelligence(m)) &&
+  (allRoleCandidates||Number.isFinite(intelligence(m))) &&
   m.roleScores
 );
-const referenceBase=base.filter(m=>!m.approximation||Number.isFinite(m.aaModel?.intelligenceIndex));
-const generationEligible=policy.latestGenerationOnly
+const referenceBase=base.filter(m=>Number.isFinite(intelligence(m))&&(!m.approximation||Number.isFinite(m.aaModel?.intelligenceIndex)));
+const generationEligible=(policy.priceReferenceLatestGenerationOnly??policy.latestGenerationOnly)
   ? referenceBase.filter(m=>isLatestGenerationModel(m,referenceBase,{scoredOnly:true}))
   : referenceBase.slice();
 
 function generationEligibleForRole(model,role){
-  if(!policy.latestGenerationOnly)return true;
+  if(allRoleCandidates||!policy.latestGenerationOnly)return true;
   return isLatestGenerationOrBeatsLatest(model,referenceBase,m=>roleQuality(m,role),{scoredOnly:true});
 }
 
@@ -243,6 +244,12 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
   const choices=Object.fromEntries(order.map(role=>[role,pool.filter(model=>
     generationEligibleForRole(model,role)&&Number.isFinite(roleQuality(model,role))
   ).sort((a,b)=>roleQuality(b,role)-roleQuality(a,role)||planAdjustedCost(a)-planAdjustedCost(b)||a.name.localeCompare(b.name))]));
+  if(allRoleCandidates){
+    for(const role of roles){
+      const missing=pool.filter(m=>!choices[role].includes(m));
+      if(missing.length)fail(modeId+'/'+role+' missing candidates: '+missing.map(m=>m.name).join(', '));
+    }
+  }
   const tail=Array.from({length:order.length+1},()=>Array(estimatedLimit+1).fill(0));
   for(let i=order.length-1;i>=0;i--)for(let remaining=0;remaining<=estimatedLimit;remaining++){
     const role=order[i];
@@ -282,6 +289,7 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
     }
   }
   search(0,0);
+  if(best&&allRoleCandidates)best.candidatesByRole=Object.fromEntries(roles.map(role=>[role,choices[role].map(m=>m.name)]));
   if(!best&&!allowNoFeasible)fail('No feasible quality-first portfolio');
   return best;
 }
@@ -485,7 +493,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
 
 function solveMode(modeId,mode){
   const requested=Number(mode.requestedIntelligenceFloor);
-  if(mode.initialSelection==='quality'&&requested!==0)fail('Quality-first Balanced/Budget requires no relative Intelligence floor');
+  if(mode.initialSelection==='quality'&&requested!==0)fail('Quality-first selection requires no relative Intelligence floor');
   const step=Number(policy.poolPrecheck?.floorStep??0.005);
   const requiredFamilies=Number(policy.poolPrecheck?.minFamilies??5);
   if(!Number.isFinite(requested)||requested<0||requested>1||requested===0&&mode.initialSelection!=='quality')fail(`${modeId}: invalid requestedIntelligenceFloor`);
@@ -495,7 +503,7 @@ function solveMode(modeId,mode){
   let effective=requested;
   while(effective>=0){
     const threshold=prepared.bestEligibleIntelligence*effective;
-    const rawPool=prepared.universe.filter(m=>intelligence(m)+EPS>=threshold);
+    const rawPool=allRoleCandidates?prepared.universe:prepared.universe.filter(m=>intelligence(m)+EPS>=threshold);
     if(familyCount(rawPool)>=requiredFamilies){
       const poolInfo={
         requested,
@@ -507,6 +515,7 @@ function solveMode(modeId,mode){
       };
       const result=optimize(modeId,poolInfo.pool,{allowNoFeasible:true});
       if(result){
+        poolInfo.candidatesByRole=result.candidatesByRole;
         if(latest.methodologyVersion>=10&&mode.postSelectionOptimization?.enabled){
           const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit});
           return {poolInfo,result:refined.result,postSelectionOptimization:refined.report};
@@ -525,7 +534,7 @@ const out={
   generatedAt:latest.generatedAt,
   policy:{
     latestGenerationOnly:policy.latestGenerationOnly===true,
-    previousGenerationRoleException:'allow when absolute role quality exceeds the best latest-generation peer in the same series',
+    ...(allRoleCandidates?{roleCandidateScope:policy.roleCandidateScope,priceReferenceLatestGenerationOnly:policy.priceReferenceLatestGenerationOnly}:{previousGenerationRoleException:'allow when absolute role quality exceeds the best latest-generation peer in the same series'}),
     poolPrecheck:policy.poolPrecheck,
     minFamilies:policy.minFamilies,
     modeMinFamilies:Object.fromEntries(Object.entries(policy.modes).map(([id,mode])=>[id,Number(mode.minFamilies??policy.minFamilies??1)])),
@@ -557,7 +566,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       billingCategory:billingCategory(m),
       max10MonthlyUsageLimitUsd:m.max10MonthlyUsageLimitUsd??null,
       max20MonthlyUsageLimitUsd:m.max20MonthlyUsageLimitUsd??null,
-      intelligenceIndex:round(intelligence(m),4),
+      intelligenceIndex:Number.isFinite(intelligence(m))?round(intelligence(m),4):null,
       ...(m.approximation?{measurementKind:m.roleScores[role].status==='estimated'?'estimated':'observed',approximation:m.approximation,roleEstimate:m.roleScores[role]}:{}),
       source:m.roleScores[role]?.status==='estimated'?'conservative-role-approximation':role==='security-reviewer'?(latest.methodologyVersion>=10?'cyberIndex':'cyberbench'):'scored',
       benchmarkProvenance:role==='security-reviewer'?(latest.methodologyVersion>=10?m.benchmarkProvenance?.cyberIndex??null:m.benchmarkProvenance?.cyberbench??null):null,
@@ -583,6 +592,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
     bestEligibleIntelligenceIndex:round(poolInfo.bestEligibleIntelligence,4),
     intelligenceThreshold:poolInfo.threshold,
     candidateModels:poolInfo.pool.length,
+    ...(poolInfo.candidatesByRole?{candidatesByRole:poolInfo.candidatesByRole}:{}),
     candidateFamilies:familyCount(poolInfo.pool),
     priceFilter:poolInfo.priceFilter,
     ...(postSelectionOptimization?{postSelectionOptimization}:{}),

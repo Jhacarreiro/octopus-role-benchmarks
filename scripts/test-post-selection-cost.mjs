@@ -76,6 +76,21 @@ const unknown=model('unknown-index','architect',{cost:0,intelligence:20});unknow
 unmeasured.pool.push(estimate,oldIndex,unknown);
 assert.equal(optimizePostSelectionCost(unmeasured).result,unmeasured.initial,'New exceptions still require measured role quality and observed Intelligence v5');
 
+// Two eligible estimates can both compete, while only one can join a portfolio.
+const inclusive=setup();
+inclusive.policy.modes.budget.postSelectionOptimization.measuredReplacementsOnly=false;
+for(const [role,cost] of [['architect',0],['researcher',.1]]){
+  const m=model('estimated-'+role,role,{cost,intelligence:null});
+  m.benchmarkProvenance.intelligenceIndex.status='unavailable';
+  m.approximation={portfolioAllowed:true,scope:[role],intelligence:{status:'unavailable'}};
+  Object.assign(m.roleScores[role],{status:'estimated',completeness:'estimated',measurementKind:'estimated'});
+  inclusive.pool.push(m);
+}
+const inclusiveResult=optimizePostSelectionCost(inclusive);
+assert.equal(inclusiveResult.result.assign.get('architect').name,'estimated-architect');
+assert.equal(inclusiveResult.result.assign.get('researcher').name,'initial-researcher');
+for(const role of roles)assert.equal(inclusiveResult.report.consideredByRole[role],inclusive.pool.length);
+
 const bounded=setup();bounded.pool.push(...input.pool.slice(8));bounded.policy.modes.budget.postSelectionOptimization.maxSearchNodes=1;
 const aborted=optimizePostSelectionCost(bounded);
 assert.equal(aborted.report.status,'search-limit');assert.equal(aborted.result,bounded.initial,'An incomplete search must preserve the initial portfolio');

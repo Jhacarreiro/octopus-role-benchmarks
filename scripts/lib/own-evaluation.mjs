@@ -89,7 +89,8 @@ async function probe(model,providerId,token,request,questions=cases){
   return {model:model.name,providerId,effort,correct:answers.map((answer,i)=>normalize(answer)===normalize(questions[i][2]))};
 }
 export async function collectDiagnostics(snapshot,{request=fetch,token=process.env.COMMAND_CODE_API_KEY}={}){
-  const targets=snapshot.models.filter(needsEvaluation);
+  // Replaying older captures can still include diagnostics for Intelligence alone.
+  const targets=snapshot.models.filter(m=>needsEvaluation(m)&&!m.modelEligibility.eligible);
   if(!targets.length)return null;
   const names=targets.map(m=>m.name).join(', ');
   if(!token)throw Error('Alternative evaluation failed: '+names+' (provider access unavailable)');

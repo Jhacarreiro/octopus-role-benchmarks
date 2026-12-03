@@ -76,6 +76,13 @@ if(process.env.SELECTIVE_MISMATCH){
 const expectedBalanced=expectedLineups.modes.balanced.selections.architect.model;
 if(!one('#lineup').innerHTML.includes(expectedBalanced)) throw new Error('default Balanced lineup did not render expected model: '+expectedBalanced);
 if(one('#rows').innerHTML.length<100) throw new Error('ranking table did not render');
+for(const button of lineupButtons){
+  const mode=expectedLineups.modes[button.dataset.lineupMode];
+  if(!mode.candidatesByRole)continue;
+  one('.lineup-modes').trigger('click',{target:{closest:()=>button}});
+  if(!one('#lineupNote').textContent.includes(mode.candidateModels+' models considered for each of the 8 roles'))throw Error('Missing candidate coverage for '+button.dataset.lineupMode);
+}
+one('.lineup-modes').trigger('click',{target:{closest:()=>lineupButtons[1]}});
 if(isSelective){
   if(!one('#status').innerHTML.includes('estimators disabled'))throw new Error('v10 status/provenance not shown');
   const snapshot=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
