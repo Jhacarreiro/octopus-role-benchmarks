@@ -1,7 +1,9 @@
-import {intelligenceEvidence,supportedIntelligenceVersions} from './aa-observations.mjs';
+import {applyDiagnostics} from './own-evaluation.mjs';
+import {effectiveRecipes} from './recipe-review.mjs';
+import {compatibleIndexFamily,declaredSuite,intelligenceEvidence} from './aa-index.mjs';
 import {applyBalancedScores} from './balanced-score.mjs';
 import {planEconomics,planAdjustedTaskCost} from './plan-economics.mjs';
-import {applyRoleApproximations,validateApproximationPolicy} from './role-approximations.mjs';
+import {portfolioIntelligence,applyRoleApproximations,validateApproximationPolicy} from './role-approximations.mjs';
 import {generationWindows,generationEligibility} from './generation-window.mjs';
 import {applyModelProfiles} from './model-profile.mjs';
 
@@ -19,7 +21,7 @@ export function assessCatalogue(snapshot,offers){
     const roles=Object.fromEntries(snapshot.roles.map(r=>{const s=m.roleScores[r.id];return [r.id,{status:s?.status==='valid'?'observed':s?.status==='estimated'?'estimated':'unavailable',score:s?.score??null,missingComponents:s?.missingComponents??Object.keys(r.weights??{[r.externalBenchmark]:1})}];}));
     const statuses=Object.values(roles).map(r=>r.status),complete=statuses.every(s=>s!=='unavailable');
     const status=m.mapping.identityStatus==='external_verified_noncomparable'?'non-comparable':complete?(statuses.includes('estimated')?'complete-with-estimates':'complete-observed'):statuses.some(s=>s!=='unavailable')?'partial':'unavailable';
-    return {offer:index+1,name:m.name,free:!!m.free,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
+    return {offer:index+1,name:m.name,free:!!m.free,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,...(snapshot.routeCoverageVersion?{portfolioConsidered:!!m.modelEligibility?.eligible&&finite(portfolioIntelligence(m)),portfolioIntelligence:finite(portfolioIntelligence(m))?portfolioIntelligence(m):null,portfolioIntelligenceKind:finite(m.aaModel?.intelligenceIndex)?'observed':m.approximation?.intelligence.status??'unavailable',effort:m.aaModel?.effort??null}:{}),reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
   });
   const counts=Object.fromEntries(['complete-observed','complete-with-estimates','partial','unavailable','non-comparable','superseded'].map(s=>[s,entries.filter(e=>e.status===s).length]));
   return {schemaVersion:1,generatedAt:snapshot.generatedAt,methodologyVersion:snapshot.methodologyVersion,rawOffers:offers.length,assessedOffers:entries.length,counts,entries};
@@ -66,6 +68,7 @@ export function latestCatalogMapping(offer,catalog,config){
   return {slug:dated.at(-1)??rule.fallbackSlug,status:'exact',latestCatalogResolved:true,identityStatus:'latest-serving-assumption',reason:rule.reason};
 }
 export function selectiveMapping(offer,config){
+  if(offer.routeCapabilities&&(offer.mapping?.originalSlug||offer.mapping?.incompatibleSource))return {...offer.mapping};
   const latest=config.latestCatalogAliases?.find(r=>r.model===offer.name);
   if(latest)return offer.mapping?.latestCatalogResolved?{...offer.mapping}:latestCatalogMapping(offer,[],config);
   const verified=config.verifiedIdentities?.find(v=>v.model===offer.name);
@@ -73,22 +76,34 @@ export function selectiveMapping(offer,config){
   if(offer.mapping?.slug&&offer.mapping.slug!==verified.slug)throw new Error('Conflicting selective identity');
   return {slug:verified.slug,status:'exact',identityStatus:'public_verified',verifiedModelUuid:verified.id,externalSource:{label:verified.label,url:verified.sourceUrl},reason:verified.reason};
 }
-export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,frozenCosts=null}){
+export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null}){
   validateRoleConfig(config);
   const sources=new Map();
   for(const row of observations){if(sources.has(row.slug))throw new Error(`Duplicate AA identity ${row.slug}`);sources.set(row.slug,row);}
   if(!observations.length||observations.every(r=>r.sourceUnavailableReason))throw new Error('Global AA extraction failure');
-  const indexVersions=[...new Set(observations.filter(r=>intelligenceEvidence(r)).map(r=>r.intelligenceIndexVersion))];
+  const numeric=observations.filter(r=>Number.isFinite(r.intelligenceIndex)&&r.intelligenceIndexIsEstimated!==true);
+  const eligible=numeric.filter(r=>intelligenceEvidence(r));
+  const explicit=numeric.filter(r=>r.intelligenceIndexRevisionSource==='explicit-page-title');
+  const indexVersions=[...new Set([...explicit,...eligible].map(r=>r.intelligenceIndexVersion))];
   if(indexVersions.length>1)throw new Error('Mixed Intelligence versions in source observations');
   const indexVersion=indexVersions[0]??null;
+  const suites=new Set();
+  for(const row of explicit.filter(r=>r.intelligenceIndexDescription!=null)){
+    const suite=declaredSuite(row.intelligenceIndexDescription,indexVersion);
+    if(!suite)throw new Error('Unrecognized Intelligence component declaration for v'+indexVersion+': '+row.intelligenceIndexDescription);
+    suites.add(JSON.stringify(suite.map(([slug])=>slug)));
+  }
+  if(suites.size>1)throw new Error('Conflicting Intelligence component suites for v'+indexVersion);
+  if(numeric.length&&!eligible.length)throw new Error('No verified Intelligence scores for revision '+(indexVersion??'unknown')+' across '+numeric.length+' numeric rows. Check the source revision, declared evaluations and exact-model component scores.');
   const economics=planEconomics(policy),profile=config.costBasis.normalizedTask.referenceTokenProfile;
   const freeNames=new Set(offers.filter(o=>o.free).map(o=>o.name));
   const retained=offers.filter(o=>o.free||!freeNames.has(o.name));
-  const windows=config.generationPolicy?.enabled?generationWindows(retained,config.generationPolicy):null;
+  const generationPolicy={...config.generationPolicy,...(routeCoverageVersion?{retainLatestCommercialLine:true}:{})};
+  const windows=generationPolicy.enabled?generationWindows(retained,generationPolicy):null;
   const validationIssues=[];
   const models=retained.map(offer=>{
     const mapping=selectiveMapping(offer,config);
-    const generation=windows?generationEligibility({...offer,mapping},windows,config.generationPolicy):null;
+    const generation=windows?generationEligibility({...offer,mapping},windows,generationPolicy):null;
     const source=mapping.slug?sources.get(mapping.slug):null;
     const m={...offer,mapping,aaModel:source&&!source.sourceUnavailableReason?{slug:source.slug,id:source.id,variantName:source.name,release:source.release,effort:source.effort,intelligenceIndex:null,intelligenceIndexVersion:null}:null,benchmarks:{},benchmarkProvenance:{},roleScores:{},experimentalBenchmarks:{},diagnostics:{codingAgent:source?.codingAgentObserved?.status==='observed'?source.codingAgentObserved:null},taskEfficiency:null,caiStar:null,codingAgent:null};
     if(generation)m.generationEligibility=generation;
@@ -107,7 +122,7 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     }
     const evidence=intelligenceEvidence(source),validIntelligence=!!evidence;
     if(validIntelligence){if(source.intelligenceIndex<0||source.intelligenceIndex>100)throw new Error(`Invalid Intelligence scale for ${source.slug}`);m.aaModel.intelligenceIndex=source.intelligenceIndex;m.aaModel.intelligenceIndexVersion=source.intelligenceIndexVersion;}
-    m.benchmarkProvenance.intelligenceIndex={status:validIntelligence?'observed':'unavailable',metricVersion:source.intelligenceIndexVersion,evidence,sourceObservation:{intelligenceIndex:source.intelligenceIndex,intelligenceIndexVersion:source.intelligenceIndexVersion,intelligenceIndexIsEstimated:source.intelligenceIndexIsEstimated??null,intelligenceIndexRevisionSource:source.intelligenceIndexRevisionSource??null,intelligenceIndexEvaluations:source.intelligenceIndexEvaluations??[]},sourceEstimatedFlag:source.intelligenceIndexIsEstimated??null,sourceUrl:source.sourceUrl,modelUuid:source.id,reason:validIntelligence?null:'Versioned observed Intelligence evidence required; all intelligence estimators disabled'};
+    m.benchmarkProvenance.intelligenceIndex={status:validIntelligence?'observed':'unavailable',metricVersion:source.intelligenceIndexVersion,evidence,sourceObservation:{intelligenceIndex:source.intelligenceIndex,intelligenceIndexVersion:source.intelligenceIndexVersion,intelligenceIndexIsEstimated:source.intelligenceIndexIsEstimated??null,intelligenceIndexRevisionSource:source.intelligenceIndexRevisionSource??null,...(source.intelligenceIndexDescription==null?{}:{intelligenceIndexDescription:source.intelligenceIndexDescription}),intelligenceIndexEvaluations:source.intelligenceIndexEvaluations??[]},sourceEstimatedFlag:source.intelligenceIndexIsEstimated??null,sourceUrl:source.sourceUrl,modelUuid:source.id,reason:validIntelligence?null:'Versioned observed Intelligence evidence required; all intelligence estimators disabled'};
     if(!validIntelligence&&generation?.eligible!==false)validationIssues.push({targetSlug:source.slug,benchmark:'intelligenceIndex',status:'unavailable',reason:m.benchmarkProvenance.intelligenceIndex.reason});
     for(const role of config.roles){
       const score=scoreRole(role,m.benchmarks);m.roleScores[role.id]=score;
@@ -123,8 +138,11 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     m.mapping.status=Object.values(m.roleScores).every(s=>s.status==='valid')?'exact':Object.values(m.roleScores).some(s=>s.status==='valid')?'partial_scored':'source_incomplete';
     return m;
   });
-  applyRoleApproximations(models,config.approximations,generatedAt,config.roles);
-  applyModelProfiles(models,config,generatedAt);
+  const recipes=effectiveRecipes(config.approximations,recipeReviews,generatedAt);
+  validateApproximationPolicy(recipes,config.roles);
+  applyRoleApproximations(models,recipes,generatedAt,config.roles);
+  applyModelProfiles(models,config,generatedAt,routeCoverageVersion);
+  applyDiagnostics(models,ownEvaluation,generatedAt,providerModels);
   for(const issue of validationIssues){
     const model=models.find(m=>issue.targetModel&&m.name===issue.targetModel||issue.targetSlug&&m.aaModel?.slug===issue.targetSlug);
     if(!model?.approximation)continue;
@@ -154,8 +172,8 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
   const coverage=Object.fromEntries(Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental).map(k=>[k,{total:unique(mapped),present:unique(mapped.filter(m=>finite(m.benchmarks[k]))),missing:[...new Set(mapped.filter(m=>!finite(m.benchmarks[k])).map(m=>m.aaModel.slug))]}]));
   for(const c of Object.values(coverage))c.ratio=c.total?c.present/c.total:0;
   const modelCoverage={policy:'all-eight-roles-v1',activeOffers:models.filter(m=>m.generationEligibility?.eligible!==false).length,completeOffers:models.filter(m=>m.modelEligibility?.eligible).length,observedCompleteOffers:models.filter(m=>m.modelEligibility?.eligible&&config.roles.every(r=>m.roleScores[r.id].status==='valid')).length,excludedOffers:models.filter(m=>m.generationEligibility?.eligible!==false&&m.modelEligibility?.eligible===false).length};
-  return {schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy:config.generationPolicy,approximationPolicy:config.approximations?.enabled?{enabled:true,method:config.approximations.method,maxSeatsPerPortfolio:1}: {enabled:false},costBasis:{id:frozenCosts?'frozen-comparison':'normalized_reference_v1'},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
-    sources:{commandCodeMax:{rows:rawOfferCount,url:'https://commandcode.ai/docs/plans/max'},artificialAnalysis:{parserVersion:4,intelligenceIndexVersion:indexVersion,url:'https://artificialanalysis.ai/'}},
+  return {...(routeCoverageVersion?{routeCoverageVersion,recipeReviews,ownEvaluation}:{}),schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy,approximationPolicy:config.approximations?.enabled?{enabled:true,method:config.approximations.method,maxSeatsPerPortfolio:1}: {enabled:false},costBasis:{id:frozenCosts?'frozen-comparison':'normalized_reference_v1'},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
+    sources:{commandCodeMax:{rows:rawOfferCount,...(providerModels?{providerModels}:{}),url:'https://commandcode.ai/docs/plans/max'},artificialAnalysis:{parserVersion:5,intelligenceIndexVersion:indexVersion,url:'https://artificialanalysis.ai/'}},
     counts:{commandCodeRows:rawOfferCount,retainedRows:models.length,activeRows:models.filter(m=>m.generationEligibility?.eligible!==false).length,historicalRows:models.filter(m=>m.generationEligibility?.eligible===false).length,approximatedRows:models.filter(m=>m.approximation).length,approximationPortfolioCandidates:models.filter(m=>m.approximation?.intelligence.status==='estimated').length,mappedRows:mapped.length,mappedFamilies:unique(mapped),observedOnlyRows:scored.filter(m=>!m.approximation).length,hybridRows:models.filter(m=>m.aaModel&&m.approximation).length,scoredRows:scored.length,scoredFamilies:unique(scored),partialScoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='partial_scored').length,partialRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status!=='exact').length,sourceIncompleteRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='source_incomplete').length,unmatchedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel).length,unscoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel&&!m.approximation).length,unrankedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&(m.modelEligibility?.eligible===false||!Object.values(m.roleScores).some(s=>Number.isFinite(s.rankingQuality)))).length},
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:[]};
 }
@@ -165,17 +183,27 @@ export function validateRoleSnapshot(snapshot,config){
   if(snapshot.coverageScope!==config.coverageScope)throw new Error('Invalid model coverage scope');
   const expectedApproximationPolicy=config.approximations?.enabled?{enabled:true,method:config.approximations.method,maxSeatsPerPortfolio:1}:{enabled:false};
   if(JSON.stringify(snapshot.approximationPolicy)!==JSON.stringify(expectedApproximationPolicy))throw new Error('Inconsistent approximation policy');
-  const windows=config.generationPolicy?.enabled?generationWindows(snapshot.models,config.generationPolicy):null;
+  const generationPolicy={...config.generationPolicy,...(snapshot.routeCoverageVersion?{retainLatestCommercialLine:true}:{})};
+  const windows=generationPolicy.enabled?generationWindows(snapshot.models,generationPolicy):null;
   const expected=snapshot.models.map(m=>{
     const copy=structuredClone(m);delete copy.approximation;
     copy.roleScores=copy.aaModel?Object.fromEntries(config.roles.map(r=>[r.id,scoreRole(r,copy.benchmarks)])):{};
     return copy;
   });
-  applyRoleApproximations(expected,config.approximations,snapshot.generatedAt,config.roles);
-  applyModelProfiles(expected,config,snapshot.generatedAt);
+  const recipes=effectiveRecipes(config.approximations,snapshot.recipeReviews,snapshot.generatedAt);
+  validateApproximationPolicy(recipes,config.roles);
+  applyRoleApproximations(expected,recipes,snapshot.generatedAt,config.roles);
+  applyModelProfiles(expected,config,snapshot.generatedAt,snapshot.routeCoverageVersion);
+  applyDiagnostics(expected,snapshot.ownEvaluation,snapshot.generatedAt,snapshot.sources.commandCodeMax.providerModels);
+  if(snapshot.routeCoverageVersion){
+    const missing=snapshot.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&(!m.modelEligibility.eligible||!finite(portfolioIntelligence(m))||!config.roles.every(r=>finite(m.roleScores[r.id]?.rankingQuality))||!finite(m.taskEfficiency?.planAdjustedCostPerTaskUsd)));
+    if(missing.length)throw Error('Incomplete active role candidates: '+missing.map(m=>m.name+' ('+(m.modelEligibility.reason??'missing portfolio evidence')+')').join(', '));
+  }
   for(const [index,m]of snapshot.models.entries()){
     const projected=expected[index];
-    if(windows&&JSON.stringify(m.generationEligibility)!==JSON.stringify(generationEligibility(m,windows,config.generationPolicy)))throw new Error('Invalid catalog generation eligibility');
+    if(snapshot.routeCoverageVersion&&m.aaModel&&m.routeCapabilities.efforts.length&&m.aaModel.effort&&!m.routeCapabilities.efforts.includes(m.aaModel.effort))throw Error('Unsupported observed effort: '+m.name);
+
+    if(windows&&JSON.stringify(m.generationEligibility)!==JSON.stringify(generationEligibility(m,windows,generationPolicy)))throw new Error('Invalid catalog generation eligibility');
     if(JSON.stringify(m.approximation)!==JSON.stringify(projected.approximation))throw new Error('Invalid approximation identity or policy');
     if(JSON.stringify(m.modelEligibility)!==JSON.stringify(projected.modelEligibility))throw new Error('Invalid complete-model eligibility');
     if(!m.aaModel){
@@ -183,7 +211,7 @@ export function validateRoleSnapshot(snapshot,config){
       if(m.approximation&&m.mapping.slug)throw new Error('Invalid approximation identity');
     }else{
       if(m.mapping.slug!==m.aaModel.slug||m.mapping.verifiedModelUuid&&m.mapping.verifiedModelUuid!==m.aaModel.id)throw new Error('Snapshot identity mismatch');
-      if(m.aaModel.estimated||finite(m.aaModel.intelligenceIndex)&&(!supportedIntelligenceVersions.includes(m.aaModel.intelligenceIndexVersion)||m.aaModel.intelligenceIndexVersion!==snapshot.sources.artificialAnalysis.intelligenceIndexVersion))throw new Error('Mixed Intelligence versions');
+      if(m.aaModel.estimated||finite(m.aaModel.intelligenceIndex)&&(!compatibleIndexFamily(m.aaModel.intelligenceIndexVersion)||m.aaModel.intelligenceIndexVersion!==snapshot.sources.artificialAnalysis.intelligenceIndexVersion))throw new Error('Mixed Intelligence versions');
       if(snapshot.sources.artificialAnalysis.parserVersion>=4&&finite(m.aaModel.intelligenceIndex)){
         const p=m.benchmarkProvenance.intelligenceIndex;
         if(p?.status!=='observed'||!['explicit-source-observed-flag','versioned-source-complete-suite'].includes(p.evidence)||p.metricVersion!==m.aaModel.intelligenceIndexVersion||p.modelUuid!==m.aaModel.id||p.sourceEstimatedFlag===true||intelligenceEvidence(p.sourceObservation??{})!==p.evidence||p.sourceObservation.intelligenceIndex!==m.aaModel.intelligenceIndex||p.sourceObservation.intelligenceIndexVersion!==p.metricVersion)throw new Error('Missing Intelligence evidence contract');

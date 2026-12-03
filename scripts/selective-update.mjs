@@ -1,10 +1,16 @@
+import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
+import {collectDiagnostics} from './lib/own-evaluation.mjs';
+import {collectRouteDirectory,selectRouteObservation} from './lib/route-evidence.mjs';
+import {reviewSources,routeRecipes} from './lib/recipe-review.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {parseModelObservations} from './lib/aa-observations.mjs';
+import {releaseObservations} from './lib/aa-observations.mjs';
 import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMapping} from './lib/role-scoring.mjs';
 import {fetchArtificialAnalysisCyberIndex} from './aa-cyber-index.mjs';
 import {caiIndexPercent,detectCodingAgentVersionFromRows} from './lib/cai-version-fallback.mjs';
+
+import {matchProviderModels,providerCatalogueUrl} from './lib/provider-catalogue.mjs';
 
 export function isolatedOutput(root,output){
   if(!output)throw new Error('v10 requires --output-dir; published artifacts must not be overwritten');
@@ -37,13 +43,38 @@ async function collect(root,config){
     return {...offer,mapping:candidates.length===1?{slug:candidates[0],status:'exact'}:{status:'unscored',reason:'No unambiguous verified AA identity'}};
   });
   const slugs=[...new Set(offers.map(o=>o.mapping.slug).filter(Boolean))],observations=[];
+  const routes=await collectRouteDirectory();
+  const byPage=new Map();
   let next=0;
   await Promise.all(Array.from({length:Math.min(6,slugs.length)},async()=>{
     while(next<slugs.length){const slug=slugs[next++];
-      try{const r=await fetch(`https://artificialanalysis.ai/models/${slug}`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error(`HTTP ${r.status}`);observations.push(parseModelObservations(await r.text(),slug));}
-      catch(e){observations.push({slug,sourceUnavailableReason:String(e.message)});}
+      try{const r=await fetch(`https://artificialanalysis.ai/models/${slug}`,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error(`HTTP ${r.status}`);byPage.set(slug,releaseObservations(await r.text(),slug));}
+      catch(e){byPage.set(slug,[{slug,sourceUnavailableReason:String(e.message)}]);}
     }
   }));
+  const chosen=new Map();
+  for(const offer of offers){
+    const route=routes.get(offer.name);
+    if(!route)throw Error('Missing advertised route for '+offer.name);
+    offer.routeCapabilities=route;
+    const slug=offer.mapping.slug;
+    if(!slug)continue;
+    const variants=byPage.get(slug),base=variants[0];
+    if(offer.mapping.verifiedModelUuid&&base.id&&base.id!==offer.mapping.verifiedModelUuid)throw Error('Release identity changed for '+offer.name);
+    const selected=selectRouteObservation(base,variants,route);
+    if(!selected){
+      offer.mapping={status:'unscored',reason:'No observed effort matches the advertised route',incompatibleSource:slug};
+    }else{
+      chosen.set(selected.slug,selected);
+      if(selected.slug!==slug)offer.mapping={...offer.mapping,slug:selected.slug,verifiedModelUuid:selected.id,releaseSlug:base.release,originalSlug:slug};
+    }
+  }
+  observations.push(...chosen.values());
+  const generatedAt=new Date().toISOString();
+  const generations={...config.generationPolicy,retainLatestCommercialLine:true};
+  const windows=generationWindows(offers,generations);
+  const recentOffers=offers.filter(o=>generationEligibility(o,windows,generations).eligible);
+  const recipeReviews=await reviewSources(routeRecipes(config.approximations),recentOffers,generatedAt);
   // Optional diagnostics accept only an exact, verified host identity. No fuzzy
   // provider-name stripping or inferred host alias participates in scoring.
   try{
@@ -55,7 +86,20 @@ async function collect(root,config){
   let cyberSourceIssue=null;
   try{const cyber=await fetchArtificialAnalysisCyberIndex();for(const r of observations)r.cyberIndex=cyber.bySlug.get(r.slug)?.value??null;}
   catch(e){cyberSourceIssue=String(e.message);}
-  return {offers,observations,rawOfferCount:maxRows.length,generatedAt:new Date().toISOString(),cyberSourceIssue};
+  let providerModels={};
+  try{
+    const response=await fetch(providerCatalogueUrl,{signal:AbortSignal.timeout(10000)});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const rows=(await response.json()).data;
+    providerModels=matchProviderModels(rows,offers);
+    for(const offer of offers){
+      const row=rows.find(row=>row.id===providerModels[offer.name]);
+      if(row)offer.routeCapabilities.endpoints=row.supported_endpoints;
+    }
+    const discrepancies=[...rows.filter(row=>!offers.some(o=>o.name===row.name)).map(row=>row.name+' absent from Max'),...offers.filter(o=>o.mapping.identityStatus!=='external_verified_noncomparable'&&!(providerModels[o.name]===o.routeCapabilities.id||providerModels[o.name]?.slice(0,-9)===o.routeCapabilities.id&&/-\d{8}$/.test(providerModels[o.name]))).map(o=>o.name+' missing or ambiguous in API')];
+    if(discrepancies.length)throw Error(discrepancies.join(', '));
+  }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
+  return {offers,observations,providerModels,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:1,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};
@@ -63,10 +107,14 @@ export async function runSelectiveUpdate(root,args){
   const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
   const inputs=arg('--inputs')?JSON.parse(fs.readFileSync(path.resolve(arg('--inputs')))):await collect(root,config);
   const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
-  const snapshot=buildRoleSnapshot({...inputs,config,policy});
-  validateRoleSnapshot(snapshot,config);
+  let snapshot=buildRoleSnapshot({...inputs,config,policy});
+  if(inputs.routeCoverageVersion&&!arg('--inputs')){
+    inputs.ownEvaluation=await collectDiagnostics(snapshot);
+    if(inputs.ownEvaluation)snapshot=buildRoleSnapshot({...inputs,config,policy});
+  }
   fs.mkdirSync(output,{recursive:true});
   fs.writeFileSync(path.join(output,'inputs.json'),JSON.stringify(inputs,null,2)+'\n');
+  validateRoleSnapshot(snapshot,config);
   fs.writeFileSync(path.join(output,'latest.json'),JSON.stringify(snapshot,null,2)+'\n');
   console.log(JSON.stringify({methodologyVersion:10,output,statisticalEstimatorsEnabled:false,roleApproximationsEnabled:snapshot.approximationPolicy.enabled,counts:snapshot.counts,roleCoverage:snapshot.roleCoverage},null,2));
   return {snapshot,output};

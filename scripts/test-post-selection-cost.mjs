@@ -54,7 +54,7 @@ assert.equal(actual.report.positivePointLoss,72,'Losses beyond the old per-role 
 assert.deepEqual([...input.initial.assign.values()].map(m=>m.name),roles.map(r=>'initial-'+r),'Optimization must not move its initial reference');
 assert.deepEqual(optimizePostSelectionCost(input).report,actual.report,'Repeating against the same initial reference must not accumulate losses');
 
-for(const revision of ['5.0','5.0.1']){
+for(const revision of ['5.0','5.0.1','5.0.2','5.12.37']){
   const migrated=setup();migrated.pool.push(model('current-cheaper','architect',{cost:.05,quality:79}));
   for(const m of migrated.pool)m.aaModel.intelligenceIndexVersion=revision;
   const optimized=optimizePostSelectionCost(migrated);

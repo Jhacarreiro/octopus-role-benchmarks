@@ -1,3 +1,6 @@
+import {declaredSuite} from './aa-index.mjs';
+export {intelligenceEvidence} from './aa-index.mjs';
+
 // Parse complete source objects, keeping each reasoning effort independent.
 function objectAt(text,start){
   let depth=0,string=false,escape=false;
@@ -23,31 +26,26 @@ function canonical(value){
   if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));
   return value;
 }
-function resolveMetadata(row,slug){
+function resolveMetadata(row,slug,suite){
   const briefcase=[row.briefcaseElo,row.briefcaseBreakdown?.overall?.elo,row.briefcaseBreakdown?.elo].filter(v=>v!=null);
   if(briefcase.some(v=>!Number.isFinite(v))||briefcase.some(v=>Math.abs(v-briefcase[0])>1e-8))throw new Error(`Conflicting Briefcase scales for ${slug}`);
-  const evaluations=row.intelligenceIndexEvaluations??[];
+  const evaluations=row.intelligenceIndexEvaluations??suite?.map(([component,field])=>({
+    slug:component,sourceField:field,score:(field==='briefcaseElo'?briefcase[0]:row[field])??null
+  }))??[];
   if(!Array.isArray(evaluations)||evaluations.some(e=>typeof e?.slug!=='string'))throw new Error(`Invalid Intelligence evaluation metadata for ${slug}`);
-  const ordered=[...new Map(evaluations.map(e=>{const c=canonical(e);return [JSON.stringify(c),c];})).values()].sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  const ordered=evaluations.map(canonical).sort((a,b)=>a.slug.localeCompare(b.slug)||JSON.stringify(a).localeCompare(JSON.stringify(b)));
   return {briefcaseElo:briefcase[0]??null,intelligenceIndexEvaluations:ordered,release:row.release?.slug??null,effort:row.effort?.slug??null,deprecated:row.deprecated===true};
-}
-export const supportedIntelligenceVersions=['5.0','5.0.1'];
-const v5Suite=['aa-briefcase','automationbench-aa','gdp-pdf','frontiercode-2-0','terminalbench-4-0','terminal-bench-science','critpt-v2-hard','omniscience','hle-diamond'];
-// The current source removed its estimated flag. Accept its published index
-// only with an explicit page revision and the complete, scored nine-test suite.
-// Keep the missing flag null; this is a separate evidence contract.
-export function intelligenceEvidence(source){
-  if(!Number.isFinite(source.intelligenceIndex)||!supportedIntelligenceVersions.includes(source.intelligenceIndexVersion)||source.intelligenceIndexIsEstimated===true)return null;
-  if(source.intelligenceIndexIsEstimated===false)return 'explicit-source-observed-flag';
-  const evaluations=source.intelligenceIndexEvaluations??[];
-  if(source.intelligenceIndexRevisionSource!=='explicit-page-title'||evaluations.length!==v5Suite.length)return null;
-  if(!v5Suite.every(slug=>evaluations.filter(e=>e.slug===slug&&Number.isFinite(e.score)).length===1))return null;
-  return 'versioned-source-complete-suite';
 }
 export function parseModelObservations(html,slug){
   const text=flightText(html);
-  const revisions=[...new Set([...text.matchAll(/Artificial Analysis Intelligence Index v(\d+\.\d+(?:\.\d+)?)(?![\d.])/g)].map(m=>m[1]))];
-  if(revisions.length>1)throw new Error(`Conflicting Intelligence revisions for ${slug}`);
+  const descriptions=[...new Set([...text.matchAll(/"intelligenceIndexDescription"\s*:\s*("(?:\\.|[^"\\])*")/g)].map(m=>JSON.parse(m[1])))];
+  if(descriptions.length>1)throw new Error('Conflicting Intelligence descriptions for '+slug);
+  const description=descriptions[0]??null;
+  const titles=[...text.matchAll(/"(?:name|evaluationName|title)"\s*:\s*"Artificial Analysis Intelligence Index v([0-9][\w.+-]*)"/g)].map(m=>m[1]);
+  const described=/^Artificial Analysis Intelligence Index v(\S+)/.exec(description??'')?.[1];
+  const revisions=[...new Set(described?[...titles,described]:titles)];
+  if(revisions.length>1)throw new Error('Conflicting Intelligence revisions for '+slug);
+  const suite=declaredSuite(description,revisions[0]);
   const quoted=JSON.stringify(slug).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const pattern=new RegExp('\\{(?:"id":"[^"]+",)?"slug":'+quoted,'g');
   const found=[];
@@ -57,15 +55,31 @@ export function parseModelObservations(html,slug){
   }
   if(!found.length)return {slug,sourceUrl:`https://artificialanalysis.ai/models/${slug}`,sourceUnavailableReason:'Exact model/effort object unavailable'};
   const row=found[0];
-  const metadata=resolveMetadata(row,slug);
+  const metadata=resolveMetadata(row,slug,suite);
   for(const other of found.slice(1)){
-    if(other.id!==row.id||fields.filter(k=>k!=='briefcaseElo').some(key=>(other[key]??null)!==(row[key]??null))||JSON.stringify(resolveMetadata(other,slug))!==JSON.stringify(metadata))throw new Error(`Conflicting AA observations for ${slug}`);
+    if(other.id!==row.id||fields.filter(k=>k!=='briefcaseElo').some(key=>(other[key]??null)!==(row[key]??null))||JSON.stringify(resolveMetadata(other,slug,suite))!==JSON.stringify(metadata))throw new Error(`Conflicting AA observations for ${slug}`);
   }
   const evaluations=metadata.intelligenceIndexEvaluations;
   const v5=evaluations.some(e=>e.slug==='frontiercode-2-0')&&evaluations.some(e=>e.slug==='hle-diamond');
   return {slug,id:row.id,name:row.name,release:row.release?.slug??null,effort:row.effort?.slug??null,deprecated:row.deprecated===true,
     ...Object.fromEntries(fields.map(k=>[k,row[k]??null])),...metadata,
     intelligenceIndexVersion:revisions[0]??(v5&&row.intelligenceIndexIsEstimated===false?'5.0':null),
+    ...(description===null?{}:{intelligenceIndexDescription:description}),
     intelligenceIndexRevisionSource:revisions.length?'explicit-page-title':null,intelligenceIndexEvaluations:evaluations,
     sourceUrl:`https://artificialanalysis.ai/models/${slug}`};
+}
+
+// A release may contain several reasoning modes with independent observations.
+export function releaseObservations(html,requested){
+  const base=parseModelObservations(html,requested);
+  if(!base.id||!base.release)return [base];
+  const variants=new Map([[requested,base]]);
+  const content=flightText(html);
+  for(const match of content.matchAll(/\{"id":"[\w-]+","slug":"([^"]+)","name":/g)){
+    if(variants.has(match[1]))continue;
+    const row=objectAt(content,match.index);
+    if(row?.release?.slug!==base.release||!Object.hasOwn(row,'scicode')||!Object.hasOwn(row,'intelligenceIndex'))continue;
+    variants.set(row.slug,parseModelObservations(html,row.slug));
+  }
+  return [...variants.values()];
 }

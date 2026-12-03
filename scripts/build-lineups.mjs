@@ -97,6 +97,10 @@ function generationEligibleForRole(model,role){
 }
 
 if(!generationEligible.length)fail('no scored models with AA Intelligence Index');
+if(latest.routeCoverageVersion){
+  const missing=latest.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&!base.includes(m));
+  if(missing.length)throw Error('Models missing from portfolio consideration: '+missing.map(m=>m.name).join(', '));
+}
 for(const m of base){
   billingCategory(m);
   if(!Number.isFinite(creditBurn(m))||creditBurn(m)<0)fail(`${m.name}: missing task credit burn`);
@@ -544,6 +548,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       model:m.name,
       family:familyOf(m),
       benchmarkIdentity:benchmarkIdentity(m),
+      ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:m.routeCapabilities.efforts.includes(m.aaModel?.effort)?m.aaModel.effort:null}:{}),
       quality:round(roleQuality(m,role),3),
       costPerTaskUsd:round(creditBurn(m),6),
       creditBurnPerTaskUsd:round(creditBurn(m),6),

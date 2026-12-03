@@ -715,7 +715,277 @@
         ]
       }
     ],
-    "pending": []
+    "pending": [],
+    "routeReviewClaims": {
+      "https://commandcode.ai/models/qwen3-8-max-prime": [
+        "Qwen 3.8 Max",
+        "high-speed"
+      ],
+      "https://www.qwencloud.com/models/qwen3.8-omni-flash": [
+        "Omni",
+        "Flash Next"
+      ],
+      "https://huggingface.co/poolside/Laguna-S-2.1": [
+        "Inkling",
+        "63.8",
+        "56.4"
+      ],
+      "https://huggingface.co/tencent/Hy4-preview": [
+        "GLM",
+        "2.99",
+        "2.92"
+      ],
+      "https://huggingface.co/ornith-ai/Ornith-1.5-122B": [
+        "SciCode",
+        "Terminal",
+        "Nemotron",
+        "Qwen"
+      ],
+      "https://artificialanalysis.ai/models/step-3-7-flash": [
+        "Step",
+        "SciCode",
+        "Intelligence Index"
+      ],
+      "https://huggingface.co/stepfun-ai/Step-3.7-Flash": [
+        "56.3",
+        "59.5",
+        "Terminal"
+      ],
+      "https://artificialanalysis.ai/models/claude-4-5-haiku": [
+        "Haiku",
+        "SciCode",
+        "Intelligence Index"
+      ],
+      "https://www.anthropic.com/news/claude-haiku-4-5": [
+        "40.21",
+        "41.75",
+        "Terminal"
+      ],
+      "https://epoch.ai/models/qwen3-7-flash": [
+        "Qwen",
+        "GPQA",
+        "FrontierMath"
+      ],
+      "https://playground.roboflow.com/models/qwen/qwen3-7-flash": [
+        "52.4",
+        "61.6",
+        "34.4"
+      ],
+      "https://commandcode.ai/models/qwen3-7-flash": [
+        "qwen/qwen3.7-flash",
+        "Qwen"
+      ],
+      "https://stealthmodels.com/benchmarks/models/glyph-cluster": [
+        "Glyph Cluster benchmark scoresStealthMark17.5",
+        "General Intelligence11.5",
+        "Visual Intelligence27.9"
+      ],
+      "https://stealthmodels.com/benchmarks/models/nemotron-3-ultra-550b-a55b": [
+        "Nemotron 3 Ultra benchmark scoresStealthMark14.4"
+      ],
+      "https://stealthmodels.com/benchmarks/models/inkling-small": [
+        "Inkling-Small benchmark scoresStealthMark26.5"
+      ],
+      "https://vercel.com/changelog/glyph-cluster-is-now-available-in-stealth-for-free-on-ai-gateway": [
+        "stealth/glyph-cluster",
+        "Gateway"
+      ],
+      "https://commandcode.ai/models/glyph-cluster-free": [
+        "stealth/glyph-cluster:free",
+        "Glyph"
+      ],
+      "https://arxiv.org/html/2606.21228v1": [
+        "73.7",
+        "82.1",
+        "58.7",
+        "Fable"
+      ],
+      "https://commandcode.ai/blog/fugu-ultra-by-sakana-ai-is-live-in-command-code": [
+        "Fugu Ultra",
+        "sakana/fugu-ultra"
+      ],
+      "https://sakana.ai/fugu-1-1-claude-code-interface/": [
+        "Fugu",
+        "7.9",
+        "1.1"
+      ],
+      "https://commandcode.ai/models/deepseek-v4-1-flash-ultrafast": [
+        "deepseek/deepseek-v4.1-flash-ultrafast",
+        "Accelerated V4.1 Flash"
+      ],
+      "https://stealthmodels.com/benchmarks/models/crouton-alpha": [
+        "Nemotron",
+        "16.7",
+        "27.6",
+        "Inkling"
+      ],
+      "https://stealthmodels.com/benchmarks": [
+        "Nemotron",
+        "16.7",
+        "27.6",
+        "Inkling"
+      ],
+      "https://plotly.com/blog/glm-5-4-plotly-data-analytics-bench/": [
+        "DataAnalyticsBench",
+        "GLM 5.4",
+        "passed 39",
+        "GLM 5.3 Flash scored 38"
+      ],
+      "https://recursive.com/updates/introducing-recursive-flint": [
+        "Flint",
+        "25–40",
+        "Terminal-Bench 2.1",
+        "mini-swe-agent"
+      ],
+      "https://commandcode.ai/models/muse-spark-open": [
+        "meta/muse-spark-open",
+        "Muse Spark 1.3",
+        "scientific coding",
+        "v4.3"
+      ]
+    },
+    "routeRecipeOverrides": [
+      {
+        "model": "Glyph Cluster",
+        "kind": "external-task-suite",
+        "anchors": [
+          "nvidia-nemotron-3-ultra-550b-a55b",
+          "inkling-small"
+        ],
+        "roles": [
+          "implementer"
+        ],
+        "margin": 30,
+        "reviewAfter": "2026-11-17",
+        "reason": "Ten published task results include SVG construction and sequential games. Only a weak normal-implementation analogy is permitted; hidden provider identity is not guessed, and no broad intelligence, heavy-agent or security measurement is asserted.",
+        "sources": [
+          {
+            "url": "https://stealthmodels.com/benchmarks/models/glyph-cluster",
+            "claims": [
+              "Glyph Cluster benchmark scoresStealthMark17.5",
+              "General Intelligence11.5",
+              "Visual Intelligence27.9"
+            ],
+            "summary": "Glyph Cluster has 10 task results including game and SVG tasks. StealthMark 17.5, general 11.5 and visual 27.9.",
+            "capturedAt": "2026-12-03"
+          },
+          {
+            "url": "https://stealthmodels.com/benchmarks/models/nemotron-3-ultra-550b-a55b",
+            "claims": [
+              "Nemotron 3 Ultra benchmark scoresStealthMark14.4"
+            ],
+            "summary": "Same ten-task benchmark, Nemotron 3 Ultra observed at 14.4.",
+            "capturedAt": "2026-12-03"
+          },
+          {
+            "url": "https://stealthmodels.com/benchmarks/models/inkling-small",
+            "claims": [
+              "Inkling-Small benchmark scoresStealthMark26.5"
+            ],
+            "summary": "Same ten-task benchmark, Inkling Small observed at 26.5.",
+            "capturedAt": "2026-12-03"
+          },
+          {
+            "url": "https://vercel.com/changelog/glyph-cluster-is-now-available-in-stealth-for-free-on-ai-gateway",
+            "summary": "Published stable route stealth/glyph-cluster; underlying provider remains unverified.",
+            "capturedAt": "2026-10-28",
+            "claims": [
+              "stealth/glyph-cluster",
+              "Gateway"
+            ]
+          },
+          {
+            "url": "https://commandcode.ai/models/glyph-cluster-free",
+            "summary": "Catalog route stealth/glyph-cluster:free matches the evaluated named product.",
+            "capturedAt": "2026-10-28",
+            "claims": [
+              "stealth/glyph-cluster:free",
+              "Glyph"
+            ]
+          }
+        ]
+      },
+      {
+        "model": "GLM-5.4",
+        "kind": "external-comparison",
+        "anchors": [
+          "glm-5-3-flash"
+        ],
+        "roles": [
+          "researcher",
+          "implementer"
+        ],
+        "margin": 25,
+        "sources": [
+          {
+            "url": "https://plotly.com/blog/glm-5-4-plotly-data-analytics-bench/",
+            "summary": "Plotly compared GLM 5.4 and GLM 5.3 Flash on the same 43 data analytics tasks. Transfer to other work is uncertain.",
+            "capturedAt": "2026-12-03",
+            "claims": [
+              "DataAnalyticsBench",
+              "GLM 5.4",
+              "passed 39",
+              "GLM 5.3 Flash scored 38"
+            ]
+          }
+        ],
+        "reviewAfter": "2026-12-03",
+        "reason": "Plotly compared GLM 5.4 and GLM 5.3 Flash on the same 43 data analytics tasks. Transfer to other work is uncertain."
+      },
+      {
+        "model": "Flint",
+        "kind": "external-comparison",
+        "anchors": [
+          "qwen3-8-27b"
+        ],
+        "roles": [
+          "implementer",
+          "implementer-heavy"
+        ],
+        "margin": 30,
+        "sources": [
+          {
+            "url": "https://recursive.com/updates/introducing-recursive-flint",
+            "summary": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences.",
+            "capturedAt": "2026-12-03",
+            "claims": [
+              "Flint",
+              "25–40",
+              "Terminal-Bench 2.1",
+              "mini-swe-agent"
+            ]
+          }
+        ],
+        "reviewAfter": "2026-12-03",
+        "reason": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences."
+      },
+      {
+        "model": "Muse Spark Open",
+        "kind": "external-comparison",
+        "anchors": [
+          "muse-spark-1-3"
+        ],
+        "roles": [
+          "implementer"
+        ],
+        "margin": 35,
+        "sources": [
+          {
+            "url": "https://commandcode.ai/models/muse-spark-open",
+            "summary": "The provider identifies the Spark Open coding route and compares the Spark releases. Its legacy scores and the unsupported Xhigh mode are excluded from target measurements.",
+            "capturedAt": "2026-12-03",
+            "claims": [
+              "meta/muse-spark-open",
+              "Muse Spark 1.3",
+              "scientific coding",
+              "v4.3"
+            ]
+          }
+        ],
+        "reviewAfter": "2026-12-03",
+        "reason": "The provider identifies the Spark Open coding route and compares the Spark releases. Its legacy scores and the unsupported Xhigh mode are excluded from target measurements."
+      }
+    ]
   },
   "verifiedIdentities": [
     {
@@ -745,7 +1015,7 @@
     "securityMargin": 35,
     "externalMargin": 40,
     "reviewDays": 30,
-    "note": "Every eligible model has all eight roles. Preserve measured contributions; fill only missing contributions with conservative analogies to fully measured profiles. Security analogies are labeled estimates, never Cyber Index observations. Missing Intelligence remains unavailable; the statistical estimator stays disabled. Historical models receive the same labeled assessment where evidence suffices, but never enter active rankings or anchor completion.",
+    "note": "Keep observed components exact. Use explicit conservative analogies for missing role scores and, in route-aware snapshots, a separately labeled portfolio eligibility input. Historical assessments stay outside active role rankings.",
     "assessHistorical": true
   },
   "latestCatalogAliases": [

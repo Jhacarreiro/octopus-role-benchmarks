@@ -1,7 +1,7 @@
 {
   "schemaVersion": 19,
-  "snapshotDate": "2026-11-10",
-  "generatedAt": "2026-11-10T20:57:11.457Z",
+  "snapshotDate": "2026-12-03",
+  "generatedAt": "2026-12-03T13:24:23.304Z",
   "policy": {
     "latestGenerationOnly": true,
     "previousGenerationRoleException": "allow when absolute role quality exceeds the best latest-generation peer in the same series",
@@ -44,192 +44,42 @@
       "initialSelection": "quality",
       "minFamilies": 4,
       "requestedIntelligenceFloor": 0.85,
-      "effectiveIntelligenceFloor": 0.67,
-      "bestEligibleIntelligenceIndex": 64.5636,
-      "intelligenceThreshold": 43.257609,
-      "candidateModels": 12,
-      "candidateFamilies": 5,
+      "effectiveIntelligenceFloor": 0.565,
+      "bestEligibleIntelligenceIndex": 64.7656,
+      "intelligenceThreshold": 36.592573,
+      "candidateModels": 18,
+      "candidateFamilies": 9,
       "priceFilter": null,
-      "familyCount": 4,
-      "totalRoleQuality": 489.697,
-      "totalBalanced": 596.147,
-      "placementInversionCost": 73.400371,
-      "placementInversionCount": 21,
+      "familyCount": 5,
+      "totalRoleQuality": 478.364,
+      "totalBalanced": 597.879,
+      "placementInversionCost": 25.681386,
+      "placementInversionCount": 13,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 28.374914,
-      "totalCreditBurnPerPortfolioUsd": 28.374914,
-      "totalPlanAdjustedCostPerPortfolioUsd": 27.298939,
-      "standardCreditBurnPerPortfolioUsd": 3.227924,
-      "premiumCreditBurnPerPortfolioUsd": 25.14699,
-      "max10MonthlyIncludedUtilization": 0.25147,
-      "max10EstimatedCompletePortfoliosPerMonth": 3.977,
-      "max20EstimatedCompletePortfoliosPerMonth": 7.953,
+      "totalCostPerTaskUsd": 18.810258,
+      "totalCreditBurnPerPortfolioUsd": 18.810258,
+      "totalPlanAdjustedCostPerPortfolioUsd": 17.405989,
+      "standardCreditBurnPerPortfolioUsd": 4.212807,
+      "premiumCreditBurnPerPortfolioUsd": 14.597451,
+      "max10MonthlyIncludedUtilization": 0.145975,
+      "max10EstimatedCompletePortfoliosPerMonth": 6.851,
+      "max20EstimatedCompletePortfoliosPerMonth": 13.701,
       "selections": {
         "architect": {
-          "model": "Muse Wonder",
-          "family": "AA:muse-wonder",
-          "benchmarkIdentity": "aa:muse-wonder",
-          "quality": 54.862,
-          "costPerTaskUsd": 2.592154,
-          "creditBurnPerTaskUsd": 2.592154,
-          "planAdjustedCostPerTaskUsd": 2.592154,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 43.5748,
-          "measurementKind": "observed",
-          "approximation": {
-            "status": "estimated",
-            "method": "observed-profile-envelope-v1",
-            "kind": "partial-observed-profile",
-            "anchors": [
-              "gpt-6-astra",
-              "kimi-k3-1-pro",
-              "gpt-6-sol"
-            ],
-            "evidenceIds": [
-              "aa:muse-wonder",
-              "aa:gpt-6-astra",
-              "aa:kimi-k3-1-pro",
-              "aa:gpt-6-sol"
-            ],
-            "margin": 25,
-            "sources": [
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-sol",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              }
-            ],
-            "reviewAfter": "2026-12-10",
-            "scope": [
-              "security-reviewer"
-            ],
-            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
-            "portfolioAllowed": true,
-            "intelligence": {
-              "status": "unavailable",
-              "referenceVersion": "5.0.1",
-              "estimate": null,
-              "cutoffLowerBound": null,
-              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
-            },
-            "profileCompletion": {
-              "method": "observed-profile-envelope-v1",
-              "features": {
-                "briefcase": 57.9325,
-                "gdpPdfAllPass": 30.6,
-                "automationBenchPartialScore": 68.094551,
-                "terminalBench40": 52.020202,
-                "lcr": 80.666667,
-                "hle": 50.092678,
-                "scicode": 60.300926,
-                "omniscience": 62.55
-              },
-              "seedIdentities": [
-                "muse-wonder"
-              ],
-              "anchors": [
-                {
-                  "slug": "gpt-6-astra",
-                  "distance": 3.678512,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 4.10068,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "gpt-6-sol",
-                  "distance": 4.842643,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                }
-              ],
-              "scope": [
-                "security-reviewer"
-              ],
-              "margin": 25,
-              "securityMargin": 35,
-              "externalMargin": 40,
-              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
-            }
-          },
-          "roleEstimate": {
-            "status": "valid",
-            "completeness": "complete",
-            "score": 54.862226,
-            "rankingQuality": 54.862226,
-            "rankingValue": 70.37037037037037,
-            "coverageWeight": 1,
-            "missingComponents": [],
-            "scoreRange": {
-              "lower": 54.862226,
-              "upper": 54.862226
-            },
-            "balancedQualityPercentile": 90.74074074074075,
-            "balancedAffordabilityPercentile": 9.259259259259256
-          },
-          "source": "scored",
-          "benchmarkProvenance": null,
-          "free": false,
-          "discountPercent": null,
-          "dealDiscountPercent": null,
-          "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
-          "mappingStatus": "partial_approximated"
-        },
-        "strategist": {
           "model": "Claude Fable 5.2",
           "family": "Claude",
           "benchmarkIdentity": "aa:claude-fable-5-2",
-          "quality": 61.9,
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 58.968,
           "costPerTaskUsd": 4.977029,
           "creditBurnPerTaskUsd": 4.977029,
           "planAdjustedCostPerTaskUsd": 4.977029,
           "billingCategory": "premium",
           "max10MonthlyUsageLimitUsd": 100,
           "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 64.5636,
+          "intelligenceIndex": 64.7656,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
@@ -238,33 +88,33 @@
             "anchors": [
               "claude-opus-5-5",
               "claude-fable-5-1",
-              "gpt-6-astra"
+              "kimi-k3-1-pro"
             ],
             "evidenceIds": [
               "aa:claude-fable-5-2",
               "aa:claude-opus-5-5",
               "aa:claude-fable-5-1",
-              "aa:gpt-6-astra"
+              "aa:kimi-k3-1-pro"
             ],
             "margin": 25,
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -272,7 +122,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -280,7 +130,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 64.266,
+                "briefcase": 64.0515,
                 "gdpPdfAllPass": 24.2,
                 "automationBenchPartialScore": 76.422338,
                 "terminalBench40": 59.59596,
@@ -295,7 +145,7 @@
               "anchors": [
                 {
                   "slug": "claude-opus-5-5",
-                  "distance": 4.254435,
+                  "distance": 4.252747,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -309,7 +159,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 8.055778,
+                  "distance": 8.032778,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -322,8 +172,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 8.964663,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 9.193824,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -348,17 +198,171 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 61.899717,
-            "rankingQuality": 61.899717,
-            "rankingValue": 76.16279069767442,
+            "score": 58.968016,
+            "rankingQuality": 58.968016,
+            "rankingValue": 75.53191489361703,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 61.899717,
-              "upper": 61.899717
+              "lower": 58.968016,
+              "upper": 58.968016
             },
             "balancedQualityPercentile": 100,
-            "balancedAffordabilityPercentile": 4.651162790697672
+            "balancedAffordabilityPercentile": 2.127659574468088
+          },
+          "source": "scored",
+          "benchmarkProvenance": null,
+          "free": false,
+          "discountPercent": null,
+          "dealDiscountPercent": null,
+          "dealMultiplier": 1,
+          "max10EffectiveUsageUsd": 100,
+          "max20EffectiveUsageUsd": 200,
+          "mappingStatus": "partial_approximated"
+        },
+        "strategist": {
+          "model": "Gemini 4 Neon",
+          "family": "Gemini",
+          "benchmarkIdentity": "aa:gemini-4-neon",
+          "benchmarkReasoningEffort": "xhigh",
+          "selectableReasoningEffort": "xhigh",
+          "quality": 59.906,
+          "costPerTaskUsd": 1.944116,
+          "creditBurnPerTaskUsd": 1.944116,
+          "planAdjustedCostPerTaskUsd": 1.944116,
+          "billingCategory": "premium",
+          "max10MonthlyUsageLimitUsd": 100,
+          "max20MonthlyUsageLimitUsd": 200,
+          "intelligenceIndex": 61.5498,
+          "measurementKind": "observed",
+          "approximation": {
+            "status": "estimated",
+            "method": "observed-profile-envelope-v1",
+            "kind": "partial-observed-profile",
+            "anchors": [
+              "claude-opus-5-5",
+              "kimi-k3-1-pro",
+              "claude-fable-5-1"
+            ],
+            "evidenceIds": [
+              "aa:gemini-4-neon",
+              "aa:claude-opus-5-5",
+              "aa:kimi-k3-1-pro",
+              "aa:claude-fable-5-1"
+            ],
+            "margin": 25,
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              }
+            ],
+            "reviewAfter": "2027-01-02",
+            "scope": [
+              "architect",
+              "security-reviewer",
+              "code-reviewer",
+              "implementer",
+              "implementer-heavy",
+              "synthesizer",
+              "researcher"
+            ],
+            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "portfolioAllowed": true,
+            "intelligence": {
+              "status": "unavailable",
+              "referenceVersion": "5.0.2",
+              "estimate": null,
+              "cutoffLowerBound": null,
+              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+            },
+            "profileCompletion": {
+              "method": "observed-profile-envelope-v1",
+              "features": {
+                "briefcase": 59.842,
+                "gdpPdfAllPass": 28,
+                "automationBenchPartialScore": 79.338044,
+                "terminalBench40": 63.636364,
+                "omniscience": 77.383333
+              },
+              "seedIdentities": [
+                "gemini-4-neon"
+              ],
+              "anchors": [
+                {
+                  "slug": "claude-opus-5-5",
+                  "distance": 4.783087,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 5.329237,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-fable-5-1",
+                  "distance": 7.805258,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                }
+              ],
+              "scope": [
+                "architect",
+                "security-reviewer",
+                "code-reviewer",
+                "implementer",
+                "implementer-heavy",
+                "synthesizer",
+                "researcher"
+              ],
+              "margin": 25,
+              "securityMargin": 35,
+              "externalMargin": 40,
+              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
+            }
+          },
+          "roleEstimate": {
+            "status": "valid",
+            "completeness": "complete",
+            "score": 59.906273,
+            "rankingQuality": 59.906273,
+            "rankingValue": 76.53061224489795,
+            "coverageWeight": 1,
+            "missingComponents": [],
+            "scoreRange": {
+              "lower": 59.906273,
+              "upper": 59.906273
+            },
+            "balancedQualityPercentile": 97.95918367346938,
+            "balancedAffordabilityPercentile": 12.244897959183676
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -374,6 +378,8 @@
           "model": "Kimi K3.1 Pro",
           "family": "Kimi",
           "benchmarkIdentity": "aa:kimi-k3-1-pro",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 64.065,
           "costPerTaskUsd": 1.613962,
           "creditBurnPerTaskUsd": 1.613962,
@@ -381,7 +387,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.4526,
+          "intelligenceIndex": 46.5536,
           "source": "cyberIndex",
           "benchmarkProvenance": {
             "status": "observed",
@@ -399,7 +405,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-11-10T20:57:11.457Z",
+            "capturedAt": "2026-12-03T13:24:23.304Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -414,6 +420,8 @@
           "model": "Kimi K3.1 Pro",
           "family": "Kimi",
           "benchmarkIdentity": "aa:kimi-k3-1-pro",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 68.746,
           "costPerTaskUsd": 1.613962,
           "creditBurnPerTaskUsd": 1.613962,
@@ -421,7 +429,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.4526,
+          "intelligenceIndex": 46.5536,
           "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
@@ -433,52 +441,54 @@
           "mappingStatus": "exact"
         },
         "implementer": {
-          "model": "Muse Wonder",
-          "family": "AA:muse-wonder",
-          "benchmarkIdentity": "aa:muse-wonder",
-          "quality": 58.893,
-          "costPerTaskUsd": 2.592154,
-          "creditBurnPerTaskUsd": 2.592154,
-          "planAdjustedCostPerTaskUsd": 2.592154,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 43.5748,
+          "model": "Muse Spark 1.3",
+          "family": "Muse Spark",
+          "benchmarkIdentity": "aa:muse-spark-1-3",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 48.055,
+          "costPerTaskUsd": 0.984883,
+          "creditBurnPerTaskUsd": 0.984883,
+          "planAdjustedCostPerTaskUsd": 0.656589,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 36.6172,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-astra",
-              "kimi-k3-1-pro",
-              "gpt-6-sol"
+              "muse-spark-1-3-xhigh",
+              "mimo-v2-6-pro",
+              "deepseek-v4-1-flash-1017"
             ],
             "evidenceIds": [
-              "aa:muse-wonder",
-              "aa:gpt-6-astra",
-              "aa:kimi-k3-1-pro",
-              "aa:gpt-6-sol"
+              "aa:muse-spark-1-3",
+              "aa:muse-spark-1-3-xhigh",
+              "aa:mimo-v2-6-pro",
+              "aa:deepseek-v4-1-flash-1017"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-sol",
+                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -486,7 +496,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -494,22 +504,22 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 57.9325,
-                "gdpPdfAllPass": 30.6,
-                "automationBenchPartialScore": 68.094551,
-                "terminalBench40": 52.020202,
-                "lcr": 80.666667,
-                "hle": 50.092678,
-                "scicode": 60.300926,
-                "omniscience": 62.55
+                "briefcase": 54.067,
+                "gdpPdfAllPass": 26.6,
+                "automationBenchPartialScore": 57.853438,
+                "terminalBench40": 33.333333,
+                "lcr": 83,
+                "hle": 48.702502,
+                "scicode": 58.796296,
+                "omniscience": 61.2
               },
               "seedIdentities": [
-                "muse-wonder"
+                "muse-spark-1-3"
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 3.678512,
+                  "slug": "muse-spark-1-3-xhigh",
+                  "distance": 3.510783,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -522,8 +532,8 @@
                   ]
                 },
                 {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 4.10068,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 4.090609,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -536,8 +546,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-sol",
-                  "distance": 4.842643,
+                  "slug": "deepseek-v4-1-flash-1017",
+                  "distance": 4.823846,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -562,17 +572,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.89269,
-            "rankingQuality": 58.89269,
-            "rankingValue": 64.81481481481482,
+            "score": 48.055375,
+            "rankingQuality": 48.055375,
+            "rankingValue": 64.09574468085107,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.89269,
-              "upper": 58.89269
+              "lower": 48.055375,
+              "upper": 48.055375
             },
-            "balancedQualityPercentile": 83.33333333333334,
-            "balancedAffordabilityPercentile": 9.259259259259256
+            "balancedQualityPercentile": 72.3404255319149,
+            "balancedAffordabilityPercentile": 39.36170212765957
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -580,79 +590,59 @@
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
           "mappingStatus": "partial_approximated"
         },
         "implementer-heavy": {
-          "model": "GPT-6 Astra",
-          "family": "GPT",
-          "benchmarkIdentity": "aa:gpt-6-astra",
-          "quality": 61.43,
-          "costPerTaskUsd": 8.605424,
-          "creditBurnPerTaskUsd": 8.605424,
-          "planAdjustedCostPerTaskUsd": 8.605424,
+          "model": "Gemini 4 Argon",
+          "family": "Gemini",
+          "benchmarkIdentity": "aa:gemini-4-argon",
+          "benchmarkReasoningEffort": "high",
+          "selectableReasoningEffort": "high",
+          "quality": 58.823,
+          "costPerTaskUsd": 1.296077,
+          "creditBurnPerTaskUsd": 1.296077,
+          "planAdjustedCostPerTaskUsd": 1.296077,
           "billingCategory": "premium",
           "max10MonthlyUsageLimitUsd": 100,
           "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 56.8539,
-          "source": "scored",
-          "benchmarkProvenance": null,
-          "free": false,
-          "discountPercent": null,
-          "dealDiscountPercent": null,
-          "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
-          "mappingStatus": "exact"
-        },
-        "synthesizer": {
-          "model": "GPT-6.1 Sol",
-          "family": "GPT",
-          "benchmarkIdentity": "aa:gpt-6-1-sol",
-          "quality": 56.005,
-          "costPerTaskUsd": 1.4032,
-          "creditBurnPerTaskUsd": 1.4032,
-          "planAdjustedCostPerTaskUsd": 1.4032,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 54.6087,
+          "intelligenceIndex": 50.5132,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-astra",
+              "claude-opus-5-5",
               "claude-fable-5-1",
               "kimi-k3-1-pro"
             ],
             "evidenceIds": [
-              "aa:gpt-6-1-sol",
-              "aa:gpt-6-astra",
+              "aa:gemini-4-argon",
+              "aa:claude-opus-5-5",
               "aa:claude-fable-5-1",
               "aa:kimi-k3-1-pro"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -660,7 +650,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -668,22 +658,22 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 52.733,
-                "gdpPdfAllPass": 31,
-                "automationBenchPartialScore": 64.868449,
-                "terminalBench40": 56.060606,
-                "lcr": 83,
-                "hle": 52.91937,
-                "scicode": 54.166667,
-                "omniscience": 71.016667
+                "briefcase": 49.1655,
+                "gdpPdfAllPass": 21.8,
+                "automationBenchPartialScore": 77.513469,
+                "terminalBench40": 57.070707,
+                "lcr": 79.666667,
+                "hle": 57.089898,
+                "scicode": 61.805556,
+                "omniscience": 73.05
               },
               "seedIdentities": [
-                "gpt-6-1-sol"
+                "gemini-4-argon"
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 1.746955,
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.738501,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -697,7 +687,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 4.955741,
+                  "distance": 5.741079,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -711,7 +701,161 @@
                 },
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 5.298957,
+                  "distance": 6.728961,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                }
+              ],
+              "scope": [
+                "security-reviewer"
+              ],
+              "margin": 25,
+              "securityMargin": 35,
+              "externalMargin": 40,
+              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
+            }
+          },
+          "roleEstimate": {
+            "status": "valid",
+            "completeness": "complete",
+            "score": 58.823077,
+            "rankingQuality": 58.823077,
+            "rankingValue": 70.21276595744682,
+            "coverageWeight": 1,
+            "missingComponents": [],
+            "scoreRange": {
+              "lower": 58.823077,
+              "upper": 58.823077
+            },
+            "balancedQualityPercentile": 87.2340425531915,
+            "balancedAffordabilityPercentile": 19.14893617021277
+          },
+          "source": "scored",
+          "benchmarkProvenance": null,
+          "free": false,
+          "discountPercent": null,
+          "dealDiscountPercent": null,
+          "dealMultiplier": 1,
+          "max10EffectiveUsageUsd": 100,
+          "max20EffectiveUsageUsd": 200,
+          "mappingStatus": "partial_approximated"
+        },
+        "synthesizer": {
+          "model": "GPT-6.1 Sol",
+          "family": "GPT",
+          "benchmarkIdentity": "aa:gpt-6-1-sol",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 56.005,
+          "costPerTaskUsd": 1.4032,
+          "creditBurnPerTaskUsd": 1.4032,
+          "planAdjustedCostPerTaskUsd": 1.4032,
+          "billingCategory": "premium",
+          "max10MonthlyUsageLimitUsd": 100,
+          "max20MonthlyUsageLimitUsd": 200,
+          "intelligenceIndex": 54.6592,
+          "measurementKind": "observed",
+          "approximation": {
+            "status": "estimated",
+            "method": "observed-profile-envelope-v1",
+            "kind": "partial-observed-profile",
+            "anchors": [
+              "claude-fable-5-1",
+              "kimi-k3-1-pro",
+              "claude-opus-5-5"
+            ],
+            "evidenceIds": [
+              "aa:gpt-6-1-sol",
+              "aa:claude-fable-5-1",
+              "aa:kimi-k3-1-pro",
+              "aa:claude-opus-5-5"
+            ],
+            "margin": 25,
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              }
+            ],
+            "reviewAfter": "2027-01-02",
+            "scope": [
+              "security-reviewer"
+            ],
+            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "portfolioAllowed": true,
+            "intelligence": {
+              "status": "unavailable",
+              "referenceVersion": "5.0.2",
+              "estimate": null,
+              "cutoffLowerBound": null,
+              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+            },
+            "profileCompletion": {
+              "method": "observed-profile-envelope-v1",
+              "features": {
+                "briefcase": 52.8525,
+                "gdpPdfAllPass": 31,
+                "automationBenchPartialScore": 64.868449,
+                "terminalBench40": 56.060606,
+                "lcr": 83,
+                "hle": 52.91937,
+                "scicode": 54.166667,
+                "omniscience": 71.016667
+              },
+              "seedIdentities": [
+                "gpt-6-1-sol"
+              ],
+              "anchors": [
+                {
+                  "slug": "claude-fable-5-1",
+                  "distance": 4.936991,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 5.273332,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-opus-5-5",
+                  "distance": 6.354496,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -738,15 +882,15 @@
             "completeness": "complete",
             "score": 56.005,
             "rankingQuality": 56.005,
-            "rankingValue": 78.65853658536585,
+            "rankingValue": 77.77777777777777,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 56.005,
               "upper": 56.005
             },
-            "balancedQualityPercentile": 97.5609756097561,
-            "balancedAffordabilityPercentile": 21.95121951219512
+            "balancedQualityPercentile": 97.22222222222221,
+            "balancedAffordabilityPercentile": 19.444444444444443
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -762,6 +906,8 @@
           "model": "Claude Fable 5.2",
           "family": "Claude",
           "benchmarkIdentity": "aa:claude-fable-5-2",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 63.796,
           "costPerTaskUsd": 4.977029,
           "creditBurnPerTaskUsd": 4.977029,
@@ -769,7 +915,7 @@
           "billingCategory": "premium",
           "max10MonthlyUsageLimitUsd": 100,
           "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 64.5636,
+          "intelligenceIndex": 64.7656,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
@@ -778,33 +924,33 @@
             "anchors": [
               "claude-opus-5-5",
               "claude-fable-5-1",
-              "gpt-6-astra"
+              "kimi-k3-1-pro"
             ],
             "evidenceIds": [
               "aa:claude-fable-5-2",
               "aa:claude-opus-5-5",
               "aa:claude-fable-5-1",
-              "aa:gpt-6-astra"
+              "aa:kimi-k3-1-pro"
             ],
             "margin": 25,
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -812,7 +958,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -820,7 +966,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 64.266,
+                "briefcase": 64.0515,
                 "gdpPdfAllPass": 24.2,
                 "automationBenchPartialScore": 76.422338,
                 "terminalBench40": 59.59596,
@@ -835,7 +981,7 @@
               "anchors": [
                 {
                   "slug": "claude-opus-5-5",
-                  "distance": 4.254435,
+                  "distance": 4.252747,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -849,7 +995,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 8.055778,
+                  "distance": 8.032778,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -862,8 +1008,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 8.964663,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 9.193824,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -890,7 +1036,7 @@
             "completeness": "complete",
             "score": 63.795515,
             "rankingQuality": 63.795515,
-            "rankingValue": 76.21951219512195,
+            "rankingValue": 75.69444444444444,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
@@ -898,7 +1044,7 @@
               "upper": 63.795515
             },
             "balancedQualityPercentile": 100,
-            "balancedAffordabilityPercentile": 4.878048780487809
+            "balancedAffordabilityPercentile": 2.777777777777779
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -920,10 +1066,10 @@
       "minFamilies": 5,
       "requestedIntelligenceFloor": 0,
       "effectiveIntelligenceFloor": 0,
-      "bestEligibleIntelligenceIndex": 59.106,
+      "bestEligibleIntelligenceIndex": 61.5498,
       "intelligenceThreshold": 0,
-      "candidateModels": 43,
-      "candidateFamilies": 21,
+      "candidateModels": 68,
+      "candidateFamilies": 25,
       "priceFilter": {
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
@@ -938,31 +1084,31 @@
           "requestedPriceLevels": 1,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 47,
-          "referencePriceLevels": 46,
+          "referenceModels": 73,
+          "referencePriceLevels": 61,
           "excludedPriceLevels": [
-            8.605424
+            6.221286
           ],
           "excluded": [
-            "GPT-6 Astra"
+            "Claude Fable 5.1"
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 30,
-        "referenceFamilies": 18,
-        "preFilterBestEligibleIntelligenceIndex": 64.5636,
-        "meanCostPerTaskUsd": 0.850725,
-        "populationStdDevCostPerTaskUsd": 1.037959,
-        "cutoffCostPerTaskUsd": 2.926642,
-        "postFilterBestEligibleIntelligenceIndex": 59.106,
+        "referenceModels": 34,
+        "referenceFamilies": 20,
+        "preFilterBestEligibleIntelligenceIndex": 64.7656,
+        "meanCostPerTaskUsd": 0.949304,
+        "populationStdDevCostPerTaskUsd": 1.297051,
+        "cutoffCostPerTaskUsd": 3.543406,
+        "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
-            "model": "GPT-6 Astra",
+            "model": "Claude Fable 5.1",
             "reason": "highest-price-level",
-            "family": "GPT",
+            "family": "Claude",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 8.605424,
-            "planAdjustedCostPerTaskUsd": 8.605424
+            "creditBurnPerTaskUsd": 6.221286,
+            "planAdjustedCostPerTaskUsd": 6.221286
           },
           {
             "model": "Claude Fable 5.2",
@@ -973,20 +1119,28 @@
             "planAdjustedCostPerTaskUsd": 4.977029
           },
           {
-            "model": "Claude Fable 5.1",
-            "reason": "statistical-outlier",
-            "family": "Claude",
-            "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 6.221286,
-            "planAdjustedCostPerTaskUsd": 6.221286
-          },
-          {
             "model": "Claude Opus 5",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
             "creditBurnPerTaskUsd": 4.302712,
             "planAdjustedCostPerTaskUsd": 4.302712
+          },
+          {
+            "model": "GPT-6.2 Astra",
+            "reason": "statistical-outlier",
+            "family": "GPT",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 5.612799,
+            "planAdjustedCostPerTaskUsd": 5.612799
+          },
+          {
+            "model": "Fugu Ultra",
+            "reason": "statistical-outlier",
+            "family": "Fugu",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 4.293192,
+            "planAdjustedCostPerTaskUsd": 4.293192
           }
         ]
       },
@@ -1000,39 +1154,52 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 36,
-        "initialCostUsd": 14.45938,
-        "optimizedCostUsd": 10.015914,
-        "savingPercent": 30.730685,
-        "positivePointLoss": 4.97036,
-        "meanPositivePointLoss": 0.621295,
+        "visitedNodes": 39,
+        "initialCostUsd": 13.326094,
+        "optimizedCostUsd": 6.668946,
+        "savingPercent": 49.95573,
+        "positivePointLoss": 16.249269,
+        "meanPositivePointLoss": 2.031159,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "Claude Opus 5.5",
             "to": "Claude Sonnet 5.5",
-            "initialQuality": 58.881694,
-            "quality": 58.099513,
-            "pointLoss": 0.782181,
+            "initialQuality": 58.779094,
+            "quality": 57.967438,
+            "pointLoss": 0.811656,
             "initialCostUsd": 2.8064,
             "costUsd": 0.935467,
             "savingPercent": 66.666667,
-            "requiredSavingPercent": 11.732715,
-            "observedIntelligence": 54.54133407109
+            "requiredSavingPercent": 12.17484,
+            "observedIntelligence": 54.7282014953324
           },
           {
             "role": "strategist",
-            "from": "Claude Opus 5.5",
-            "to": "Claude Sonnet 5.5",
-            "initialQuality": 59.747186,
-            "quality": 58.59234,
-            "pointLoss": 1.154846,
-            "initialCostUsd": 2.8064,
-            "costUsd": 0.935467,
-            "savingPercent": 66.666667,
-            "requiredSavingPercent": 17.32269,
-            "observedIntelligence": 54.54133407109
+            "from": "Gemini 4 Neon",
+            "to": "Qwen 4 Max",
+            "initialQuality": 59.906273,
+            "quality": 55.547904,
+            "pointLoss": 4.358369,
+            "initialCostUsd": 1.944116,
+            "costUsd": 0.598285,
+            "savingPercent": 69.225842,
+            "requiredSavingPercent": 65.375535,
+            "observedIntelligence": 42.7904442277464
+          },
+          {
+            "role": "implementer",
+            "from": "GLM-5.3",
+            "to": "DeepSeek V4.1 Flash (latest)",
+            "initialQuality": 51.407385,
+            "quality": 47.46877,
+            "pointLoss": 3.938615,
+            "initialCostUsd": 0.917951,
+            "costUsd": 0.050101,
+            "savingPercent": 94.542049,
+            "requiredSavingPercent": 59.079225,
+            "observedIntelligence": 32.4041772319906
           },
           {
             "role": "synthesizer",
@@ -1045,19 +1212,32 @@
             "costUsd": 0.7016,
             "savingPercent": 50,
             "requiredSavingPercent": 45.499995,
-            "observedIntelligence": 51.3265188577015
+            "observedIntelligence": 51.3907865344692
+          },
+          {
+            "role": "researcher",
+            "from": "Claude Opus 5.5",
+            "to": "Claude Sonnet 5.5",
+            "initialQuality": 59.813955,
+            "quality": 55.706659,
+            "pointLoss": 4.107296,
+            "initialCostUsd": 2.8064,
+            "costUsd": 0.935467,
+            "savingPercent": 66.666667,
+            "requiredSavingPercent": 61.60944,
+            "observedIntelligence": 54.7282014953324
           }
         ],
         "initialSelections": {
           "architect": {
             "model": "Claude Opus 5.5",
-            "quality": 58.881694,
+            "quality": 58.779094,
             "costUsd": 2.8064
           },
           "strategist": {
-            "model": "Claude Opus 5.5",
-            "quality": 59.747186,
-            "costUsd": 2.8064
+            "model": "Gemini 4 Neon",
+            "quality": 59.906273,
+            "costUsd": 1.944116
           },
           "security-reviewer": {
             "model": "Kimi K3.1 Pro",
@@ -1070,13 +1250,13 @@
             "costUsd": 1.075975
           },
           "implementer": {
-            "model": "Muse Wonder",
-            "quality": 58.89269,
-            "costUsd": 2.592154
+            "model": "GLM-5.3",
+            "quality": 51.407385,
+            "costUsd": 0.917951
           },
           "implementer-heavy": {
             "model": "Gemini 4 Argon",
-            "quality": 58.841627,
+            "quality": 58.823077,
             "costUsd": 1.296077
           },
           "synthesizer": {
@@ -1085,40 +1265,42 @@
             "costUsd": 1.4032
           },
           "researcher": {
-            "model": "GPT-6.1 Sol",
-            "quality": 58.388041,
-            "costUsd": 1.4032
+            "model": "Claude Opus 5.5",
+            "quality": 59.813955,
+            "costUsd": 2.8064
           }
         }
       },
-      "familyCount": 5,
-      "totalRoleQuality": 478.597,
-      "totalBalanced": 607.523,
-      "placementInversionCost": 13.472661,
-      "placementInversionCount": 16,
+      "familyCount": 6,
+      "totalRoleQuality": 461.297,
+      "totalBalanced": 603.071,
+      "placementInversionCost": 4.374032,
+      "placementInversionCount": 10,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 12.027355,
-      "totalCreditBurnPerPortfolioUsd": 12.027355,
-      "totalPlanAdjustedCostPerPortfolioUsd": 10.015914,
-      "standardCreditBurnPerPortfolioUsd": 6.034324,
-      "premiumCreditBurnPerPortfolioUsd": 5.993031,
-      "max10MonthlyIncludedUtilization": 0.05993,
-      "max10EstimatedCompletePortfoliosPerMonth": 16.686,
-      "max20EstimatedCompletePortfoliosPerMonth": 33.372,
+      "totalCostPerTaskUsd": 9.004581,
+      "totalCreditBurnPerPortfolioUsd": 9.004581,
+      "totalPlanAdjustedCostPerPortfolioUsd": 6.668946,
+      "standardCreditBurnPerPortfolioUsd": 7.006904,
+      "premiumCreditBurnPerPortfolioUsd": 1.997677,
+      "max10MonthlyIncludedUtilization": 0.046713,
+      "max10EstimatedCompletePortfoliosPerMonth": 21.407,
+      "max20EstimatedCompletePortfoliosPerMonth": 42.815,
       "selections": {
         "architect": {
           "model": "Claude Sonnet 5.5",
           "family": "Claude",
           "benchmarkIdentity": "aa:claude-sonnet-5-5",
-          "quality": 58.1,
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 57.967,
           "costPerTaskUsd": 1.4032,
           "creditBurnPerTaskUsd": 1.4032,
           "planAdjustedCostPerTaskUsd": 0.935467,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 54.5413,
+          "intelligenceIndex": 54.7282,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
@@ -1127,33 +1309,33 @@
             "anchors": [
               "kimi-k3-1-pro",
               "claude-opus-5-5",
-              "gpt-6-astra"
+              "claude-fable-5-1"
             ],
             "evidenceIds": [
               "aa:claude-sonnet-5-5",
               "aa:kimi-k3-1-pro",
               "aa:claude-opus-5-5",
-              "aa:gpt-6-astra"
+              "aa:claude-fable-5-1"
             ],
             "margin": 25,
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -1161,7 +1343,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -1169,7 +1351,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 65.823,
+                "briefcase": 65.5295,
                 "gdpPdfAllPass": 25.8,
                 "automationBenchPartialScore": 71.768821,
                 "terminalBench40": 63.636364,
@@ -1184,7 +1366,7 @@
               "anchors": [
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 3.060088,
+                  "distance": 3.034088,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1198,7 +1380,7 @@
                 },
                 {
                   "slug": "claude-opus-5-5",
-                  "distance": 3.824433,
+                  "distance": 3.816246,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1211,8 +1393,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 4.771848,
+                  "slug": "claude-fable-5-1",
+                  "distance": 6.039387,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1237,17 +1419,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.099513,
-            "rankingQuality": 58.099513,
-            "rankingValue": 81.0185185185185,
+            "score": 57.967438,
+            "rankingQuality": 57.967438,
+            "rankingValue": 79.25531914893617,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.099513,
-              "upper": 58.099513
+              "lower": 57.967438,
+              "upper": 57.967438
             },
-            "balancedQualityPercentile": 96.29629629629629,
-            "balancedAffordabilityPercentile": 35.18518518518518
+            "balancedQualityPercentile": 95.74468085106383,
+            "balancedAffordabilityPercentile": 29.78723404255319
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1260,17 +1442,19 @@
           "mappingStatus": "partial_approximated"
         },
         "strategist": {
-          "model": "Claude Sonnet 5.5",
-          "family": "Claude",
-          "benchmarkIdentity": "aa:claude-sonnet-5-5",
-          "quality": 58.592,
-          "costPerTaskUsd": 1.4032,
-          "creditBurnPerTaskUsd": 1.4032,
-          "planAdjustedCostPerTaskUsd": 0.935467,
+          "model": "Qwen 4 Max",
+          "family": "Qwen",
+          "benchmarkIdentity": "aa:qwen4-max",
+          "benchmarkReasoningEffort": "xhigh",
+          "selectableReasoningEffort": "xhigh",
+          "quality": 55.548,
+          "costPerTaskUsd": 0.897428,
+          "creditBurnPerTaskUsd": 0.897428,
+          "planAdjustedCostPerTaskUsd": 0.598285,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 54.5413,
+          "intelligenceIndex": 42.7904,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
@@ -1278,42 +1462,48 @@
             "kind": "partial-observed-profile",
             "anchors": [
               "kimi-k3-1-pro",
-              "claude-opus-5-5",
-              "gpt-6-astra"
+              "claude-fable-5-1",
+              "claude-opus-5-5"
             ],
             "evidenceIds": [
-              "aa:claude-sonnet-5-5",
+              "aa:qwen4-max",
               "aa:kimi-k3-1-pro",
-              "aa:claude-opus-5-5",
-              "aa:gpt-6-astra"
+              "aa:claude-fable-5-1",
+              "aa:claude-opus-5-5"
             ],
             "margin": 25,
             "sources": [
               {
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
-              "security-reviewer"
+              "architect",
+              "security-reviewer",
+              "code-reviewer",
+              "implementer",
+              "implementer-heavy",
+              "synthesizer",
+              "researcher"
             ],
             "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -1321,64 +1511,58 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 65.823,
-                "gdpPdfAllPass": 25.8,
-                "automationBenchPartialScore": 71.768821,
-                "terminalBench40": 63.636364,
-                "lcr": 82.666667,
-                "hle": 54.958295,
-                "scicode": 60.99537,
-                "omniscience": 65.233333
+                "briefcase": 59.2305,
+                "gdpPdfAllPass": 26.2,
+                "automationBenchPartialScore": 72.561194,
+                "terminalBench40": 48.484848,
+                "omniscience": 63.85
               },
               "seedIdentities": [
-                "claude-sonnet-5-5"
+                "qwen4-max"
               ],
               "anchors": [
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 3.060088,
+                  "distance": 5.263144,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
                     "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-fable-5-1",
+                  "distance": 5.358093,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
                     "omniscience"
                   ]
                 },
                 {
                   "slug": "claude-opus-5-5",
-                  "distance": 3.824433,
+                  "distance": 5.984158,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
                     "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "gpt-6-astra",
-                  "distance": 4.771848,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
                     "omniscience"
                   ]
                 }
               ],
               "scope": [
-                "security-reviewer"
+                "architect",
+                "security-reviewer",
+                "code-reviewer",
+                "implementer",
+                "implementer-heavy",
+                "synthesizer",
+                "researcher"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -1389,17 +1573,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.59234,
-            "rankingQuality": 58.59234,
-            "rankingValue": 80.23255813953489,
+            "score": 55.547904,
+            "rankingQuality": 55.547904,
+            "rankingValue": 75,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.59234,
-              "upper": 58.59234
+              "lower": 55.547904,
+              "upper": 55.547904
             },
-            "balancedQualityPercentile": 95.34883720930233,
-            "balancedAffordabilityPercentile": 34.883720930232556
+            "balancedQualityPercentile": 83.6734693877551,
+            "balancedAffordabilityPercentile": 48.97959183673469
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1415,6 +1599,8 @@
           "model": "Kimi K3.1 Pro",
           "family": "Kimi",
           "benchmarkIdentity": "aa:kimi-k3-1-pro",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 64.065,
           "costPerTaskUsd": 1.613962,
           "creditBurnPerTaskUsd": 1.613962,
@@ -1422,7 +1608,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.4526,
+          "intelligenceIndex": 46.5536,
           "source": "cyberIndex",
           "benchmarkProvenance": {
             "status": "observed",
@@ -1440,7 +1626,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
             "effort": "max",
-            "capturedAt": "2026-11-10T20:57:11.457Z",
+            "capturedAt": "2026-12-03T13:24:23.304Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -1455,6 +1641,8 @@
           "model": "Kimi K3.1 Pro",
           "family": "Kimi",
           "benchmarkIdentity": "aa:kimi-k3-1-pro",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 68.746,
           "costPerTaskUsd": 1.613962,
           "creditBurnPerTaskUsd": 1.613962,
@@ -1462,7 +1650,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.4526,
+          "intelligenceIndex": 46.5536,
           "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
@@ -1474,204 +1662,78 @@
           "mappingStatus": "exact"
         },
         "implementer": {
-          "model": "Muse Wonder",
-          "family": "AA:muse-wonder",
-          "benchmarkIdentity": "aa:muse-wonder",
-          "quality": 58.893,
-          "costPerTaskUsd": 2.592154,
-          "creditBurnPerTaskUsd": 2.592154,
-          "planAdjustedCostPerTaskUsd": 2.592154,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 43.5748,
-          "measurementKind": "observed",
-          "approximation": {
-            "status": "estimated",
-            "method": "observed-profile-envelope-v1",
-            "kind": "partial-observed-profile",
-            "anchors": [
-              "gpt-6-astra",
-              "kimi-k3-1-pro",
-              "gpt-6-sol"
-            ],
-            "evidenceIds": [
-              "aa:muse-wonder",
-              "aa:gpt-6-astra",
-              "aa:kimi-k3-1-pro",
-              "aa:gpt-6-sol"
-            ],
-            "margin": 25,
-            "sources": [
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-sol",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              }
-            ],
-            "reviewAfter": "2026-12-10",
-            "scope": [
-              "security-reviewer"
-            ],
-            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
-            "portfolioAllowed": true,
-            "intelligence": {
-              "status": "unavailable",
-              "referenceVersion": "5.0.1",
-              "estimate": null,
-              "cutoffLowerBound": null,
-              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
-            },
-            "profileCompletion": {
-              "method": "observed-profile-envelope-v1",
-              "features": {
-                "briefcase": 57.9325,
-                "gdpPdfAllPass": 30.6,
-                "automationBenchPartialScore": 68.094551,
-                "terminalBench40": 52.020202,
-                "lcr": 80.666667,
-                "hle": 50.092678,
-                "scicode": 60.300926,
-                "omniscience": 62.55
-              },
-              "seedIdentities": [
-                "muse-wonder"
-              ],
-              "anchors": [
-                {
-                  "slug": "gpt-6-astra",
-                  "distance": 3.678512,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 4.10068,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "gpt-6-sol",
-                  "distance": 4.842643,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                }
-              ],
-              "scope": [
-                "security-reviewer"
-              ],
-              "margin": 25,
-              "securityMargin": 35,
-              "externalMargin": 40,
-              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
-            }
-          },
-          "roleEstimate": {
-            "status": "valid",
-            "completeness": "complete",
-            "score": 58.89269,
-            "rankingQuality": 58.89269,
-            "rankingValue": 64.81481481481482,
-            "coverageWeight": 1,
-            "missingComponents": [],
-            "scoreRange": {
-              "lower": 58.89269,
-              "upper": 58.89269
-            },
-            "balancedQualityPercentile": 83.33333333333334,
-            "balancedAffordabilityPercentile": 9.259259259259256
-          },
+          "model": "DeepSeek V4.1 Flash (latest)",
+          "family": "DeepSeek",
+          "benchmarkIdentity": "aa:deepseek-v4-1-flash-1017",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 47.469,
+          "costPerTaskUsd": 0.075152,
+          "creditBurnPerTaskUsd": 0.075152,
+          "planAdjustedCostPerTaskUsd": 0.050101,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 32.4042,
           "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
-          "mappingStatus": "partial_approximated"
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
+          "mappingStatus": "exact"
         },
         "implementer-heavy": {
           "model": "Gemini 4 Argon",
           "family": "Gemini",
           "benchmarkIdentity": "aa:gemini-4-argon",
-          "quality": 58.842,
+          "benchmarkReasoningEffort": "high",
+          "selectableReasoningEffort": "high",
+          "quality": 58.823,
           "costPerTaskUsd": 1.296077,
           "creditBurnPerTaskUsd": 1.296077,
           "planAdjustedCostPerTaskUsd": 1.296077,
           "billingCategory": "premium",
           "max10MonthlyUsageLimitUsd": 100,
           "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 50.4122,
+          "intelligenceIndex": 50.5132,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-astra",
+              "claude-opus-5-5",
               "claude-fable-5-1",
-              "claude-opus-5-5"
+              "kimi-k3-1-pro"
             ],
             "evidenceIds": [
               "aa:gemini-4-argon",
-              "aa:gpt-6-astra",
+              "aa:claude-opus-5-5",
               "aa:claude-fable-5-1",
-              "aa:claude-opus-5-5"
+              "aa:kimi-k3-1-pro"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -1679,7 +1741,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -1687,7 +1749,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 49.2185,
+                "briefcase": 49.1655,
                 "gdpPdfAllPass": 21.8,
                 "automationBenchPartialScore": 77.513469,
                 "terminalBench40": 57.070707,
@@ -1701,8 +1763,8 @@
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 4.379559,
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.738501,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1716,7 +1778,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 5.738266,
+                  "distance": 5.741079,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1729,8 +1791,8 @@
                   ]
                 },
                 {
-                  "slug": "claude-opus-5-5",
-                  "distance": 5.760376,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 6.728961,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1755,17 +1817,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.841627,
-            "rankingQuality": 58.841627,
-            "rankingValue": 70.37037037037038,
+            "score": 58.823077,
+            "rankingQuality": 58.823077,
+            "rankingValue": 70.21276595744682,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.841627,
-              "upper": 58.841627
+              "lower": 58.823077,
+              "upper": 58.823077
             },
-            "balancedQualityPercentile": 85.18518518518519,
-            "balancedAffordabilityPercentile": 25.92592592592593
+            "balancedQualityPercentile": 87.2340425531915,
+            "balancedAffordabilityPercentile": 19.14893617021277
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1781,6 +1843,8 @@
           "model": "GPT-6.1 Terra",
           "family": "GPT",
           "benchmarkIdentity": "aa:gpt-6-1-terra",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 52.972,
           "costPerTaskUsd": 0.7016,
           "creditBurnPerTaskUsd": 0.7016,
@@ -1788,42 +1852,42 @@
           "billingCategory": "premium",
           "max10MonthlyUsageLimitUsd": 100,
           "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 51.3265,
+          "intelligenceIndex": 51.3908,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-sol",
-              "gpt-6-astra",
-              "claude-fable-5-1"
+              "claude-fable-5-1",
+              "kimi-k3-1-pro",
+              "muse-spark-1-3-xhigh"
             ],
             "evidenceIds": [
               "aa:gpt-6-1-terra",
-              "aa:gpt-6-sol",
-              "aa:gpt-6-astra",
-              "aa:claude-fable-5-1"
+              "aa:claude-fable-5-1",
+              "aa:kimi-k3-1-pro",
+              "aa:muse-spark-1-3-xhigh"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-sol",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -1831,7 +1895,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -1839,7 +1903,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 45.1305,
+                "briefcase": 44.8855,
                 "gdpPdfAllPass": 28.6,
                 "automationBenchPartialScore": 60.167623,
                 "terminalBench40": 55.555556,
@@ -1853,36 +1917,36 @@
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-sol",
-                  "distance": 3.684072,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "gpt-6-astra",
-                  "distance": 5.103867,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
                   "slug": "claude-fable-5-1",
-                  "distance": 6.494517,
+                  "distance": 6.521329,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 7.122458,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "muse-spark-1-3-xhigh",
+                  "distance": 7.465984,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1909,15 +1973,15 @@
             "completeness": "complete",
             "score": 52.971667,
             "rankingQuality": 52.971667,
-            "rankingValue": 75.60975609756096,
+            "rankingValue": 75.00000000000001,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 52.971667,
               "upper": 52.971667
             },
-            "balancedQualityPercentile": 85.36585365853658,
-            "balancedAffordabilityPercentile": 46.34146341463414
+            "balancedQualityPercentile": 86.11111111111111,
+            "balancedAffordabilityPercentile": 41.666666666666664
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -1930,52 +1994,54 @@
           "mappingStatus": "partial_approximated"
         },
         "researcher": {
-          "model": "GPT-6.1 Sol",
-          "family": "GPT",
-          "benchmarkIdentity": "aa:gpt-6-1-sol",
-          "quality": 58.388,
+          "model": "Claude Sonnet 5.5",
+          "family": "Claude",
+          "benchmarkIdentity": "aa:claude-sonnet-5-5",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 55.707,
           "costPerTaskUsd": 1.4032,
           "creditBurnPerTaskUsd": 1.4032,
-          "planAdjustedCostPerTaskUsd": 1.4032,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 54.6087,
+          "planAdjustedCostPerTaskUsd": 0.935467,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 54.7282,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-astra",
-              "claude-fable-5-1",
-              "kimi-k3-1-pro"
+              "kimi-k3-1-pro",
+              "claude-opus-5-5",
+              "claude-fable-5-1"
             ],
             "evidenceIds": [
-              "aa:gpt-6-1-sol",
-              "aa:gpt-6-astra",
-              "aa:claude-fable-5-1",
-              "aa:kimi-k3-1-pro"
+              "aa:claude-sonnet-5-5",
+              "aa:kimi-k3-1-pro",
+              "aa:claude-opus-5-5",
+              "aa:claude-fable-5-1"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -1983,7 +2049,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -1991,22 +2057,36 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 52.733,
-                "gdpPdfAllPass": 31,
-                "automationBenchPartialScore": 64.868449,
-                "terminalBench40": 56.060606,
-                "lcr": 83,
-                "hle": 52.91937,
-                "scicode": 54.166667,
-                "omniscience": 71.016667
+                "briefcase": 65.5295,
+                "gdpPdfAllPass": 25.8,
+                "automationBenchPartialScore": 71.768821,
+                "terminalBench40": 63.636364,
+                "lcr": 82.666667,
+                "hle": 54.958295,
+                "scicode": 60.99537,
+                "omniscience": 65.233333
               },
               "seedIdentities": [
-                "gpt-6-1-sol"
+                "claude-sonnet-5-5"
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 1.746955,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 3.034088,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-opus-5-5",
+                  "distance": 3.816246,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2020,21 +2100,7 @@
                 },
                 {
                   "slug": "claude-fable-5-1",
-                  "distance": 4.955741,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 5.298957,
+                  "distance": 6.039387,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2059,17 +2125,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.388041,
-            "rankingQuality": 58.388041,
-            "rankingValue": 75,
+            "score": 55.706659,
+            "rankingQuality": 55.706659,
+            "rankingValue": 70.83333333333334,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.388041,
-              "upper": 58.388041
+              "lower": 55.706659,
+              "upper": 55.706659
             },
-            "balancedQualityPercentile": 92.6829268292683,
-            "balancedAffordabilityPercentile": 21.95121951219512
+            "balancedQualityPercentile": 83.33333333333334,
+            "balancedAffordabilityPercentile": 33.333333333333336
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2077,8 +2143,8 @@
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
           "mappingStatus": "partial_approximated"
         }
       }
@@ -2091,10 +2157,10 @@
       "minFamilies": 5,
       "requestedIntelligenceFloor": 0,
       "effectiveIntelligenceFloor": 0,
-      "bestEligibleIntelligenceIndex": 59.106,
+      "bestEligibleIntelligenceIndex": 61.5498,
       "intelligenceThreshold": 0,
-      "candidateModels": 43,
-      "candidateFamilies": 21,
+      "candidateModels": 68,
+      "candidateFamilies": 25,
       "priceFilter": {
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
@@ -2109,25 +2175,25 @@
           "requestedPriceLevels": 2,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 47,
-          "referencePriceLevels": 46,
+          "referenceModels": 73,
+          "referencePriceLevels": 61,
           "excludedPriceLevels": [
-            8.605424,
-            6.221286
+            6.221286,
+            5.612799
           ],
           "excluded": [
             "Claude Fable 5.1",
-            "GPT-6 Astra"
+            "GPT-6.2 Astra"
           ]
         },
         "referencePopulation": "latest-generation-scored-universe-after-ranked-price-exclusions",
-        "referenceModels": 30,
-        "referenceFamilies": 18,
-        "preFilterBestEligibleIntelligenceIndex": 64.5636,
-        "meanCostPerTaskUsd": 0.850725,
-        "populationStdDevCostPerTaskUsd": 1.037959,
-        "cutoffCostPerTaskUsd": 2.926642,
-        "postFilterBestEligibleIntelligenceIndex": 59.106,
+        "referenceModels": 33,
+        "referenceFamilies": 20,
+        "preFilterBestEligibleIntelligenceIndex": 64.7656,
+        "meanCostPerTaskUsd": 0.807986,
+        "populationStdDevCostPerTaskUsd": 1.026798,
+        "cutoffCostPerTaskUsd": 2.861583,
+        "postFilterBestEligibleIntelligenceIndex": 61.5498,
         "excluded": [
           {
             "model": "Claude Fable 5.1",
@@ -2138,12 +2204,12 @@
             "planAdjustedCostPerTaskUsd": 6.221286
           },
           {
-            "model": "GPT-6 Astra",
+            "model": "GPT-6.2 Astra",
             "reason": "highest-price-level",
             "family": "GPT",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 8.605424,
-            "planAdjustedCostPerTaskUsd": 8.605424
+            "creditBurnPerTaskUsd": 5.612799,
+            "planAdjustedCostPerTaskUsd": 5.612799
           },
           {
             "model": "Claude Fable 5.2",
@@ -2160,6 +2226,14 @@
             "billingCategory": "premium",
             "creditBurnPerTaskUsd": 4.302712,
             "planAdjustedCostPerTaskUsd": 4.302712
+          },
+          {
+            "model": "Fugu Ultra",
+            "reason": "statistical-outlier",
+            "family": "Fugu",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 4.293192,
+            "planAdjustedCostPerTaskUsd": 4.293192
           }
         ]
       },
@@ -2173,39 +2247,39 @@
         "measuredReplacementsOnly": true,
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 41,
-        "initialCostUsd": 14.45938,
-        "optimizedCostUsd": 3.079664,
-        "savingPercent": 78.701273,
-        "positivePointLoss": 46.915793,
-        "meanPositivePointLoss": 5.864474,
+        "visitedNodes": 140,
+        "initialCostUsd": 13.326094,
+        "optimizedCostUsd": 2.621323,
+        "savingPercent": 80.329399,
+        "positivePointLoss": 52.486111,
+        "meanPositivePointLoss": 6.560764,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "Claude Opus 5.5",
-            "to": "DeepSeek V4.1 Flash (latest)",
-            "initialQuality": 58.881694,
-            "quality": 49.250499,
-            "pointLoss": 9.631195,
+            "to": "Claude Haiku 5.5",
+            "initialQuality": 58.779094,
+            "quality": 50.253704,
+            "pointLoss": 8.52539,
             "initialCostUsd": 2.8064,
-            "costUsd": 0.050101,
-            "savingPercent": 98.214747,
-            "requiredSavingPercent": 96.31195,
-            "observedIntelligence": 32.5896393532027
+            "costUsd": 0.057369,
+            "savingPercent": 97.955768,
+            "requiredSavingPercent": 85.2539,
+            "observedIntelligence": 36.5350486385192
           },
           {
             "role": "strategist",
-            "from": "Claude Opus 5.5",
-            "to": "Claude Sonnet 5.5",
-            "initialQuality": 59.747186,
-            "quality": 58.59234,
-            "pointLoss": 1.154846,
-            "initialCostUsd": 2.8064,
-            "costUsd": 0.935467,
-            "savingPercent": 66.666667,
-            "requiredSavingPercent": 11.54846,
-            "observedIntelligence": 54.54133407109
+            "from": "Gemini 4 Neon",
+            "to": "Qwen 4 Max",
+            "initialQuality": 59.906273,
+            "quality": 55.547904,
+            "pointLoss": 4.358369,
+            "initialCostUsd": 1.944116,
+            "costUsd": 0.598285,
+            "savingPercent": 69.225842,
+            "requiredSavingPercent": 43.58369,
+            "observedIntelligence": 42.7904442277464
           },
           {
             "role": "security-reviewer",
@@ -2218,33 +2292,33 @@
             "costUsd": 0.050101,
             "savingPercent": 95.343633,
             "requiredSavingPercent": 72.53432,
-            "observedIntelligence": 32.5896393532027
+            "observedIntelligence": 32.4041772319906
           },
           {
             "role": "implementer",
-            "from": "Muse Wonder",
-            "to": "MiMo V2.6 Pro",
-            "initialQuality": 58.89269,
-            "quality": 49.895112,
-            "pointLoss": 8.997578,
-            "initialCostUsd": 2.592154,
-            "costUsd": 0.104525,
-            "savingPercent": 95.967626,
-            "requiredSavingPercent": 89.97578,
-            "observedIntelligence": 29.8897833093321
+            "from": "GLM-5.3",
+            "to": "MiniMax M3.1 Flash",
+            "initialQuality": 51.407385,
+            "quality": 42.565374,
+            "pointLoss": 8.842011,
+            "initialCostUsd": 0.917951,
+            "costUsd": 0.075533,
+            "savingPercent": 91.771604,
+            "requiredSavingPercent": 88.42011,
+            "observedIntelligence": 29.0595214290458
           },
           {
             "role": "implementer-heavy",
             "from": "Gemini 4 Argon",
-            "to": "GPT-6.1 Terra",
-            "initialQuality": 58.841627,
-            "quality": 57.329009,
-            "pointLoss": 1.512618,
+            "to": "DeepSeek V4.1 Flash (latest)",
+            "initialQuality": 58.823077,
+            "quality": 50.492956,
+            "pointLoss": 8.330121,
             "initialCostUsd": 1.296077,
-            "costUsd": 0.7016,
-            "savingPercent": 45.867414,
-            "requiredSavingPercent": 15.12618,
-            "observedIntelligence": 51.3265188577015
+            "costUsd": 0.050101,
+            "savingPercent": 96.134386,
+            "requiredSavingPercent": 83.30121,
+            "observedIntelligence": 32.4041772319906
           },
           {
             "role": "synthesizer",
@@ -2257,32 +2331,32 @@
             "costUsd": 0.057369,
             "savingPercent": 95.911536,
             "requiredSavingPercent": 91.33333,
-            "observedIntelligence": 36.4845435880142
+            "observedIntelligence": 36.5350486385192
           },
           {
             "role": "researcher",
-            "from": "GPT-6.1 Sol",
-            "to": "MiMo V2.6 Pro",
-            "initialQuality": 58.388041,
-            "quality": 49.15525,
-            "pointLoss": 9.232791,
-            "initialCostUsd": 1.4032,
-            "costUsd": 0.104525,
-            "savingPercent": 92.550931,
-            "requiredSavingPercent": 92.32791,
-            "observedIntelligence": 29.8897833093321
+            "from": "Claude Opus 5.5",
+            "to": "Muse Spark 1.3",
+            "initialQuality": 59.813955,
+            "quality": 53.7705,
+            "pointLoss": 6.043455,
+            "initialCostUsd": 2.8064,
+            "costUsd": 0.656589,
+            "savingPercent": 76.603882,
+            "requiredSavingPercent": 60.43455,
+            "observedIntelligence": 36.6172039139368
           }
         ],
         "initialSelections": {
           "architect": {
             "model": "Claude Opus 5.5",
-            "quality": 58.881694,
+            "quality": 58.779094,
             "costUsd": 2.8064
           },
           "strategist": {
-            "model": "Claude Opus 5.5",
-            "quality": 59.747186,
-            "costUsd": 2.8064
+            "model": "Gemini 4 Neon",
+            "quality": 59.906273,
+            "costUsd": 1.944116
           },
           "security-reviewer": {
             "model": "Kimi K3.1 Pro",
@@ -2295,13 +2369,13 @@
             "costUsd": 1.075975
           },
           "implementer": {
-            "model": "Muse Wonder",
-            "quality": 58.89269,
-            "costUsd": 2.592154
+            "model": "GLM-5.3",
+            "quality": 51.407385,
+            "costUsd": 0.917951
           },
           "implementer-heavy": {
             "model": "Gemini 4 Argon",
-            "quality": 58.841627,
+            "quality": 58.823077,
             "costUsd": 1.296077
           },
           "synthesizer": {
@@ -2310,97 +2384,77 @@
             "costUsd": 1.4032
           },
           "researcher": {
-            "model": "GPT-6.1 Sol",
-            "quality": 58.388041,
-            "costUsd": 1.4032
+            "model": "Claude Opus 5.5",
+            "quality": 59.813955,
+            "costUsd": 2.8064
           }
         }
       },
-      "familyCount": 5,
-      "totalRoleQuality": 436.651,
-      "totalBalanced": 590.819,
-      "placementInversionCost": 6.264525,
-      "placementInversionCount": 16,
+      "familyCount": 6,
+      "totalRoleQuality": 425.06,
+      "totalBalanced": 596.345,
+      "placementInversionCost": 4.054497,
+      "placementInversionCount": 12,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 4.268696,
-      "totalCreditBurnPerPortfolioUsd": 4.268696,
-      "totalPlanAdjustedCostPerPortfolioUsd": 3.079664,
-      "standardCreditBurnPerPortfolioUsd": 3.567096,
-      "premiumCreditBurnPerPortfolioUsd": 0.7016,
-      "max10MonthlyIncludedUtilization": 0.023781,
-      "max10EstimatedCompletePortfoliosPerMonth": 42.051,
-      "max20EstimatedCompletePortfoliosPerMonth": 84.102,
+      "totalCostPerTaskUsd": 3.931984,
+      "totalCreditBurnPerPortfolioUsd": 3.931984,
+      "totalPlanAdjustedCostPerPortfolioUsd": 2.621323,
+      "standardCreditBurnPerPortfolioUsd": 3.931984,
+      "premiumCreditBurnPerPortfolioUsd": 0,
+      "max10MonthlyIncludedUtilization": 0.026213,
+      "max10EstimatedCompletePortfoliosPerMonth": 38.149,
+      "max20EstimatedCompletePortfoliosPerMonth": 76.297,
       "selections": {
         "architect": {
-          "model": "DeepSeek V4.1 Flash (latest)",
-          "family": "DeepSeek",
-          "benchmarkIdentity": "aa:deepseek-v4-1-flash-1017",
-          "quality": 49.25,
-          "costPerTaskUsd": 0.075152,
-          "creditBurnPerTaskUsd": 0.075152,
-          "planAdjustedCostPerTaskUsd": 0.050101,
-          "billingCategory": "standard",
-          "max10MonthlyUsageLimitUsd": 150,
-          "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 32.5896,
-          "source": "scored",
-          "benchmarkProvenance": null,
-          "free": false,
-          "discountPercent": null,
-          "dealDiscountPercent": null,
-          "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
-          "mappingStatus": "exact"
-        },
-        "strategist": {
-          "model": "Claude Sonnet 5.5",
+          "model": "Claude Haiku 5.5",
           "family": "Claude",
-          "benchmarkIdentity": "aa:claude-sonnet-5-5",
-          "quality": 58.592,
-          "costPerTaskUsd": 1.4032,
-          "creditBurnPerTaskUsd": 1.4032,
-          "planAdjustedCostPerTaskUsd": 0.935467,
+          "benchmarkIdentity": "aa:claude-haiku-5-5",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 50.254,
+          "costPerTaskUsd": 0.086054,
+          "creditBurnPerTaskUsd": 0.086054,
+          "planAdjustedCostPerTaskUsd": 0.057369,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 54.5413,
+          "intelligenceIndex": 36.535,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "kimi-k3-1-pro",
-              "claude-opus-5-5",
-              "gpt-6-astra"
+              "deepseek-v4-1-flash-1017",
+              "mimo-v2-6-pro",
+              "glm-5-3-flash"
             ],
             "evidenceIds": [
-              "aa:claude-sonnet-5-5",
-              "aa:kimi-k3-1-pro",
-              "aa:claude-opus-5-5",
-              "aa:gpt-6-astra"
+              "aa:claude-haiku-5-5",
+              "aa:deepseek-v4-1-flash-1017",
+              "aa:mimo-v2-6-pro",
+              "aa:glm-5-3-flash"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -2408,7 +2462,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -2416,22 +2470,22 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 65.823,
-                "gdpPdfAllPass": 25.8,
-                "automationBenchPartialScore": 71.768821,
-                "terminalBench40": 63.636364,
+                "briefcase": 53.5135,
+                "gdpPdfAllPass": 20.8,
+                "automationBenchPartialScore": 35.411015,
+                "terminalBench40": 32.828283,
                 "lcr": 82.666667,
-                "hle": 54.958295,
-                "scicode": 60.99537,
-                "omniscience": 65.233333
+                "hle": 44.392956,
+                "scicode": 54.976852,
+                "omniscience": 56.15
               },
               "seedIdentities": [
-                "claude-sonnet-5-5"
+                "claude-haiku-5-5"
               ],
               "anchors": [
                 {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 3.060088,
+                  "slug": "deepseek-v4-1-flash-1017",
+                  "distance": 5.442408,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2444,8 +2498,8 @@
                   ]
                 },
                 {
-                  "slug": "claude-opus-5-5",
-                  "distance": 3.824433,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 6.591396,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2458,8 +2512,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 4.771848,
+                  "slug": "glm-5-3-flash",
+                  "distance": 6.609021,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2484,17 +2538,171 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 58.59234,
-            "rankingQuality": 58.59234,
-            "rankingValue": 80.23255813953489,
+            "score": 50.253704,
+            "rankingQuality": 50.253704,
+            "rankingValue": 82.18085106382978,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 58.59234,
-              "upper": 58.59234
+              "lower": 50.253704,
+              "upper": 50.253704
             },
-            "balancedQualityPercentile": 95.34883720930233,
-            "balancedAffordabilityPercentile": 34.883720930232556
+            "balancedQualityPercentile": 80.85106382978722,
+            "balancedAffordabilityPercentile": 86.17021276595744
+          },
+          "source": "scored",
+          "benchmarkProvenance": null,
+          "free": false,
+          "discountPercent": null,
+          "dealDiscountPercent": null,
+          "dealMultiplier": 1,
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
+          "mappingStatus": "partial_approximated"
+        },
+        "strategist": {
+          "model": "Qwen 4 Max",
+          "family": "Qwen",
+          "benchmarkIdentity": "aa:qwen4-max",
+          "benchmarkReasoningEffort": "xhigh",
+          "selectableReasoningEffort": "xhigh",
+          "quality": 55.548,
+          "costPerTaskUsd": 0.897428,
+          "creditBurnPerTaskUsd": 0.897428,
+          "planAdjustedCostPerTaskUsd": 0.598285,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 42.7904,
+          "measurementKind": "observed",
+          "approximation": {
+            "status": "estimated",
+            "method": "observed-profile-envelope-v1",
+            "kind": "partial-observed-profile",
+            "anchors": [
+              "kimi-k3-1-pro",
+              "claude-fable-5-1",
+              "claude-opus-5-5"
+            ],
+            "evidenceIds": [
+              "aa:qwen4-max",
+              "aa:kimi-k3-1-pro",
+              "aa:claude-fable-5-1",
+              "aa:claude-opus-5-5"
+            ],
+            "margin": 25,
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              }
+            ],
+            "reviewAfter": "2027-01-02",
+            "scope": [
+              "architect",
+              "security-reviewer",
+              "code-reviewer",
+              "implementer",
+              "implementer-heavy",
+              "synthesizer",
+              "researcher"
+            ],
+            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "portfolioAllowed": true,
+            "intelligence": {
+              "status": "unavailable",
+              "referenceVersion": "5.0.2",
+              "estimate": null,
+              "cutoffLowerBound": null,
+              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+            },
+            "profileCompletion": {
+              "method": "observed-profile-envelope-v1",
+              "features": {
+                "briefcase": 59.2305,
+                "gdpPdfAllPass": 26.2,
+                "automationBenchPartialScore": 72.561194,
+                "terminalBench40": 48.484848,
+                "omniscience": 63.85
+              },
+              "seedIdentities": [
+                "qwen4-max"
+              ],
+              "anchors": [
+                {
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 5.263144,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-fable-5-1",
+                  "distance": 5.358093,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.984158,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "omniscience"
+                  ]
+                }
+              ],
+              "scope": [
+                "architect",
+                "security-reviewer",
+                "code-reviewer",
+                "implementer",
+                "implementer-heavy",
+                "synthesizer",
+                "researcher"
+              ],
+              "margin": 25,
+              "securityMargin": 35,
+              "externalMargin": 40,
+              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
+            }
+          },
+          "roleEstimate": {
+            "status": "valid",
+            "completeness": "complete",
+            "score": 55.547904,
+            "rankingQuality": 55.547904,
+            "rankingValue": 75,
+            "coverageWeight": 1,
+            "missingComponents": [],
+            "scoreRange": {
+              "lower": 55.547904,
+              "upper": 55.547904
+            },
+            "balancedQualityPercentile": 83.6734693877551,
+            "balancedAffordabilityPercentile": 48.97959183673469
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2510,6 +2718,8 @@
           "model": "DeepSeek V4.1 Flash (latest)",
           "family": "DeepSeek",
           "benchmarkIdentity": "aa:deepseek-v4-1-flash-1017",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 56.812,
           "costPerTaskUsd": 0.075152,
           "creditBurnPerTaskUsd": 0.075152,
@@ -2517,7 +2727,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 32.5896,
+          "intelligenceIndex": 32.4042,
           "source": "cyberIndex",
           "benchmarkProvenance": {
             "status": "observed",
@@ -2535,7 +2745,7 @@
             "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
             "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
             "effort": "max",
-            "capturedAt": "2026-11-10T20:57:11.457Z",
+            "capturedAt": "2026-12-03T13:24:23.304Z",
             "evaluatedAt": null
           },
           "free": false,
@@ -2550,6 +2760,8 @@
           "model": "Kimi K3.1 Pro",
           "family": "Kimi",
           "benchmarkIdentity": "aa:kimi-k3-1-pro",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 68.746,
           "costPerTaskUsd": 1.613962,
           "creditBurnPerTaskUsd": 1.613962,
@@ -2557,7 +2769,7 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.4526,
+          "intelligenceIndex": 46.5536,
           "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
@@ -2569,74 +2781,54 @@
           "mappingStatus": "exact"
         },
         "implementer": {
-          "model": "MiMo V2.6 Pro",
-          "family": "MiMo",
-          "benchmarkIdentity": "aa:mimo-v2-6-pro",
-          "quality": 49.895,
-          "costPerTaskUsd": 0.156788,
-          "creditBurnPerTaskUsd": 0.156788,
-          "planAdjustedCostPerTaskUsd": 0.104525,
+          "model": "MiniMax M3.1 Flash",
+          "family": "MiniMax",
+          "benchmarkIdentity": "aa:minimax-m3-1-flash",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 42.565,
+          "costPerTaskUsd": 0.113299,
+          "creditBurnPerTaskUsd": 0.113299,
+          "planAdjustedCostPerTaskUsd": 0.075533,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 29.8898,
-          "source": "scored",
-          "benchmarkProvenance": null,
-          "free": false,
-          "discountPercent": null,
-          "dealDiscountPercent": null,
-          "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
-          "mappingStatus": "exact"
-        },
-        "implementer-heavy": {
-          "model": "GPT-6.1 Terra",
-          "family": "GPT",
-          "benchmarkIdentity": "aa:gpt-6-1-terra",
-          "quality": 57.329,
-          "costPerTaskUsd": 0.7016,
-          "creditBurnPerTaskUsd": 0.7016,
-          "planAdjustedCostPerTaskUsd": 0.7016,
-          "billingCategory": "premium",
-          "max10MonthlyUsageLimitUsd": 100,
-          "max20MonthlyUsageLimitUsd": 200,
-          "intelligenceIndex": 51.3265,
+          "intelligenceIndex": 29.0595,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-sol",
-              "gpt-6-astra",
-              "claude-fable-5-1"
+              "deepseek-v4-1-flash-1017",
+              "glm-5-3-flash",
+              "mimo-v2-6-pro"
             ],
             "evidenceIds": [
-              "aa:gpt-6-1-terra",
-              "aa:gpt-6-sol",
-              "aa:gpt-6-astra",
-              "aa:claude-fable-5-1"
+              "aa:minimax-m3-1-flash",
+              "aa:deepseek-v4-1-flash-1017",
+              "aa:glm-5-3-flash",
+              "aa:mimo-v2-6-pro"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-sol",
+                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+                "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
-                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -2644,7 +2836,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -2652,22 +2844,22 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 45.1305,
-                "gdpPdfAllPass": 28.6,
-                "automationBenchPartialScore": 60.167623,
-                "terminalBench40": 55.555556,
-                "lcr": 82.666667,
-                "hle": 46.246525,
-                "scicode": 55.092593,
-                "omniscience": 64.783333
+                "briefcase": 48.7245,
+                "gdpPdfAllPass": 20.8,
+                "automationBenchPartialScore": 72.52181,
+                "terminalBench40": 25.757576,
+                "lcr": 79.666667,
+                "hle": 47.961075,
+                "scicode": 53.356481,
+                "omniscience": 46.8
               },
               "seedIdentities": [
-                "gpt-6-1-terra"
+                "minimax-m3-1-flash"
               ],
               "anchors": [
                 {
-                  "slug": "gpt-6-sol",
-                  "distance": 3.684072,
+                  "slug": "deepseek-v4-1-flash-1017",
+                  "distance": 4.523548,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2680,8 +2872,8 @@
                   ]
                 },
                 {
-                  "slug": "gpt-6-astra",
-                  "distance": 5.103867,
+                  "slug": "glm-5-3-flash",
+                  "distance": 4.960066,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2694,8 +2886,8 @@
                   ]
                 },
                 {
-                  "slug": "claude-fable-5-1",
-                  "distance": 6.494517,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 5.367183,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2720,17 +2912,17 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 57.329009,
-            "rankingQuality": 57.329009,
-            "rankingValue": 71.75925925925927,
+            "score": 42.565374,
+            "rankingQuality": 42.565374,
+            "rankingValue": 61.70212765957447,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 57.329009,
-              "upper": 57.329009
+              "lower": 42.565374,
+              "upper": 42.565374
             },
-            "balancedQualityPercentile": 81.48148148148148,
-            "balancedAffordabilityPercentile": 42.592592592592595
+            "balancedQualityPercentile": 55.319148936170215,
+            "balancedAffordabilityPercentile": 80.85106382978724
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2738,14 +2930,40 @@
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 100,
-          "max20EffectiveUsageUsd": 200,
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
           "mappingStatus": "partial_approximated"
+        },
+        "implementer-heavy": {
+          "model": "DeepSeek V4.1 Flash (latest)",
+          "family": "DeepSeek",
+          "benchmarkIdentity": "aa:deepseek-v4-1-flash-1017",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 50.493,
+          "costPerTaskUsd": 0.075152,
+          "creditBurnPerTaskUsd": 0.075152,
+          "planAdjustedCostPerTaskUsd": 0.050101,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 32.4042,
+          "source": "scored",
+          "benchmarkProvenance": null,
+          "free": false,
+          "discountPercent": null,
+          "dealDiscountPercent": null,
+          "dealMultiplier": 1,
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
+          "mappingStatus": "exact"
         },
         "synthesizer": {
           "model": "Claude Haiku 5.5",
           "family": "Claude",
           "benchmarkIdentity": "aa:claude-haiku-5-5",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
           "quality": 46.872,
           "costPerTaskUsd": 0.086054,
           "creditBurnPerTaskUsd": 0.086054,
@@ -2753,42 +2971,42 @@
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 36.4845,
+          "intelligenceIndex": 36.535,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "step-5",
               "deepseek-v4-1-flash-1017",
-              "mimo-v2-6-pro"
+              "mimo-v2-6-pro",
+              "glm-5-3-flash"
             ],
             "evidenceIds": [
               "aa:claude-haiku-5-5",
-              "aa:step-5",
               "aa:deepseek-v4-1-flash-1017",
-              "aa:mimo-v2-6-pro"
+              "aa:mimo-v2-6-pro",
+              "aa:glm-5-3-flash"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/step-5",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
-              },
-              {
                 "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
               },
               {
                 "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-11-10"
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
               }
             ],
-            "reviewAfter": "2026-12-10",
+            "reviewAfter": "2027-01-02",
             "scope": [
               "security-reviewer"
             ],
@@ -2796,7 +3014,7 @@
             "portfolioAllowed": true,
             "intelligence": {
               "status": "unavailable",
-              "referenceVersion": "5.0.1",
+              "referenceVersion": "5.0.2",
               "estimate": null,
               "cutoffLowerBound": null,
               "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
@@ -2804,7 +3022,7 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 53.6335,
+                "briefcase": 53.5135,
                 "gdpPdfAllPass": 20.8,
                 "automationBenchPartialScore": 35.411015,
                 "terminalBench40": 32.828283,
@@ -2818,22 +3036,8 @@
               ],
               "anchors": [
                 {
-                  "slug": "step-5",
-                  "distance": 5.410926,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "hle",
-                    "scicode",
-                    "omniscience"
-                  ]
-                },
-                {
                   "slug": "deepseek-v4-1-flash-1017",
-                  "distance": 5.455533,
+                  "distance": 5.442408,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2847,7 +3051,21 @@
                 },
                 {
                   "slug": "mimo-v2-6-pro",
-                  "distance": 6.599146,
+                  "distance": 6.591396,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "glm-5-3-flash",
+                  "distance": 6.609021,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -2874,15 +3092,15 @@
             "completeness": "complete",
             "score": 46.871667,
             "rankingQuality": 46.871667,
-            "rankingValue": 64.9390243902439,
+            "rankingValue": 68.40277777777779,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
               "lower": 46.871667,
               "upper": 46.871667
             },
-            "balancedQualityPercentile": 56.09756097560976,
-            "balancedAffordabilityPercentile": 91.46341463414635
+            "balancedQualityPercentile": 61.111111111111114,
+            "balancedAffordabilityPercentile": 90.27777777777779
           },
           "source": "scored",
           "benchmarkProvenance": null,
@@ -2895,17 +3113,149 @@
           "mappingStatus": "partial_approximated"
         },
         "researcher": {
-          "model": "MiMo V2.6 Pro",
-          "family": "MiMo",
-          "benchmarkIdentity": "aa:mimo-v2-6-pro",
-          "quality": 49.155,
-          "costPerTaskUsd": 0.156788,
-          "creditBurnPerTaskUsd": 0.156788,
-          "planAdjustedCostPerTaskUsd": 0.104525,
+          "model": "Muse Spark 1.3",
+          "family": "Muse Spark",
+          "benchmarkIdentity": "aa:muse-spark-1-3",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 53.771,
+          "costPerTaskUsd": 0.984883,
+          "creditBurnPerTaskUsd": 0.984883,
+          "planAdjustedCostPerTaskUsd": 0.656589,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 29.8898,
+          "intelligenceIndex": 36.6172,
+          "measurementKind": "observed",
+          "approximation": {
+            "status": "estimated",
+            "method": "observed-profile-envelope-v1",
+            "kind": "partial-observed-profile",
+            "anchors": [
+              "muse-spark-1-3-xhigh",
+              "mimo-v2-6-pro",
+              "deepseek-v4-1-flash-1017"
+            ],
+            "evidenceIds": [
+              "aa:muse-spark-1-3",
+              "aa:muse-spark-1-3-xhigh",
+              "aa:mimo-v2-6-pro",
+              "aa:deepseek-v4-1-flash-1017"
+            ],
+            "margin": 25,
+            "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-03"
+              }
+            ],
+            "reviewAfter": "2027-01-02",
+            "scope": [
+              "security-reviewer"
+            ],
+            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "portfolioAllowed": true,
+            "intelligence": {
+              "status": "unavailable",
+              "referenceVersion": "5.0.2",
+              "estimate": null,
+              "cutoffLowerBound": null,
+              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+            },
+            "profileCompletion": {
+              "method": "observed-profile-envelope-v1",
+              "features": {
+                "briefcase": 54.067,
+                "gdpPdfAllPass": 26.6,
+                "automationBenchPartialScore": 57.853438,
+                "terminalBench40": 33.333333,
+                "lcr": 83,
+                "hle": 48.702502,
+                "scicode": 58.796296,
+                "omniscience": 61.2
+              },
+              "seedIdentities": [
+                "muse-spark-1-3"
+              ],
+              "anchors": [
+                {
+                  "slug": "muse-spark-1-3-xhigh",
+                  "distance": 3.510783,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 4.090609,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                },
+                {
+                  "slug": "deepseek-v4-1-flash-1017",
+                  "distance": 4.823846,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "hle",
+                    "scicode",
+                    "omniscience"
+                  ]
+                }
+              ],
+              "scope": [
+                "security-reviewer"
+              ],
+              "margin": 25,
+              "securityMargin": 35,
+              "externalMargin": 40,
+              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
+            }
+          },
+          "roleEstimate": {
+            "status": "valid",
+            "completeness": "complete",
+            "score": 53.7705,
+            "rankingQuality": 53.7705,
+            "rankingValue": 67.36111111111111,
+            "coverageWeight": 1,
+            "missingComponents": [],
+            "scoreRange": {
+              "lower": 53.7705,
+              "upper": 53.7705
+            },
+            "balancedQualityPercentile": 75,
+            "balancedAffordabilityPercentile": 44.44444444444444
+          },
           "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
@@ -2914,14 +3264,14 @@
           "dealMultiplier": 1,
           "max10EffectiveUsageUsd": 150,
           "max20EffectiveUsageUsd": 300,
-          "mappingStatus": "exact"
+          "mappingStatus": "partial_approximated"
         }
       }
     }
   },
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-11-10T20:57:11.457Z",
-  "intelligenceIndexVersion": "5.0.1",
+  "snapshotGeneratedAt": "2026-12-03T13:24:23.304Z",
+  "intelligenceIndexVersion": "5.0.2",
   "approximationPolicy": {
     "enabled": true,
     "method": "anchor-envelope-v1",

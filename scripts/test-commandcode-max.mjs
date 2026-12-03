@@ -2,6 +2,13 @@ import assert from "node:assert/strict";
 import { parseMax, parsePricingDeals, parseDealDiscounts, applyDealMetadata } from "../opencli/clis/commandcode/max.js";
 import { planEconomics, planAdjustedTaskCost, monthlyUtilization, effectiveUsage } from "./lib/plan-economics.mjs";
 
+import {matchProviderModels} from './lib/provider-catalogue.mjs';
+const catalogModel={name:'Future Pro',id:'Lab/Future-Pro',supported_endpoints:['/responses']};
+const offers=[{name:'Future Pro'},{name:'Future Pro (latest)'}];
+assert.deepEqual(matchProviderModels([catalogModel],offers),{'Future Pro':'Lab/Future-Pro'});
+assert.deepEqual(matchProviderModels([catalogModel,{...catalogModel,id:'Lab/Future-Pro-v2'},catalogModel],offers),{});
+assert.deepEqual(matchProviderModels([{...catalogModel,supported_endpoints:['/embeddings']}],offers),{});
+
 const html=`<!doctype html><table><thead><tr>
 <th>Model</th><th>Context</th><th>Input</th><th>Output</th><th>Cache Read</th><th>Cache Write</th><th>Max 10× Credits</th><th>Max 20× Credits</th>
 </tr></thead><tbody>

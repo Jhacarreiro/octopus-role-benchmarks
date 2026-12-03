@@ -1,38 +1,44 @@
 {
   "schemaVersion": 1,
-  "snapshotDate": "2026-11-10",
-  "generatedAt": "2026-11-10T20:57:11.457Z",
+  "snapshotDate": "2026-12-03",
+  "generatedAt": "2026-12-03T13:24:23.304Z",
   "mode": "balanced",
   "roles": {
     "architect": {
       "provider": "commandcode",
       "model": "claude-sonnet-5-5",
-      "benchmarkModel": "Claude Sonnet 5.5"
+      "benchmarkModel": "Claude Sonnet 5.5",
+      "reasoningEffort": "max"
     },
     "strategist": {
       "provider": "commandcode",
-      "model": "claude-sonnet-5-5",
-      "benchmarkModel": "Claude Sonnet 5.5"
+      "model": "Qwen/Qwen4-Max",
+      "benchmarkModel": "Qwen 4 Max",
+      "reasoningEffort": "xhigh"
     },
     "security-reviewer": {
       "provider": "commandcode",
       "model": "moonshotai/kimi-k3.1-pro",
-      "benchmarkModel": "Kimi K3.1 Pro"
+      "benchmarkModel": "Kimi K3.1 Pro",
+      "reasoningEffort": "max"
     },
     "code-reviewer": {
       "provider": "commandcode",
       "model": "moonshotai/kimi-k3.1-pro",
-      "benchmarkModel": "Kimi K3.1 Pro"
+      "benchmarkModel": "Kimi K3.1 Pro",
+      "reasoningEffort": "max"
     },
     "implementer": {
       "provider": "commandcode",
-      "model": "meta/muse-wonder-1.0",
-      "benchmarkModel": "Muse Wonder"
+      "model": "deepseek/deepseek-v4.1-flash",
+      "benchmarkModel": "DeepSeek V4.1 Flash (latest)",
+      "reasoningEffort": "max"
     },
     "implementer-heavy": {
       "provider": "commandcode",
       "model": "google/gemini-4-argon",
-      "benchmarkModel": "Gemini 4 Argon"
+      "benchmarkModel": "Gemini 4 Argon",
+      "reasoningEffort": "high"
     },
     "synthesizer": {
       "provider": "codex",
@@ -40,9 +46,10 @@
       "benchmarkModel": "GPT-6.1 Terra"
     },
     "researcher": {
-      "provider": "codex",
-      "model": "gpt-6.1-sol",
-      "benchmarkModel": "GPT-6.1 Sol"
+      "provider": "commandcode",
+      "model": "claude-sonnet-5-5",
+      "benchmarkModel": "Claude Sonnet 5.5",
+      "reasoningEffort": "max"
     }
   }
 }

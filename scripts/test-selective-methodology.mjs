@@ -85,8 +85,30 @@ assert.equal(modernParsed.intelligenceIndexVersion,'5.0.1');
 assert.equal(intelligenceEvidence(modernParsed),'versioned-source-complete-suite','Zero is a valid measured component');
 assert.equal(intelligenceEvidence(parseModelObservations(duplicateHtml([modern]),modern.slug)),null,'Components cannot identify a grading revision');
 for(const row of [{...modern,intelligenceIndexIsEstimated:true},{...modern,intelligenceIndexEvaluations:suite.slice(1)},{...modern,intelligenceIndexEvaluations:[...suite.slice(1),suite[1]]},{...modern,intelligenceIndexEvaluations:suite.map((e,i)=>i?e:{...e,score:null})}])assert.equal(intelligenceEvidence(parseModelObservations(modernHtml(row),modern.slug)),null,'Estimates and incomplete/duplicate suites remain unavailable');
-assert.equal(intelligenceEvidence(parseModelObservations(modernHtml(modern,'5.1'),modern.slug)),null,'Future revisions need review');
+assert.equal(intelligenceEvidence(parseModelObservations(modernHtml(modern,'5.1'),modern.slug)),null,'An unfamiliar revision requires its own component declaration');
 assert.throws(()=>parseModelObservations(modernHtml(modern)+modernHtml(modern,'5.0'),modern.slug),/Conflicting Intelligence revisions/);
+const declaration=(revision,terminal='4.1')=>'Artificial Analysis Intelligence Index v'+revision+' incorporates 9 evaluations: AA-Briefcase v1.1, AutomationBench-AA, Terminal-Bench '+terminal+', FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf, HLE-Diamond, CritPt v2 (Hard Subset), and Terminal-Bench-Science 0.1';
+const scalar={id:'exact',slug:'test-model',scicode:null,intelligenceIndex:42,briefcaseBreakdown:{overall:{elo:1200}},automationBenchPartialScore:.5,terminalBench40:.8,terminalBench41:0,frontierCode20:.2,omniscience:-4,gdpPdfAllPass:.7,hleDiamond:.3,critptAgenticHard:.9,terminalBenchScience:.1};
+const declaredHtml=(rows,description)=>duplicateHtml(rows)+'<script>self.__next_f.push('+JSON.stringify([1,JSON.stringify({intelligenceIndexDescription:description,articles:[{title:'Announcing the Artificial Analysis Intelligence Index v4.3'}]})])+')</script>';
+const scalarObservation=(row,description)=>parseModelObservations(declaredHtml([row],description),scalar.slug);
+for(const [version,terminal,field] of [['5.0.2','4.1','terminalBench41'],['5.12.37','4.2','terminalBench42']]){
+  const row=scalarObservation({...scalar,[field]:0},declaration(version,terminal));
+  assert.equal(intelligenceEvidence(row),'versioned-source-complete-suite');
+  assert.equal(row.intelligenceIndex,42);
+  assert.equal(row.terminalBench40,.8,'The independently versioned role metric keeps its original score');
+  assert.equal(row.intelligenceIndexEvaluations.find(e=>e.sourceField===field).score,0);
+}
+for(const row of [{...scalar,terminalBench41:null},{...scalar,terminalBench41:33},{...scalar,intelligenceIndexIsEstimated:true},{...scalar,intelligenceIndexEvaluations:[]}]){
+  assert.equal(intelligenceEvidence(scalarObservation(row,declaration('5.0.2'))),null);
+}
+for(const version of ['6.0','5.1.0-beta','5.0.2.1']){
+  assert.equal(intelligenceEvidence(scalarObservation(scalar,declaration(version))),null);
+}
+for(const change of [s=>s.replace('9 evaluations','10 evaluations'),s=>s.replace('GDP.pdf','New Benchmark'),s=>s.replace('GDP.pdf','HLE-Diamond')]){
+  assert.equal(intelligenceEvidence(scalarObservation(scalar,change(declaration('5.7')))),null);
+}
+assert.equal(intelligenceEvidence(parseModelObservations(modernHtml({...modern,intelligenceIndexEvaluations:[...suite,suite[0]]}),modern.slug)),null,'Duplicate measurements within one object cannot be deduplicated into coverage');
+assert.throws(()=>parseModelObservations(declaredHtml([scalar,{...scalar,terminalBench41:.9}],declaration('5.0.2')),scalar.slug),/Conflicting AA observations/);
 const currentInputs=structuredClone(inputs);
 for(const r of currentInputs.observations)if(Number.isFinite(r.intelligenceIndex)){r.intelligenceIndexVersion='5.0.1';r.intelligenceIndexRevisionSource='explicit-page-title';r.intelligenceIndexIsEstimated=null;r.intelligenceIndexEvaluations=suite;}
 const currentSnapshot=build(currentInputs);validateRoleSnapshot(currentSnapshot,config);
@@ -293,3 +315,42 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
 
 const latestOffer={name:'DeepSeek V4.1 Flash (latest)'};
 assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slug:'deepseek-v4-1-flash-1017'},{slug:'deepseek-v4-1-flash-1102'},{slug:'deepseek-v4-1-flash-non-reasoning'}],config).slug,'deepseek-v4-1-flash-1102','Latest aliases advance to newer dated releases without selecting another effort or generation');
+
+// Exercise the uncovered-model path with a real scoring fixture and an
+// injected transport. Both references and target must receive identical tasks.
+{
+  const {collectDiagnostics}=await import('./lib/own-evaluation.mjs');
+  const {selectRouteObservation}=await import('./lib/route-evidence.mjs');
+  const measured=snapshot.models.filter(m=>Number.isFinite(m.aaModel?.intelligenceIndex)&&config.roles.every(r=>m.roleScores[r.id]?.status==='valid'));
+  const refs=[measured[0],measured.find(m=>m.aaModel.slug!==measured[0].aaModel.slug)];
+  const offers=refs.map(m=>({...structuredClone(inputs.offers.find(o=>o.name===m.name)),routeCapabilities:{id:m.name,efforts:[],reasoning:true}}));
+  offers.push({...offers[0],name:'New diagnostic model',routeCapabilities:{id:'probe-target',efforts:[],reasoning:true},mapping:{status:'unscored'}});
+  const fixture={...inputs,offers,rawOfferCount:offers.length,providerModels:Object.fromEntries(offers.map(o=>[o.name,o.routeCapabilities.id])),routeCoverageVersion:1};
+  const initial=build(fixture);
+  assert.throws(()=>validateRoleSnapshot(initial,config),/New diagnostic model/);
+  const prompts=[];
+  const request=async(url,{body})=>{
+    const payload=JSON.parse(body);prompts.push(payload.messages[0].content);
+    return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify([payload.model===refs[0].name?'durable unique operation key':'unknown',...Array(15).fill('unknown')])}}]})};
+  };
+  const observations=await collectDiagnostics(initial,{token:'fixture',request});
+  assert.equal(prompts.length,3);
+  assert.equal(new Set(prompts).size,1);
+  const complete=build({...fixture,ownEvaluation:observations});
+  validateRoleSnapshot(complete,config);
+  const fallback=complete.models.find(m=>m.name==='New diagnostic model');
+  assert.equal(fallback.aaModel,null);
+  assert.ok(Number.isFinite(portfolioIntelligence(fallback)));
+  assert.ok(config.roles.every(r=>Number.isFinite(portfolioRoleQuality(fallback,r.id))));
+  await assert.rejects(collectDiagnostics(initial,{token:'fixture',request:async()=>({ok:false,status:403})}),/New diagnostic model.*two measured references/);
+  const uninformative=structuredClone(observations);
+  for(const row of uninformative.anchors)row.correct=[...uninformative.runs[0].correct];
+  assert.throws(()=>build({...fixture,ownEvaluation:uninformative}),/did not distinguish/);
+  const damaged=structuredClone(observations);damaged.anchors[0].providerId='other';
+  assert.throws(()=>build({...fixture,ownEvaluation:damaged}),/Inconsistent role diagnostic/);
+  const source={...inputs.observations.find(o=>o.slug===refs[0].aaModel.slug),release:'fixture',effort:'max'};
+  const low={...source,slug:'fixture-low',effort:'low'};
+  assert.equal(selectRouteObservation(source,[source,low],{reasoning:true,efforts:['low']})?.slug,low.slug);
+  assert.equal(selectRouteObservation(source,[source],{reasoning:true,efforts:['low']}),null);
+  assert.equal(selectRouteObservation({...source,deprecated:true},[source],{reasoning:true,efforts:['max']})?.slug,source.slug);
+}

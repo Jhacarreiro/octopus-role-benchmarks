@@ -1,4 +1,4 @@
-import {supportedIntelligenceVersions} from './aa-observations.mjs';
+import {compatibleIndexFamily} from './aa-index.mjs';
 import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independentEvidence,reviewerQualityPasses} from './role-approximations.mjs';
 
 const EPS=1e-9;
@@ -13,7 +13,7 @@ export function scorePriceExchange(initialQuality,quality,initialCost,cost,savin
 export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,intelligenceThreshold,generationEligibleForRole,costOf,familyOf,summarizeAssign,estimatedLimit}){
   const settings=policy.modes[modeId].postSelectionOptimization;
   if(!settings?.enabled)return {result:initial,report:null};
-  const versions=[...new Set(pool.filter(m=>m.benchmarkProvenance?.intelligenceIndex?.status==='observed'&&Number.isFinite(m.aaModel?.intelligenceIndex)&&supportedIntelligenceVersions.includes(m.aaModel.intelligenceIndexVersion)).map(m=>m.aaModel.intelligenceIndexVersion))];
+  const versions=[...new Set(pool.filter(m=>m.benchmarkProvenance?.intelligenceIndex?.status==='observed'&&Number.isFinite(m.aaModel?.intelligenceIndex)&&compatibleIndexFamily(m.aaModel.intelligenceIndexVersion)).map(m=>m.aaModel.intelligenceIndexVersion))];
   if(versions.length>1)throw new Error('Mixed Intelligence revisions in cost optimization');
   const indexVersion=versions[0];
   const {savingPercentPerPoint,maxSearchNodes}=settings;

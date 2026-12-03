@@ -18,6 +18,16 @@ const oldR=show("data/refresh-status.json"),newR=read("data/refresh-status.json"
 const a=mapModels(oldD),b=mapModels(newD);
 const added=[...b.keys()].filter(n=>!a.has(n)).sort();
 const removed=[...a.keys()].filter(n=>!b.has(n)).sort();
+const considered=m=>!!m?.modelEligibility?.eligible&&(Number.isFinite(m.aaModel?.intelligenceIndex)||m.approximation?.intelligence?.status==='estimated');
+const coverageChanges=[];
+for(const name of new Set([...a.keys(),...b.keys()])){
+  const old=a.get(name),current=b.get(name);
+  if(!old||!current||considered(old)!==considered(current)){
+    const status=!current?'removed':!old?'new':considered(current)?'recovered':'lost';
+    const reason=!current?'Removed from the verified provider catalog':current.modelEligibility?.reason??(Number.isFinite(current.aaModel?.intelligenceIndex)?'Observed current Intelligence and complete roles':'Documented analogy and complete roles');
+    coverageChanges.push({name,status,considered:considered(current),reason});
+  }
+}
 const priceChanges=[];
 for(const name of [...a.keys()].filter(n=>b.has(n)).sort()){
   const x=a.get(name),y=b.get(name),parts=[];
@@ -34,19 +44,27 @@ for(const name of [...a.keys()].filter(n=>b.has(n)).sort()){
 const oldS=selections(oldL),newS=selections(newL),roleChanges=[];
 for(const [key,model] of newS){const before=oldS.get(key);if(before&&before!==model){const [mode,role]=key.split("|");roleChanges.push(`• ${mode}/${role}: ${before} → ${model}`)}}
 const refreshChanged=JSON.stringify(oldR)!==JSON.stringify(newR);
-const material=added.length||removed.length||priceChanges.length||roleChanges.length||refreshChanged;
+const material=coverageChanges.length||added.length||removed.length||priceChanges.length||roleChanges.length||refreshChanged;
 let message="NO_REPLY";
 if(material){
   const mode=newR?.mode?` · ${newR.mode}`:"";
   const icon=newR?.status==="success"?"✅":newR?.status==="partial"?"⚠️":"❌";
   const lines=["🧭 Octopus benchmark — revisão semanal",`Snapshot: ${oldD?.date??"—"} → ${newD?.date??"—"}`,`${icon} Refresh: ${newR?.status??"unknown"}${mode}${newR?.message?` — ${newR.message}`:""}`,""];
+  if(newR.status==='error')lines.push(newR.errorSummary??'Falha na validação.', '');
+  if(coverageChanges.length){
+    const admitted=coverageChanges.filter(x=>x.considered).map(x=>x.name);
+    const excluded=coverageChanges.filter(x=>!x.considered).map(x=>x.name);
+    if(admitted.length)lines.push('Entraram na comparação: '+admitted.join(', '));
+    if(excluded.length)lines.push('Fora da comparação: '+excluded.join(', '));
+    lines.push('https://benchmark.gallivanter.biz/data/weekly-review.json','');
+  }
   if(added.length||removed.length){lines.push("MODELOS");if(added.length){const {shown,more}=clip(added);lines.push("Entraram:",...shown.map(x=>`+ ${x}`));if(more)lines.push(`… +${more} adicionais`)}if(removed.length){const {shown,more}=clip(removed);lines.push("Saíram:",...shown.map(x=>`- ${x}`));if(more)lines.push(`… +${more} adicionais`)}lines.push("")}
   if(priceChanges.length){const {shown,more}=clip(priceChanges,12);lines.push("PREÇOS / CRÉDITOS",...shown);if(more)lines.push(`… +${more} alterações adicionais`);lines.push("")}
   lines.push("LINEUPS");
   if(roleChanges.length)lines.push(...roleChanges);else lines.push("• Nenhuma alteração efectiva nas lineups.");
   message=lines.join("\n").slice(0,3900);
 }
-const payload={schemaVersion:1,generatedAt:new Date().toISOString(),snapshotDate:newD.date??null,refresh:newR??null,materialChanges:Boolean(material),message};
+const payload={schemaVersion:1,generatedAt:new Date().toISOString(),snapshotDate:newD.date??null,refresh:newR??null,materialChanges:Boolean(material),coverageChanges,message};
 const json=JSON.stringify(payload,null,2)+"\n";
 for(const rel of ["data/weekly-review.json","site/data/weekly-review.json"]){const out=path.join(root,rel);fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,json)}
 console.log(message);

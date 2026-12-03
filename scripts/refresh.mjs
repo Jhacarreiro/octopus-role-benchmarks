@@ -29,7 +29,7 @@ export async function runPublicRefresh(root,args=[]){
   const latest=path.join(stage,'latest.json'),lineups=path.join(stage,'lineups.json');
   run('build-lineups.mjs',['--snapshot',latest,'--output',lineups]);
   run('evaluate-lineup-swaps.mjs',['--snapshot',latest,'--lineups',lineups,'--output',path.join(stage,'lineup-opportunities.json')]);
-  run('build-octopus-routing.mjs',['--lineups',lineups,'--output',path.join(stage,'octopus-routing.json')]);
+  run('build-octopus-routing.mjs',['--snapshot',latest,'--lineups',lineups,'--output',path.join(stage,'octopus-routing.json')]);
   const assignments=JSON.parse(fs.readFileSync(lineups));
   if(assignments.methodologyVersion!==10||assignments.snapshotGeneratedAt!==snapshot.generatedAt)throw new Error('Staged publication version mismatch');
   const assessment=path.join(stage,'catalogue-assessment.json');
@@ -46,7 +46,7 @@ export async function runPublicRefresh(root,args=[]){
   };
   const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
   const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
-  const sourceFiles=['scripts/refresh.mjs','scripts/update.mjs','scripts/selective-update.mjs','scripts/lib/role-scoring.mjs','scripts/lib/aa-observations.mjs','scripts/aa-cyber-index.mjs','scripts/install-opencli-adapters.mjs','scripts/lib/generation-window.mjs','config/model-aliases.json','scripts/lib/role-approximations.mjs','scripts/lib/model-profile.mjs','scripts/lib/balanced-score.mjs','scripts/lib/portfolio-price-filter.mjs','scripts/lib/post-selection-cost.mjs','scripts/build-lineups.mjs','scripts/evaluate-lineup-swaps.mjs','scripts/build-octopus-routing.mjs','config/roles-v10.json','config/active-methodology.json','config/lineup-policy.json','config/octopus-routing-models.json','package.json'];
+  const sourceFiles=['scripts/refresh.mjs','scripts/update.mjs','scripts/selective-update.mjs','scripts/lib/role-scoring.mjs','scripts/lib/aa-observations.mjs','scripts/lib/aa-index.mjs','scripts/lib/route-evidence.mjs','scripts/lib/recipe-review.mjs','scripts/lib/own-evaluation.mjs','scripts/lib/provider-catalogue.mjs','scripts/aa-cyber-index.mjs','scripts/install-opencli-adapters.mjs','scripts/lib/generation-window.mjs','config/model-aliases.json','scripts/lib/role-approximations.mjs','scripts/lib/model-profile.mjs','scripts/lib/balanced-score.mjs','scripts/lib/portfolio-price-filter.mjs','scripts/lib/post-selection-cost.mjs','scripts/build-lineups.mjs','scripts/evaluate-lineup-swaps.mjs','scripts/build-octopus-routing.mjs','config/roles-v10.json','config/active-methodology.json','config/lineup-policy.json','config/octopus-routing-models.json','package.json'];
   const previous=execFileSync('git',['show','HEAD:data/latest.json'],{cwd:root,maxBuffer:16e6});
   const manifest={schemaVersion:1,methodologyVersion:10,snapshotGeneratedAt:snapshot.generatedAt,sourceBaseRevision:revision,sourceSha256:Object.fromEntries(sourceFiles.map(file=>[file,hash(path.join(root,file))])),statisticalIntelligenceEstimator:false,previousSnapshotSha256:crypto.createHash('sha256').update(previous).digest('hex'),artifactSha256:Object.fromEntries(Object.entries(files).map(([target,file])=>[target,hash(file)])),counts:snapshot.counts};
   const manifestPath=path.join(stage,'deployment-validation.json');fs.writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');

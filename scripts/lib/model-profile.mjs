@@ -5,7 +5,7 @@ const clamp=n=>Math.max(0,Math.min(100,n));
 const round=n=>Math.round(n*1e6)/1e6;
 const available=s=>['valid','estimated'].includes(s?.status)&&finite(s.rankingQuality);
 
-export function applyModelProfiles(models,config,generatedAt){
+export function applyModelProfiles(models,config,generatedAt,routeCoverageVersion=null){
   const policy=config.profileCompletion;
   if(!policy?.enabled)return models;
   const roles=config.roles,keys=Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental&&k!=='cyberIndex');
@@ -55,6 +55,29 @@ export function applyModelProfiles(models,config,generatedAt){
           m.roleScores[id]={status:'estimated',completeness:'estimated',measurementKind:'estimated',score:round(central),rankingQuality:round(lower),rankingValue:null,coverageWeight:original.coverageWeight,missingComponents:Object.keys(estimated),scoreRange:{lower:round(lower),upper:round(upper)},observedRole:structuredClone(original),provenance:{method:'observed-profile-envelope-v1',anchors:anchorIds,sources,margin,observedComponents:observed,estimatedComponents:estimated,interpretation:'Observed contributions remain exact. Missing contributions use the minimum measured anchor minus a policy haircut for ranking; bounds are heuristic. Security is an estimated role score, never a measured Cyber Index.'}};
         }
         m.mapping.status=m.aaModel?'partial_approximated':'approximated';
+      }
+    }
+    // A portfolio policy input can use the lower end of an analogy. Raw
+    // target Intelligence and the observed benchmark columns remain separate.
+    if(routeCoverageVersion&&active&&!finite(m.aaModel?.intelligenceIndex)&&(m.approximation||m.aaModel)&&m.approximation?.intelligence.status!=='estimated'){
+      const p=m.approximation??{status:'estimated',method:'observed-profile-policy-floor-v1',kind:'portfolio-intelligence-only',anchors:[],evidenceIds:['aa:'+m.aaModel.slug],margin:policy.margin,sources:[],reviewAfter:new Date(Date.parse(generatedAt)+policy.reviewDays*86400000).toISOString().slice(0,10),scope:[],reason:'All observed role scores are retained. The analogy supplies only the portfolio policy input.',portfolioAllowed:true};
+      const seedRows=m.aaModel?[m]:p.anchors.map(slug=>models.find(a=>a.aaModel?.slug===slug));
+      const features=Object.fromEntries(keys.flatMap(key=>{
+        const values=seedRows.map(a=>a?.benchmarks[key]);
+        return values.length&&values.every(finite)?[[key,Math.min(...values)]]:[];
+      }));
+      const references=anchors.filter(a=>finite(a.aaModel.intelligenceIndex)&&a.aaModel.slug!==m.aaModel?.slug).flatMap(a=>{
+        const shared=Object.keys(features).filter(k=>finite(a.benchmarks[k]));
+        if(shared.length<policy.minSharedBenchmarks)return [];
+        const distance=round(shared.reduce((sum,k)=>sum+Math.abs(features[k]-a.benchmarks[k]),0)/shared.length);
+        return [{slug:a.aaModel.slug,id:a.aaModel.id,sourceUrl:a.benchmarkProvenance.intelligenceIndex.sourceUrl,observed:a.aaModel.intelligenceIndex,shared,distance,version:a.aaModel.intelligenceIndexVersion}];
+      }).sort((a,b)=>a.distance-b.distance||a.slug.localeCompare(b.slug)).slice(0,policy.maxAnchors);
+      if(references.length>=policy.minAnchors){
+        const margin=m.aaModel?policy.margin:policy.externalMargin;
+        const estimate=Math.min(...references.map(a=>a.observed));
+        if(!m.approximation){m.approximation=p;p.anchors=references.map(a=>a.slug);p.sources=references.map(a=>({url:a.sourceUrl,summary:'Measured reference Intelligence for the portfolio policy analogy.',capturedAt:generatedAt.slice(0,10)}));}
+        p.intelligence={status:'estimated',method:'observed-profile-policy-floor-v1',referenceVersion:references[0].version,estimate,cutoffLowerBound:round(clamp(estimate-margin)),margin,anchors:references,seedIdentities:seedRows.map(a=>a.aaModel.slug),features,reason:'Portfolio policy analogy using the minimum measured reference minus a haircut. Cross-model transfer is uncalibrated.'};
+        p.evidenceIds=[...new Set([...p.evidenceIds,...references.map(a=>'aa:'+a.slug)])];
       }
     }
     missing=roles.filter(r=>!available(m.roleScores[r.id])).map(r=>r.id);
