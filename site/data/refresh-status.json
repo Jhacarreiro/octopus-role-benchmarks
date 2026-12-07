@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "status": "success",
-  "attemptedAt": "2026-12-03T17:11:53.925Z",
+  "status": "error",
+  "attemptedAt": "2026-12-07T07:18:39.033Z",
   "lastSuccessfulSnapshot": {
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -17,10 +17,10 @@
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
   },
-  "mode": "lineup-policy-refresh",
-  "message": "Checked all catalogue vendors and applied the two-seat vendor limit across all three portfolios.",
-  "stage": null,
-  "errorSummary": null,
+  "mode": null,
+  "message": null,
+  "stage": "update",
+  "errorSummary": "Error: Alternative evaluation failed: Flint 1.1 (The operation was aborted due to timeout)",
   "validationIssues": [],
   "runUrl": null
 }
