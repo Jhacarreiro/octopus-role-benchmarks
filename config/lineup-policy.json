@@ -27,7 +27,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Balanced skips the highest price tier and prices more than two standard deviations above the remaining mean. Each quality point lost must save at least 30% on that role.",
+      "description": "Balanced skips the highest price tier and prices more than two standard deviations above the remaining mean. Each quality point lost must save at least 25% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -45,7 +45,7 @@
         "enabled": true,
         "objective": "minimize-plan-adjusted-cost",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 30,
+        "savingPercentPerPoint": 25,
         "measuredReplacementsOnly": false,
         "maxIntelligenceExceptions": null,
         "maxSwaps": null,
@@ -59,7 +59,7 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Budget skips the two highest price tiers and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 15% on that role.",
+      "description": "Budget skips the two highest price tiers and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 10% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -77,7 +77,7 @@
         "enabled": true,
         "objective": "minimize-plan-adjusted-cost",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 15,
+        "savingPercentPerPoint": 10,
         "measuredReplacementsOnly": false,
         "maxIntelligenceExceptions": null,
         "maxSwaps": null,

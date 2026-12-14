@@ -1526,7 +1526,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Balanced skips the highest price tier and prices more than two standard deviations above the remaining mean. Each quality point lost must save at least 30% on that role.",
+      "description": "Balanced skips the highest price tier and prices more than two standard deviations above the remaining mean. Each quality point lost must save at least 25% on that role.",
       "objective": "initial-role-quality-then-score-price-exchange",
       "initialSelection": "quality",
       "minFamilies": 5,
@@ -2185,7 +2185,7 @@
         "status": "applied",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 30,
+        "savingPercentPerPoint": 25,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
@@ -2218,7 +2218,7 @@
             "initialCostUsd": 6.444838,
             "costUsd": 2.585182,
             "savingPercent": 59.887557,
-            "requiredSavingPercent": 1.85001,
+            "requiredSavingPercent": 1.541675,
             "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
@@ -2974,7 +2974,7 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Budget skips the two highest price tiers and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 15% on that role.",
+      "description": "Budget skips the two highest price tiers and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 10% on that role.",
       "objective": "initial-role-quality-then-score-price-exchange",
       "initialSelection": "quality",
       "minFamilies": 6,
@@ -3635,7 +3635,7 @@
         "status": "applied",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 15,
+        "savingPercentPerPoint": 10,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
@@ -3650,27 +3650,27 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 23,
+        "visitedNodes": 73,
         "initialCostUsd": 14.859037,
-        "optimizedCostUsd": 10.712881,
-        "savingPercent": 27.903266,
-        "positivePointLoss": 10.381037,
-        "meanPositivePointLoss": 1.29763,
+        "optimizedCostUsd": 9.653257,
+        "savingPercent": 35.034437,
+        "positivePointLoss": 23.243528,
+        "meanPositivePointLoss": 2.905441,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "MiniMax M4",
-            "to": "Claude Haiku 5.5",
+            "to": "Flint 1.1",
             "initialQuality": 53.105433,
-            "quality": 48.712533,
-            "pointLoss": 4.3929,
+            "quality": 43.408375,
+            "pointLoss": 9.697058,
             "initialCostUsd": 1.158184,
-            "costUsd": 0.274005,
-            "savingPercent": 76.341871,
-            "requiredSavingPercent": 65.8935,
-            "observedIntelligence": 36.5350486385192,
-            "roleEvidence": "valid"
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 96.97058,
+            "observedIntelligence": null,
+            "roleEvidence": "estimated"
           },
           {
             "role": "strategist",
@@ -3682,21 +3682,21 @@
             "initialCostUsd": 2.457075,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 67.44705,
+            "requiredSavingPercent": 44.9647,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "valid"
           },
           {
             "role": "synthesizer",
             "from": "Muse Spark 1.3",
-            "to": "Inkling 2 Small",
+            "to": "Beam 1.0 Contributor",
             "initialQuality": 51.08,
-            "quality": 49.588333,
-            "pointLoss": 1.491667,
+            "quality": 42.03,
+            "pointLoss": 9.05,
             "initialCostUsd": 1.590521,
-            "costUsd": 0.785619,
-            "savingPercent": 50.606196,
-            "requiredSavingPercent": 22.375005,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 90.5,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           }
@@ -3745,62 +3745,75 @@
         }
       },
       "familyCount": 6,
-      "totalRoleQuality": 505.446,
-      "totalBalanced": 606.585,
-      "placementInversionCost": 23.086851,
-      "placementInversionCount": 17,
+      "totalRoleQuality": 492.583,
+      "totalBalanced": 570.969,
+      "placementInversionCost": 24.968489,
+      "placementInversionCount": 15,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 15.054941,
-      "totalCreditBurnPerPortfolioUsd": 15.054941,
-      "totalPlanAdjustedCostPerPortfolioUsd": 10.712881,
-      "standardCreditBurnPerPortfolioUsd": 13.026181,
+      "totalCostPerTaskUsd": 13.465506,
+      "totalCreditBurnPerPortfolioUsd": 13.465506,
+      "totalPlanAdjustedCostPerPortfolioUsd": 9.653257,
+      "standardCreditBurnPerPortfolioUsd": 11.436746,
       "premiumCreditBurnPerPortfolioUsd": 2.02876,
-      "max10MonthlyIncludedUtilization": 0.086841,
-      "max10EstimatedCompletePortfoliosPerMonth": 11.515,
-      "max20EstimatedCompletePortfoliosPerMonth": 23.031,
+      "max10MonthlyIncludedUtilization": 0.076245,
+      "max10EstimatedCompletePortfoliosPerMonth": 13.116,
+      "max20EstimatedCompletePortfoliosPerMonth": 26.231,
       "selections": {
         "architect": {
-          "model": "Claude Haiku 5.5",
-          "family": "anthropic",
-          "vendor": "Anthropic",
-          "benchmarkIdentity": "aa:claude-haiku-5-5",
-          "benchmarkReasoningEffort": "max",
-          "selectableReasoningEffort": "max",
-          "quality": 48.713,
-          "costPerTaskUsd": 0.411007,
-          "taskTokenBasis": "observed_model_task_tokens",
-          "creditBurnPerTaskUsd": 0.411007,
-          "planAdjustedCostPerTaskUsd": 0.274005,
-          "billingCategory": "standard",
-          "max10MonthlyUsageLimitUsd": 150,
-          "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 36.535,
-          "measurementKind": "observed",
+          "model": "Flint 1.1",
+          "family": "recursive",
+          "vendor": "Recursive",
+          "benchmarkIdentity": "model:Flint 1.1",
+          "benchmarkReasoningEffort": null,
+          "selectableReasoningEffort": null,
+          "quality": 43.408,
+          "costPerTaskUsd": 0,
+          "taskTokenBasis": "estimated_model_task_tokens",
+          "creditBurnPerTaskUsd": 0,
+          "planAdjustedCostPerTaskUsd": 0,
+          "billingCategory": "free",
+          "max10MonthlyUsageLimitUsd": 0,
+          "max20MonthlyUsageLimitUsd": 0,
+          "intelligenceIndex": 0,
+          "measurementKind": "estimated",
           "approximation": {
             "status": "estimated",
-            "method": "observed-profile-envelope-v1",
-            "kind": "partial-observed-profile",
+            "method": "anchor-envelope-v1",
+            "kind": "external-comparison",
             "anchors": [
-              "deepseek-v4-1-flash-1017",
-              "muse-spark-1-3-xhigh",
-              "glm-5-3-flash"
+              "qwen3-8-27b"
             ],
             "evidenceIds": [
-              "aa:claude-haiku-5-5",
-              "aa:deepseek-v4-1-flash-1017",
-              "aa:muse-spark-1-3-xhigh",
-              "aa:glm-5-3-flash"
+              "aa:qwen3-8-27b",
+              "aa:glm-5-3-flash",
+              "aa:grok-4-6-xhigh"
             ],
-            "margin": 25,
+            "margin": 30,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-14"
+                "url": "https://recursive.com/updates/introducing-recursive-flint",
+                "summary": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences.",
+                "capturedAt": "2026-12-14",
+                "claims": [
+                  "Flint",
+                  "25–40",
+                  "Terminal-Bench 2.1",
+                  "mini-swe-agent"
+                ]
               },
               {
-                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
+                "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+                "summary": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+                "capturedAt": "2026-12-14",
+                "claims": [
+                  "Compared with Flint",
+                  "64.5% on Terminal-Bench 2.1",
+                  "91.5% on SWE-bench Pro v2"
+                ]
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-14"
               },
@@ -3808,54 +3821,52 @@
                 "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-14"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-14"
               }
             ],
-            "reviewAfter": "2027-01-13",
+            "reviewAfter": "2026-12-14",
             "scope": [
-              "security-reviewer"
+              "implementer",
+              "implementer-heavy",
+              "architect",
+              "strategist",
+              "security-reviewer",
+              "code-reviewer",
+              "synthesizer",
+              "researcher"
             ],
-            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "reason": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
             "portfolioAllowed": true,
             "intelligence": {
-              "status": "unavailable",
+              "status": "estimated",
               "referenceVersion": "5.0.2",
-              "estimate": null,
-              "cutoffLowerBound": null,
-              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+              "estimate": 20.106876,
+              "cutoffLowerBound": 0,
+              "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
             },
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 53.376,
-                "gdpPdfAllPass": 20.8,
-                "automationBenchPartialScore": 35.411015,
-                "terminalBench40": 32.828283,
-                "lcr": 82.666667,
-                "scicode": 54.976852,
-                "omniscience": 56.15,
-                "hleDiamond": 29.6
+                "briefcase": 44.568,
+                "gdpPdfAllPass": 16.4,
+                "automationBenchPartialScore": 48.242444,
+                "terminalBench40": 5.555556,
+                "lcr": 82,
+                "scicode": 46.643519,
+                "omniscience": 46.816667,
+                "hleDiamond": 15.3
               },
               "seedIdentities": [
-                "claude-haiku-5-5"
+                "qwen3-8-27b"
               ],
               "anchors": [
                 {
-                  "slug": "deepseek-v4-1-flash-1017",
-                  "distance": 5.863871,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "scicode",
-                    "omniscience",
-                    "hleDiamond"
-                  ]
-                },
-                {
-                  "slug": "muse-spark-1-3-xhigh",
-                  "distance": 7.127133,
+                  "slug": "qwen3-8-27b",
+                  "distance": 0,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3869,7 +3880,21 @@
                 },
                 {
                   "slug": "glm-5-3-flash",
-                  "distance": 7.458241,
+                  "distance": 7.066491,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "terminalBench40",
+                    "lcr",
+                    "scicode",
+                    "omniscience",
+                    "hleDiamond"
+                  ]
+                },
+                {
+                  "slug": "grok-4-6-xhigh",
+                  "distance": 8.443249,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3883,7 +3908,12 @@
                 }
               ],
               "scope": [
-                "security-reviewer"
+                "architect",
+                "strategist",
+                "security-reviewer",
+                "code-reviewer",
+                "synthesizer",
+                "researcher"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -3892,55 +3922,163 @@
             }
           },
           "roleEstimate": {
-            "status": "valid",
-            "completeness": "complete",
-            "score": 48.712533,
-            "rankingQuality": 48.712533,
-            "rankingValue": 68.91891891891892,
-            "coverageWeight": 1,
-            "missingComponents": [],
+            "status": "estimated",
+            "completeness": "estimated",
+            "measurementKind": "estimated",
+            "score": 43.408375,
+            "rankingQuality": 43.408375,
+            "rankingValue": 53.37837837837838,
+            "coverageWeight": 0,
+            "missingComponents": [
+              "briefcase",
+              "gdpPdfAllPass",
+              "lcr",
+              "hleDiamond"
+            ],
             "scoreRange": {
-              "lower": 48.712533,
-              "upper": 48.712533
+              "lower": 10.0556,
+              "upper": 81.742225
+            },
+            "observedRole": {
+              "status": "partial",
+              "completeness": "unavailable",
+              "coverageWeight": 0,
+              "missingComponents": [
+                "briefcase",
+                "gdpPdfAllPass",
+                "lcr",
+                "hleDiamond"
+              ],
+              "score": null,
+              "rankingQuality": null,
+              "rankingValue": null,
+              "scoreRange": {
+                "lower": 0,
+                "upper": 100
+              }
+            },
+            "provenance": {
+              "method": "observed-profile-envelope-v1",
+              "anchors": [
+                "qwen3-8-27b",
+                "glm-5-3-flash",
+                "grok-4-6-xhigh"
+              ],
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-14"
+                },
+                {
+                  "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-14"
+                },
+                {
+                  "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-14"
+                }
+              ],
+              "margin": 40,
+              "observedComponents": [],
+              "estimatedComponents": {
+                "briefcase": {
+                  "reference": 47.3075,
+                  "lower": 4.567999999999998,
+                  "upper": 91.76050000000001,
+                  "weight": 0.45,
+                  "aggregation": "median"
+                },
+                "gdpPdfAllPass": {
+                  "reference": 16.4,
+                  "lower": 0,
+                  "upper": 57.2,
+                  "weight": 0.25,
+                  "aggregation": "median"
+                },
+                "lcr": {
+                  "reference": 81,
+                  "lower": 40,
+                  "upper": 100,
+                  "weight": 0.2,
+                  "aggregation": "median"
+                },
+                "hleDiamond": {
+                  "reference": 18.2,
+                  "lower": 0,
+                  "upper": 61.5,
+                  "weight": 0.1,
+                  "aggregation": "median"
+                }
+              },
+              "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
             },
             "inputs": [
               {
                 "benchmark": "briefcase",
                 "weight": 0.45,
-                "value": 53.376,
-                "status": "observed"
+                "value": 47.3075,
+                "status": "estimated",
+                "anchors": [
+                  "qwen3-8-27b",
+                  "glm-5-3-flash",
+                  "grok-4-6-xhigh"
+                ]
               },
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.25,
-                "value": 20.8,
-                "status": "observed"
+                "value": 16.4,
+                "status": "estimated",
+                "anchors": [
+                  "qwen3-8-27b",
+                  "glm-5-3-flash",
+                  "grok-4-6-xhigh"
+                ]
               },
               {
                 "benchmark": "lcr",
                 "weight": 0.2,
-                "value": 82.666667,
-                "status": "observed"
+                "value": 81,
+                "status": "estimated",
+                "anchors": [
+                  "qwen3-8-27b",
+                  "glm-5-3-flash",
+                  "grok-4-6-xhigh"
+                ]
               },
               {
                 "benchmark": "hleDiamond",
                 "weight": 0.1,
-                "value": 29.6,
-                "status": "observed"
+                "value": 18.2,
+                "status": "estimated",
+                "anchors": [
+                  "qwen3-8-27b",
+                  "glm-5-3-flash",
+                  "grok-4-6-xhigh"
+                ]
               }
             ],
-            "balancedQualityPercentile": 64.86486486486487,
-            "balancedAffordabilityPercentile": 81.08108108108108
+            "rankingBasis": "point-estimate",
+            "uncertainty": {
+              "estimatedWeight": 1,
+              "downsidePoints": 33.352775,
+              "appliedPenalty": 0
+            },
+            "balancedQualityPercentile": 37.83783783783784,
+            "balancedAffordabilityPercentile": 100
           },
-          "source": "scored",
+          "source": "estimated-role-quality",
           "benchmarkProvenance": null,
-          "free": false,
+          "free": true,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
-          "mappingStatus": "partial_approximated"
+          "max10EffectiveUsageUsd": 0,
+          "max20EffectiveUsageUsd": 0,
+          "mappingStatus": "approximated"
         },
         "strategist": {
           "model": "Muse Ember 1.1",
@@ -4397,219 +4535,133 @@
           "mappingStatus": "partial_approximated"
         },
         "synthesizer": {
-          "model": "Inkling 2 Small",
-          "family": "thinking machines",
-          "vendor": "Thinking Machines",
-          "benchmarkIdentity": "model:Inkling 2 Small",
+          "model": "Beam 1.0 Contributor",
+          "family": "reflection ai",
+          "vendor": "Reflection AI",
+          "benchmarkIdentity": "model:Beam 1.0 Contributor",
           "benchmarkReasoningEffort": null,
           "selectableReasoningEffort": "max",
-          "quality": 49.588,
-          "costPerTaskUsd": 1.178428,
+          "quality": 42.03,
+          "costPerTaskUsd": 0,
           "taskTokenBasis": "estimated_model_task_tokens",
-          "creditBurnPerTaskUsd": 1.178428,
-          "planAdjustedCostPerTaskUsd": 0.785619,
-          "billingCategory": "standard",
-          "max10MonthlyUsageLimitUsd": 150,
-          "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 5.6792,
+          "creditBurnPerTaskUsd": 0,
+          "planAdjustedCostPerTaskUsd": 0,
+          "billingCategory": "free",
+          "max10MonthlyUsageLimitUsd": 0,
+          "max20MonthlyUsageLimitUsd": 0,
+          "intelligenceIndex": 0,
           "measurementKind": "estimated",
           "approximation": {
             "status": "estimated",
-            "method": "anchor-envelope-v1",
-            "kind": "same-release-effort",
+            "method": "matched-role-diagnostics-v1",
+            "kind": "matched-text-diagnostics",
             "anchors": [
-              "inkling-2-small"
+              "deepseek-v4-1-flash-1017",
+              "glm-5-3-flash"
             ],
-            "evidenceIds": [
-              "aa:inkling-2-small",
-              "aa:muse-spark-1-3-xhigh",
-              "aa:grok-4-6-xhigh",
-              "aa:gemini-3-8-flash"
-            ],
-            "margin": 25,
-            "sources": [
-              {
-                "url": "https://artificialanalysis.ai/models/inkling-2-small",
-                "summary": "Same release evaluated at unspecified effort. Scores for max use a conservative analogy.",
-                "capturedAt": "2026-12-14"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-14"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-14"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-14"
-              }
-            ],
-            "reviewAfter": "2026-12-14",
+            "margin": 40,
             "scope": [
               "architect",
               "strategist",
+              "security-reviewer",
               "code-reviewer",
               "implementer",
               "implementer-heavy",
               "synthesizer",
-              "researcher",
-              "security-reviewer"
+              "researcher"
             ],
-            "reason": "Same release evaluated at unspecified effort. Scores for max use a conservative analogy.",
+            "sources": [
+              {
+                "url": "https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/scripts/lib/own-evaluation.mjs",
+                "summary": "Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty.",
+                "capturedAt": "2026-12-14"
+              }
+            ],
+            "evidenceIds": [
+              "aa:deepseek-v4-1-flash-1017",
+              "aa:glm-5-3-flash"
+            ],
+            "reviewAfter": "2026-12-14",
+            "reason": "Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty.",
             "portfolioAllowed": true,
             "intelligence": {
               "status": "estimated",
+              "method": "matched-role-diagnostics-v1",
               "referenceVersion": "5.0.2",
-              "estimate": 30.679183,
-              "cutoffLowerBound": 5.679183,
-              "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
-            },
-            "profileCompletion": {
-              "method": "observed-profile-envelope-v1",
-              "features": {
-                "briefcase": 51.343,
-                "gdpPdfAllPass": 25.2,
-                "automationBenchPartialScore": 45.62132,
-                "terminalBench40": 13.131313,
-                "lcr": 83.333333,
-                "scicode": 52.314815,
-                "omniscience": 58.05,
-                "hleDiamond": 28.7
-              },
-              "seedIdentities": [
-                "inkling-2-small"
-              ],
+              "estimate": 27.742995221489,
+              "cutoffLowerBound": 0,
+              "margin": 40,
               "anchors": [
-                {
-                  "slug": "muse-spark-1-3-xhigh",
-                  "distance": 3.926191,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "scicode",
-                    "omniscience",
-                    "hleDiamond"
-                  ]
-                },
-                {
-                  "slug": "grok-4-6-xhigh",
-                  "distance": 6.055633,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "scicode",
-                    "omniscience",
-                    "hleDiamond"
-                  ]
-                },
-                {
-                  "slug": "gemini-3-8-flash",
-                  "distance": 6.925896,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "lcr",
-                    "scicode",
-                    "omniscience",
-                    "hleDiamond"
-                  ]
-                }
+                "deepseek-v4-1-flash-1017",
+                "glm-5-3-flash"
               ],
-              "scope": [
-                "security-reviewer"
-              ],
-              "margin": 25,
-              "securityMargin": 35,
-              "externalMargin": 40,
-              "interpretation": "Measured-profile similarity is an analogy, not validation of cross-domain transfer or a calibrated confidence interval."
+              "reason": "Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty."
             }
           },
           "roleEstimate": {
             "status": "estimated",
             "completeness": "estimated",
             "measurementKind": "estimated",
-            "score": 49.588333,
-            "rankingQuality": 49.588333,
-            "rankingValue": 64.39393939393939,
-            "scoreRange": {
-              "lower": 24.588333,
-              "upper": 74.588333
-            },
+            "score": 42.03,
+            "rankingQuality": 42.03,
+            "rankingValue": 44.31818181818182,
+            "coverageWeight": 0,
             "missingComponents": [],
+            "scoreRange": {
+              "lower": 0,
+              "upper": 100
+            },
+            "observedRole": null,
             "provenance": {
-              "method": "anchor-envelope-v1",
+              "method": "matched-role-diagnostics-v1",
               "anchors": [
-                "inkling-2-small"
+                "deepseek-v4-1-flash-1017",
+                "glm-5-3-flash"
               ],
               "sources": [
                 {
-                  "url": "https://artificialanalysis.ai/models/inkling-2-small",
-                  "summary": "Same release evaluated at unspecified effort. Scores for max use a conservative analogy.",
+                  "url": "https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/scripts/lib/own-evaluation.mjs",
+                  "summary": "Identical short reasoning tasks run against target and two measured references. Transfer to production roles carries substantial uncertainty.",
                   "capturedAt": "2026-12-14"
                 }
               ],
-              "margin": 25,
-              "interpretation": "The measured reference supplies the estimated role score. The uncertainty range is heuristic."
+              "margin": 40,
+              "scope": "synthesizer"
             },
             "inputs": [
               {
-                "benchmark": "gdpPdfAllPass",
-                "weight": 0.45,
-                "value": 25.2,
+                "method": "matched-role-diagnostics-v1",
+                "covers": [
+                  "gdpPdfAllPass",
+                  "lcr",
+                  "omniscience"
+                ],
+                "weight": 1,
+                "value": 42.03,
                 "status": "estimated",
                 "anchors": [
-                  "inkling-2-small"
-                ]
-              },
-              {
-                "benchmark": "lcr",
-                "weight": 0.25,
-                "value": 83.333333,
-                "status": "estimated",
-                "anchors": [
-                  "inkling-2-small"
-                ]
-              },
-              {
-                "benchmark": "omniscience",
-                "weight": 0.3,
-                "value": 58.05,
-                "status": "estimated",
-                "anchors": [
-                  "inkling-2-small"
+                  "deepseek-v4-1-flash-1017",
+                  "glm-5-3-flash"
                 ]
               }
             ],
             "rankingBasis": "point-estimate",
             "uncertainty": {
               "estimatedWeight": 1,
-              "downsidePoints": 25,
+              "downsidePoints": 42.03,
               "appliedPenalty": 0
             },
-            "balancedQualityPercentile": 63.63636363636363,
-            "balancedAffordabilityPercentile": 66.66666666666667
+            "balancedQualityPercentile": 25.757575757575758,
+            "balancedAffordabilityPercentile": 100
           },
           "source": "estimated-role-quality",
           "benchmarkProvenance": null,
-          "free": false,
+          "free": true,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
+          "max10EffectiveUsageUsd": 0,
+          "max20EffectiveUsageUsd": 0,
           "mappingStatus": "approximated"
         },
         "researcher": {

@@ -56,7 +56,7 @@ Every active general-purpose model enters the comparison for each of the eight r
 
 Recommendations are published in `site/data/lineups.json`. The machine-readable intended Balanced identities are in `site/data/octopus-routing.json`; generating that artifact does not apply runtime configuration or execute any models.
 
-Balanced and Budget compare their eligible models again to minimize cost against the fixed initial selections. Each point lost on the 0–100 role-quality scale requires at least 30% savings for that role in Balanced or 15% in Budget. Fractional points scale continuously. A free initial role can only be replaced by a free model of equal or higher quality. Estimates use their point values in both passes. Portfolio composition constraints apply throughout. A bounded cost search preserves the initial portfolio if it cannot finish. The public lineup records the candidates for each role, initial selections and individual exchanges.
+Balanced and Budget compare their eligible models again to minimize cost against the fixed initial selections. Each point lost on the 0–100 role-quality scale requires at least 25% savings for that role in Balanced or 10% in Budget. Fractional points scale continuously. A free initial role can only be replaced by a free model of equal or higher quality. Estimates use their point values in both passes. Portfolio composition constraints apply throughout. A bounded cost search preserves the initial portfolio if it cannot finish. The public lineup records the candidates for each role, initial selections and individual exchanges.
 
 ## Refresh and validate
 

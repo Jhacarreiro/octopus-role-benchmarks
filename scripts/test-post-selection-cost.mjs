@@ -20,7 +20,8 @@ function setup(modeId='budget'){
 }
 
 // Points are absolute role-score points, with continuous proportional savings.
-for(const rate of [15,30]){
+const rates={balanced:25,budget:10};
+for(const rate of Object.values(rates)){
   for(const loss of [.5,1,3]){
     const minimum=rate*loss;
     assert.equal(scorePriceExchange(80,80-loss,100,100-minimum,rate).allowed,true);
@@ -36,8 +37,8 @@ for(const rate of [15,30]){
   assert.equal(scorePriceExchange(80,freeBoundary-.001,1,0,rate).allowed,false);
 }
 
-for(const mode of ['budget','balanced']){
-  const input=setup(mode),rate=mode==='budget'?15:30;
+for(const [mode,rate] of Object.entries(rates)){
+  const input=setup(mode);
   input.pool.push(model('just-short','architect',{cost:1-(rate-.1)/100,quality:79,intelligence:20}));
   assert.equal(optimizePostSelectionCost(input).result,input.initial,'A near miss cannot pass the mode-specific exchange rate');
   input.pool.push(model('exact-exchange','architect',{cost:1-rate/100,quality:79,intelligence:20}));
@@ -65,10 +66,10 @@ for(const revision of ['5.0','5.0.1','5.0.2','5.12.37']){
   assert.throws(()=>optimizePostSelectionCost(mixed),/Mixed Intelligence revisions/);
 }
 
-const tiny=setup();tiny.pool.push(model('tiny-saving','architect',{cost:.925,quality:79.5,intelligence:20}));
+const tiny=setup();tiny.pool.push(model('tiny-saving','architect',{cost:.95,quality:79.5,intelligence:20}));
 const small=optimizePostSelectionCost(tiny);
 assert.equal(small.report.status,'applied','The per-role exchange can qualify below the old total-savings threshold');
-assert.equal(small.report.optimizedCostUsd,7.925);
+assert.equal(small.report.optimizedCostUsd,7.95);
 
 const unmeasured=setup();
 const estimate=model('estimated-specialist','architect',{cost:0,intelligence:20});estimate.roleScores.architect.status='estimated';
@@ -125,7 +126,7 @@ structural.pool.push(weakHeavy,model('dependent-reviewer','code-reviewer',{cost:
 assert.equal(optimizePostSelectionCost(structural).result,structural.initial,'Cost cannot bypass coding independence or the Heavy improvement rule');
 const historical=setup();historical.pool.push(model('old-generation','architect',{cost:0}));historical.generationEligibleForRole=m=>m.name!=='old-generation';
 assert.equal(optimizePostSelectionCost(historical).result,historical.initial,'Cheap historical generations remain excluded');
-console.log('ok: proportional 15%/30% exchanges, fractional and free-price boundaries, unlimited swaps, measured exceptions, joint family constraints and fixed-reference fallback');
+console.log('ok: proportional exchanges in Balanced and Budget, fractional and free-price boundaries, unlimited swaps, measured exceptions, joint family constraints and fixed-reference fallback');
 
 const reviewGuard=setup();
 reviewGuard.originals[4].roleScores['code-reviewer'].rankingQuality=70;
