@@ -1,8 +1,19 @@
 # Octopus Role Benchmarks
 
-Compare current CommandCode Max offers across eight Octopus roles, with Quality, Balanced and Budget rankings and constrained eight-seat portfolio recommendations.
+Compare AI models across eight Octopus roles and build Quality, Balanced and Budget lineups on the [public benchmark](https://benchmark.gallivanter.biz/).
 
-Public site: [benchmark.gallivanter.biz](https://benchmark.gallivanter.biz/). This repository owns the static site, source data and GitHub Pages deployment. It does not require private infrastructure.
+We use [Command Code Max 10× subscription rates](https://commandcode.ai/docs/plans/max) for all cost estimates. We think the plan currently offers the best value for the mix of models we use across eight roles. The benchmark compares models within that plan. Other subscriptions and direct API rates can give different results.
+
+## Add a pricing source
+
+We welcome improvements to the project. Thanks for helping us cover more subscriptions, pay-as-you-go rates and automatic price updates.
+
+- **Suggest a plan or report a price change.** [Open a pricing issue](https://github.com/Jhacarreiro/octopus-role-benchmarks/issues/new?title=Add%20pricing%20for%20%5Bprovider%20and%20plan%5D&body=Provider%20and%20plan%0A%0APublic%20pricing%20URL%20or%20API%20documentation%0A%0ACurrency%2C%20rates%20and%20billing%20units%0A%0AIncluded%20usage%2C%20limits%20or%20promotions%20%28if%20any%29%0A%0AExample%20cost%20for%20a%20model%20or%20task%20%28optional%29%0A) with the provider, plan and a public link to its rates. Include the billing units, allowances or promotion dates if you know them.
+- **Contribute code.** Fork the repository and [open a pull request](https://github.com/Jhacarreiro/octopus-role-benchmarks/compare) with a way to refresh rates from a public source. Include a small example that checks the cost of the same model and task under the new tariff.
+
+The [Command Code collector](opencli/clis/commandcode/max.js) reads model rates and promotions. [Task pricing](scripts/lib/benchmark-task-cost.mjs) uses input, cache read, cache write and output token counts. [Plan economics](scripts/lib/plan-economics.mjs) converts usage to an estimated dollar cost using the [plan allowances](config/lineup-policy.json). Keep each plan’s rates and limits separate so comparisons use the same workload.
+
+This repository contains the static site, source data and GitHub Pages deployment. You can run it without private infrastructure.
 
 ## Active methodology
 
@@ -35,7 +46,7 @@ The source contract and reviewed coverage additions are documented in [the Novem
 
 ## Quality and cost
 
-The ranking table retains pure Quality, 75%/25% Balanced and 40%/60% Budget views. Recommended portfolios are selected separately: all start from pure role quality. Balanced and Budget then apply their score/price exchanges. Estimated rows do not change measured percentile reference populations.
+The table offers pure Quality, 75%/25% Balanced and 40%/60% Budget views. All three lineups start by maximizing total role quality. Balanced and Budget then apply their score/price exchanges. Estimated rows do not change measured percentile reference populations.
 
 Each model uses its own Artificial Analysis Intelligence Index task consumption at the selected reasoning effort. Reprice the input, cache read, cache write and output quantities using CommandCode rates and plan allowances. Read each evaluation's public model directory and match UUID, release and reasoning effort across all nine tests. Check that the input split sums to the input total and the answer and reasoning tokens sum to the output total. Apply each evaluation's weight and task count. Preserve every measured bucket. For missing quantities, prefer another effort of the same release, a reviewed adjacent edition or documented base, then same-mode family or comparison models. Cohort medians use one observed variant per release. A failed source check preserves the previous publication. Estimates and their source models are identified in the snapshot and the dashboard. Older snapshots preserve their original cost basis.
 
@@ -45,7 +56,7 @@ Every active general-purpose model enters the comparison for each of the eight r
 
 Recommendations are published in `site/data/lineups.json`. The machine-readable intended Balanced identities are in `site/data/octopus-routing.json`; generating that artifact does not apply runtime configuration or execute any models.
 
-Each mode compares its eligible models again to minimize cost against the fixed initial selections. Each point lost on the 0–100 role-quality scale requires at least 30% savings for that role in Balanced or 15% in Budget. Fractional points scale continuously. A free initial role can only be replaced by a free model of equal or higher quality. Estimates use their point values in both passes. Portfolio composition constraints apply throughout. A bounded cost search preserves the initial portfolio if it cannot finish. The public lineup records the candidates for each role, initial selections and individual exchanges.
+Balanced and Budget compare their eligible models again to minimize cost against the fixed initial selections. Each point lost on the 0–100 role-quality scale requires at least 30% savings for that role in Balanced or 15% in Budget. Fractional points scale continuously. A free initial role can only be replaced by a free model of equal or higher quality. Estimates use their point values in both passes. Portfolio composition constraints apply throughout. A bounded cost search preserves the initial portfolio if it cannot finish. The public lineup records the candidates for each role, initial selections and individual exchanges.
 
 ## Refresh and validate
 

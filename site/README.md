@@ -1,13 +1,9 @@
-# Site
+# Benchmark site
 
-Static public UI for the benchmark.
+[Octopus Role Benchmarks](https://benchmark.gallivanter.biz/) compares models for eight roles. All cost estimates use the [Command Code Max 10× subscription](https://commandcode.ai/docs/plans/max). We welcome [contributions to support other plans and automatic price updates](https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/README.md#add-a-pricing-source).
 
-- `index.html`: recommended Quality, Balanced and Budget role portfolios, plus Quality and Balanced full-table ranking modes. Portfolio validation enforces 5–8 distinct families and at most two seats per family; the same exact model may occupy both seats of a family when useful.
-- `methodology.html`: ranking formula, task-cost normalization, CAI* estimator, reverse validation and role weights.
-- `data/`: generated latest snapshot and CAI validation metrics.
+- [Ranking](index.html) shows individual role rankings and eight-role lineups in Quality, Balanced and Budget modes. The lineups need at least four, five and six companies respectively, with at most two roles per company.
+- [Methodology](methodology.html) explains role coverage, score estimates, subscription allowances and cost calculations.
+- [Published data](data/) contains the snapshot, lineups, catalogue assessment and weekly review. The routing file records recommendations only.
 
-Free unresolved models can appear only in the curated top lineups through a documented external-evidence override; they remain excluded from the full scored tables.
-
-- `../data/lineup-opportunities.json` in the repository records dry-run single-seat swap opportunities after each refresh; the public UI does not auto-apply them.
-
-Deployment: `.github/workflows/pages.yml` publishes this directory directly from `octopus-role-benchmarks` to GitHub Pages. The site is not copied into or deployed by private operator repositories.
+[GitHub Pages](../.github/workflows/pages.yml) publishes this directory directly. Keep the pricing note, cost tooltips and methodology in sync with the [reference plan](../config/lineup-policy.json) when pricing support changes.

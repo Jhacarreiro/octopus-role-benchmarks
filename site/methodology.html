@@ -7,7 +7,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Octopus Role Benchmarks">
   <meta property="og:title" content="Methodology | Octopus Role Benchmarks">
-  <meta property="og:description" content="How Octopus Role Benchmarks compares model capabilities, cost and role-specific quality.">
+  <meta property="og:description" content="How we compare model quality, estimate costs with Command Code Max and choose eight-role lineups.">
   <meta property="og:url" content="https://benchmark.gallivanter.biz/methodology.html">
   <meta property="og:image" content="https://benchmark.gallivanter.biz/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -15,10 +15,10 @@
   <meta property="og:image:alt" content="Octopus Role Benchmarks visual identity">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Methodology | Octopus Role Benchmarks">
-  <meta name="twitter:description" content="How Octopus Role Benchmarks compares model capabilities, cost and role-specific quality.">
+  <meta name="twitter:description" content="How we compare model quality, estimate costs with Command Code Max and choose eight-role lineups.">
   <meta name="twitter:image" content="https://benchmark.gallivanter.biz/social-preview.png">
   <title>Methodology · Octopus Role Benchmarks</title>
-  <meta name="description" content="Compare benchmark coverage, role weights, costs and lineup selection rules.">
+  <meta name="description" content="Explore role scores, coverage, Command Code Max subscription pricing and lineup selection rules.">
   <link rel="stylesheet" href="./methodology.css?v=20261214f">
 </head>
 <body>
@@ -34,7 +34,7 @@
       <div class="intro">
         <h1>Methodology</h1>
         <p id="methodStatus"></p>
-        <p>How we score models and choose a lineup for each budget.</p>
+        <p>How we score models and choose lineups. All costs use <a href="https://commandcode.ai/docs/plans/max">Command Code Max 10× subscription rates</a>.</p>
       </div>
       <section id="coverage" aria-label="Coverage by role">
         <p class="loading" role="status">Loading coverage…</p>
@@ -88,9 +88,12 @@
           <details>
             <summary>How much does a task cost?</summary>
             <div class="copy">
-              <p>Cost per task uses the weighted average of the Artificial Analysis Intelligence Index tasks for each model and reasoning setting. The same average applies to every role. Actual usage varies by task.</p>
-              <p>We check that uncached input, cache reads and cache writes add up to total input. Output includes answers and reasoning. We apply Command Code prices, promotions and plan allowances. Where there is no separate cache price, we use the input rate.</p>
-              <p>Missing token counts use references with the same reasoning mode. The cost information in the ranking shows the target setting, measured share and sources of estimates.</p>
+              <p>We currently compare models on one subscription, <a href="https://commandcode.ai/docs/plans/max">Command Code Max 10×</a>. We think it offers the best value for our workload. A different plan or usage pattern can change the ranking.</p>
+              <p>For each model and reasoning setting, we estimate a typical task from the weighted average token usage across the Artificial Analysis Intelligence Index tests. We use the same average for each role. An eight-task cycle includes one task per role.</p>
+              <p>We check that uncached input, cache reads and cache writes add up to total input. Output includes answers and reasoning. We apply Command Code rates and promotions to these tokens, using the input rate when a separate cache price is unavailable. The eight-task total sums these costs before the plan adjustment.</p>
+              <p class="example"><strong>Plan-adjusted cost</strong> Max 10× costs $100 a month and includes up to $150 of standard usage or $100 of premium usage. So a $1.50 task counts as $1 on a standard model and $1.50 on a premium model. Max 20× doubles the fee and the allowances, keeping these ratios the same.</p>
+              <p>We estimate missing token counts from references with the same reasoning mode. The cost tooltip shows the sources. Your actual cost depends on task size and how much of the subscription you use.</p>
+              <p>We welcome <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/README.md#add-a-pricing-source">pricing contributions on GitHub</a>. Thanks for helping us add other subscriptions, pay-as-you-go rates and automatic price updates.</p>
             </div>
           </details>
         </div>

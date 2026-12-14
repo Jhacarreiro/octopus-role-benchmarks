@@ -79,7 +79,7 @@ document.addEventListener?.('keydown',e=>{if(e.key==='Escape')hideEstimateToolti
 function lineupCostInfo(mode){
   const gross=mode.totalCostPerTaskUsd,adjusted=mode.totalPlanAdjustedCostPerPortfolioUsd;
   const costLabel=value=>Number.isFinite(value)?`$${fmt(value)}`:'—';
-  const detail='Estimates in USD for one portfolio cycle of eight benchmark-average tasks. Gross cost sums the selected models’ task costs. Plan-adjusted cost applies the configured plan economics and any plan credit/discount assumptions to those same tasks. These are comparative estimates, not subscription fees or guaranteed invoices; actual cost depends on task size, usage and plan.';
+  const detail='We estimate one average task per role at Command Code Max 10× subscription rates. The eight-task total includes current model discounts. The plan-adjusted total converts that usage into a share of the monthly subscription price. Actual costs depend on task size and how much of the plan you use.';
   const icon=`<button type="button" class="estimate-icon" aria-label="How lineup costs are calculated" data-estimate="${esc(detail)}" aria-describedby="estimate-tooltip">${INFO_SVG}</button>`;
   return `<span class="lineup-cost"><strong>Estimated 8-task cycle:</strong> ${costLabel(gross)} ${icon}</span><span class="lineup-cost"><strong>Plan-adjusted:</strong> ${costLabel(adjusted)}</span>`;
 }
@@ -102,7 +102,7 @@ function taskCostNote(m){
   const t=m.taskEfficiency,e=t?.tokenEvidence;
   if(!e)return '';
   const estimated=e.estimatedBuckets.length>0;
-  let message=(estimated?'Estimated token quantities for '+e.estimatedBuckets.join(', ')+' ('+e.basis+'). ':'Model and reasoning effort matched to Artificial Analysis. ')+Object.entries(t.costTokenProfile).map(([k,v])=>k+': '+Math.round(v).toLocaleString('en-US')).join(' · ');
+  let message=(estimated?'Estimated token quantities for '+e.estimatedBuckets.join(', ')+' ('+e.basis+'). ':'Model and reasoning effort matched to Artificial Analysis. ')+'Command Code Max 10× rates and allowances apply. '+Object.entries(t.costTokenProfile).map(([k,v])=>k+': '+Math.round(v).toLocaleString('en-US')).join(' · ');
   if(e.tests){
     const setting=r=>(r.effort??'unspecified')+' / '+(r.reasoning?'reasoning':'non-reasoning');
     message+=' · Target: '+(e.requestedEffort??'fixed')+' / '+(e.requestedReasoning?'reasoning':'non-reasoning')+'. '+e.exactTests+' of '+Object.keys(e.tests).length+' tests fully measured at target.';
