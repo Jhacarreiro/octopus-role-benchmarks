@@ -82,7 +82,7 @@ const peers=hy3.approximation.profileCompletion.anchors.map(a=>snapshot.models.f
 assert.ok(peers.every(m=>snapshot.roles.every(r=>m.roleScores[r.id].status==='valid')),'Only measured profiles can anchor completion');
 assert.equal(independentEvidence(snapshot.models.find(m=>m.name==='Claude Sonnet 5.5'),snapshot.models.find(m=>m.name==='Gemini 4 Argon'),'implementer','code-reviewer'),true,'Unrelated estimated security roles cannot couple measured coding evidence');
 
-const diagnosticOnly=structuredClone(inputs);for(const r of diagnosticOnly.observations){r.frontierCode20=null;r.hleDiamond=null;}
+const diagnosticOnly=structuredClone(inputs);for(const r of diagnosticOnly.observations){r.frontierCode20=null;r.terminalBenchScience=null;}
 assert.deepEqual(build(diagnosticOnly).models.map(m=>m.roleScores),snapshot.models.map(m=>m.roleScores),'Experimental coverage must not affect core ranks');
 const withOtherEffort=inputs.observations.find(r=>r.slug==='claude-opus-5-5');
 const target={...withOtherEffort,slug:'fixture-low',id:'fixture-low-id',scicode:null,name:'name with {braces}'};
@@ -217,6 +217,7 @@ for(const name of ['Step 3.7 Flash','Claude Haiku 4.5']){
   assert.ok(hybrid.roleScores.implementer.rankingQuality>=measured.roleScores.implementer.scoreRange.lower,'Known observed contribution cannot be erased by the haircut');
 }
 const completedTarget=structuredClone(inputs);completedTarget.observations.find(r=>r.slug==='step-3-7-flash').terminalBench40=.2;
+completedTarget.observations.find(r=>r.slug==='step-3-7-flash').hleDiamond=.35;
 assert.equal(build(completedTarget).models.find(m=>m.name==='Step 3.7 Flash').roleScores.implementer.status,'valid','A new complete observed role supersedes its analogy');
 const failedPartial=structuredClone(inputs);failedPartial.observations.find(r=>r.slug==='step-3-7-flash').hle=null;
 assert.equal(build(failedPartial).models.find(m=>m.name==='Step 3.7 Flash').approximation.kind,'partial-observed-profile','Insufficient recipe evidence uses the broader measured-profile policy rather than claiming the narrow recipe');
@@ -501,4 +502,29 @@ assert.equal(mixedTarget.aaModel,null);
 assert.equal(mixedTarget.benchmarks.scicode,42);
 assert.ok(mixedTarget.roleScores['code-reviewer'].provenance.observedComponents.includes('scicode'));
 validateRoleSnapshot(mixed,config);
+}
+
+import {applyModelProfiles} from './lib/model-profile.mjs';
+import {applyRoleRanking} from './lib/role-approximations.mjs';
+// Raising the weakest donor must move the lower bound without moving the median.
+{
+  const roles=[{id:'sample',weights:{briefcase:.25,lcr:.25,hleDiamond:.5}}];
+  const sample={roles,benchmarks:{briefcase:{},lcr:{},hleDiamond:{}},
+    profileCompletion:{...config.profileCompletion,margin:25,medianBenchmarks:['hleDiamond']}};
+  function estimate(values){
+    const target={aaModel:{slug:'target'},mapping:{},benchmarks:{briefcase:40,lcr:60,hle:99},roleScores:{}};
+    const donors=values.map((hleDiamond,i)=>({
+      aaModel:{slug:'peer-'+i},mapping:{},benchmarkProvenance:{briefcase:{sourceUrl:'https://example.org/'+i}},
+      benchmarks:{briefcase:40,lcr:60,hleDiamond},roleScores:{sample:{status:'valid',rankingQuality:25+.5*hleDiamond,score:25+.5*hleDiamond}}
+    }));
+    applyModelProfiles([target,...donors],sample,'2026-12-14T00:00:00Z');
+    applyRoleRanking([target],{roleRanking:'point-estimate'},roles,donors,true);
+    return target.roleScores.sample;
+  }
+  const low=estimate([90,30,60]),higher=estimate([90,50,60]);
+  assert.equal(low.rankingQuality,55);
+  assert.equal(higher.rankingQuality,55);
+  assert.deepEqual(low.uncertainty,{estimatedWeight:.5,downsidePoints:27.5,appliedPenalty:0});
+  assert.equal(higher.uncertainty.downsidePoints,17.5);
+  assert.equal(estimate([90,30]).rankingQuality,40);
 }

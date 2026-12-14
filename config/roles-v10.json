@@ -3,7 +3,10 @@
   "coveragePolicy": 1.0,
   "costBasis": {
     "default": "modelTask",
-    "modelTask": {"label": "Cost per Intelligence Index task at CommandCode prices", "formula": "observed or explicitly estimated model-specific task tokens times effective CommandCode rates"},
+    "modelTask": {
+      "label": "Cost per Intelligence Index task at CommandCode prices",
+      "formula": "observed or explicitly estimated model-specific task tokens times effective CommandCode rates"
+    },
     "input": {
       "label": "Input, per 1M tokens",
       "formula": "input_per_m"
@@ -196,7 +199,7 @@
       "offset": 0,
       "scale": "0-100",
       "lifecycle": "current",
-      "experimental": true
+      "experimental": false
     },
     "terminalBenchScience": {
       "sourceField": "terminalBenchScience",
@@ -254,9 +257,9 @@
         "briefcase": 0.45,
         "gdpPdfAllPass": 0.25,
         "lcr": 0.2,
-        "hle": 0.1
+        "hleDiamond": 0.1
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -270,7 +273,7 @@
         "automationBenchPartialScore": 0.15,
         "omniscience": 0.2
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -278,7 +281,7 @@
       "id": "security-reviewer",
       "label": "Security Reviewer",
       "purpose": "Adversarial review of implementation risks, unsafe assumptions and failure modes.",
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false,
       "externalBenchmark": "cyberIndex"
@@ -293,7 +296,7 @@
         "lcr": 0.2,
         "omniscience": 0.15
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -304,9 +307,9 @@
       "weights": {
         "terminalBench40": 0.6,
         "lcr": 0.25,
-        "hle": 0.15
+        "hleDiamond": 0.15
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -319,7 +322,7 @@
         "briefcase": 0.35,
         "lcr": 0.2
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -332,7 +335,7 @@
         "lcr": 0.25,
         "omniscience": 0.3
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     },
@@ -344,9 +347,9 @@
         "gdpPdfAllPass": 0.3,
         "lcr": 0.25,
         "omniscience": 0.25,
-        "hle": 0.2
+        "hleDiamond": 0.2
       },
-      "note": "Observed contributions remain exact; missing contributions use explicitly labeled conservative profile analogies. A model is eligible for all eight roles or excluded entirely.",
+      "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false
     }
@@ -1047,6 +1050,15 @@
   ],
   "profileCompletion": {
     "enabled": true,
+    "reportUncertainty": true,
+    "medianBenchmarks": [
+      "briefcase",
+      "gdpPdfAllPass",
+      "lcr",
+      "hleDiamond",
+      "scicode",
+      "omniscience"
+    ],
     "method": "observed-profile-envelope-v1",
     "minSharedBenchmarks": 2,
     "minAnchors": 2,

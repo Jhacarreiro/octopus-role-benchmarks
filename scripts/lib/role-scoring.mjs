@@ -62,6 +62,9 @@ export function validateRoleConfig(config){
   validateApproximationPolicy(config.approximations,config.roles);
   if(config.profileCompletion?.enabled){
     const p=config.profileCompletion;
+    if(p.medianBenchmarks!==undefined&&(!Array.isArray(p.medianBenchmarks)||p.maxAnchors!==3||
+      p.medianBenchmarks.some(k=>!config.benchmarks[k]||config.benchmarks[k].experimental||k==='cyberIndex')))
+      throw Error('Invalid median benchmark policy');
     if(!config.approximations?.enabled||config.coverageScope!=='all-roles'||p.method!=='observed-profile-envelope-v1'||[p.minSharedBenchmarks,p.minAnchors,p.maxAnchors,p.reviewDays].some(n=>!Number.isInteger(n)||n<1)||[p.margin,p.securityMargin,p.externalMargin].some(n=>!finite(n)||n>100)||p.minSharedBenchmarks<2||p.minAnchors<2||p.maxAnchors<p.minAnchors||p.maxAnchors>5||p.reviewDays>30||p.margin<25||p.securityMargin<35||p.externalMargin<40)throw new Error('Invalid complete-model profile policy');
   }
   const identityNames=new Set();
@@ -116,7 +119,7 @@ function completeProfiles(models,config,generatedAt,version,reviews,referenceRow
 }
 function snapshotApproximationPolicy(config){
   const policy=config.approximations;
-  return policy?.enabled?{enabled:true,method:policy.method,maxSeatsPerPortfolio:policy.maxSeatsPerPortfolio,...(policy.roleRanking?{roleRanking:policy.roleRanking}:{})}:{enabled:false};
+  return policy?.enabled?{enabled:true,method:policy.method,...(config.profileCompletion?.medianBenchmarks?{medianBenchmarks:config.profileCompletion.medianBenchmarks}:{}),maxSeatsPerPortfolio:policy.maxSeatsPerPortfolio,...(policy.roleRanking?{roleRanking:policy.roleRanking}:{})}:{enabled:false};
 }
 export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
   validateRoleConfig(config);
@@ -189,7 +192,7 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
   const effortReferences=Object.fromEntries(models.filter(m=>m.effortReference).map(m=>[m.effortReference.slug,sources.get(m.effortReference.slug)]));
   const referenceModels=completeProfiles(models,config,generatedAt,routeCoverageVersion,recipeReviews,effortReferences,indexVersion);
   applyDiagnostics(models,ownEvaluation,generatedAt,providerModels,config.approximations?.roleRanking==='point-estimate');
-  applyRoleRanking(models,config.approximations,config.roles,referenceModels);
+  applyRoleRanking(models,config.approximations,config.roles,referenceModels,config.profileCompletion?.reportUncertainty===true);
   for(const issue of validationIssues){
     const model=models.find(m=>issue.targetModel&&m.name===issue.targetModel||issue.targetSlug&&m.aaModel?.slug===issue.targetSlug);
     if(!model?.approximation)continue;
@@ -228,6 +231,17 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:models.flatMap(m=>['scicode','lcr'].filter(metric=>m.benchmarkProvenance[metric]?.implementation==='Kaggle Benchmarks').map(benchmark=>({model:m.name,benchmark,source:'Kaggle Benchmarks',effortBasis:m.benchmarkProvenance[benchmark].effortBasis})))};
 }
 export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
+  if(archived&&snapshot.benchmarks?.hleDiamond?.experimental===true){
+    config=structuredClone(config);
+    config.benchmarks.hleDiamond.experimental=true;
+    for(const {weights} of config.roles)if(weights?.hleDiamond){
+      weights.hle=weights.hleDiamond;
+      delete weights.hleDiamond;
+    }
+  }
+  if(archived&&!snapshot.approximationPolicy?.medianBenchmarks){
+    config={...config,profileCompletion:{...config.profileCompletion,medianBenchmarks:undefined,reportUncertainty:false}};
+  }
   if(archived&&snapshot.approximationPolicy?.enabled&&!snapshot.approximationPolicy.roleRanking){
     config={...config,approximations:{...config.approximations,roleRanking:undefined,maxSeatsPerPortfolio:1}};
   }
@@ -247,7 +261,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
   });
   const referenceModels=completeProfiles(expected,config,snapshot.generatedAt,snapshot.routeCoverageVersion,snapshot.recipeReviews,snapshot.effortReferences,snapshot.sources.artificialAnalysis.intelligenceIndexVersion);
   applyDiagnostics(expected,snapshot.ownEvaluation,snapshot.generatedAt,snapshot.sources.commandCodeMax.providerModels,config.approximations?.roleRanking==='point-estimate');
-  applyRoleRanking(expected,config.approximations,config.roles,referenceModels);
+  applyRoleRanking(expected,config.approximations,config.roles,referenceModels,config.profileCompletion?.reportUncertainty===true);
   if(snapshot.routeCoverageVersion){
     const missing=snapshot.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&(!m.modelEligibility.eligible||!config.roles.every(r=>finite(m.roleScores[r.id]?.rankingQuality))||!finite(m.taskEfficiency?.planAdjustedCostPerTaskUsd)));
     if(missing.length)throw Error('Incomplete active role candidates: '+missing.map(m=>m.name+' ('+(m.modelEligibility.reason??'missing portfolio evidence')+')').join(', '));
@@ -310,7 +324,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
     if(Object.keys(m.roleScores).length!==Object.keys(projected.roleScores).length)throw new Error('Invalid approximation role scope');
     for(const [role,wanted]of Object.entries(projected.roleScores)){
       const actual=m.roleScores[role];
-      if(!actual||actual.status!==wanted.status||actual.rankingBasis!==wanted.rankingBasis||JSON.stringify(actual.inputs)!==JSON.stringify(wanted.inputs)||actual.completeness!==wanted.completeness||actual.measurementKind!==wanted.measurementKind||actual.coverageWeight!==wanted.coverageWeight||JSON.stringify(actual.missingComponents)!==JSON.stringify(wanted.missingComponents)||actual.score!==wanted.score||actual.rankingQuality!==wanted.rankingQuality||JSON.stringify(actual.scoreRange)!==JSON.stringify(wanted.scoreRange)||JSON.stringify(actual.provenance)!==JSON.stringify(wanted.provenance)||JSON.stringify(actual.observedRole)!==JSON.stringify(wanted.observedRole))throw new Error(`Incorrect role score or approximation ${m.name}/${role}`);
+      if(!actual||actual.status!==wanted.status||actual.rankingBasis!==wanted.rankingBasis||JSON.stringify(actual.uncertainty)!==JSON.stringify(wanted.uncertainty)||JSON.stringify(actual.inputs)!==JSON.stringify(wanted.inputs)||actual.completeness!==wanted.completeness||actual.measurementKind!==wanted.measurementKind||actual.coverageWeight!==wanted.coverageWeight||JSON.stringify(actual.missingComponents)!==JSON.stringify(wanted.missingComponents)||actual.score!==wanted.score||actual.rankingQuality!==wanted.rankingQuality||JSON.stringify(actual.scoreRange)!==JSON.stringify(wanted.scoreRange)||JSON.stringify(actual.provenance)!==JSON.stringify(wanted.provenance)||JSON.stringify(actual.observedRole)!==JSON.stringify(wanted.observedRole))throw new Error(`Incorrect role score or approximation ${m.name}/${role}`);
       if(actual.status!=='valid'&&actual.status!=='estimated'&&(actual.rankingValue!=null||actual.balancedQualityPercentile!=null))throw new Error('Partial role entered percentile ranking');
     }
   }

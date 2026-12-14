@@ -6,9 +6,9 @@
   "roles": {
     "architect": {
       "provider": "commandcode",
-      "model": "Qwen/Qwen4-Max",
-      "benchmarkModel": "Qwen 4 Max",
-      "reasoningEffort": "xhigh"
+      "model": "minimax/minimax-m4",
+      "benchmarkModel": "MiniMax M4",
+      "reasoningEffort": "max"
     },
     "strategist": {
       "provider": "commandcode",
@@ -30,26 +30,26 @@
     },
     "implementer": {
       "provider": "commandcode",
-      "model": "google/gemini-4-argon",
-      "benchmarkModel": "Gemini 4 Argon",
-      "reasoningEffort": "high"
-    },
-    "implementer-heavy": {
-      "provider": "commandcode",
       "model": "gpt-6.2-sol",
       "benchmarkModel": "GPT-6.2 Sol",
       "reasoningEffort": "max"
     },
+    "implementer-heavy": {
+      "provider": "commandcode",
+      "model": "google/gemini-4-carbon",
+      "benchmarkModel": "Gemini 4 Carbon",
+      "reasoningEffort": "high"
+    },
     "synthesizer": {
       "provider": "commandcode",
-      "model": "gpt-6.2-sol",
-      "benchmarkModel": "GPT-6.2 Sol",
+      "model": "meta/muse-ember-1.1:free",
+      "benchmarkModel": "Muse Ember 1.1",
       "reasoningEffort": "max"
     },
     "researcher": {
       "provider": "commandcode",
-      "model": "meta/muse-ember-1.1:free",
-      "benchmarkModel": "Muse Ember 1.1",
+      "model": "gpt-6.2-sol",
+      "benchmarkModel": "GPT-6.2 Sol",
       "reasoningEffort": "max"
     }
   }

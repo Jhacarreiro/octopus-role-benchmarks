@@ -8,7 +8,15 @@ const available=s=>['valid','estimated'].includes(s?.status)&&finite(s.rankingQu
 export function applyModelProfiles(models,config,generatedAt,routeCoverageVersion=null,referenceModels=[]){
   const policy=config.profileCompletion;
   if(!policy?.enabled)return models;
-  const roles=config.roles,keys=Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental&&k!=='cyberIndex');
+  const roles=config.roles;
+  const weighted=new Set(roles.flatMap(role=>Object.keys(role.weights??{})));
+  const keys=Object.keys(config.benchmarks).filter(k=>weighted.has(k));
+  // Legacy text-only HLE can identify peers for sparse profiles. Its value
+  // never fills a Diamond score or receives a role weight.
+  function addMatchingEvidence(features,target){
+    if(keys.includes('hleDiamond')&&Object.keys(features).length<policy.minSharedBenchmarks&&finite(target.benchmarks.hle))
+      features.hle=target.benchmarks.hle;
+  }
   const anchors=[...new Map(models.filter(m=>m.generationEligibility?.eligible!==false&&m.aaModel&&roles.every(r=>m.roleScores[r.id]?.status==='valid')).map(m=>[m.aaModel.slug,m])).values()].sort((a,b)=>a.aaModel.slug.localeCompare(b.aaModel.slug));
   const evidence=[...models,...referenceModels];
   for(const m of models){
@@ -23,6 +31,7 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
         const values=seeds.map(a=>a?.benchmarks[k]);
         return values.length&&values.every(finite)?[[k,Math.min(...values)]]:[];
       }));
+      addMatchingEvidence(features,m);
       const candidates=anchors.filter(a=>a.aaModel.slug!==m.aaModel?.slug).flatMap(a=>{
         const shared=Object.keys(features).filter(k=>finite(a.benchmarks[k]));
         if(shared.length<policy.minSharedBenchmarks)return [];
@@ -50,9 +59,13 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
           for(const [key,weight]of Object.entries(weights)){
             if(finite(m.benchmarks[key])){const value=m.benchmarks[key];central+=weight*value;lower+=weight*value;upper+=weight*value;observed.push(key);continue;}
             const values=candidates.map(a=>a.model.benchmarks[key]);
-            const reference=Math.min(...values),lo=clamp(reference-margin),hi=clamp(Math.max(...values)+margin);
+            // Keep the conservative envelope independent of the point estimate.
+            const useMedian=values.length===3&&policy.medianBenchmarks?.includes(key);
+            const minimum=Math.min(...values);
+            const reference=useMedian?values.toSorted((a,b)=>a-b)[1]:minimum;
+            const lo=clamp(minimum-margin),hi=clamp(Math.max(...values)+margin);
             central+=weight*reference;lower+=weight*lo;upper+=weight*hi;
-            estimated[key]={reference,lower:lo,upper:hi,weight};
+            estimated[key]={reference,lower:lo,upper:hi,weight,...(policy.medianBenchmarks?{aggregation:useMedian?'median':'minimum'}:{})};
           }
           m.roleScores[id]={status:'estimated',completeness:'estimated',measurementKind:'estimated',score:round(central),rankingQuality:round(lower),rankingValue:null,coverageWeight:original.coverageWeight,missingComponents:Object.keys(estimated),scoreRange:{lower:round(lower),upper:round(upper)},observedRole:structuredClone(original),provenance:{method:'observed-profile-envelope-v1',anchors:anchorIds,sources,margin,observedComponents:observed,estimatedComponents:estimated,interpretation:'Observed contributions remain exact. Missing contributions use the minimum measured anchor minus a policy haircut for ranking; bounds are heuristic. Security is an estimated role score, never a measured Cyber Index.'}};
         }
@@ -69,6 +82,7 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
         const values=seedRows.map(a=>a?.benchmarks[key]);
         return values.length&&values.every(finite)?[[key,Math.min(...values)]]:[];
       }));
+      addMatchingEvidence(features,m);
       const references=anchors.filter(a=>finite(a.aaModel.intelligenceIndex)&&a.aaModel.slug!==m.aaModel?.slug).flatMap(a=>{
         const shared=Object.keys(features).filter(k=>finite(a.benchmarks[k]));
         if(shared.length<policy.minSharedBenchmarks)return [];

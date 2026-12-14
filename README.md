@@ -9,7 +9,7 @@ Public site: [benchmark.gallivanter.biz](https://benchmark.gallivanter.biz/). Th
 Methodology **v10** is active through `config/active-methodology.json` and `config/roles-v10.json`.
 
 - Complete measured roles use versioned AA-Briefcase, GDP.pdf, Terminal-Bench 4.0 and explicitly labeled legacy evidence.
-- Every eligible model has all eight role scores. Missing contributions use labeled conservative profile analogies; uncovered active models receive a comparative diagnostic before publication. Raw missing measurements remain absent.
+- Every eligible model has all eight role scores. Missing contributions use [profile estimates with separate uncertainty](methodology/profile-validation.md); uncovered active models receive a comparative diagnostic before publication. Raw missing measurements remain absent.
 - Documented analogies have separate provenance, conservative policy values and evidence expiry; partially measured targets keep every observed contribution.
 - Only the two newest distinct catalog generations per series enter active rankings. Claude tiers are separate series, and unscored new releases still advance the window.
 - Statistical Intelligence and CAI estimators remain disabled. Observed security uses direct AA Cyber Index; missing security is an explicitly labeled role analogy, never a measured Cyber Index.

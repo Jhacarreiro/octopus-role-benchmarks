@@ -66,7 +66,7 @@ export function applyRoleApproximations(models,policy,generatedAt,roles=[],refer
   return models;
 }
 // Apply the same ranking basis after observation, analogy and diagnostic scoring.
-export function applyRoleRanking(models,policy,roles,referenceModels){
+export function applyRoleRanking(models,policy,roles,referenceModels=[],reportUncertainty=false){
   if(policy?.roleRanking!=='point-estimate')return;
   const references=new Map();
   for(const model of [...referenceModels,...models]){
@@ -103,6 +103,13 @@ export function applyRoleRanking(models,policy,roles,referenceModels){
       if(!finite(role.score)||role.score<role.scoreRange.lower-1e-6||role.score>role.scoreRange.upper+1e-6)throw Error('Invalid role estimate for '+model.name);
       role.rankingQuality=role.score;
       role.rankingBasis='point-estimate';
+      if(reportUncertainty){
+        role.uncertainty={
+          estimatedWeight:round(missing.reduce((sum,key)=>sum+weights[key],0)),
+          downsidePoints:round(Math.max(0,role.score-role.scoreRange.lower)),
+          appliedPenalty:round(role.score-role.rankingQuality)
+        };
+      }
       if(role.provenance.method==='observed-profile-envelope-v1')role.provenance.interpretation='Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic.';
       if(role.provenance.method==='anchor-envelope-v1')role.provenance.interpretation='The measured reference supplies the estimated role score. The uncertainty range is heuristic.';
     }

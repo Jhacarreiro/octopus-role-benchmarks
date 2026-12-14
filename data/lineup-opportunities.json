@@ -56,9 +56,9 @@
         "referenceModels": 73,
         "referenceFamilies": 30,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.434128,
-        "populationStdDevCostPerTaskUsd": 3.270188,
-        "cutoffCostPerTaskUsd": 8.974504,
+        "meanCostPerTaskUsd": 2.434366,
+        "populationStdDevCostPerTaskUsd": 3.270057,
+        "cutoffCostPerTaskUsd": 8.974479,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
         "excluded": [
           {
@@ -139,26 +139,26 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 46,
-        "initialCostUsd": 34.150261,
-        "optimizedCostUsd": 15.510109,
-        "savingPercent": 54.582751,
-        "positivePointLoss": 13.22109,
-        "meanPositivePointLoss": 1.652636,
+        "visitedNodes": 38,
+        "initialCostUsd": 30.221092,
+        "optimizedCostUsd": 13.265575,
+        "savingPercent": 56.104913,
+        "positivePointLoss": 11.888166,
+        "meanPositivePointLoss": 1.486021,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "Claude Sonnet 5.5",
-            "to": "Qwen 4 Max",
-            "initialQuality": 57.834013,
-            "quality": 55.263181,
-            "pointLoss": 2.570832,
+            "to": "MiniMax M4",
+            "initialQuality": 57.668183,
+            "quality": 53.705433,
+            "pointLoss": 3.96275,
             "initialCostUsd": 6.680414,
-            "costUsd": 2.457075,
-            "savingPercent": 63.219715,
-            "requiredSavingPercent": 38.56248,
-            "observedIntelligence": 42.7904442277464,
+            "costUsd": 1.158184,
+            "savingPercent": 82.662991,
+            "requiredSavingPercent": 59.44125,
+            "observedIntelligence": 46.6982704751241,
             "roleEvidence": "estimated"
           },
           {
@@ -176,52 +176,38 @@
             "roleEvidence": "valid"
           },
           {
-            "role": "implementer-heavy",
-            "from": "GPT-6.2 Astra",
-            "to": "GPT-6.2 Sol",
-            "initialQuality": 65.093945,
-            "quality": 63.554438,
-            "pointLoss": 1.539507,
-            "initialCostUsd": 3.997906,
-            "costUsd": 1.01438,
-            "savingPercent": 74.627217,
-            "requiredSavingPercent": 23.092605,
-            "observedIntelligence": 57.2576209885477,
-            "roleEvidence": "valid"
-          },
-          {
             "role": "synthesizer",
-            "from": "GPT-6.3 Astra",
-            "to": "GPT-6.2 Sol",
-            "initialQuality": 56.866667,
-            "quality": 55.971667,
-            "pointLoss": 0.895,
-            "initialCostUsd": 6.130936,
-            "costUsd": 1.01438,
-            "savingPercent": 83.454729,
-            "requiredSavingPercent": 13.425,
-            "observedIntelligence": 57.2576209885477,
-            "roleEvidence": "valid"
-          },
-          {
-            "role": "researcher",
             "from": "Qwen 4 Max",
             "to": "Muse Ember 1.1",
-            "initialQuality": 55.480362,
-            "quality": 49.369193,
-            "pointLoss": 6.111169,
+            "initialQuality": 52.361667,
+            "quality": 49.105,
+            "pointLoss": 3.256667,
             "initialCostUsd": 2.457075,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 91.667535,
+            "requiredSavingPercent": 48.850005,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "estimated"
+          },
+          {
+            "role": "researcher",
+            "from": "GPT-6.3 Astra",
+            "to": "GPT-6.2 Sol",
+            "initialQuality": 63.326667,
+            "quality": 60.7625,
+            "pointLoss": 2.564167,
+            "initialCostUsd": 6.130936,
+            "costUsd": 1.01438,
+            "savingPercent": 83.454729,
+            "requiredSavingPercent": 38.462505,
+            "observedIntelligence": 57.2576209885477,
+            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
           "architect": {
             "model": "Claude Sonnet 5.5",
-            "quality": 57.834013,
+            "quality": 57.668183,
             "costUsd": 6.680414
           },
           "strategist": {
@@ -240,24 +226,24 @@
             "costUsd": 2.454133
           },
           "implementer": {
-            "model": "Gemini 4 Argon",
-            "quality": 62.722576,
-            "costUsd": 3.530825
+            "model": "GPT-6.2 Sol",
+            "quality": 67.077273,
+            "costUsd": 1.01438
           },
           "implementer-heavy": {
-            "model": "GPT-6.2 Astra",
-            "quality": 65.093945,
-            "costUsd": 3.997906
+            "model": "Gemini 4 Carbon",
+            "quality": 64.620873,
+            "costUsd": 2.585182
           },
           "synthesizer": {
-            "model": "GPT-6.3 Astra",
-            "quality": 56.866667,
-            "costUsd": 6.130936
+            "model": "Qwen 4 Max",
+            "quality": 52.361667,
+            "costUsd": 2.457075
           },
           "researcher": {
-            "model": "Qwen 4 Max",
-            "quality": 55.480362,
-            "costUsd": 2.457075
+            "model": "GPT-6.3 Astra",
+            "quality": 63.326667,
+            "costUsd": 6.130936
           }
         }
       },
@@ -303,9 +289,9 @@
         "referenceModels": 72,
         "referenceFamilies": 30,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.266861,
-        "populationStdDevCostPerTaskUsd": 2.966519,
-        "cutoffCostPerTaskUsd": 8.199899,
+        "meanCostPerTaskUsd": 2.267102,
+        "populationStdDevCostPerTaskUsd": 2.966386,
+        "cutoffCostPerTaskUsd": 8.199873,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
         "excluded": [
           {
@@ -386,26 +372,26 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 289,
-        "initialCostUsd": 34.150261,
-        "optimizedCostUsd": 7.542947,
-        "savingPercent": 77.912476,
-        "positivePointLoss": 41.468311,
-        "meanPositivePointLoss": 5.183539,
+        "visitedNodes": 35,
+        "initialCostUsd": 30.221092,
+        "optimizedCostUsd": 7.268777,
+        "savingPercent": 75.947999,
+        "positivePointLoss": 35.352188,
+        "meanPositivePointLoss": 4.419023,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "Claude Sonnet 5.5",
-            "to": "MiMo V2.6 Pro",
-            "initialQuality": 57.834013,
-            "quality": 49.693042,
-            "pointLoss": 8.140971,
+            "to": "Muse Ember 1.1",
+            "initialQuality": 57.668183,
+            "quality": 50.37955,
+            "pointLoss": 7.288633,
             "initialCostUsd": 6.680414,
-            "costUsd": 0.171453,
-            "savingPercent": 97.433492,
-            "requiredSavingPercent": 81.40971,
-            "observedIntelligence": null,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 72.88633,
+            "observedIntelligence": 40.76129367865,
             "roleEvidence": "estimated"
           },
           {
@@ -437,52 +423,38 @@
             "roleEvidence": "valid"
           },
           {
-            "role": "implementer-heavy",
-            "from": "GPT-6.2 Astra",
-            "to": "GPT-6.2 Sol",
-            "initialQuality": 65.093945,
-            "quality": 63.554438,
-            "pointLoss": 1.539507,
-            "initialCostUsd": 3.997906,
-            "costUsd": 1.01438,
-            "savingPercent": 74.627217,
-            "requiredSavingPercent": 15.39507,
-            "observedIntelligence": 57.2576209885477,
-            "roleEvidence": "valid"
-          },
-          {
             "role": "synthesizer",
-            "from": "GPT-6.3 Astra",
-            "to": "Muse Ember 1.1",
-            "initialQuality": 56.866667,
-            "quality": 47.521667,
-            "pointLoss": 9.345,
-            "initialCostUsd": 6.130936,
+            "from": "Qwen 4 Max",
+            "to": "Flint 1.1",
+            "initialQuality": 52.361667,
+            "quality": 42.98,
+            "pointLoss": 9.381667,
+            "initialCostUsd": 2.457075,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 93.45,
-            "observedIntelligence": 40.76129367865,
+            "requiredSavingPercent": 93.81667,
+            "observedIntelligence": null,
             "roleEvidence": "estimated"
           },
           {
             "role": "researcher",
-            "from": "Qwen 4 Max",
-            "to": "MiMo V2.6 Pro",
-            "initialQuality": 55.480362,
-            "quality": 49.15525,
-            "pointLoss": 6.325112,
-            "initialCostUsd": 2.457075,
-            "costUsd": 0.171453,
-            "savingPercent": 93.022056,
-            "requiredSavingPercent": 63.25112,
-            "observedIntelligence": null,
-            "roleEvidence": "estimated"
+            "from": "GPT-6.3 Astra",
+            "to": "GPT-6.2 Sol",
+            "initialQuality": 63.326667,
+            "quality": 60.7625,
+            "pointLoss": 2.564167,
+            "initialCostUsd": 6.130936,
+            "costUsd": 1.01438,
+            "savingPercent": 83.454729,
+            "requiredSavingPercent": 25.64167,
+            "observedIntelligence": 57.2576209885477,
+            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
           "architect": {
             "model": "Claude Sonnet 5.5",
-            "quality": 57.834013,
+            "quality": 57.668183,
             "costUsd": 6.680414
           },
           "strategist": {
@@ -501,24 +473,24 @@
             "costUsd": 2.454133
           },
           "implementer": {
-            "model": "Gemini 4 Argon",
-            "quality": 62.722576,
-            "costUsd": 3.530825
+            "model": "GPT-6.2 Sol",
+            "quality": 67.077273,
+            "costUsd": 1.01438
           },
           "implementer-heavy": {
-            "model": "GPT-6.2 Astra",
-            "quality": 65.093945,
-            "costUsd": 3.997906
+            "model": "Gemini 4 Carbon",
+            "quality": 64.620873,
+            "costUsd": 2.585182
           },
           "synthesizer": {
-            "model": "GPT-6.3 Astra",
-            "quality": 56.866667,
-            "costUsd": 6.130936
+            "model": "Qwen 4 Max",
+            "quality": 52.361667,
+            "costUsd": 2.457075
           },
           "researcher": {
-            "model": "Qwen 4 Max",
-            "quality": 55.480362,
-            "costUsd": 2.457075
+            "model": "GPT-6.3 Astra",
+            "quality": 63.326667,
+            "costUsd": 6.130936
           }
         }
       },
