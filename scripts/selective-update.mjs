@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {releaseObservations} from './lib/aa-observations.mjs';
-import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMapping} from './lib/role-scoring.mjs';
+import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMapping,datedRelease,validReleaseDate} from './lib/role-scoring.mjs';
 import {collectReviewBoards} from './lib/review-boards.mjs';
 import {collectDeepsec} from './aa-deepsecbench.mjs';
 import {caiIndexPercent,detectCodingAgentVersionFromRows} from './lib/cai-version-fallback.mjs';
@@ -25,6 +25,30 @@ export function isolatedOutput(root,output){
   }
   return resolved;
 }
+// The publisher's changelog informs the report only. Missing or changed
+// announcements must never alter measured scores or stop a refresh.
+export async function deepSeekAnnouncement(day,request=fetch){
+  const sourceUrl='https://api-docs.deepseek.com/updates.md';
+  try{
+    const response=await request(sourceUrl,{signal:AbortSignal.timeout(6000)});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const notes=await response.text();
+    let latest;
+    for(const block of notes.split(/^## Date:\s*/m)){
+      const releaseDate=block.slice(0,10);
+      const tag=block.match(/^### DeepSeek-V4\.1-Flash-(\d{4})\b/im)?.[1];
+      if(!tag)continue;
+      const slug='deepseek-v4-1-flash-'+tag;
+      if(validReleaseDate(slug,releaseDate)&&releaseDate<=day&&(!latest||releaseDate>latest.releaseDate))
+        latest={slug,releaseDate,sourceUrl};
+    }
+    return latest??null;
+  }catch(error){
+    console.warn('DeepSeek release check unavailable: '+error.message);
+    return null;
+  }
+}
+
 async function collect(root,config){
   const home=path.join(root,'.opencli-home');
   const bin=path.join(root,'node_modules/@jackwener/opencli/dist/src/main.js');
@@ -37,8 +61,7 @@ async function collect(root,config){
   const norm=x=>String(x).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s+\((latest|exp)\)$/,'').replace(/\s+(contributor|highspeed|fast)$/,'').replace(/[^a-z0-9]+/g,'');
   const byNorm=new Map();for(const row of catalog){const k=norm(row.slug);byNorm.set(k,[...(byNorm.get(k)??[]),row.slug]);}
   const offers=maxRows.map(offer=>{
-    const current=latestCatalogMapping(offer,catalog,config);
-    if(current)return {...offer,mapping:current};
+    if(config.latestCatalogAliases?.some(r=>r.model===offer.name))return {...offer,mapping:{}};
     const verified=selectiveMapping(offer,config);
     if(verified.verifiedModelUuid)return {...offer,mapping:verified};
     const override=aliases[offer.name];
@@ -46,7 +69,9 @@ async function collect(root,config){
     const candidates=byNorm.get(norm(offer.name.replace(/\s+preview$/i,'')))??[];
     return {...offer,mapping:candidates.length===1?{slug:candidates[0],status:'exact'}:{status:'unscored',reason:'No unambiguous verified AA identity'}};
   });
-  const slugs=[...new Set(offers.map(o=>o.mapping.slug).filter(Boolean))],observations=[];
+  const series=[...new Set(config.latestCatalogAliases?.filter(r=>offers.some(o=>o.name===r.model)).map(r=>r.baseSlug))];
+  const dated=catalog.filter(r=>series.some(base=>datedRelease(r.slug,base))).map(r=>r.slug);
+  const slugs=[...new Set([...offers.map(o=>o.mapping.slug).filter(Boolean),...dated])],observations=[];
   const routes=await collectRouteDirectory(offers);
   const byPage=new Map();
   let next=0;
@@ -57,11 +82,18 @@ async function collect(root,config){
     }
   }));
   const chosen=new Map();
+  const day=new Date().toISOString().slice(0,10);
+  const announced=series.includes('deepseek-v4-1-flash')?await deepSeekAnnouncement(day):null;
   for(const offer of offers){
     const route=routes.get(offer);
     if(!route)throw Error('Missing advertised route for '+offer.name);
     offer.routeCapabilities=route;
     offer.targetReasoningEffort=maximumEffort(route);
+    const latest=latestCatalogMapping(offer,byPage,config,day);
+    if(latest){
+      offer.mapping=latest;
+      if(announced&&datedRelease(latest.slug,'deepseek-v4-1-flash')&&announced.releaseDate>latest.releaseDate)offer.mapping.pendingRelease=announced;
+    }
     const slug=offer.mapping.slug;
     if(!slug)continue;
     const variants=byPage.get(slug),base=variants[0];
@@ -75,6 +107,7 @@ async function collect(root,config){
       }
       offer.mapping={status:'unscored',reason:'No observation at the maximum advertised reasoning effort',incompatibleSource:slug};
     }else{
+      if(latest)offer.mapping.verifiedModelUuid=selected.id;
       chosen.set(selected.slug,selected);
       if(selected.slug!==slug)offer.mapping={...offer.mapping,slug:selected.slug,verifiedModelUuid:selected.id,releaseSlug:base.release,originalSlug:slug};
     }

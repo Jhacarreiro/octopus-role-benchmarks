@@ -32,9 +32,9 @@ function estimateIcon(m,role=state.role){
   }).join('\n');
   const mode=m?.aaModel?.effortEvidence;
   const source=m?.mapping?.externalSource;
-  const identity=m?.aaModel&&(mode||m.mapping?.routeId) ? [
+  const identity=m?.aaModel&&(mode||m.mapping?.routeId||m.mapping?.latestCatalogResolved) ? [
     m.aaModel.variantName+' · '+(mode?.effort??m.aaModel.effort),
-    m.mapping.reason,
+    m.mapping.latestCatalogResolved?'Benchmarks use this measured release. The provider may update the same route.':m.mapping.reason,
     ...(mode?['AA lists reasoning without a level. The same model recorded '+mode.reasoningTokens.toLocaleString('en-US')+' reasoning tokens in AA-Omniscience.']:[]),
     m.benchmarkProvenance.intelligenceIndex.sourceUrl,source?.url
   ].filter(Boolean).join('\n'):'';

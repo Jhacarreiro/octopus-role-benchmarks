@@ -4,7 +4,7 @@ import {legacyCyberConfig} from '../aa-cyber-index.mjs';
 import {applyBenchmarkTaskCosts,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
 import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
-import {maximumEffort,singleSettingEvidence} from './route-evidence.mjs';
+import {maximumEffort,singleSettingEvidence,selectRouteObservation} from './route-evidence.mjs';
 import {applyDiagnostics} from './own-evaluation.mjs';
 import {effectiveRecipes} from './recipe-review.mjs';
 import {compatibleIndexFamily,declaredSuite,intelligenceEvidence} from './aa-index.mjs';
@@ -83,16 +83,36 @@ export function validateRoleConfig(config){
     for(const key of Object.keys(weights))if(!config.benchmarks[key])throw new Error(`Unknown benchmark ${key}`);
   }
 }
-export function latestCatalogMapping(offer,catalog,config){
+export function datedRelease(slug,base){
+  return typeof slug==='string'&&slug.startsWith(base+'-')&&/^\d{4}$/.test(slug.slice(base.length+1));
+}
+
+export function validReleaseDate(slug,date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!slug.endsWith('-'+date.slice(5).replace('-','')))return false;
+  const time=Date.parse(date);
+  return finite(time)&&new Date(time).toISOString().slice(0,10)===date;
+}
+
+// The sitemap suffix is MMDD. Only the exact AA model object supplies the
+// year. A listing without measurements at the requested effort can wait.
+export function latestCatalogMapping(offer,pages,config,asOf){
   const rule=config.latestCatalogAliases?.find(r=>r.model===offer.name);
   if(!rule)return null;
-  const dated=catalog.map(r=>r.slug).filter(slug=>slug.startsWith(rule.baseSlug+'-')&&/^\d{4}$/.test(slug.slice(rule.baseSlug.length+1))).sort();
-  return {slug:dated.at(-1)??rule.fallbackSlug,status:'exact',latestCatalogResolved:true,identityStatus:'latest-serving-assumption',reason:rule.reason};
+  const fields=config.roles.flatMap(role=>Object.keys(role.weights??{}).map(key=>config.benchmarks[key].sourceField));
+  let latest;
+  for(const [slug,variants] of pages){
+    if(!datedRelease(slug,rule.baseSlug))continue;
+    const row=selectRouteObservation(variants[0],variants,offer.routeCapabilities);
+    if(!row?.id||row.release!==slug||!validReleaseDate(slug,row.releaseDate)||row.releaseDate>asOf)continue;
+    if(!fields.some(field=>finite(row[field])))continue;
+    if(!latest||row.releaseDate>latest.releaseDate)latest=row;
+  }
+  if(!latest)throw Error('No dated AA measurement at the requested effort for '+offer.name);
+  return {slug:latest.release,releaseDate:latest.releaseDate,status:'exact',latestCatalogResolved:true,
+    identityStatus:'latest-serving-assumption',reason:rule.reason};
 }
 export function selectiveMapping(offer,config){
   if(offer.routeCapabilities&&(offer.mapping?.originalSlug||offer.mapping?.incompatibleSource))return {...offer.mapping};
-  const latest=config.latestCatalogAliases?.find(r=>r.model===offer.name);
-  if(latest)return offer.mapping?.latestCatalogResolved?{...offer.mapping}:latestCatalogMapping(offer,[],config);
   const verified=config.verifiedIdentities?.find(v=>v.model===offer.name);
   if(!verified)return {...offer.mapping};
   if(offer.mapping?.slug&&offer.mapping.slug!==verified.slug)throw new Error('Conflicting selective identity');
@@ -180,6 +200,12 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
     }:selectiveMapping(offer,config);
     const generation=windows?generationEligibility({...offer,mapping},windows,generationPolicy):null;
     const source=mapping.slug?sources.get(mapping.slug):null;
+    if(mapping.latestCatalogResolved&&mapping.releaseDate){
+      const base=config.latestCatalogAliases?.find(r=>r.model===offer.name)?.baseSlug;
+      if(!base||!source?.id||!datedRelease(source.release,base)||!validReleaseDate(source.release,mapping.releaseDate)||
+         mapping.releaseDate!==source.releaseDate||mapping.releaseDate>generatedAt.slice(0,10))
+        throw Error('Inconsistent dated AA observation for '+offer.name);
+    }
     const m={...offer,mapping,aaModel:source&&!source.sourceUnavailableReason?{slug:source.slug,id:source.id,variantName:source.name,release:source.release,effort:source.effort,intelligenceIndex:null,intelligenceIndexVersion:null}:null,benchmarks:{},benchmarkProvenance:{},roleScores:{},experimentalBenchmarks:{},diagnostics:{codingAgent:source?.codingAgentObserved?.status==='observed'?source.codingAgentObserved:null},taskEfficiency:null,caiStar:null,codingAgent:null};
     if(effortEvidence){
       delete m.effortReference;

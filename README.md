@@ -95,7 +95,7 @@ Before publication run `npm run check:all`, `npm run audit:public` and `git diff
 
 See [the data contract](docs/data-contract.md) and [architecture](docs/architecture.md).
 
-CommandCode DeepSeek V4.1 Flash latest aliases follow the newest dated AA release within that series at collection time, with an explicit latest-serving assumption authorized by the owner. The current resolved release is 1017; this is not independent serving attestation.
+DeepSeek V4.1 Flash, Fast and Ultrafast share the newest measured V4.1 Flash release at each route’s maximum reasoning effort. Their prices stay separate. We assume these Command Code routes track the same release. The model info button identifies the revision we scored. We compare full Artificial Analysis release dates because the four-digit suffix omits the year. If DeepSeek announces a newer revision before comparable results appear, the weekly report identifies both revisions. The announcement alone never changes a score.
 
 ### Current catalog admission
 

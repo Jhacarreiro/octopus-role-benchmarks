@@ -30,7 +30,24 @@ try{
   assert.doesNotMatch(message,/2026-12-14|Snapshot|Nenhuma alteração/);
   run(process.execPath,'scripts/write-refresh-status.mjs','--status','success');
   assert.match(review(),/Nenhuma alteração efectiva nas lineups/);
-  console.log('ok: weekly failure and successful comparison');
+  const writeRelease=(tag,pending)=>{
+    const models=['Flash','Flash Fast','Flash Ultrafast'].map(name=>({
+      name:'DeepSeek V4.1 '+name,aaModel:{release:'deepseek-v4-1-flash-'+tag},
+      mapping:{latestCatalogResolved:true,...(pending?{pendingRelease:{slug:'deepseek-v4-1-flash-'+pending}}:{})}
+    }));
+    fs.writeFileSync(path.join(cwd,'data/latest.json'),JSON.stringify({date:'2027-01-05',models}));
+  };
+  writeRelease('1214','0105');
+  const pending=review();
+  assert.equal(pending.match(/saiu a 0105/g)?.length,1);
+  assert.match(pending,/ainda usa a 1214/);
+  run('git','add','data/latest.json','data/refresh-status.json');
+  run('git','-c','user.name=Test','-c','user.email=test@example.org','commit','-qm','December release');
+  writeRelease('0105');
+  const updated=review();
+  assert.equal(updated.match(/atualizados de 1214 para 0105/g)?.length,1);
+  assert.doesNotMatch(updated,/aguardamos/);
+  console.log('ok: weekly failure, lineup comparison and shared benchmark revisions');
 }finally{
   fs.rmSync(cwd,{recursive:true,force:true});
 }

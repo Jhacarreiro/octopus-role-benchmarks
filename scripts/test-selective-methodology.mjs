@@ -12,7 +12,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {parseModelObservations,intelligenceEvidence} from './lib/aa-observations.mjs';
 import {assessCatalogue,buildRoleSnapshot,normalizeObservation,validateRoleSnapshot,latestCatalogMapping} from './lib/role-scoring.mjs';
-import {isolatedOutput} from './selective-update.mjs';
+import {isolatedOutput,deepSeekAnnouncement} from './selective-update.mjs';
 import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
 import {portfolioIntelligence,portfolioRoleQuality,independentEvidence} from './lib/role-approximations.mjs';
 const root=path.resolve(import.meta.dirname,'..');
@@ -96,6 +96,10 @@ validateRoleSnapshot(snapshot,config);
   assert.equal(select(other,alt+'-preview'),null);
   assert.equal(select({...other,aaModel:{release:'gemini-4-neon'}},alt),null);
   assert.equal(select({...other,targetReasoningEffort:'max'},alt),null);
+  const ultra='deepseek/deepseek-v4.1-flash-ultrafast';
+  assert.equal(select(route(ultra,'max'),ultra),null,'A rolling route alone cannot establish the 1017 review result');
+  const current={id:'new-release',release:'deepseek-v4-1-flash-1214',slug:'deepseek-v4-1-flash-1214',effort:'max'};
+  assert.equal(select({...route(ultra,'max'),aaModel:current},ultra),null,'Never carry a prior review score into a new release');
   const hy='tencent/hy4-preview';
   assert.equal(select(route(hy,'high'),hy).record.source,'cwe');
   const conflict=structuredClone(boards);
@@ -445,8 +449,39 @@ try{
 }finally{assert.equal(path.dirname(path.resolve(temp)),path.resolve(os.tmpdir()));fs.rmSync(temp,{recursive:true,force:true});}
 console.log('ok: complete model profiles, versions, scales, identity, disabled estimators, free offers, isolated output and portfolio eligibility');
 
-const latestOffer={name:'DeepSeek V4.1 Flash (latest)'};
-assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slug:'deepseek-v4-1-flash-1017'},{slug:'deepseek-v4-1-flash-1102'},{slug:'deepseek-v4-1-flash-non-reasoning'}],config).slug,'deepseek-v4-1-flash-1102','Latest aliases advance to newer dated releases without selecting another effort or generation');
+// Use real model-page parsing. No current year is implied by the suffix.
+{
+  const base='deepseek-v4-1-flash';
+  const page=(tag,releaseDate,extra={})=>{
+    const slug=base+'-'+tag;
+    const row={id:slug,slug,name:slug,release:{slug},releaseDate,effort:{slug:'max'},intelligenceIndex:null,scicode:0.5,...extra};
+    return [slug,[parseModelObservations(duplicateHtml([row]),slug)]];
+  };
+  const pages=new Map([
+    page('0105','2027-01-05'),page('1214','2026-12-14'),page('1017','2026-10-17'),
+    page('1231','2025-12-31'),page('0106','2027-01-06',{effort:{slug:'high'}}),
+    page('0107','2027-01-07',{scicode:null,hle:0.6,terminalBenchScience:0.5}),page('0108','2027-01-09'),
+    page('0109-max','2027-01-09'),page('0230','2027-02-30'),page('0110',null)
+  ]);
+  const other='deepseek-v4-2-flash-0111';
+  pages.set(other,[{...pages.get(base+'-0105')[0],slug:other,release:other,releaseDate:'2027-01-11'}]);
+  for(const name of ['DeepSeek V4.1 Flash (latest)','DeepSeek V4.1 Flash Fast (latest)','DeepSeek V4.1 Flash Ultrafast']){
+    const offer={name,routeCapabilities:{id:name,reasoning:true,efforts:['high','max']}};
+    const pick=day=>latestCatalogMapping(offer,pages,config,day).slug;
+    assert.equal(pick('2026-11-30'),base+'-1017');
+    assert.equal(pick('2027-01-04'),base+'-1214');
+    assert.equal(pick('2027-01-05'),base+'-0105');
+    assert.equal(pick('2027-03-01'),base+'-0105');
+    assert.throws(()=>latestCatalogMapping(offer,new Map(),config,'2027-01-05'),/No dated AA measurement/);
+  }
+  assert.equal(latestCatalogMapping({name:'DeepSeek V4 Pro (latest)'},pages,config,'2027-01-05'),null);
+  const notes=['## Date: 2027-01-05','### DeepSeek-V4.1-Flash-0105 Update','Compared with DeepSeek-V4.1-Flash-1214',
+               '## Date: 2026-12-14','### DeepSeek-V4.1-Flash-1214 Update'].join('\n');
+  const get=async()=>new Response(notes);
+  assert.equal((await deepSeekAnnouncement('2027-01-04',get)).slug,base+'-1214');
+  assert.equal((await deepSeekAnnouncement('2027-01-05',get)).slug,base+'-0105');
+  assert.equal(await deepSeekAnnouncement('2027-01-05',async()=>new Response('Unknown format')),null);
+}
 
 // Exercise the uncovered-model path with a real scoring fixture and an
 // injected transport. Both references and target must receive identical tasks.

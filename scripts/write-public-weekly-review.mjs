@@ -43,8 +43,20 @@ for(const name of [...a.keys()].filter(n=>b.has(n)).sort()){
 }
 const oldS=selections(oldL),newS=selections(newL),roleChanges=[];
 for(const [key,model] of newS){const before=oldS.get(key);if(before&&before!==model){const [mode,role]=key.split("|");roleChanges.push(`• ${mode}/${role}: ${before} → ${model}`)}}
+// Several commercial routes can share one measured release.
+const releases=new Set();
+for(const [name,current] of b){
+  if(!current.mapping?.latestCatalogResolved)continue;
+  const measured=current.aaModel?.release,previous=a.get(name)?.aaModel?.release;
+  if(!/^deepseek-v4-1-flash-\d{4}$/.test(measured))continue;
+  const pending=current.mapping.pendingRelease;
+  if(previous&&previous!==measured)
+    releases.add('• DeepSeek V4.1 Flash — benchmarks atualizados de '+previous.slice(-4)+' para '+measured.slice(-4)+'.');
+  if(pending)
+    releases.add('• DeepSeek V4.1 Flash — saiu a '+pending.slug.slice(-4)+'. O ranking ainda usa a '+measured.slice(-4)+' enquanto aguardamos resultados comparáveis.');
+}
 const refreshChanged=JSON.stringify(oldR)!==JSON.stringify(newR);
-const material=newR.status==="error"||coverageChanges.length||added.length||removed.length||priceChanges.length||roleChanges.length||refreshChanged;
+const material=newR.status==="error"||coverageChanges.length||added.length||removed.length||priceChanges.length||roleChanges.length||releases.size||refreshChanged;
 let message="NO_REPLY";
 if(newR.status==='error'){
   const lastDate=newR.lastValidatedBenchmark?.date??newR.lastSuccessfulSnapshot?.date??oldD?.benchmarkDate??oldD?.date;
@@ -60,6 +72,7 @@ if(newR.status==='error'){
   const mode=newR?.mode?` · ${newR.mode}`:"";
   const icon=newR?.status==="success"?"✅":newR?.status==="partial"?"⚠️":"❌";
   const lines=["🧭 Octopus benchmark — revisão semanal",`Snapshot: ${oldD?.date??"—"} → ${newD?.date??"—"}`,`${icon} Refresh: ${newR?.status??"unknown"}${mode}${newR?.message?` — ${newR.message}`:""}`,""];
+  if(releases.size)lines.push(...releases,'');
   if(coverageChanges.length){
     const admitted=coverageChanges.filter(x=>x.considered).map(x=>x.name);
     const excluded=coverageChanges.filter(x=>!x.considered).map(x=>x.name);

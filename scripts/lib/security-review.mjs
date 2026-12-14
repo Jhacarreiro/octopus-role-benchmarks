@@ -51,8 +51,6 @@ const routes=new Map([
   ['tencent/hy4',['tencent-hy4','high','aa','tencent-hy4']],
   ['xiaomi/mimo-v2.6-pro',['mimo-v2-6-pro','high','aa','mimo-v2-6-pro']],
   ['xiaomi/mimo-v2.6-pro-ultraspeed',['mimo-v2-6-pro','high','aa','mimo-v2-6-pro']],
-  ['deepseek/deepseek-v4.1-flash-ultrafast',['deepseek-v4-1-flash-1017','max','aa','deepseek-v4-1-flash-1017',
-    'https://x.com/CommandCodeAI/status/2118824521314783243']],
   ['claude-sonnet-5-5',['claude-sonnet-5-5','max','vercel','anthropic/claude-sonnet-5.5']],
   ['claude-sonnet-5',['claude-sonnet-5','max','vercel','anthropic/claude-sonnet-5']],
   ['google/gemini-4-carbon',['gemini-4-carbon','high','vercel','google/gemini-4-carbon']],
