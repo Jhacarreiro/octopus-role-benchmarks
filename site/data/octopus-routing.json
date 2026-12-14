@@ -12,9 +12,9 @@
     },
     "strategist": {
       "provider": "commandcode",
-      "model": "Qwen/Qwen4-Max",
-      "benchmarkModel": "Qwen 4 Max",
-      "reasoningEffort": "xhigh"
+      "model": "meta/muse-ember-1.1:free",
+      "benchmarkModel": "Muse Ember 1.1",
+      "reasoningEffort": "max"
     },
     "security-reviewer": {
       "provider": "commandcode",

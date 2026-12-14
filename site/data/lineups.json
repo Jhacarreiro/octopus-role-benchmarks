@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 23,
+  "schemaVersion": 22,
   "snapshotDate": "2026-12-14",
   "generatedAt": "2026-12-14T09:12:26.988Z",
   "policy": {
@@ -36,8 +36,7 @@
       "premiumMonthlyUsageLimitUsd": 100,
       "max20Scale": 2,
       "note": "Max 10x and Max 20x have identical price-to-allowance ratios; portfolio ordering is invariant between them."
-    },
-    "maxBudgetShareOfBalanced": 0.5
+    }
   },
   "modes": {
     "quality": {
@@ -1527,7 +1526,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Balanced requires at least 15% savings per point of role quality lost. If Budget exceeds half the cost, Balanced keeps more of its highest-scoring choices.",
+      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 20% savings for that role.",
       "objective": "initial-role-quality-then-score-price-exchange",
       "initialSelection": "quality",
       "minFamilies": 5,
@@ -2186,8 +2185,7 @@
         "status": "applied",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 23,
-        "minimumSavingPercentPerPoint": 15,
+        "savingPercentPerPoint": 20,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
@@ -2202,14 +2200,28 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 95,
+        "visitedNodes": 19,
         "initialCostUsd": 25.104536,
-        "optimizedCostUsd": 21.24488,
-        "savingPercent": 15.374337,
-        "positivePointLoss": 0.061667,
-        "meanPositivePointLoss": 0.007708,
+        "optimizedCostUsd": 18.787805,
+        "savingPercent": 25.161713,
+        "positivePointLoss": 4.558137,
+        "meanPositivePointLoss": 0.569767,
         "intelligenceExceptions": [],
         "changes": [
+          {
+            "role": "strategist",
+            "from": "Qwen 4 Max",
+            "to": "Muse Ember 1.1",
+            "initialQuality": 55.428429,
+            "quality": 50.931959,
+            "pointLoss": 4.49647,
+            "initialCostUsd": 2.457075,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 89.9294,
+            "observedIntelligence": 40.76129367865,
+            "roleEvidence": "valid"
+          },
           {
             "role": "researcher",
             "from": "Gemini 4 Neon",
@@ -2220,7 +2232,7 @@
             "initialCostUsd": 6.444838,
             "costUsd": 2.585182,
             "savingPercent": 59.887557,
-            "requiredSavingPercent": 1.418341,
+            "requiredSavingPercent": 1.23334,
             "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
@@ -2269,20 +2281,20 @@
         }
       },
       "familyCount": 5,
-      "totalRoleQuality": 524.503,
-      "totalBalanced": 619.458,
-      "placementInversionCost": 19.710273,
+      "totalRoleQuality": 520.007,
+      "totalBalanced": 621.839,
+      "placementInversionCost": 26.647299,
       "placementInversionCount": 15,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 30.85294,
-      "totalCreditBurnPerPortfolioUsd": 30.85294,
-      "totalPlanAdjustedCostPerPortfolioUsd": 21.24488,
-      "standardCreditBurnPerPortfolioUsd": 28.82418,
+      "totalCostPerTaskUsd": 27.167327,
+      "totalCreditBurnPerPortfolioUsd": 27.167327,
+      "totalPlanAdjustedCostPerPortfolioUsd": 18.787805,
+      "standardCreditBurnPerPortfolioUsd": 25.138567,
       "premiumCreditBurnPerPortfolioUsd": 2.02876,
-      "max10MonthlyIncludedUtilization": 0.192161,
-      "max10EstimatedCompletePortfoliosPerMonth": 5.204,
-      "max20EstimatedCompletePortfoliosPerMonth": 10.408,
+      "max10MonthlyIncludedUtilization": 0.16759,
+      "max10EstimatedCompletePortfoliosPerMonth": 5.967,
+      "max20EstimatedCompletePortfoliosPerMonth": 11.934,
       "selections": {
         "architect": {
           "model": "Claude Sonnet 5.5",
@@ -2311,51 +2323,51 @@
           "mappingStatus": "exact"
         },
         "strategist": {
-          "model": "Qwen 4 Max",
-          "family": "Qwen",
-          "vendor": "Alibaba",
-          "benchmarkIdentity": "aa:qwen4-max",
-          "benchmarkReasoningEffort": "xhigh",
-          "selectableReasoningEffort": "xhigh",
-          "quality": 55.428,
-          "costPerTaskUsd": 3.685613,
+          "model": "Muse Ember 1.1",
+          "family": "AA:muse-ember-1-1",
+          "vendor": "Meta",
+          "benchmarkIdentity": "aa:muse-ember-1-1",
+          "benchmarkReasoningEffort": "max",
+          "selectableReasoningEffort": "max",
+          "quality": 50.932,
+          "costPerTaskUsd": 0,
           "taskTokenBasis": "observed_model_task_tokens",
-          "creditBurnPerTaskUsd": 3.685613,
-          "planAdjustedCostPerTaskUsd": 2.457075,
-          "billingCategory": "standard",
-          "max10MonthlyUsageLimitUsd": 150,
-          "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 42.7904,
+          "creditBurnPerTaskUsd": 0,
+          "planAdjustedCostPerTaskUsd": 0,
+          "billingCategory": "free",
+          "max10MonthlyUsageLimitUsd": 0,
+          "max20MonthlyUsageLimitUsd": 0,
+          "intelligenceIndex": 40.7613,
           "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "claude-opus-5",
-              "claude-sonnet-5-5",
-              "kimi-k3-1-pro"
+              "deepseek-v4-1-flash-1017",
+              "kimi-k3-1-pro",
+              "muse-spark-1-3-xhigh"
             ],
             "evidenceIds": [
-              "aa:qwen4-max",
-              "aa:claude-opus-5",
-              "aa:claude-sonnet-5-5",
-              "aa:kimi-k3-1-pro"
+              "aa:muse-ember-1-1",
+              "aa:deepseek-v4-1-flash-1017",
+              "aa:kimi-k3-1-pro",
+              "aa:muse-spark-1-3-xhigh"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-14"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+                "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-14"
               },
               {
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-14"
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/muse-spark-1-3-xhigh",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-14"
               }
@@ -2382,49 +2394,45 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 58.965,
-                "gdpPdfAllPass": 26.2,
-                "automationBenchPartialScore": 72.561194,
-                "terminalBench40": 48.484848,
-                "omniscience": 63.85,
-                "hleDiamond": 44.9
+                "briefcase": 53.399,
+                "gdpPdfAllPass": 27.4,
+                "automationBenchPartialScore": 71.593834,
+                "omniscience": 53.416667,
+                "hleDiamond": 29
               },
               "seedIdentities": [
-                "qwen4-max"
+                "muse-ember-1-1"
               ],
               "anchors": [
                 {
-                  "slug": "claude-opus-5",
-                  "distance": 4.613393,
+                  "slug": "deepseek-v4-1-flash-1017",
+                  "distance": 4.388309,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
-                    "omniscience",
-                    "hleDiamond"
-                  ]
-                },
-                {
-                  "slug": "claude-sonnet-5-5",
-                  "distance": 5.399204,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "hleDiamond"
                   ]
                 },
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 5.67712,
+                  "distance": 6.066109,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
+                    "omniscience",
+                    "hleDiamond"
+                  ]
+                },
+                {
+                  "slug": "muse-spark-1-3-xhigh",
+                  "distance": 6.453149,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
                     "omniscience",
                     "hleDiamond"
                   ]
@@ -2448,52 +2456,52 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 55.428429,
-            "rankingQuality": 55.428429,
-            "rankingValue": 69.04761904761905,
+            "score": 50.931959,
+            "rankingQuality": 50.931959,
+            "rankingValue": 71.42857142857143,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 55.428429,
-              "upper": 55.428429
+              "lower": 50.931959,
+              "upper": 50.931959
             },
             "inputs": [
               {
                 "benchmark": "briefcase",
                 "weight": 0.45,
-                "value": 58.965,
+                "value": 53.399,
                 "status": "observed"
               },
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.2,
-                "value": 26.2,
+                "value": 27.4,
                 "status": "observed"
               },
               {
                 "benchmark": "automationBenchPartialScore",
                 "weight": 0.15,
-                "value": 72.561194,
+                "value": 71.593834,
                 "status": "observed"
               },
               {
                 "benchmark": "omniscience",
                 "weight": 0.2,
-                "value": 63.85,
+                "value": 53.416667,
                 "status": "observed"
               }
             ],
-            "balancedQualityPercentile": 78.57142857142857,
-            "balancedAffordabilityPercentile": 40.476190476190474
+            "balancedQualityPercentile": 61.904761904761905,
+            "balancedAffordabilityPercentile": 100
           },
           "source": "scored",
           "benchmarkProvenance": null,
-          "free": false,
+          "free": true,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
+          "max10EffectiveUsageUsd": 0,
+          "max20EffectiveUsageUsd": 0,
           "mappingStatus": "partial_approximated"
         },
         "security-reviewer": {
@@ -2976,7 +2984,7 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Budget costs at most half as much as Balanced, both before and after plan adjustments. Each point lost in a cost-saving swap must save at least 10% on that role.",
+      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 10% savings for that role.",
       "objective": "initial-role-quality-then-score-price-exchange",
       "initialSelection": "quality",
       "minFamilies": 5,

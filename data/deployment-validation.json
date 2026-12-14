@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "methodologyVersion": 10,
   "snapshotGeneratedAt": "2026-12-14T09:12:26.988Z",
-  "sourceBaseRevision": "4ccbe5c4128ba539bf4c9248d997d0b48306fcef",
+  "sourceBaseRevision": "5eb1657ffc13c47af1fc897ec7c0d55552d37b93",
   "sourceSha256": {
     "scripts/refresh.mjs": "6b0d570888b01d026ade2d31524137fdeb9c48616c0631f619d3477db5399526",
     "scripts/update.mjs": "d0b66d76fa532ce23a20ea8217b8bc98bb89151295d9663b81a80395e159cb1f",
@@ -30,13 +30,13 @@
     "scripts/lib/model-profile.mjs": "1ac45e34ee702738cd9c7e3d2a1867fe02458d6a5c479d97bd62ee84b485dce9",
     "scripts/lib/balanced-score.mjs": "d9e896da4918e50c08da587cb059d44c3b9bc906da9f55c85dff57418f3517ec",
     "scripts/lib/portfolio-price-filter.mjs": "dfe303b398f3d2cce14c54a9d1cc414fae315c877598b2acff0f5a66c37fc134",
-    "scripts/lib/post-selection-cost.mjs": "cb2866e4cff6aace44c7611b36a5268d2cf8b8d00ac9bc210a343561c20c02b5",
-    "scripts/build-lineups.mjs": "9d92f145a4ea018abe926749de9a262fa6e0163315707a35529d2321f24598d7",
+    "scripts/lib/post-selection-cost.mjs": "4b0d420d947c3f1b749af883b4bc908a536bdd339a3d5d0c26aea84fe1a9b85e",
+    "scripts/build-lineups.mjs": "61e569631467359265d6bf74b83ed8009f5bf3681a753f088b70e77909dd1b27",
     "scripts/evaluate-lineup-swaps.mjs": "a0fc71f9f71e529d99dee8e6c9d013f60a98aaac43bcd2a7740fe02a83734a25",
     "scripts/build-octopus-routing.mjs": "3866139118bc5302280daeddecd8b87627cbda622e43d197865a16237217ca33",
     "config/roles-v10.json": "44f0c16f9d727a1d958acc33beb547e0adeeaf002c4d064f5a2f93e387b17c8a",
     "config/active-methodology.json": "1f7f8e8452bcf8d5fa2e8fe9b3a32a7ae1770ad51f37c791efe2218c5fa480f4",
-    "config/lineup-policy.json": "bf69c71b9b7bd191899a6dc0d116f7a79780e8905b4586cfe8ef0153d83dad1c",
+    "config/lineup-policy.json": "93319f123756e54fc90adeed539e916591883f3cf2bc02fb59c601990c9b8188",
     "config/octopus-routing-models.json": "9a06c00b3245f9df58e5b4f723b63609efcd573b9cbe48482f3f0cf368560f50",
     "package.json": "671b39ed17799b34554dbb5ad08634313ce57d47ba0f092df8a066b975f98fbd"
   },
@@ -48,9 +48,9 @@
     "data/2026-12-14.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "site/data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
-    "site/data/lineups.json": "c98d2103872b1313ffd2b836db570f05c8edafb911102dc6562ecdec9cdeaa90",
-    "data/lineup-opportunities.json": "8435a3a6eccaae7d91f48271c5845878805b062b3788d8388aa4cf5bf061daff",
-    "site/data/octopus-routing.json": "bcdcfea78cf5f3c53eac41a1d655d8533aefc9e659ae6a9dacd268c8b6de1d20"
+    "site/data/lineups.json": "af08ad8b112e06e2cf2ea80bcd9560f7e35df500189c87e45d96e380a5924c58",
+    "data/lineup-opportunities.json": "33d3c366ad69d6085c9585700a034ca2038fa662da8ab7be94038941d82207b0",
+    "site/data/octopus-routing.json": "27af0477fbde4c091ac751802a9ed3048edca41dfc2d0b4b351694113b5448ae"
   },
   "counts": {
     "commandCodeRows": 118,

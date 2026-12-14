@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {budgetFits,optimizePostSelectionCost,scorePriceExchange} from './lib/post-selection-cost.mjs';
+import {optimizePostSelectionCost,scorePriceExchange} from './lib/post-selection-cost.mjs';
 import {portfolioRoleQuality} from './lib/role-approximations.mjs';
 
 const roles=['architect','strategist','security-reviewer','code-reviewer','implementer','implementer-heavy','synthesizer','researcher'];
@@ -11,38 +11,14 @@ function model(name,role,{cost=1,quality=80,intelligence=80,family=name}={}){
 function setup(modeId='budget'){
   const originals=roles.map(r=>model('initial-'+r,r));
   const assign=new Map(roles.map((r,i)=>[r,originals[i]]));
-  const summarizeAssign=assign=>({totalCreditBurn:[...assign.values()].reduce((sum,m)=>sum+(m.gross??m.cost),0),totalPlanAdjustedCost:[...assign.values()].reduce((sum,m)=>sum+m.cost,0),totalQuality:[...assign].reduce((sum,[r,m])=>sum+portfolioRoleQuality(m,r),0),placementInversionCost:0,signature:roles.map(r=>assign.get(r)?.name??'').join('|')});
-  const settings={enabled:true,objective:'minimize-plan-adjusted-cost',exchangeRule:'price-saving-percent-per-quality-point',savingPercentPerPoint:modeId==='budget'?10:15,measuredReplacementsOnly:true,maxIntelligenceExceptions:null,maxSwaps:null,maxSearchNodes:100000};
+  const summarizeAssign=assign=>({totalPlanAdjustedCost:[...assign.values()].reduce((sum,m)=>sum+m.cost,0),totalQuality:[...assign].reduce((sum,[r,m])=>sum+portfolioRoleQuality(m,r),0),placementInversionCost:0,signature:roles.map(r=>assign.get(r)?.name??'').join('|')});
+  const settings={enabled:true,objective:'minimize-plan-adjusted-cost',exchangeRule:'price-saving-percent-per-quality-point',savingPercentPerPoint:modeId==='budget'?10:20,measuredReplacementsOnly:true,maxIntelligenceExceptions:null,maxSwaps:null,maxSearchNodes:100000};
   const policy={minFamilies:5,maxFamilies:8,maxSeatsPerFamily:2,codingConstraints:{heavyDifferentFromImplementer:true,reviewerDifferentFromImplementer:true,reviewerDifferentFromHeavy:true,heavyMinimumImplementerQualityDelta:2,reviewerMinimumReviewerQualityDelta:2},modes:{[modeId]:{minFamilies:5,postSelectionOptimization:settings}}};
   return {roles,originals,initial:{...summarizeAssign(assign),assign,familyCount:8},pool:originals.slice(),policy,modeId,intelligenceThreshold:60,generationEligibleForRole:()=>true,costOf:m=>m.cost,familyOf:m=>m.family,summarizeAssign,estimatedLimit:1};
 }
 
-// The cap must hold for both cost measures before and after publication rounding.
-const cycle=(adjusted,gross=adjusted)=>({totalPlanAdjustedCost:adjusted,totalCreditBurn:gross});
-assert.ok(budgetFits(cycle(5),cycle(10),.5));
-assert.ok(budgetFits(cycle(0),cycle(0),.5));
-assert.ok(!budgetFits(cycle(4,5.000001),cycle(10),.5));
-assert.ok(!budgetFits(cycle(5.0000001,4),cycle(10),.5));
-assert.ok(!budgetFits(cycle(1.0000006),cycle(2.0000012),.5));
-assert.throws(()=>budgetFits(cycle(1),cycle(2),NaN),/share/);
-
-// Restore only the low-return swap, keeping the better saving and the same Budget.
-const paired=setup('balanced');
-paired.policy.modes.budget={maxBalancedCostShare:.5};
-paired.pool.push(model('weaker','architect',{quality:76,cost:.4}),model('efficient','strategist',{quality:79,cost:.5}));
-const apart=optimizePostSelectionCost({...paired,budget:cycle(3)});
-assert.equal(apart.report.changes.length,2);
-assert.equal(apart.report.savingPercentPerPoint,15);
-const near=optimizePostSelectionCost({...paired,budget:cycle(3,3.75)});
-assert.equal(near.result.totalCreditBurn,7.5);
-assert.equal(near.result.assign.get('architect'),paired.initial.assign.get('architect'));
-assert.equal(near.result.assign.get('strategist').name,'efficient');
-assert.equal(near.report.savingPercentPerPoint,16);
-assert.ok(near.result.totalQuality>apart.result.totalQuality);
-assert.equal(optimizePostSelectionCost({...paired,budget:cycle(4)}).result,paired.initial);
-
 // Points are absolute role-score points, with continuous proportional savings.
-for(const rate of [10,15]){
+for(const rate of [10,20]){
   for(const loss of [.5,1,5]){
     const minimum=rate*loss;
     assert.equal(scorePriceExchange(80,80-loss,100,100-minimum,rate).allowed,true);
@@ -54,13 +30,13 @@ for(const rate of [10,15]){
   assert.equal(scorePriceExchange(80,79,0,0,rate).allowed,false,'A free initial role cannot finance a quality loss');
   assert.equal(scorePriceExchange(80,90,0,.01,rate).allowed,false);
 }
-assert.equal(scorePriceExchange(80,80-100/15,1,0,15).allowed,true);
-assert.equal(scorePriceExchange(80,80-100/15-.001,1,0,15).allowed,false);
+assert.equal(scorePriceExchange(80,80-100/20,1,0,20).allowed,true);
+assert.equal(scorePriceExchange(80,80-100/20-.001,1,0,20).allowed,false);
 assert.equal(scorePriceExchange(80,70,1,0,10).allowed,true);
 assert.equal(scorePriceExchange(80,69.99,1,0,10).allowed,false);
 
 for(const mode of ['budget','balanced']){
-  const input=setup(mode),rate=mode==='budget'?10:15;
+  const input=setup(mode),rate=mode==='budget'?10:20;
   input.pool.push(model('just-short','architect',{cost:1-(rate-.1)/100,quality:79,intelligence:20}));
   assert.equal(optimizePostSelectionCost(input).result,input.initial,'A near miss cannot pass the mode-specific exchange rate');
   input.pool.push(model('exact-exchange','architect',{cost:1-rate/100,quality:79,intelligence:20}));
@@ -147,7 +123,7 @@ structural.pool.push(weakHeavy,model('dependent-reviewer','code-reviewer',{cost:
 assert.equal(optimizePostSelectionCost(structural).result,structural.initial,'Cost cannot bypass coding independence or the Heavy improvement rule');
 const historical=setup();historical.pool.push(model('old-generation','architect',{cost:0}));historical.generationEligibleForRole=m=>m.name!=='old-generation';
 assert.equal(optimizePostSelectionCost(historical).result,historical.initial,'Cheap historical generations remain excluded');
-console.log('ok: proportional 10%/15% exchanges, fractional and free-price boundaries, unlimited swaps, measured exceptions, joint family constraints and fixed-reference fallback');
+console.log('ok: proportional 10%/20% exchanges, fractional and free-price boundaries, unlimited swaps, measured exceptions, joint family constraints and fixed-reference fallback');
 
 const reviewGuard=setup();
 reviewGuard.originals[4].roleScores['code-reviewer'].rankingQuality=70;

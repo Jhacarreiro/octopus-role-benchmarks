@@ -336,37 +336,6 @@ try{
   const lineups=JSON.parse(fs.readFileSync(output));
   assert.equal(lineups.methodologyVersion,10);
   assert.equal(lineups.snapshotGeneratedAt,snapshot.generatedAt);
-  for(const key of ['totalCostPerTaskUsd','totalPlanAdjustedCostPerPortfolioUsd']){
-    assert.ok(2*lineups.modes.budget[key]<=lineups.modes.balanced[key],key);
-  }
-
-  // At half price all eight specialists must change. The 20-point loss per role
-  // rules out ordinary swaps. The cap must still allow the best complete team.
-  function specialist(name,role,score,cost){
-    const roleScores=Object.fromEntries(snapshot.roles.map(({id})=>[id,{status:'valid',completeness:'complete',
-      rankingQuality:id===role?score:role==='implementer-heavy'&&id==='implementer'?score+3:0}]));
-    return {name,roleScores,aaModel:{slug:name},routeCapabilities:{id:name,vendor:name,efforts:[]},
-      generationEligibility:{eligible:true},mapping:{status:'scored'},billingCategory:'standard',
-      max10MonthlyUsageLimitUsd:150,max20MonthlyUsageLimitUsd:300,taskEfficiency:{commandCodeCostPerTaskUsd:cost}};
-  }
-  const portfolio={...snapshot,models:[
-    specialist('Excluded A',null,0,20),specialist('Excluded B',null,0,19),
-    ...snapshot.roles.flatMap(({id})=>[specialist('High '+id,id,80,2),specialist('Low '+id,id,60,1)])
-  ]};
-  const source=path.join(temp,'limited.json'),target=path.join(temp,'limited-lineups.json');
-  function runLimited(){
-    fs.writeFileSync(source,JSON.stringify(portfolio));
-    return spawnSync(process.execPath,[path.join(root,'scripts/build-lineups.mjs'),'--snapshot',source,'--output',target],{encoding:'utf8',timeout:15000});
-  }
-  const capped=runLimited();
-  assert.equal(capped.status,0,capped.stderr);
-  const published=fs.readFileSync(target,'utf8'),limited=JSON.parse(published).modes;
-  assert.equal(limited.balanced.totalRoleQuality,640);
-  assert.equal(limited.budget.totalRoleQuality,480);
-  assert.equal(limited.budget.totalCreditBurnPerPortfolioUsd,8);
-  for(const offer of portfolio.models)if(offer.taskEfficiency.commandCodeCostPerTaskUsd===1)offer.taskEfficiency.commandCodeCostPerTaskUsd=1.01;
-  assert.match(runLimited().stderr,/No complete Budget lineup/);
-  assert.equal(fs.readFileSync(target,'utf8'),published,'An infeasible cap must preserve the previous publication');
   for(const mismatch of [false,true]){
     const env={...process.env,SELECTIVE_SNAPSHOT:file,SELECTIVE_LINEUPS:output};
     if(mismatch)env.SELECTIVE_MISMATCH='1';else delete env.SELECTIVE_MISMATCH;

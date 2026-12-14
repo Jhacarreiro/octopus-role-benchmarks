@@ -45,11 +45,7 @@ Every active general-purpose model enters the comparison for each of the eight r
 
 Recommendations are published in `site/data/lineups.json`. The machine-readable intended Balanced identities are in `site/data/octopus-routing.json`; generating that artifact does not apply runtime configuration or execute any models.
 
-Balanced and Budget minimize plan-adjusted cost against their fixed initial choices. Each point lost on the 0–100 role-quality scale requires at least 10% savings for that role in Budget. Balanced starts at 15%. Fractional points scale continuously. Free roles can only switch to free models with equal or higher quality. Estimates use their point values. If the bounded cost search cannot finish, it keeps the initial selection.
-
-Budget must cost at most 50% of Balanced for the same eight tasks, both gross and plan-adjusted. If either limit fails, preserve Budget and raise the Balanced rate to the next whole percentage above the smallest saving per point lost among its swaps. Repeat the joint role search from the original choices, accepting higher spend only for better quality. The published cost report records the starting and effective rates.
-
-If that still leaves Budget over either limit, maximize Budget quality directly under both caps without another savings pass. All price filters, coding rules and composition limits still apply. The checks cover full-precision costs and six-decimal published totals. If there is no feasible lineup, the refresh preserves the previous publication.
+Balanced and Budget compare the same eligible models again to minimize cost against the fixed initial selections. Each positive point lost on the 0–100 role-quality scale requires at least 20% lower cost for that role in Balanced or 10% in Budget. Fractional points scale continuously. A free initial role can only be replaced by a free model of equal or higher quality. Estimates use their point values in both passes. Portfolio composition constraints apply throughout. A bounded cost search preserves the initial portfolio if it cannot finish. The public lineup records the candidates for each role, initial selections and individual exchanges.
 
 ## Refresh and validate
 
