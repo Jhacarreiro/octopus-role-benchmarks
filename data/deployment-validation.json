@@ -31,12 +31,12 @@
     "scripts/lib/balanced-score.mjs": "d9e896da4918e50c08da587cb059d44c3b9bc906da9f55c85dff57418f3517ec",
     "scripts/lib/portfolio-price-filter.mjs": "dfe303b398f3d2cce14c54a9d1cc414fae315c877598b2acff0f5a66c37fc134",
     "scripts/lib/post-selection-cost.mjs": "4b0d420d947c3f1b749af883b4bc908a536bdd339a3d5d0c26aea84fe1a9b85e",
-    "scripts/build-lineups.mjs": "61e569631467359265d6bf74b83ed8009f5bf3681a753f088b70e77909dd1b27",
-    "scripts/evaluate-lineup-swaps.mjs": "a0fc71f9f71e529d99dee8e6c9d013f60a98aaac43bcd2a7740fe02a83734a25",
+    "scripts/build-lineups.mjs": "9403ef85a2fd4515b41216538acc4e6c2c40241666306e8a241869edefc4586d",
+    "scripts/evaluate-lineup-swaps.mjs": "c218087d8ba34ae9fb11cd7109985ed6d1d08de8b723023c31bd49cd6f46ab62",
     "scripts/build-octopus-routing.mjs": "3866139118bc5302280daeddecd8b87627cbda622e43d197865a16237217ca33",
     "config/roles-v10.json": "44f0c16f9d727a1d958acc33beb547e0adeeaf002c4d064f5a2f93e387b17c8a",
     "config/active-methodology.json": "1f7f8e8452bcf8d5fa2e8fe9b3a32a7ae1770ad51f37c791efe2218c5fa480f4",
-    "config/lineup-policy.json": "868da767fa3683830a1787e692954ad04dcdb1c04444862b230471395b7faafc",
+    "config/lineup-policy.json": "7872d81206aceeff069723b35bc9fba97fcabdfcc91a8a0e34c89ba75308f173",
     "config/octopus-routing-models.json": "9a06c00b3245f9df58e5b4f723b63609efcd573b9cbe48482f3f0cf368560f50",
     "package.json": "671b39ed17799b34554dbb5ad08634313ce57d47ba0f092df8a066b975f98fbd"
   },
@@ -48,8 +48,8 @@
     "data/2026-12-14.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "site/data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
-    "site/data/lineups.json": "ea4b0e0965713952e9e7064402316c17c18d3cf5087e205bfa4e1f397eec800d",
-    "data/lineup-opportunities.json": "1f1ae186629a88ace1db3925dce76f0d4d65194e755852150ca77f4f73cbf2c5",
+    "site/data/lineups.json": "e9aaae704975df1753b181bcaa8f9e74b38b8bb21bafe8e6b9ce628fdbc00d53",
+    "data/lineup-opportunities.json": "7207da7a9e5c7ba66de1cce223fb870f5b5d506237dd4b464aec812081ad3de0",
     "site/data/octopus-routing.json": "bcdcfea78cf5f3c53eac41a1d655d8533aefc9e659ae6a9dacd268c8b6de1d20"
   },
   "counts": {

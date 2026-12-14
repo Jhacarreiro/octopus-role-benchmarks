@@ -37,7 +37,9 @@ function stateKey(counts,assign){
 const implementerUpper=m=>workerComparisonQuality(m,'implementer');
 function roleBalanced(m,role){const n=m.roleScores?.[role]?.rankingValue;return Number.isFinite(n)?n:NaN}
 function roleBudget(m,role){const s=m.roleScores?.[role];return Number.isFinite(s?.balancedQualityPercentile)&&Number.isFinite(s?.balancedAffordabilityPercentile)?0.4*s.balancedQualityPercentile+0.6*s.balancedAffordabilityPercentile:NaN}
-function familyOf(m){return modelFamily(m,policy)}
+// All live lineup constraints group models by company. Only archived comparisons can lack vendor data.
+function familyOf(m){return archivedWithoutVendors?modelFamily(m,policy):vendorKey(m)}
+function minimumFamilies(mode){return Number(mode.minFamilies??policy.minFamilies??1)}
 function familyCount(models){return new Set(models.map(familyOf).filter(Boolean)).size}
 function signature(assign){return roles.map(r=>`${r}:${assign.get(r)?.name||''}`).join('|')}
 
@@ -139,7 +141,7 @@ function prepareModeUniverse(modeId,mode,requested){
     const filtered=filterPortfolioPrices(universe,{highestPriceLevels:mode.priceRankFilter?.excludeHighestPriceLevels??0,standardDeviations:sigma},costFn);
     const {mean,sd,cutoff,referencePool}=filtered;
     universe=filtered.models;
-    const requiredFamilies=Number(policy.poolPrecheck?.minFamilies??5);
+    const requiredFamilies=minimumFamilies(mode);
     if(familyCount(universe)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(universe)} families (precheck requires ${requiredFamilies})`);
     modeBestIntelligence=bestIntelligenceOf(universe);
     priceFilter={
@@ -255,7 +257,7 @@ function insertBudgetState(list,state){
 // branches that cannot match the best complete portfolio's quality.
 function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
   const mode=policy.modes[modeId],constraints=policy.codingConstraints;
-  const min=mode.minFamilies??policy.minFamilies,max=policy.maxFamilies,seats=policy.maxSeatsPerFamily;
+  const min=minimumFamilies(mode),max=policy.maxFamilies,seats=policy.maxSeatsPerFamily;
   const coding=['code-reviewer','implementer-heavy','implementer'];
   const order=[...coding,...roles.filter(role=>!coding.includes(role))];
   const choices=Object.fromEntries(order.map(role=>[role,pool.filter(model=>
@@ -313,7 +315,7 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
 
 function optimize(modeId,pool,{allowNoFeasible=false}={}){
   if(policy.modes[modeId].initialSelection==='quality')return optimizePureQuality(modeId,pool,{allowNoFeasible});
-  const minFamilies=Number(policy.modes?.[modeId]?.minFamilies??policy.minFamilies??1);
+  const minFamilies=minimumFamilies(policy.modes[modeId]);
   const maxFamilies=Number(policy.maxFamilies??roles.length);
   const maxSeats=Number(policy.maxSeatsPerFamily??roles.length);
   const families=[...new Set(pool.map(familyOf).filter(Boolean))].sort();
@@ -512,7 +514,7 @@ function solveMode(modeId,mode){
   const requested=Number(mode.requestedIntelligenceFloor);
   if(mode.initialSelection==='quality'&&requested!==0)fail('Quality-first selection requires no relative Intelligence floor');
   const step=Number(policy.poolPrecheck?.floorStep??0.005);
-  const requiredFamilies=Number(policy.poolPrecheck?.minFamilies??5);
+  const requiredFamilies=minimumFamilies(mode);
   if(!Number.isFinite(requested)||requested<0||requested>1||requested===0&&mode.initialSelection!=='quality')fail(`${modeId}: invalid requestedIntelligenceFloor`);
   if(!Number.isFinite(step)||step<=0)fail('invalid poolPrecheck.floorStep');
 
@@ -553,9 +555,10 @@ const out={
   policy:{
     latestGenerationOnly:policy.latestGenerationOnly===true,
     ...(allRoleCandidates?{roleCandidateScope:policy.roleCandidateScope,priceReferenceLatestGenerationOnly:false}:{previousGenerationRoleException:'allow when absolute role quality exceeds the best latest-generation peer in the same series'}),
+    familyBasis:archivedWithoutVendors?'legacy-model-family':'command-code-vendor',
     poolPrecheck:policy.poolPrecheck,
     minFamilies:policy.minFamilies,
-    modeMinFamilies:Object.fromEntries(Object.entries(policy.modes).map(([id,mode])=>[id,Number(mode.minFamilies??policy.minFamilies??1)])),
+    modeMinFamilies:Object.fromEntries(Object.entries(policy.modes).map(([id,mode])=>[id,minimumFamilies(mode)])),
     maxFamilies:policy.maxFamilies,
     maxSeatsPerFamily:policy.maxSeatsPerFamily,
     ...(vendorLimit?{maxSeatsPerVendor:vendorLimit}:{}),
@@ -608,7 +611,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
     description:mode.description,
     objective:mode.objective,
     initialSelection:mode.initialSelection??(modeId==='quality'?'quality':'weighted'),
-    minFamilies:Number(mode.minFamilies??policy.minFamilies??1),
+    minFamilies:minimumFamilies(mode),
     requestedIntelligenceFloor:poolInfo.requested,
     effectiveIntelligenceFloor:poolInfo.effective,
     bestEligibleIntelligenceIndex:poolInfo.bestEligibleIntelligence==null?null:round(poolInfo.bestEligibleIntelligence,4),

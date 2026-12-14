@@ -15,7 +15,7 @@ function setup(modeId='budget'){
   const assign=new Map(roles.map((r,i)=>[r,originals[i]]));
   const summarizeAssign=assign=>({totalPlanAdjustedCost:[...assign.values()].reduce((sum,m)=>sum+m.cost,0),totalQuality:[...assign].reduce((sum,[r,m])=>sum+portfolioRoleQuality(m,r),0),placementInversionCost:0,signature:roles.map(r=>assign.get(r)?.name??'').join('|')});
   const settings={enabled:true,objective:'minimize-plan-adjusted-cost',exchangeRule:'price-saving-percent-per-quality-point',savingPercentPerPoint:modes[modeId].postSelectionOptimization.savingPercentPerPoint,measuredReplacementsOnly:true,maxIntelligenceExceptions:null,maxSwaps:null,maxSearchNodes:100000};
-  const policy={minFamilies:5,maxFamilies:8,maxSeatsPerFamily:2,codingConstraints:{heavyDifferentFromImplementer:true,reviewerDifferentFromImplementer:true,reviewerDifferentFromHeavy:true,heavyMinimumImplementerQualityDelta:2,reviewerMinimumReviewerQualityDelta:2},modes:{[modeId]:{minFamilies:5,postSelectionOptimization:settings}}};
+  const policy={minFamilies:4,maxFamilies:8,maxSeatsPerFamily:2,codingConstraints:{heavyDifferentFromImplementer:true,reviewerDifferentFromImplementer:true,reviewerDifferentFromHeavy:true,heavyMinimumImplementerQualityDelta:2,reviewerMinimumReviewerQualityDelta:2},modes:{[modeId]:{minFamilies:modes[modeId].minFamilies,postSelectionOptimization:settings}}};
   return {roles,originals,initial:{...summarizeAssign(assign),assign,familyCount:8},pool:originals.slice(),policy,modeId,intelligenceThreshold:60,generationEligibleForRole:()=>true,costOf:m=>m.cost,familyOf:m=>m.family,summarizeAssign,estimatedLimit:1};
 }
 
@@ -98,7 +98,8 @@ assert.equal(aborted.report.status,'search-limit');assert.equal(aborted.result,b
 
 // Two cheaper swaps must be solved together to stay within family seat limits.
 const coupled=setup();
-const families=['A','A','E','D','B','B','C','C'];coupled.originals.forEach((m,i)=>m.family=families[i]);
+const families=['A','A','E','D','B','F','C','C'];coupled.originals.forEach((m,i)=>m.family=families[i]);
+coupled.initial.familyCount=new Set(families).size;
 coupled.pool.push(model('cheaper-architect','architect',{cost:.9,quality:79.5,family:'C'}),model('free-researcher','researcher',{cost:0,family:'A',intelligence:20}));
 const joint=optimizePostSelectionCost(coupled);
 assert.equal(joint.report.optimizedCostUsd,6.9);

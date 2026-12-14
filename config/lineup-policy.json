@@ -1,7 +1,6 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "poolPrecheck": {
-    "minFamilies": 5,
     "floorStep": 0.005
   },
   "minFamilies": 4,
@@ -68,7 +67,7 @@
         "standardDeviations": 1,
         "costMetric": "planAdjustedCostPerTaskUsd"
       },
-      "minFamilies": 5,
+      "minFamilies": 6,
       "priceRankFilter": {
         "method": "highest-distinct-cost-levels",
         "excludeHighestPriceLevels": 2,
