@@ -12,14 +12,14 @@
     },
     "strategist": {
       "provider": "commandcode",
-      "model": "google/gemini-4-carbon",
-      "benchmarkModel": "Gemini 4 Carbon",
-      "reasoningEffort": "high"
+      "model": "meta/muse-ember-1.1:free",
+      "benchmarkModel": "Muse Ember 1.1",
+      "reasoningEffort": "max"
     },
     "security-reviewer": {
       "provider": "commandcode",
-      "model": "moonshotai/kimi-k3.1-pro",
-      "benchmarkModel": "Kimi K3.1 Pro",
+      "model": "gpt-6.2-sol",
+      "benchmarkModel": "GPT-6.2 Sol",
       "reasoningEffort": "max"
     },
     "code-reviewer": {
@@ -48,9 +48,9 @@
     },
     "researcher": {
       "provider": "commandcode",
-      "model": "gpt-6.2-sol",
-      "benchmarkModel": "GPT-6.2 Sol",
-      "reasoningEffort": "max"
+      "model": "google/gemini-4-carbon",
+      "benchmarkModel": "Gemini 4 Carbon",
+      "reasoningEffort": "high"
     }
   }
 }

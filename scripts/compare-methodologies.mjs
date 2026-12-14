@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {legacyCyberConfig} from './aa-cyber-index.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
@@ -11,12 +12,15 @@ const output=isolatedOutput(root,arg('--output-dir'));
 const inputPath=arg('--inputs')??path.join(root,'methodology/fixtures/2026-10-28-selective-inputs.json');
 const baselinePath=arg('--baseline')??path.join(root,'methodology/fixtures/2026-10-28-v9-baseline.json');
 const inputs=JSON.parse(fs.readFileSync(inputPath)),baseline=JSON.parse(fs.readFileSync(baselinePath));
-const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
+const active=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
+const config=inputs.deepsecBenchAA?active:legacyCyberConfig(active);
 const policyFile=path.join(root,'config/lineup-policy.json'),policy=JSON.parse(fs.readFileSync(policyFile));
 const frozenCosts=Object.fromEntries(baseline.models.filter(m=>m.taskEfficiency).map(m=>[m.name,m.taskEfficiency]));
 const candidate=buildRoleSnapshot({...inputs,config,policy,frozenCosts});
 validateRoleSnapshot(candidate,config);
-const observedConfig=structuredClone(config);observedConfig.approximations.enabled=false;
+const observedConfig=structuredClone(config);
+observedConfig.approximations.enabled=false;
+observedConfig.profileCompletion.enabled=false;
 const observedCandidate=buildRoleSnapshot({...inputs,config:observedConfig,policy,frozenCosts});
 const observedNames=new Set(candidate.models.filter(m=>m.generationEligibility?.eligible!==false&&Number.isFinite(m.aaModel?.intelligenceIndex)&&baseline.models.some(b=>b.name===m.name&&b.aaModel&&Object.values(b.roleScores??{}).some(r=>Number.isFinite(r.rankingQuality)))).map(m=>m.name));
 function aligned(data){
@@ -29,7 +33,11 @@ fs.mkdirSync(output,{recursive:true});
 const lineups={};
 for(const [name,snapshot]of Object.entries(scenarios)){
   const file=path.join(output,name+'.json'),target=path.join(output,name+'-lineups.json');
-  fs.writeFileSync(file,JSON.stringify(snapshot,null,2)+'\n');
+  // A portfolio needs all eight roles under the current candidate policy.
+  // Keep the full observed population for individual ranking comparisons.
+  const portfolio={...snapshot,models:snapshot.models.filter(m=>
+    snapshot.roles.every(r=>Number.isFinite(m.roleScores?.[r.id]?.rankingQuality)))};
+  fs.writeFileSync(file,JSON.stringify(portfolio,null,2)+'\n');
   const run=spawnSync(process.execPath,[path.join(root,'scripts/build-lineups.mjs'),'--snapshot',file,'--output',target],{encoding:'utf8',timeout:45000});
   if(run.status!==0)throw new Error(`Portfolio comparison ${name} failed: ${run.stderr}`);
   lineups[name]=JSON.parse(fs.readFileSync(target));

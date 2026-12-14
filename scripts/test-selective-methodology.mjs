@@ -1,3 +1,4 @@
+import {attachDeepsec,collectDeepsec} from './aa-deepsecbench.mjs';
 import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import './test-benchmark-task-cost.mjs';
 import {readTaskTelemetry,repriceTask,applyModelTaskCosts} from './lib/model-task-cost.mjs';
@@ -14,6 +15,8 @@ import {generationWindows,generationEligibility} from './lib/generation-window.m
 import {portfolioIntelligence,portfolioRoleQuality,independentEvidence} from './lib/role-approximations.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const inputs=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-10-28-selective-inputs.json')));
+// Supplement the frozen route fixture with a separately dated AA directory.
+inputs.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
 const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
 // The same questions and unit prices can produce different task costs. AA's
@@ -41,6 +44,29 @@ const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.jso
 const build=(data=inputs,c=config)=>buildRoleSnapshot({...data,config:c,policy});
 const snapshot=build();
 validateRoleSnapshot(snapshot,config);
+{
+  const row={slug:'alpha-max',id:'a',release:'alpha',effort:'max',score:0};
+  const source=await collectDeepsec(async()=>({ok:true,json:async()=>[
+    {...row,release:{slug:'alpha'},effort:{slug:'max'}},
+    {slug:'other',score:null}
+  ]}));
+  const observation={...row,deepsecBenchAA:1,cyberIndex:99};
+  assert.equal(attachDeepsec([observation],source)[0].deepsecBenchAA,0);
+  for(const field of ['slug','id','release','effort']){
+    const other={...observation,[field]:'different'};
+    assert.equal(attachDeepsec([other],source)[0].deepsecBenchAA,null,'Require exact '+field);
+  }
+  for(const rows of [[row,row],[row,{...row,slug:'alias'}],[{...row,score:1.2}]]){
+    assert.throws(()=>attachDeepsec([observation],{...source,rows}),/Invalid or duplicate/);
+  }
+  const model=snapshot.models.find(m=>Number.isFinite(m.benchmarks.deepsecBenchAA));
+  const measured=inputs.deepsecBenchAA.rows.find(r=>r.id===model.aaModel.id);
+  assert.equal(model.roleScores['security-reviewer'].score,Number((measured.score*100).toFixed(6)));
+  assert.equal(model.benchmarkProvenance.deepsecBenchAA.capturedAt,inputs.deepsecBenchAA.capturedAt);
+  const tainted=structuredClone(snapshot);
+  tainted.models.find(m=>m.name===model.name).benchmarkProvenance.deepsecBenchAA.sourceUrl='https://example.test/composite';
+  assert.throws(()=>validateRoleSnapshot(tainted,config),/Invalid DeepsecBench-AA evidence/);
+}
 const assessment=assessCatalogue(snapshot,inputs.offers);
 assert.equal(assessment.entries.length,inputs.offers.length,'Every raw offer must have an assessment');
 assert.equal(Object.values(assessment.counts).reduce((a,b)=>a+b,0),inputs.offers.length);
@@ -196,7 +222,7 @@ assert.ok(portfolioIntelligence(prime)<prime.approximation.intelligence.estimate
 assert.equal(portfolioRoleQuality(prime,'implementer'),prime.roleScores.implementer.score);
 assert.ok(Number.isFinite(portfolioRoleQuality(prime,'security-reviewer')));
 assert.equal(prime.roleScores['security-reviewer'].status,'estimated');
-assert.equal(prime.benchmarks.cyberIndex,undefined,'Security analogy must not invent Cyber Index');
+assert.equal(prime.benchmarks.deepsecBenchAA,undefined,'Security analogy must not invent a measured F2');
 assert.equal(independentEvidence(prime,snapshot.models.find(m=>m.name==='Qwen 3.8 Max')),false,'A proxy and its anchor are not independent coding evidence');
 const omni=snapshot.models.find(m=>m.name==='Qwen 3.8 Omni Flash');
 assert.ok(Number.isNaN(portfolioIntelligence(omni)),'Missing anchor Intelligence cannot become zero or use the residual estimator');
@@ -270,7 +296,15 @@ try{
     assert.ok(mode.familyCount>=mode.minFamilies&&mode.familyCount<=policy.maxFamilies);
     const counts=new Map();for(const p of Object.values(mode.selections))counts.set(p.family,(counts.get(p.family)??0)+1);
     assert.ok([...counts.values()].every(n=>n<=policy.maxSeatsPerFamily));
-    assert.equal(mode.selections['security-reviewer'].source,'cyberIndex');
+    const security=mode.selections['security-reviewer'];
+    const reviewerScore=snapshot.models.find(m=>m.name===security.model).benchmarks.deepsecBenchAA;
+    if(Number.isFinite(reviewerScore)){
+      assert.equal(security.source,'deepsecBenchAA');
+      assert.equal(security.benchmarkProvenance.sourceUrl,'https://artificialanalysis.ai/evaluations/deepsecbench-aa');
+    }else{
+      assert.equal(security.source,'estimated-role-quality');
+      assert.equal(security.benchmarkProvenance?.measurementKind??'unavailable','unavailable');
+    }
     const picks=mode.selections;
     assert.notEqual(picks['code-reviewer'].family,picks.implementer.family);
     assert.notEqual(picks['code-reviewer'].family,picks['implementer-heavy'].family);

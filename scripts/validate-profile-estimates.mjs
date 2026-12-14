@@ -1,27 +1,26 @@
 // The AA directory supplies held-out targets only. Production peers stay fixed.
 import fs from 'node:fs';
 import {normalizeObservation} from './lib/role-scoring.mjs';
-import {parseCyberScores} from './aa-cyber-index.mjs';
 
 const data=JSON.parse(fs.readFileSync(process.argv[2]??'data/latest.json'));
+const external=data.roles.find(r=>r.id==='security-reviewer').externalBenchmark;
 const sources={
   briefcase:'aa-briefcase',gdpPdfAllPass:'gdp-pdf',lcr:'artificial-analysis-long-context-reasoning',
   hleDiamond:'hle-diamond',automationBenchPartialScore:'automationbench-aa',
   omniscience:'omniscience',terminalBench40:'terminalbench-4-0',scicode:'scicode',
-  cyberIndex:'artificial-analysis-cyber-index'
+  cyberIndex:'artificial-analysis-cyber-index',deepsecBenchAA:'deepsecbench-aa'
 };
 const keys=[...new Set(data.roles.flatMap(r=>Object.keys(r.weights??{})))];
 const active=new Map(data.models.filter(m=>m.generationEligibility.eligible&&m.aaModel).map(m=>[m.aaModel.id,m]));
 const anchors=[...active.values()].filter(m=>data.roles.every(r=>m.roleScores[r.id].status==='valid'));
 const directory=new Map();
-for(const key of [...keys,'cyberIndex']){
+for(const key of [...keys,external]){
   if(!sources[key])throw Error('Missing evaluation source for '+key);
   const url='https://artificialanalysis.ai/api/evaluations/'+sources[key]+'/models';
   const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw Error(url+' HTTP '+response.status);
   const rows=await response.json();
   if(!Array.isArray(rows)||!rows.length)throw Error('Empty directory for '+key);
-  if(key==='cyberIndex')parseCyberScores(rows);
   for(const row of rows){
     if(row.score==null)continue;
     const {id,slug,creator,release}=row;
@@ -44,7 +43,7 @@ for(const {aaModel} of anchors){
 const mean=xs=>xs.reduce((s,v)=>s+v,0)/xs.length;
 const targets=[...directory.values()];
 console.log('Complete reference identities',anchors.length);
-for(const key of [...keys,'cyberIndex']){
+for(const key of [...keys,external]){
   const measured=targets.filter(t=>Number.isFinite(t.benchmarks[key]));
   const report={key,measured:measured.length};
   for(const block of ['identity','release','vendor','activeIdentity','activeVendor']){

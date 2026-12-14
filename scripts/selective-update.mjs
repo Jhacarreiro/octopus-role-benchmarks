@@ -10,7 +10,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {releaseObservations} from './lib/aa-observations.mjs';
 import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMapping} from './lib/role-scoring.mjs';
-import {fetchArtificialAnalysisCyberIndex} from './aa-cyber-index.mjs';
+import {collectDeepsec} from './aa-deepsecbench.mjs';
 import {caiIndexPercent,detectCodingAgentVersionFromRows} from './lib/cai-version-fallback.mjs';
 
 import {bindProviderModels,providerCatalogueUrl} from './lib/provider-catalogue.mjs';
@@ -91,10 +91,7 @@ async function collect(root,config){
     const version=detectCodingAgentVersionFromRows(coding);
     for(const source of observations){const rows=coding.filter(r=>r.hostModelSlug===source.slug);if(rows.length===1&&Number.isFinite(rows[0].indexScore))source.codingAgentObserved={status:'observed',value:caiIndexPercent(rows[0].indexScore),scale:'0-100',version,sourceUrl:'https://artificialanalysis.ai/agents/coding-agents',capturedAt:new Date().toISOString()};}
   }catch{ /* CAI is optional diagnostic evidence, with no estimator or weight. */ }
-  // A specialist source failure leaves only that role unavailable.
-  let cyberSourceIssue=null;
-  try{const cyber=await fetchArtificialAnalysisCyberIndex();for(const r of observations){const row=cyber.bySlug.get(r.slug);r.cyberIndex=row&&row.id===r.id?row.value:null;}}
-  catch(e){cyberSourceIssue=String(e.message);}
+  const deepsecBenchAA=await collectDeepsec();
   let providerModels={};
   try{
     const response=await fetch(providerCatalogueUrl,{signal:AbortSignal.timeout(10000)});
@@ -104,7 +101,7 @@ async function collect(root,config){
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
   const taskUsage=await collectTaskChart(taskSuite);
-  return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
+  return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,deepsecBenchAA};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};

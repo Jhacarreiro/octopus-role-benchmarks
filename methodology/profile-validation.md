@@ -1,6 +1,6 @@
 # Profile estimates, 14 December 2026
 
-Run `node scripts/validate-profile-estimates.mjs data/2026-12-14.json` with network access. The snapshot fixes the 13 complete production references. The script fetches live Artificial Analysis directories, so subsequent results may differ. The measurements below are from 14 December. Historical models and alternate reasoning settings are validation targets only. They never add candidates or peers.
+Run `node scripts/validate-profile-estimates.mjs data/2026-12-14.json` with network access. The snapshot fixes the 14 complete production references. The script fetches live Artificial Analysis directories, so subsequent results may differ. The measurements below are from 14 December. Historical models and alternate reasoning settings are validation targets only. They never add candidates or peers.
 
 Join by model UUID and check slug consistency. Mask the target component, require two other measured weighted components and select the three nearest references by mean absolute distance. Compare excluding the identity, the whole release or the entire vendor. The release test averages absolute errors within each release first, giving every release equal weight. The other tests weight each identity equally. All pairs show mean absolute error in points, minimum → median.
 
@@ -8,15 +8,15 @@ Join by model UUID and check slug consistency. Mask the target component, requir
 
 | Component | Measured | Usable | Identity excluded | Releases | Release excluded | Vendor excluded |
 |---|---:|---:|---:|---:|---:|---:|
-| Briefcase |323|316|9.842 → 16.544|192|11.107 → 21.483|10.737 → 16.804|
-| GDP PDF All Pass |317|317|5.109 → 6.681|193|4.379 → 8.096|5.587 → 6.991|
-| LCR |597|248|11.938 → 12.505|160|15.772 → 16.563|11.965 → 12.521|
-| HLE Diamond |229|229|7.844 → 7.605|134|6.104 → 7.946|9.741 → 8.081|
-| Automation |317|316|10.798 → 19.204|192|10.350 → 25.060|11.698 → 20.202|
-| Omniscience |203|203|6.852 → 6.934|111|7.527 → 8.299|7.679 → 7.395|
-| Terminal Bench |289|289|6.882 → 8.670|180|5.045 → 7.953|7.452 → 10.466|
-| SciCode |253|246|6.498 → 6.302|158|7.058 → 7.628|6.668 → 7.077|
-| [Cyber Index](https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index) |38|37|14.896 → 9.980|28|16.030 → 11.194|14.809 → 10.462|
+| Briefcase |323|316|9.791 → 16.574|192|11.087 → 21.498|10.779 → 16.846|
+| GDP PDF All Pass |317|317|5.252 → 6.642|193|4.483 → 8.090|5.656 → 6.987|
+| LCR |597|248|11.929 → 12.477|160|15.746 → 16.584|11.910 → 12.517|
+| HLE Diamond |229|229|7.331 → 7.211|134|5.861 → 7.758|9.339 → 7.729|
+| Automation |317|316|10.911 → 19.413|192|10.416 → 25.390|11.998 → 20.909|
+| Omniscience |203|203|6.589 → 6.794|111|7.408 → 8.267|7.454 → 7.340|
+| Terminal Bench |289|289|6.842 → 8.270|180|5.029 → 7.858|7.252 → 10.561|
+| SciCode |253|246|6.425 → 6.110|158|7.015 → 7.567|6.516 → 7.032|
+| DeepsecBench-AA |40|39|10.922 → 9.560|30|7.881 → 8.121|11.783 → 11.530|
 
 ## Active AA identities
 
@@ -24,19 +24,36 @@ This subset uses AA directory measurements only. The previous snapshot-based ana
 
 | Component | Identities | Identity excluded | Vendor excluded | Profile rule |
 |---|---:|---:|---:|---|
-| Briefcase |43|8.124 → 7.667|9.227 → 7.800|median|
-| GDP PDF All Pass |43|4.884 → 4.633|5.242 → 4.805|median|
-| LCR |31|3.849 → 2.817|3.688 → 3.065|median|
-| HLE Diamond |40|11.270 → 7.850|12.548 → 8.380|median|
-| Automation |43|10.927 → 11.840|11.005 → 12.398|minimum|
-| Omniscience |36|5.675 → 5.352|6.319 → 6.221|median|
-| Terminal Bench |39|10.490 → 10.243|10.399 → 11.538|minimum|
-| SciCode |31|6.553 → 4.343|6.231 → 4.697|median|
-| Cyber Index (external role) |15|15.733 → 12.578|16.057 → 12.642|median|
+| Briefcase |43|8.076 → 7.506|9.178 → 7.652|median|
+| GDP PDF All Pass |43|5.205 → 4.595|5.456 → 4.851|median|
+| LCR |31|4.000 → 2.935|3.763 → 3.183|median|
+| HLE Diamond |40|11.075 → 7.790|12.415 → 8.215|median|
+| Automation |43|10.964 → 12.851|11.343 → 13.922|minimum|
+| Omniscience |36|5.663 → 5.351|6.269 → 6.378|median|
+| Terminal Bench |39|10.295 → 10.231|10.321 → 11.746|minimum|
+| SciCode |31|6.553 → 4.254|6.231 → 4.697|median|
+| DeepsecBench-AA |16|7.761 → 9.112|9.215 → 10.967|minimum|
 
-Security Reviewer now uses the median of three measured peers. The median reduced error across all five comparisons. One of 38 published identities lacked enough matching features. Among the 13 additional releases outside the active sample, excluding the vendor reduced the error from 15.173 to 8.967 when switching to the median.
+## Security Reviewer
 
-For other inputs we retain the rules selected on active models, the population used in lineups. The wider results limit generalization. In particular, the minimum performs better for Briefcase, GDP PDF All Pass and LCR across the full directory. Omniscience and SciCode have mixed results. Reassess before expanding the eligible population. This is a policy review, not an automatic rule switch.
+Use [DeepsecBench-AA](https://artificialanalysis.ai/evaluations/deepsecbench-aa) median F2 × 100 for direct scores. Match the AA UUID, slug, release and reasoning setting. The published median across runs is distinct from the rule for estimating a missing result from three peers.
+
+The minimum has lower error for both active holdouts and the release-balanced comparison. The median performs better across the wider directory when holding out individual identities or vendors. We use the minimum for this role on the active population. With only 16 measured active identities, revisit the rule as the sample grows. The previous Cyber Index calibration applies only to older snapshots.
+
+The [original Vercel leaderboard](https://vercel.com/ai-gateway/leaderboards/deepsecbench) uses a different evaluation environment. We checked 11 overlapping configurations at matching published effort levels, seven of them active. For each held-out group we predicted AA points using the raw Vercel value, an offset fitted to the median residual, or a least-squares line fitted to the remaining groups. These are configuration-level mean absolute errors.
+
+| Sample | Group excluded | Raw | Offset | Linear |
+|---|---|---:|---:|---:|
+| All 11 | release | 5.000 | 5.157 | 5.006 |
+| All 11 | vendor | 5.000 | 5.271 | 8.988 |
+| Active 7 | release | 5.941 | 7.091 | 4.629 |
+| Active 7 | vendor | 5.941 | 7.842 | 5.127 |
+
+The improvement on seven configurations does not hold across the larger sample. We leave the Vercel results out of both scoring and coverage. The 14 December collection has 18 measured Security Reviewer offers out of 74, compared with 17 for Cyber Index. Claude Opus 5 is the additional measured offer. Across all eight roles, 252/592 scores are fully measured (42.6%). The mean observed contribution is 54.4% when also counting observed parts of mixed scores. Each eligible offer has equal weight in each role.
+
+## Other profile inputs and uncertainty
+
+For other inputs we retain the rules selected on active models, the population used in lineups. The wider results limit generalization. In particular, the minimum performs better for Briefcase, GDP PDF All Pass and LCR across the full directory. Omniscience and SciCode have mixed results. The active Omniscience vendor holdout now slightly favors the minimum while the identity holdout still favors the median. Reassess before expanding the eligible population. This is a policy review, not an automatic rule switch.
 
 With two peers keep the minimum throughout. Reviewed recipes and whole-role diagnostics keep their specific methods. The sample informed the choice of rule. It cannot establish future accuracy or performance for models missing several inputs.
 

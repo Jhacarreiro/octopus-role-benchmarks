@@ -8,6 +8,8 @@ const root=path.resolve(import.meta.dirname,'..');
 const activePath=path.join(root,'config/active-methodology.json');
 if(!fs.existsSync(activePath)){console.log('ok: publication not activated');process.exit(0);}
 const fixture=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-10-28-selective-inputs.json')));
+// Supplement the frozen route fixture with a separately dated AA directory.
+fixture.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
 const files=['data/catalogue-assessment.json','site/data/catalogue-assessment.json','data/latest.json',`data/${fixture.generatedAt.slice(0,10)}.json`,'site/data/latest.json','site/data/lineups.json','data/lineup-opportunities.json','site/data/octopus-routing.json','data/deployment-validation.json'];
 const hash=rel=>fs.existsSync(path.join(root,rel))?crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex'):null;
 const before=files.map(hash),temp=fs.mkdtempSync(path.join(os.tmpdir(),'benchmark-publication-'));
@@ -21,10 +23,12 @@ try{
         row.intelligenceIndexDescription='Artificial Analysis Intelligence Index v5.3 incorporates 1 evaluations: New Test';
       }
     }
-    else for(const r of data.observations)if(failure==='missing-security')r.cyberIndex=null;else r.intelligenceIndexIsEstimated=null;
+    else if(failure==='missing-security')data.deepsecBenchAA.rows=[];
+    else for(const r of data.observations)r.intelligenceIndexIsEstimated=null;
     const input=path.join(temp,failure+'.json');fs.writeFileSync(input,JSON.stringify(data));
     const result=spawnSync(process.execPath,[path.join(root,'scripts/update.mjs'),'--inputs',input],{cwd:root,encoding:'utf8',timeout:45000,maxBuffer:8e6});
     assert.notEqual(result.status,0,`${failure} must reject publication`);
+    if(failure==='missing-security')assert.match(result.stderr,/No measured DeepsecBench-AA/);
     if(failure==='missing-intelligence')assert.match(result.stderr,/No verified Intelligence scores/,'Explain the source evidence failure before portfolio generation');
     if(failure==='unknown-component')assert.match(result.stderr,/Unrecognized Intelligence component declaration for v5.3.*New Test/);
     assert.deepEqual(files.map(hash),before,`${failure} must preserve every current public artifact`);

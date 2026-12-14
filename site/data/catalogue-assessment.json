@@ -5,8 +5,8 @@
   "rawOffers": 118,
   "assessedOffers": 118,
   "counts": {
-    "complete-observed": 18,
-    "complete-with-estimates": 94,
+    "complete-observed": 20,
+    "complete-with-estimates": 92,
     "partial": 0,
     "unavailable": 2,
     "non-comparable": 2,
@@ -170,12 +170,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -185,7 +185,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -515,15 +515,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "cyberIndex"
+                "deepsecBenchAA"
               ],
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -803,12 +803,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -818,7 +818,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -1138,15 +1138,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "cyberIndex"
+                "deepsecBenchAA"
               ],
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -1376,12 +1376,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.811676,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.811676,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -1391,7 +1391,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -1698,12 +1698,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -1713,7 +1713,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -2044,12 +2044,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -2059,7 +2059,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -2464,12 +2464,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -2479,7 +2479,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -2822,12 +2822,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -2837,7 +2837,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -3099,12 +3099,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 64.065108,
+          "score": 36.705502,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 64.065108,
+              "value": 36.705502,
               "status": "observed"
             }
           ],
@@ -3362,12 +3362,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 41.267645,
+          "score": 12.454334,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 41.267645,
+              "value": 12.454334,
               "status": "observed"
             }
           ],
@@ -3647,12 +3647,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -3662,7 +3662,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -3939,12 +3939,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -3954,7 +3954,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -4272,12 +4272,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -4287,7 +4287,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -4661,12 +4661,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -4676,7 +4676,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -5001,12 +5001,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.811676,
+          "score": 24.932483,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.811676,
+              "value": 24.932483,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -5016,7 +5016,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -5316,12 +5316,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "observed"
             }
           ],
@@ -5565,12 +5565,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "observed"
             }
           ],
@@ -5814,12 +5814,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 36.375701,
+          "score": 24.286135,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 36.375701,
+              "value": 24.286135,
               "status": "observed"
             }
           ],
@@ -6072,12 +6072,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -6087,7 +6087,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -6384,12 +6384,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -6399,7 +6399,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -6773,12 +6773,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -6788,7 +6788,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -7162,12 +7162,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -7177,7 +7177,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -7460,8 +7460,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7502,27 +7502,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.432341,
+          "score": 25.854577,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
+              "value": 25.854577,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 52.100707,
+          "score": 59.91952,
           "inputs": [
             {
               "benchmark": "omniscience",
@@ -7533,23 +7533,23 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 25.757576,
+              "value": 48.989899,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 57.407407,
+              "value": 56.365741,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             },
             {
@@ -7559,8 +7559,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7572,7 +7572,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 43.426212,
+          "score": 57.365606,
           "inputs": [
             {
               "benchmark": "hleDiamond",
@@ -7583,12 +7583,12 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 25.757576,
+              "value": 48.989899,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             },
             {
@@ -7598,8 +7598,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7610,7 +7610,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 48.442543,
+          "score": 58.897088,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -7621,12 +7621,12 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
-              "value": 25.757576,
+              "value": 48.989899,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             },
             {
@@ -7636,8 +7636,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7669,8 +7669,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7707,8 +7707,8 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "gpt-6-2-sol",
-                "grok-4-7"
+                "claude-opus-5",
+                "gpt-6-2-sol"
               ]
             }
           ],
@@ -7817,12 +7817,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.432341,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -7832,7 +7832,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -8109,12 +8109,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -8124,7 +8124,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -8442,12 +8442,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.14495,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -8457,7 +8457,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -8788,12 +8788,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -8803,7 +8803,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -9179,12 +9179,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -9194,7 +9194,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -9509,12 +9509,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -9524,7 +9524,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -9789,12 +9789,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -9804,7 +9804,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -10095,12 +10095,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -10110,7 +10110,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -10396,12 +10396,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -10411,7 +10411,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -10686,12 +10686,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 56.811676,
+          "score": 24.932483,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.811676,
+              "value": 24.932483,
               "status": "observed"
             }
           ],
@@ -10935,12 +10935,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 56.811676,
+          "score": 24.932483,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.811676,
+              "value": 24.932483,
               "status": "observed"
             }
           ],
@@ -11215,12 +11215,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -11230,7 +11230,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -11460,7 +11460,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 54.707583,
+          "score": 54.640917,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -11483,12 +11483,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11529,27 +11529,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.746116,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.746116,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 61.909697,
+          "score": 61.84303,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11569,20 +11569,20 @@
               "value": 60.763889,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11593,7 +11593,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 57.242576,
+          "score": 57.159242,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11610,12 +11610,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11625,7 +11625,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 59.589265,
+          "score": 59.522598,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11642,12 +11642,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11657,7 +11657,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 52.361667,
+          "score": 52.278333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -11674,12 +11674,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11689,7 +11689,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 54.219167,
+          "score": 54.135833,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -11712,12 +11712,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 85.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "kimi-k3-1-pro",
-                "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -11883,12 +11883,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 15.490867,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 15.490867,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -11898,7 +11898,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -12257,12 +12257,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -12272,7 +12272,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -12564,12 +12564,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -12579,7 +12579,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -12884,12 +12884,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -12899,7 +12899,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -13213,12 +13213,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 39.457515,
+          "score": 15.490867,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 15.490867,
               "status": "observed"
             }
           ],
@@ -13515,12 +13515,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -13530,7 +13530,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -13901,12 +13901,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -13916,7 +13916,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -14257,12 +14257,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.14495,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -14272,7 +14272,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -14563,12 +14563,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -14578,7 +14578,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -14876,12 +14876,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 15.490867,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 15.490867,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -14891,7 +14891,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -15128,7 +15128,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -15295,12 +15295,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -15310,7 +15310,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -15608,12 +15608,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -15623,7 +15623,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -15978,12 +15978,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -15993,7 +15993,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -16281,39 +16281,39 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 46.547617,
+          "score": 49.715592,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 48.891,
+              "value": 56.4865,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 21,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
@@ -16322,9 +16322,9 @@
               "value": 30.3,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16380,27 +16380,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 48.609722,
+          "score": 48.764722,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -16408,9 +16408,9 @@
               "value": 16.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
@@ -16419,31 +16419,31 @@
               "value": 57.407407,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 61.916667,
+              "value": 65.616667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16456,7 +16456,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 34.878333,
+          "score": 34.378333,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -16464,20 +16464,20 @@
               "value": 16.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
@@ -16486,9 +16486,9 @@
               "value": 30.3,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16500,7 +16500,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 40.878517,
+          "score": 43.136942,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -16508,31 +16508,31 @@
               "value": 16.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
-              "value": 48.891,
+              "value": 56.4865,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16544,39 +16544,39 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 48.358333,
+          "score": 49.238333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 21,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 61.916667,
+              "value": 65.616667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16588,39 +16588,39 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 48.1725,
+          "score": 48.7775,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 21,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 79.333333,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 61.916667,
+              "value": 65.616667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             },
             {
@@ -16629,9 +16629,9 @@
               "value": 30.3,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
+                "muse-spark-1-3-xhigh"
               ]
             }
           ],
@@ -16795,12 +16795,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -16810,7 +16810,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -17168,12 +17168,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -17183,7 +17183,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -17537,12 +17537,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -17552,7 +17552,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -17880,12 +17880,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -17895,7 +17895,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -18223,12 +18223,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -18238,7 +18238,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -18530,12 +18530,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 13.078414,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 13.078414,
+              "value": 1.048218,
               "status": "observed"
             }
           ],
@@ -18779,12 +18779,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -18794,7 +18794,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -19035,12 +19035,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 26.894154,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5-5",
@@ -19050,7 +19050,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -19291,12 +19291,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 25.019523,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.019523,
+              "value": 23.461877,
               "status": "observed"
             }
           ],
@@ -19492,7 +19492,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 48.790467,
+          "score": 50.240467,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -19515,12 +19515,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19530,7 +19530,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 48.587829,
+          "score": 49.967829,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -19553,12 +19553,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19568,27 +19568,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 36.375701,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 36.375701,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 58.901262,
+          "score": 59.936262,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -19611,12 +19611,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19626,7 +19626,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 50.582878,
+          "score": 52.757878,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -19643,12 +19643,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19683,7 +19683,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 49.958333,
+          "score": 52.028333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -19700,12 +19700,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19715,7 +19715,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 49.3225,
+          "score": 53.9475,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -19732,23 +19732,23 @@
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -19858,12 +19858,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 28.663615,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 28.663615,
+              "value": 26.894154,
               "status": "observed"
             }
           ],
@@ -20013,7 +20013,7 @@
       "name": "Claude Opus 5",
       "free": false,
       "routeId": "claude-opus-5",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
@@ -20106,24 +20106,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 56.432341,
+          "status": "observed",
+          "score": 25.854577,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
-              "status": "estimated",
-              "anchors": [
-                "claude-fable-5-1",
-                "grok-4-7",
-                "kimi-k3-1-pro"
-              ]
+              "value": 25.854577,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "cyberIndex"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "observed",
@@ -20391,12 +20384,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -20406,7 +20399,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -20731,12 +20724,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -20746,7 +20739,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -21058,12 +21051,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.746116,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.746116,
+              "value": 26.894154,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -21073,7 +21066,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -21341,12 +21334,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -21356,7 +21349,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -21659,12 +21652,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.14495,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -21674,7 +21667,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -21949,12 +21942,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -21964,7 +21957,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -22262,12 +22255,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -22277,7 +22270,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -22587,12 +22580,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 33.419827,
+          "score": 36.926148,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 33.419827,
+              "value": 36.926148,
               "status": "observed"
             }
           ],
@@ -22843,12 +22836,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 26.894154,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -22858,7 +22851,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -23172,12 +23165,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 37.26601,
+          "score": 46.79803,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 46.79803,
               "status": "observed"
             }
           ],
@@ -23435,12 +23428,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 37.746116,
+          "score": 51.57168,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.746116,
+              "value": 51.57168,
               "status": "observed"
             }
           ],
@@ -23684,12 +23677,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-sol",
@@ -23699,7 +23692,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -23940,22 +23933,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.746116,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.746116,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "claude-fable-5-1",
-                "gpt-6-2-sol",
-                "kimi-k3-1-pro"
+                "gpt-6-2-sol"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -24196,12 +24189,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 36.827495,
+          "score": 46.315817,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 36.827495,
+              "value": 46.315817,
               "status": "observed"
             }
           ],
@@ -24445,12 +24438,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 52.685359,
+          "score": 23.526816,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 52.685359,
+              "value": 23.526816,
               "status": "observed"
             }
           ],
@@ -24727,12 +24720,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -24742,7 +24735,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -24923,7 +24916,7 @@
       "name": "GPT-5.6 Terra",
       "free": false,
       "routeId": "gpt-5.6-terra",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": true,
       "rankingEligible": false,
       "portfolioConsidered": false,
@@ -25016,24 +25009,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 49.923553,
+          "status": "observed",
+          "score": 25.053497,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
-              ]
+              "value": 25.053497,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "cyberIndex"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "observed",
@@ -25273,12 +25259,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -25288,7 +25274,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -25566,12 +25552,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -25581,7 +25567,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -25930,12 +25916,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -25945,7 +25931,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -26252,7 +26238,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -26464,12 +26450,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.14495,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -26479,7 +26465,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -26798,12 +26784,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 26.894154,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -26813,7 +26799,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -27075,12 +27061,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 26.894154,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 26.894154,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -27090,7 +27076,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -27331,12 +27317,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 37.26601,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 37.26601,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
                 "claude-fable-5-1",
@@ -27346,7 +27332,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -27587,12 +27573,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 25.14495,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 14.537902,
               "status": "observed"
             }
           ],
@@ -27867,12 +27853,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -27882,7 +27868,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -28185,12 +28171,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -28200,7 +28186,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -28503,12 +28489,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -28518,7 +28504,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -28793,12 +28779,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -28808,7 +28794,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -29049,12 +29035,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -29064,7 +29050,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -29258,50 +29244,50 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 48.036225,
+          "score": 51.663133,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 49.6805,
+              "value": 57.444,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 24.2,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 83,
+              "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29314,50 +29300,50 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 48.104972,
+          "score": 52.419167,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 49.6805,
+              "value": 57.444,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
-              "value": 24.2,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
-              "value": 56.83609,
+              "value": 56.573556,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29370,70 +29356,70 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 36.375701,
+          "score": 23.461877,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 36.375701,
+              "value": 23.461877,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 49.6375,
+          "score": 58.635884,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 16.666667,
+              "value": 41.919192,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 59.722222,
+              "value": 59.027778,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 83,
+              "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29446,39 +29432,39 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 35.295,
+          "score": 51.788182,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 16.666667,
+              "value": 41.919192,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 83,
+              "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29524,39 +29510,39 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 50.215,
+          "score": 50.281667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 24.2,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 83,
+              "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29568,50 +29554,50 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 49.549167,
+          "score": 52.560834,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 24.2,
+              "value": 21.6,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 83,
+              "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 61.916667,
+              "value": 68.816667,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 30.3,
+              "value": 44.8,
               "status": "estimated",
               "anchors": [
+                "claude-opus-5",
                 "glm-5-3",
-                "claude-fable-5-1",
-                "muse-spark-1-3-xhigh"
+                "claude-fable-5-1"
               ]
             }
           ],
@@ -29772,12 +29758,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.811676,
+          "score": 24.932483,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.811676,
+              "value": 24.932483,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -29787,7 +29773,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -30153,12 +30139,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -30168,7 +30154,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -30450,12 +30436,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
@@ -30465,7 +30451,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -30713,12 +30699,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 44.304834,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 44.304834,
+              "value": 12.539185,
               "status": "observed"
             }
           ],
@@ -30998,12 +30984,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -31013,7 +30999,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -31328,12 +31314,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31343,7 +31329,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -31641,12 +31627,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31656,7 +31642,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -31954,12 +31940,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.14495,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 25.14495,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31969,7 +31955,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -32244,12 +32230,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 56.432341,
+          "score": 26.917889,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
+              "value": 26.917889,
               "status": "observed"
             }
           ],
@@ -32493,12 +32479,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.432341,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -32508,7 +32494,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -32772,12 +32758,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -32787,7 +32773,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -33069,12 +33055,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 50.894679,
+          "score": 14.96139,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 50.894679,
+              "value": 14.96139,
               "status": "observed"
             }
           ],
@@ -33408,12 +33394,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 56.432341,
+          "score": 24.286135,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 56.432341,
+              "value": 24.286135,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -33423,7 +33409,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -33763,15 +33749,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 49.923553,
+          "score": 19.891523,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "cyberIndex"
+                "deepsecBenchAA"
               ],
               "weight": 1,
-              "value": 49.923553,
+              "value": 19.891523,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -34041,12 +34027,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 12.539185,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 12.539185,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
@@ -34056,7 +34042,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -34397,12 +34383,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 14.537902,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 14.537902,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -34412,7 +34398,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -34760,12 +34746,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -34775,7 +34761,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -35016,12 +35002,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 39.457515,
+          "score": 1.048218,
           "inputs": [
             {
-              "benchmark": "cyberIndex",
+              "benchmark": "deepsecBenchAA",
               "weight": 1,
-              "value": 39.457515,
+              "value": 1.048218,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -35031,7 +35017,7 @@
             }
           ],
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -35217,7 +35203,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {
@@ -35313,7 +35299,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "cyberIndex"
+            "deepsecBenchAA"
           ]
         },
         "code-reviewer": {

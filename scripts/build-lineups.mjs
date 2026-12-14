@@ -18,6 +18,7 @@ if(snapshotPath&&!outputPath)throw new Error('--snapshot requires --output for a
 const latest=JSON.parse(fs.readFileSync(snapshotPath??path.join(root,'data','latest.json'),'utf8'));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config','lineup-policy.json'),'utf8'));
 const roles=latest.roles.map(r=>r.id);
+const securityMetric=latest.methodologyVersion>=10?latest.roles.find(r=>r.id==='security-reviewer')?.externalBenchmark:'cyberbench';
 const EPS=1e-12;
 
 function fail(msg){throw new Error(`lineup policy: ${msg}`)}
@@ -589,8 +590,8 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       max20MonthlyUsageLimitUsd:m.max20MonthlyUsageLimitUsd??null,
       intelligenceIndex:Number.isFinite(intelligence(m))?round(intelligence(m),4):null,
       ...(m.approximation?{measurementKind:m.roleScores[role].status==='estimated'?'estimated':'observed',approximation:m.approximation,roleEstimate:m.roleScores[role]}:{}),
-      source:m.roleScores[role]?.status==='estimated'?(m.roleScores[role].rankingBasis==='point-estimate'?'estimated-role-quality':'conservative-role-approximation'):role==='security-reviewer'?(latest.methodologyVersion>=10?'cyberIndex':'cyberbench'):'scored',
-      benchmarkProvenance:role==='security-reviewer'?(latest.methodologyVersion>=10?m.benchmarkProvenance?.cyberIndex??null:m.benchmarkProvenance?.cyberbench??null):null,
+      source:m.roleScores[role]?.status==='estimated'?(m.roleScores[role].rankingBasis==='point-estimate'?'estimated-role-quality':'conservative-role-approximation'):role==='security-reviewer'?securityMetric:'scored',
+      benchmarkProvenance:role==='security-reviewer'?(m.benchmarkProvenance?.[securityMetric]??null):null,
       free:m.free===true,
       discountPercent:m.discountPercent??null,
       dealDiscountPercent:m.dealDiscountPercent??null,

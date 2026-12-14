@@ -77,3 +77,19 @@ export async function fetchArtificialAnalysisCyberIndex({url=AA_CYBER_INDEX_URL,
   const bySlug=parseCyberScores(await response.json());
   return {sourceUrl:url,fetchedAt:new Date().toISOString(),version:'v1',bySlug};
 }
+
+// Preserve the original external metric for archived v10 snapshots and the
+// frozen v9 comparison. Never relabel a composite score as review F2.
+export function legacyCyberConfig(active){
+  const config=structuredClone(active);
+  delete config.benchmarks.deepsecBenchAA;
+  config.benchmarks.cyberIndex={
+    sourceField:'cyberIndex',label:'Artificial Analysis Cyber Index v1',version:'1',
+    implementation:'Artificial Analysis',rawRange:[0,100],multiplier:1,offset:0,
+    scale:'0-100',lifecycle:'current',experimental:false,external:true,sourceUrl:AA_CYBER_INDEX_URL
+  };
+  config.roles.find(r=>r.id==='security-reviewer').externalBenchmark='cyberIndex';
+  const policy=config.profileCompletion;
+  if(policy?.medianBenchmarks&&!policy.medianBenchmarks.includes('cyberIndex'))policy.medianBenchmarks.push('cyberIndex');
+  return config;
+}

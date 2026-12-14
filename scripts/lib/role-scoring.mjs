@@ -1,3 +1,5 @@
+import {attachDeepsec,deepsecUrl} from '../aa-deepsecbench.mjs';
+import {legacyCyberConfig} from '../aa-cyber-index.mjs';
 import {applyBenchmarkTaskCosts,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
 import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
@@ -121,8 +123,9 @@ function snapshotApproximationPolicy(config){
   const policy=config.approximations;
   return policy?.enabled?{enabled:true,method:policy.method,...(config.profileCompletion?.medianBenchmarks?{medianBenchmarks:config.profileCompletion.medianBenchmarks}:{}),maxSeatsPerPortfolio:policy.maxSeatsPerPortfolio,...(policy.roleRanking?{roleRanking:policy.roleRanking}:{})}:{enabled:false};
 }
-export function buildRoleSnapshot({offers,observations,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
+export function buildRoleSnapshot({offers,observations,deepsecBenchAA,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
   validateRoleConfig(config);
+  if(config.benchmarks.deepsecBenchAA)observations=attachDeepsec(observations,deepsecBenchAA);
   const sources=new Map();
   for(const row of observations){if(sources.has(row.slug))throw new Error(`Duplicate AA identity ${row.slug}`);sources.set(row.slug,row);}
   if(!observations.length||observations.every(r=>r.sourceUnavailableReason))throw new Error('Global AA extraction failure');
@@ -169,7 +172,7 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     if(!source.id||source.slug!==mapping.slug||mapping.verifiedModelUuid&&source.id!==mapping.verifiedModelUuid)throw new Error(`Unverified source identity for ${m.name}`);
     for(const [key,spec]of Object.entries(config.benchmarks)){
       const raw=source[spec.sourceField]??null,value=normalizeObservation(raw,spec);
-      const provenance={status:value==null?'unavailable':spec.lifecycle==='legacy'?'legacy':'observed',measurementKind:value==null?'unavailable':'observed',lifecycle:spec.lifecycle,metricVersion:spec.version,implementation:spec.implementation,rawValue:raw,rawScale:spec.rawRange,normalization:spec.normalization??'linear',sourceField:spec.sourceField,sourceUrl:spec.external?spec.sourceUrl:source.sourceUrl,modelUuid:source.id,effort:source.effort,capturedAt:generatedAt,evaluatedAt:null};
+      const provenance={status:value==null?'unavailable':spec.lifecycle==='legacy'?'legacy':'observed',measurementKind:value==null?'unavailable':'observed',lifecycle:spec.lifecycle,metricVersion:spec.version,implementation:spec.implementation,rawValue:raw,rawScale:spec.rawRange,normalization:spec.normalization??'linear',sourceField:spec.sourceField,sourceUrl:spec.external?spec.sourceUrl:source.sourceUrl,modelUuid:source.id,effort:source.effort,capturedAt:key==='deepsecBenchAA'?deepsecBenchAA.capturedAt:generatedAt,evaluatedAt:null};
       if(m.benchmarkProvenance[key]?.implementation==='Kaggle Benchmarks'){
         m.benchmarkProvenance[key].primaryObservation=provenance;
         continue;
@@ -231,6 +234,8 @@ export function buildRoleSnapshot({offers,observations,config,policy,generatedAt
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:models.flatMap(m=>['scicode','lcr'].filter(metric=>m.benchmarkProvenance[metric]?.implementation==='Kaggle Benchmarks').map(benchmark=>({model:m.name,benchmark,source:'Kaggle Benchmarks',effortBasis:m.benchmarkProvenance[benchmark].effortBasis})))};
 }
 export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
+  if(archived&&snapshot.roles?.find(r=>r.id==='security-reviewer')?.externalBenchmark==='cyberIndex')
+    config=legacyCyberConfig(config);
   if(archived&&snapshot.benchmarks?.hleDiamond?.experimental===true){
     config=structuredClone(config);
     config.benchmarks.hleDiamond.experimental=true;
@@ -240,7 +245,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
     }
   }
   // The initial Diamond policy kept the external role on the minimum.
-  if(archived&&snapshot.approximationPolicy?.medianBenchmarks&&!snapshot.approximationPolicy.medianBenchmarks.includes('cyberIndex')){
+  if(archived&&config.benchmarks.cyberIndex&&snapshot.approximationPolicy?.medianBenchmarks&&!snapshot.approximationPolicy.medianBenchmarks.includes('cyberIndex')){
     const prior=config.profileCompletion.medianBenchmarks.filter(key=>key!=='cyberIndex');
     config={...config,profileCompletion:{...config.profileCompletion,medianBenchmarks:prior}};
   }
@@ -253,6 +258,13 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
   validateRoleConfig(config);
   if(snapshot.methodologyVersion!==10||snapshot.intelligenceEstimator?.enabled!==false||snapshot.caiEstimator?.enabled!==false)throw new Error('Invalid v10 estimator state');
   if(snapshot.coverageScope!==config.coverageScope)throw new Error('Invalid model coverage scope');
+  if(config.benchmarks.deepsecBenchAA){
+    const metric=snapshot.roles.find(r=>r.id==='security-reviewer')?.externalBenchmark;
+    if(metric!=='deepsecBenchAA'||JSON.stringify(snapshot.benchmarks[metric])!==JSON.stringify(config.benchmarks[metric]))
+      throw Error('Invalid Security Reviewer metric');
+    if(!snapshot.models.some(m=>m.generationEligibility?.eligible!==false&&finite(m.benchmarks.deepsecBenchAA)))
+      throw Error('No active DeepsecBench-AA observations');
+  }
   const expectedApproximationPolicy=snapshotApproximationPolicy(config);
   if(JSON.stringify(snapshot.approximationPolicy)!==JSON.stringify(expectedApproximationPolicy))throw new Error('Inconsistent approximation policy');
   const generationPolicy=archived&&snapshot.generationPolicy?.retainLatestCommercialLine===true
@@ -310,6 +322,8 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
         if(external.has(key))continue;
         const p=m.benchmarkProvenance[key],spec=config.benchmarks[key];
         if(!spec||p?.measurementKind!=='observed'||p.metricVersion!==spec.version||!p.sourceUrl||p.modelUuid!==m.aaModel.id)throw new Error(`Missing versioned provenance ${m.name}/${key}`);
+        if(key==='deepsecBenchAA'&&(p.sourceUrl!==deepsecUrl||p.sourceField!==key||p.implementation!==spec.implementation||
+          p.effort!==m.aaModel.effort||!Number.isFinite(Date.parse(p.capturedAt))))throw Error('Invalid DeepsecBench-AA evidence');
         if(normalizeObservation(p.rawValue,spec)!==value)throw new Error('Incorrect normalization');
       }
     }

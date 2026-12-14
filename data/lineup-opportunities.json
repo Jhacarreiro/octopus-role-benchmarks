@@ -139,12 +139,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 38,
-        "initialCostUsd": 30.221092,
-        "optimizedCostUsd": 13.265575,
-        "savingPercent": 56.104913,
-        "positivePointLoss": 11.888166,
-        "meanPositivePointLoss": 1.486021,
+        "visitedNodes": 28,
+        "initialCostUsd": 25.104536,
+        "optimizedCostUsd": 10.811441,
+        "savingPercent": 56.934311,
+        "positivePointLoss": 14.60922,
+        "meanPositivePointLoss": 1.826153,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -163,44 +163,44 @@
           },
           {
             "role": "strategist",
-            "from": "Gemini 4 Neon",
-            "to": "Gemini 4 Carbon",
-            "initialQuality": 59.796248,
-            "quality": 57.691666,
-            "pointLoss": 2.104582,
-            "initialCostUsd": 6.444838,
-            "costUsd": 2.585182,
-            "savingPercent": 59.887557,
-            "requiredSavingPercent": 31.56873,
-            "observedIntelligence": 60.1267489305361,
+            "from": "Qwen 4 Max",
+            "to": "Muse Ember 1.1",
+            "initialQuality": 55.428429,
+            "quality": 50.931959,
+            "pointLoss": 4.49647,
+            "initialCostUsd": 2.457075,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 67.44705,
+            "observedIntelligence": 40.76129367865,
             "roleEvidence": "valid"
           },
           {
             "role": "synthesizer",
-            "from": "Qwen 4 Max",
+            "from": "Kimi K3.1 Pro",
             "to": "Muse Ember 1.1",
-            "initialQuality": 52.361667,
+            "initialQuality": 55.193333,
             "quality": 49.105,
-            "pointLoss": 3.256667,
-            "initialCostUsd": 2.457075,
+            "pointLoss": 6.088333,
+            "initialCostUsd": 2.454133,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 48.850005,
+            "requiredSavingPercent": 91.324995,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "estimated"
           },
           {
             "role": "researcher",
-            "from": "GPT-6.3 Astra",
-            "to": "GPT-6.2 Sol",
-            "initialQuality": 63.326667,
-            "quality": 60.7625,
-            "pointLoss": 2.564167,
-            "initialCostUsd": 6.130936,
-            "costUsd": 1.01438,
-            "savingPercent": 83.454729,
-            "requiredSavingPercent": 38.462505,
-            "observedIntelligence": 57.2576209885477,
+            "from": "Gemini 4 Neon",
+            "to": "Gemini 4 Carbon",
+            "initialQuality": 61.4225,
+            "quality": 61.360833,
+            "pointLoss": 0.061667,
+            "initialCostUsd": 6.444838,
+            "costUsd": 2.585182,
+            "savingPercent": 59.887557,
+            "requiredSavingPercent": 0.925005,
+            "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
         ],
@@ -211,14 +211,14 @@
             "costUsd": 6.680414
           },
           "strategist": {
-            "model": "Gemini 4 Neon",
-            "quality": 59.796248,
-            "costUsd": 6.444838
+            "model": "Qwen 4 Max",
+            "quality": 55.428429,
+            "costUsd": 2.457075
           },
           "security-reviewer": {
-            "model": "Kimi K3.1 Pro",
-            "quality": 64.065108,
-            "costUsd": 2.454133
+            "model": "GPT-6.2 Sol",
+            "quality": 51.57168,
+            "costUsd": 1.01438
           },
           "code-reviewer": {
             "model": "Kimi K3.1 Pro",
@@ -236,14 +236,14 @@
             "costUsd": 2.585182
           },
           "synthesizer": {
-            "model": "Qwen 4 Max",
-            "quality": 52.361667,
-            "costUsd": 2.457075
+            "model": "Kimi K3.1 Pro",
+            "quality": 55.193333,
+            "costUsd": 2.454133
           },
           "researcher": {
-            "model": "GPT-6.3 Astra",
-            "quality": 63.326667,
-            "costUsd": 6.130936
+            "model": "Gemini 4 Neon",
+            "quality": 61.4225,
+            "costUsd": 6.444838
           }
         }
       },
@@ -257,7 +257,7 @@
       "classification": "review-only",
       "objective": "initial-role-quality-then-score-price-exchange",
       "minimumFamilies": 5,
-      "currentFamilyCount": 6,
+      "currentFamilyCount": 5,
       "requestedIntelligenceFloor": 0,
       "effectiveIntelligenceFloor": 0,
       "priceFilter": {
@@ -372,12 +372,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 59,
-        "initialCostUsd": 30.221092,
-        "optimizedCostUsd": 7.268777,
-        "savingPercent": 75.947999,
-        "positivePointLoss": 35.352188,
-        "meanPositivePointLoss": 4.419023,
+        "visitedNodes": 154,
+        "initialCostUsd": 25.104536,
+        "optimizedCostUsd": 9.853959,
+        "savingPercent": 60.748291,
+        "positivePointLoss": 21.256469,
+        "meanPositivePointLoss": 2.657059,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -396,58 +396,44 @@
           },
           {
             "role": "strategist",
-            "from": "Gemini 4 Neon",
-            "to": "Muse Ember 1.1",
-            "initialQuality": 59.796248,
-            "quality": 50.931959,
-            "pointLoss": 8.864289,
-            "initialCostUsd": 6.444838,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 88.64289,
-            "observedIntelligence": 40.76129367865,
-            "roleEvidence": "valid"
-          },
-          {
-            "role": "security-reviewer",
-            "from": "Kimi K3.1 Pro",
+            "from": "Qwen 4 Max",
             "to": "DeepSeek V4.1 Flash (latest)",
-            "initialQuality": 64.065108,
-            "quality": 56.811676,
-            "pointLoss": 7.253432,
-            "initialCostUsd": 2.454133,
+            "initialQuality": 55.428429,
+            "quality": 47.610593,
+            "pointLoss": 7.817836,
+            "initialCostUsd": 2.457075,
             "costUsd": 0.200702,
-            "savingPercent": 91.821879,
-            "requiredSavingPercent": 72.53432,
+            "savingPercent": 91.831671,
+            "requiredSavingPercent": 78.17836,
             "observedIntelligence": 32.4041772319906,
             "roleEvidence": "valid"
           },
           {
             "role": "synthesizer",
-            "from": "Qwen 4 Max",
-            "to": "Flint 1.1",
-            "initialQuality": 52.361667,
-            "quality": 42.98,
-            "pointLoss": 9.381667,
-            "initialCostUsd": 2.457075,
+            "from": "Kimi K3.1 Pro",
+            "to": "Muse Ember 1.1",
+            "initialQuality": 55.193333,
+            "quality": 49.105,
+            "pointLoss": 6.088333,
+            "initialCostUsd": 2.454133,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 93.81667,
-            "observedIntelligence": null,
+            "requiredSavingPercent": 60.88333,
+            "observedIntelligence": 40.76129367865,
             "roleEvidence": "estimated"
           },
           {
             "role": "researcher",
-            "from": "GPT-6.3 Astra",
-            "to": "GPT-6.2 Sol",
-            "initialQuality": 63.326667,
-            "quality": 60.7625,
-            "pointLoss": 2.564167,
-            "initialCostUsd": 6.130936,
-            "costUsd": 1.01438,
-            "savingPercent": 83.454729,
-            "requiredSavingPercent": 25.64167,
-            "observedIntelligence": 57.2576209885477,
+            "from": "Gemini 4 Neon",
+            "to": "Gemini 4 Carbon",
+            "initialQuality": 61.4225,
+            "quality": 61.360833,
+            "pointLoss": 0.061667,
+            "initialCostUsd": 6.444838,
+            "costUsd": 2.585182,
+            "savingPercent": 59.887557,
+            "requiredSavingPercent": 0.61667,
+            "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
         ],
@@ -458,14 +444,14 @@
             "costUsd": 6.680414
           },
           "strategist": {
-            "model": "Gemini 4 Neon",
-            "quality": 59.796248,
-            "costUsd": 6.444838
+            "model": "Qwen 4 Max",
+            "quality": 55.428429,
+            "costUsd": 2.457075
           },
           "security-reviewer": {
-            "model": "Kimi K3.1 Pro",
-            "quality": 64.065108,
-            "costUsd": 2.454133
+            "model": "GPT-6.2 Sol",
+            "quality": 51.57168,
+            "costUsd": 1.01438
           },
           "code-reviewer": {
             "model": "Kimi K3.1 Pro",
@@ -483,14 +469,14 @@
             "costUsd": 2.585182
           },
           "synthesizer": {
-            "model": "Qwen 4 Max",
-            "quality": 52.361667,
-            "costUsd": 2.457075
+            "model": "Kimi K3.1 Pro",
+            "quality": 55.193333,
+            "costUsd": 2.454133
           },
           "researcher": {
-            "model": "GPT-6.3 Astra",
-            "quality": 63.326667,
-            "costUsd": 6.130936
+            "model": "Gemini 4 Neon",
+            "quality": 61.4225,
+            "costUsd": 6.444838
           }
         }
       },

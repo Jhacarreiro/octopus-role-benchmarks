@@ -1,0 +1,145 @@
+{
+  "capturedAt": "2026-12-14T11:02:55.171Z",
+  "rows": [
+    {
+      "slug": "claude-opus-5-5",
+      "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+      "release": "claude-opus-5-5",
+      "effort": "max",
+      "score": 0.26894153661864
+    },
+    {
+      "slug": "gpt-6-astra",
+      "id": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+      "release": "gpt-6-astra",
+      "effort": "max",
+      "score": 0.369261477045908
+    },
+    {
+      "slug": "claude-fable-5-1",
+      "id": "3e87c73e-a257-495e-9730-367a66229811",
+      "release": "claude-fable-5-1",
+      "effort": "max",
+      "score": 0.23461876950156
+    },
+    {
+      "slug": "claude-opus-5",
+      "id": "b8fc61f7-5e9a-49e6-8547-6ac56db24627",
+      "release": "claude-opus-5",
+      "effort": "max",
+      "score": 0.258545770567787
+    },
+    {
+      "slug": "gpt-6-sol",
+      "id": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
+      "release": "gpt-6-sol",
+      "effort": "max",
+      "score": 0.463158172139356
+    },
+    {
+      "slug": "grok-4-7",
+      "id": "59627802-1546-422c-9a65-65b61c022d36",
+      "release": "grok-4-7",
+      "effort": "xhigh",
+      "score": 0.269178891978752
+    },
+    {
+      "slug": "deepseek-v4-1-flash-1017",
+      "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+      "release": "deepseek-v4-1-flash-1017",
+      "effort": "max",
+      "score": 0.249324826803397
+    },
+    {
+      "slug": "gpt-5-6-terra",
+      "id": "bcf8db0a-3bb6-4d82-9516-0f57370c85a6",
+      "release": "gpt-5-6-terra",
+      "effort": "max",
+      "score": 0.250534966955139
+    },
+    {
+      "slug": "glm-5-3",
+      "id": "cd684ea4-b475-4269-b001-d469d06d8a7a",
+      "release": "glm-5-3",
+      "effort": "max",
+      "score": 0.242861348248454
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
+      "release": "gemini-3-8-flash",
+      "effort": "high",
+      "score": 0.145379023883697
+    },
+    {
+      "slug": "mimo-v2-6-pro",
+      "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
+      "release": "mimo-v2-6-pro",
+      "effort": null,
+      "score": 0.26237518589335
+    },
+    {
+      "slug": "gpt-6-luna",
+      "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+      "release": "gpt-6-luna",
+      "effort": "max",
+      "score": 0.235268161578884
+    },
+    {
+      "slug": "glm-5-3-flash",
+      "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
+      "release": "glm-5-3-flash",
+      "effort": "max",
+      "score": 0.198915233995969
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "id": "b01dee41-c62b-48ed-8d16-984adc405e5c",
+      "release": "qwen3-8-27b",
+      "effort": "xhigh",
+      "score": 0.154908668430904
+    },
+    {
+      "slug": "minimax-m3",
+      "id": "277f939a-985b-4b37-859d-b3eabc7c0b26",
+      "release": "minimax-m3",
+      "effort": null,
+      "score": 0.0106990014265335
+    },
+    {
+      "slug": "reflection-beam",
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "release": "reflection-beam",
+      "effort": null,
+      "score": 0.0689289501590668
+    },
+    {
+      "slug": "nvidia-nemotron-3-ultra-550b-a55b",
+      "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+      "release": "nemotron-3-ultra-550b-a55b",
+      "effort": null,
+      "score": 0.010482180293501
+    },
+    {
+      "slug": "muse-spark-1-3-xhigh",
+      "id": "d5170215-69be-4129-849b-26d8d8825bfc",
+      "release": "muse-spark-1-3",
+      "effort": "xhigh",
+      "score": 0.125391849529781
+    },
+    {
+      "slug": "deepseek-v4-1-flash",
+      "id": "dbe7c625-3100-4463-b479-a228c41f75dd",
+      "release": "deepseek-v4-1-flash",
+      "effort": "max",
+      "score": 0.31199859972578
+    },
+    {
+      "slug": "kimi-k3",
+      "id": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
+      "release": "kimi-k3",
+      "effort": "max",
+      "score": 0.124543341082697
+    }
+  ]
+}

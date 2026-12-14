@@ -154,22 +154,22 @@
       "lifecycle": "current",
       "experimental": false
     },
-    "cyberIndex": {
-      "sourceField": "cyberIndex",
-      "label": "Artificial Analysis Cyber Index v1",
-      "version": "1",
+    "deepsecBenchAA": {
+      "sourceField": "deepsecBenchAA",
+      "label": "DeepsecBench-AA (median F2)",
+      "version": "median-f2",
       "implementation": "Artificial Analysis",
       "rawRange": [
         0,
-        100
+        1
       ],
-      "multiplier": 1,
+      "multiplier": 100,
       "offset": 0,
       "scale": "0-100",
       "lifecycle": "current",
       "experimental": false,
       "external": true,
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index"
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa"
     },
     "frontierCode20": {
       "sourceField": "frontierCode20",
@@ -284,7 +284,7 @@
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false,
-      "externalBenchmark": "cyberIndex"
+      "externalBenchmark": "deepsecBenchAA"
     },
     {
       "id": "code-reviewer",
@@ -1057,8 +1057,7 @@
       "lcr",
       "hleDiamond",
       "scicode",
-      "omniscience",
-      "cyberIndex"
+      "omniscience"
     ],
     "method": "observed-profile-envelope-v1",
     "minSharedBenchmarks": 2,
