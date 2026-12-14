@@ -28,7 +28,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 20% savings for that role.",
+      "description": "Balanced skips the highest price tier and prices more than two standard deviations above the remaining mean. Each quality point lost must save at least 30% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -46,7 +46,7 @@
         "enabled": true,
         "objective": "minimize-plan-adjusted-cost",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 20,
+        "savingPercentPerPoint": 30,
         "measuredReplacementsOnly": false,
         "maxIntelligenceExceptions": null,
         "maxSwaps": null,
@@ -60,12 +60,12 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 10% savings for that role.",
+      "description": "Budget skips the two highest price tiers and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 15% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
         "method": "mean-plus-population-standard-deviations",
-        "standardDeviations": 2,
+        "standardDeviations": 1,
         "costMetric": "planAdjustedCostPerTaskUsd"
       },
       "minFamilies": 5,
@@ -78,7 +78,7 @@
         "enabled": true,
         "objective": "minimize-plan-adjusted-cost",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 10,
+        "savingPercentPerPoint": 15,
         "measuredReplacementsOnly": false,
         "maxIntelligenceExceptions": null,
         "maxSwaps": null,

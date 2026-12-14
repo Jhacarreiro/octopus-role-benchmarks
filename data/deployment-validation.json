@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "methodologyVersion": 10,
   "snapshotGeneratedAt": "2026-12-14T09:12:26.988Z",
-  "sourceBaseRevision": "5eb1657ffc13c47af1fc897ec7c0d55552d37b93",
+  "sourceBaseRevision": "568ff345b6318a328a1f8efcde45226a37196487",
   "sourceSha256": {
     "scripts/refresh.mjs": "6b0d570888b01d026ade2d31524137fdeb9c48616c0631f619d3477db5399526",
     "scripts/update.mjs": "d0b66d76fa532ce23a20ea8217b8bc98bb89151295d9663b81a80395e159cb1f",
@@ -36,7 +36,7 @@
     "scripts/build-octopus-routing.mjs": "3866139118bc5302280daeddecd8b87627cbda622e43d197865a16237217ca33",
     "config/roles-v10.json": "44f0c16f9d727a1d958acc33beb547e0adeeaf002c4d064f5a2f93e387b17c8a",
     "config/active-methodology.json": "1f7f8e8452bcf8d5fa2e8fe9b3a32a7ae1770ad51f37c791efe2218c5fa480f4",
-    "config/lineup-policy.json": "93319f123756e54fc90adeed539e916591883f3cf2bc02fb59c601990c9b8188",
+    "config/lineup-policy.json": "868da767fa3683830a1787e692954ad04dcdb1c04444862b230471395b7faafc",
     "config/octopus-routing-models.json": "9a06c00b3245f9df58e5b4f723b63609efcd573b9cbe48482f3f0cf368560f50",
     "package.json": "671b39ed17799b34554dbb5ad08634313ce57d47ba0f092df8a066b975f98fbd"
   },
@@ -48,9 +48,9 @@
     "data/2026-12-14.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
     "site/data/latest.json": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
-    "site/data/lineups.json": "af08ad8b112e06e2cf2ea80bcd9560f7e35df500189c87e45d96e380a5924c58",
-    "data/lineup-opportunities.json": "33d3c366ad69d6085c9585700a034ca2038fa662da8ab7be94038941d82207b0",
-    "site/data/octopus-routing.json": "27af0477fbde4c091ac751802a9ed3048edca41dfc2d0b4b351694113b5448ae"
+    "site/data/lineups.json": "ea4b0e0965713952e9e7064402316c17c18d3cf5087e205bfa4e1f397eec800d",
+    "data/lineup-opportunities.json": "1f1ae186629a88ace1db3925dce76f0d4d65194e755852150ca77f4f73cbf2c5",
+    "site/data/octopus-routing.json": "bcdcfea78cf5f3c53eac41a1d655d8533aefc9e659ae6a9dacd268c8b6de1d20"
   },
   "counts": {
     "commandCodeRows": 118,

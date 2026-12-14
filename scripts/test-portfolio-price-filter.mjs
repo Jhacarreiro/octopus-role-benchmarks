@@ -3,8 +3,8 @@ import {filterPortfolioPrices} from './lib/portfolio-price-filter.mjs';
 
 const offers=[{id:'A',cost:100},{id:'B',cost:100},{id:'C',cost:20},{id:'D',cost:20},...Array.from({length:12},(_,i)=>({id:'low-'+i,cost:2})),{id:'free',cost:0}];
 const ids=rows=>rows.map(m=>m.id);
-const run=n=>filterPortfolioPrices(offers,{highestPriceLevels:n,standardDeviations:2},m=>m.cost);
-const balanced=run(1),budget=run(2);
+const run=(highestPriceLevels,standardDeviations)=>filterPortfolioPrices(offers,{highestPriceLevels,standardDeviations},m=>m.cost);
+const balanced=run(1,2),budget=run(2,1);
 assert.deepEqual(ids(balanced.rankedOut),['A','B'],'All offers tied at the highest price are excluded');
 assert.deepEqual(ids(budget.rankedOut),['A','B','C','D'],'Budget excludes both distinct highest prices, including both ties');
 assert.deepEqual(ids(balanced.outliers),['C','D'],'Recomputing mean and deviation after the first exclusions must expose the remaining outlier');

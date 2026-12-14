@@ -124,7 +124,7 @@
         "status": "applied",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 20,
+        "savingPercentPerPoint": 30,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
@@ -139,28 +139,14 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 19,
+        "visitedNodes": 10,
         "initialCostUsd": 25.104536,
-        "optimizedCostUsd": 18.787805,
-        "savingPercent": 25.161713,
-        "positivePointLoss": 4.558137,
-        "meanPositivePointLoss": 0.569767,
+        "optimizedCostUsd": 21.24488,
+        "savingPercent": 15.374337,
+        "positivePointLoss": 0.061667,
+        "meanPositivePointLoss": 0.007708,
         "intelligenceExceptions": [],
         "changes": [
-          {
-            "role": "strategist",
-            "from": "Qwen 4 Max",
-            "to": "Muse Ember 1.1",
-            "initialQuality": 55.428429,
-            "quality": 50.931959,
-            "pointLoss": 4.49647,
-            "initialCostUsd": 2.457075,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 89.9294,
-            "observedIntelligence": 40.76129367865,
-            "roleEvidence": "valid"
-          },
           {
             "role": "researcher",
             "from": "Gemini 4 Neon",
@@ -171,7 +157,7 @@
             "initialCostUsd": 6.444838,
             "costUsd": 2.585182,
             "savingPercent": 59.887557,
-            "requiredSavingPercent": 1.23334,
+            "requiredSavingPercent": 1.85001,
             "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
@@ -235,7 +221,7 @@
       "priceFilter": {
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
-        "standardDeviations": 2,
+        "standardDeviations": 1,
         "filterOrder": [
           "highest-price-levels",
           "mean-plus-population-standard-deviations"
@@ -263,8 +249,8 @@
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
         "meanCostPerTaskUsd": 2.267102,
         "populationStdDevCostPerTaskUsd": 2.966386,
-        "cutoffCostPerTaskUsd": 8.199873,
-        "postFilterBestEligibleIntelligenceIndex": 64.0301,
+        "cutoffCostPerTaskUsd": 5.233487,
+        "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
           {
             "model": "Qwen 3.8 Max Prime",
@@ -281,6 +267,22 @@
             "billingCategory": "premium",
             "creditBurnPerTaskUsd": 26.5147,
             "planAdjustedCostPerTaskUsd": 26.5147
+          },
+          {
+            "model": "Qwen 3.8 Max 0902",
+            "reason": "statistical-outlier",
+            "family": "Qwen",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 10.028465,
+            "planAdjustedCostPerTaskUsd": 6.685643
+          },
+          {
+            "model": "Qwen 3.8 Max",
+            "reason": "statistical-outlier",
+            "family": "Qwen",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 8.109197,
+            "planAdjustedCostPerTaskUsd": 5.406131
           },
           {
             "model": "Claude Fable 5.1",
@@ -307,12 +309,36 @@
             "planAdjustedCostPerTaskUsd": 11.821496
           },
           {
+            "model": "Claude Sonnet 5.5",
+            "reason": "statistical-outlier",
+            "family": "Claude",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 10.020621,
+            "planAdjustedCostPerTaskUsd": 6.680414
+          },
+          {
             "model": "Claude Sonnet 5",
             "reason": "statistical-outlier",
             "family": "Claude",
             "billingCategory": "premium",
             "creditBurnPerTaskUsd": 9.043635,
             "planAdjustedCostPerTaskUsd": 9.043635
+          },
+          {
+            "model": "GPT-6.3 Astra",
+            "reason": "statistical-outlier",
+            "family": "GPT",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 6.130936,
+            "planAdjustedCostPerTaskUsd": 6.130936
+          },
+          {
+            "model": "Gemini 4 Neon",
+            "reason": "statistical-outlier",
+            "family": "Gemini",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 6.444838,
+            "planAdjustedCostPerTaskUsd": 6.444838
           },
           {
             "model": "Fugu Ultra",
@@ -329,55 +355,55 @@
         "status": "applied",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
-        "savingPercentPerPoint": 10,
+        "savingPercentPerPoint": 15,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 67,
-          "strategist": 67,
-          "security-reviewer": 67,
-          "code-reviewer": 67,
-          "implementer": 67,
-          "implementer-heavy": 67,
-          "synthesizer": 67,
-          "researcher": 67
+          "architect": 62,
+          "strategist": 62,
+          "security-reviewer": 62,
+          "code-reviewer": 62,
+          "implementer": 62,
+          "implementer-heavy": 62,
+          "synthesizer": 62,
+          "researcher": 62
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 131,
-        "initialCostUsd": 25.104536,
-        "optimizedCostUsd": 9.853959,
-        "savingPercent": 60.748291,
-        "positivePointLoss": 21.256469,
-        "meanPositivePointLoss": 2.657059,
+        "visitedNodes": 21,
+        "initialCostUsd": 15.72265,
+        "optimizedCostUsd": 9.927262,
+        "savingPercent": 36.860122,
+        "positivePointLoss": 14.977703,
+        "meanPositivePointLoss": 1.872213,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
-            "from": "Claude Sonnet 5.5",
-            "to": "Muse Ember 1.1",
-            "initialQuality": 57.668183,
-            "quality": 50.37955,
-            "pointLoss": 7.288633,
-            "initialCostUsd": 6.680414,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 72.88633,
-            "observedIntelligence": 40.76129367865,
-            "roleEvidence": "estimated"
+            "from": "MiniMax M4",
+            "to": "Claude Haiku 5.5",
+            "initialQuality": 53.105433,
+            "quality": 48.712533,
+            "pointLoss": 4.3929,
+            "initialCostUsd": 1.158184,
+            "costUsd": 0.274005,
+            "savingPercent": 76.341871,
+            "requiredSavingPercent": 65.8935,
+            "observedIntelligence": 36.5350486385192,
+            "roleEvidence": "valid"
           },
           {
             "role": "strategist",
             "from": "Qwen 4 Max",
-            "to": "DeepSeek V4.1 Flash (latest)",
+            "to": "Muse Ember 1.1",
             "initialQuality": 55.428429,
-            "quality": 47.610593,
-            "pointLoss": 7.817836,
+            "quality": 50.931959,
+            "pointLoss": 4.49647,
             "initialCostUsd": 2.457075,
-            "costUsd": 0.200702,
-            "savingPercent": 91.831671,
-            "requiredSavingPercent": 78.17836,
-            "observedIntelligence": 32.4041772319906,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 67.44705,
+            "observedIntelligence": 40.76129367865,
             "roleEvidence": "valid"
           },
           {
@@ -390,30 +416,16 @@
             "initialCostUsd": 2.454133,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 60.88333,
+            "requiredSavingPercent": 91.324995,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "estimated"
-          },
-          {
-            "role": "researcher",
-            "from": "Gemini 4 Neon",
-            "to": "Gemini 4 Carbon",
-            "initialQuality": 61.4225,
-            "quality": 61.360833,
-            "pointLoss": 0.061667,
-            "initialCostUsd": 6.444838,
-            "costUsd": 2.585182,
-            "savingPercent": 59.887557,
-            "requiredSavingPercent": 0.61667,
-            "observedIntelligence": 60.1267489305361,
-            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
           "architect": {
-            "model": "Claude Sonnet 5.5",
-            "quality": 57.668183,
-            "costUsd": 6.680414
+            "model": "MiniMax M4",
+            "quality": 53.105433,
+            "costUsd": 1.158184
           },
           "strategist": {
             "model": "Qwen 4 Max",
@@ -446,9 +458,9 @@
             "costUsd": 2.454133
           },
           "researcher": {
-            "model": "Gemini 4 Neon",
-            "quality": 61.4225,
-            "costUsd": 6.444838
+            "model": "Gemini 4 Carbon",
+            "quality": 61.360833,
+            "costUsd": 2.585182
           }
         }
       },

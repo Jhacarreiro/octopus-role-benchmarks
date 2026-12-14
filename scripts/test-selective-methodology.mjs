@@ -342,7 +342,7 @@ try{
     const site=spawnSync(process.execPath,[path.join(root,'scripts/test-site-runtime.mjs')],{encoding:'utf8',timeout:15000,env});
     assert.equal(site.status,0,site.stderr);
   }
-  for(const mode of Object.values(lineups.modes)){
+  for(const [modeId,mode] of Object.entries(lineups.modes)){
     assert.equal(Object.keys(mode.selections).length,8);
     for(const [role,pick]of Object.entries(mode.selections)){
       const model=snapshot.models.find(m=>m.name===pick.model);
@@ -381,7 +381,10 @@ try{
       const mean=prices.reduce((sum,cost)=>sum+cost,0)/prices.length;
       const variance=prices.reduce((sum,cost)=>sum+(cost-mean)**2,0)/prices.length;
       assert.equal(mode.priceFilter.referenceModels,prices.length);
-      assert.ok(Math.abs(mode.priceFilter.cutoffCostPerTaskUsd-(mean+2*Math.sqrt(variance)))<1e-6);
+      const sigma=policy.modes[modeId].priceOutlierFilter.standardDeviations;
+      const cutoff=mean+sigma*Math.sqrt(variance);
+      assert.ok(Math.abs(mode.priceFilter.cutoffCostPerTaskUsd-cutoff)<1e-6);
+      assert.deepEqual(expected,reference.filter((_,i)=>prices[i]<=cutoff+1e-12).map(m=>m.name).sort());
     }
     for(const role of snapshot.roles){
       assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
