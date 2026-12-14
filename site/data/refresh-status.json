@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "status": "error",
-  "attemptedAt": "2026-12-07T07:18:39.033Z",
+  "attemptedAt": "2026-12-14T07:17:10.810Z",
   "lastSuccessfulSnapshot": {
     "date": "2026-12-03",
     "generatedAt": "2026-12-03T14:28:37.480Z"
@@ -20,7 +20,7 @@
   "mode": null,
   "message": null,
   "stage": "update",
-  "errorSummary": "Error: Alternative evaluation failed: Flint 1.1 (The operation was aborted due to timeout)",
+  "errorSummary": "Error: Command Code detailed route directory unavailable",
   "validationIssues": [],
   "runUrl": null
 }
