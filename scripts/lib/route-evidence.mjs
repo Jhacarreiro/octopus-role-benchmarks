@@ -1,7 +1,7 @@
 import {load} from 'cheerio';
 
 // The public directory embeds a reference-indexed React Router data stream.
-export function routeDirectory(html){
+export function routeDirectory(html,offers){
   const $=load(html), models=new Map();
   const revision=/Benchmarks from Artificial Analysis\s*\(v([\d.]+)\)/i.exec($('body').text())?.[1]??null;
   for(const script of $('script').toArray()){
@@ -17,15 +17,44 @@ export function routeDirectory(html){
         if(typeof row.vendor!=='string'||!row.vendor.trim())throw Error('Missing Command Code vendor for '+name);
         const route={id:row.id,vendor:row.vendor.trim(),reasoning:row.reasoning,efforts:row.reasoningEfforts.map(i=>pool[i]),sourceUrl:'https://commandcode.ai/models/'+row.slug};
         if(Number.isFinite(row.intelligenceIndex)&&revision)route.catalogueIntelligence={value:row.intelligenceIndex,revision,sourceUrl:route.sourceUrl,effort:null,usage:'Historical provider report; never used as a current observation'};
-        if(models.has(name)&&JSON.stringify(models.get(name))!==JSON.stringify(route))throw Error('Ambiguous Command Code route: '+name);
-        models.set(name,route);
+        const variants=models.get(name)??new Map();
+        const variant={route,input:row.inputCost,output:row.outputCost};
+        if(variants.has(route.id)&&JSON.stringify(variants.get(route.id))!==JSON.stringify(variant))throw Error('Ambiguous Command Code route: '+name);
+        variants.set(route.id,variant);
+        models.set(name,variants);
       }
     }
   }
   if(!models.size)throw Error('Command Code route capability directory unavailable');
-  return models;
+  return resolveRoutes(models,offers);
 }
-export async function collectRouteDirectory(){
+
+// Max may sell a single route under two plans, or expose a distinct :free ID.
+// Only split a name when both offers and both directory prices agree.
+export function resolveRoutes(models,offers){
+  const routes=new Map();
+  for(const [name,group] of Map.groupBy(offers,o=>o.name)){
+    const variants=models.get(name);
+    if(!variants)throw Error('Missing advertised route for '+name);
+    const free=group.find(o=>o.free),paid=group.find(o=>!o.free);
+    const ambiguous=()=>Error('Ambiguous Command Code route: '+name);
+    if(group.length>1&&(group.length!==2||!free||!paid))throw ambiguous();
+    if(variants.size===1){
+      for(const offer of group)routes.set(offer,variants.values().next().value.route);
+      continue;
+    }
+    if(variants.size!==2||!free||!paid)throw ambiguous();
+    for(const offer of group){
+      const matches=[...variants.values()].filter(v=>Number.isFinite(v.input)&&Number.isFinite(v.output)&&
+        v.input===offer.inputPerM&&v.output===offer.outputPerM);
+      if(matches.length!==1)throw ambiguous();
+      routes.set(offer,matches[0].route);
+    }
+    if(routes.get(free).id!==routes.get(paid).id+':free'||routes.get(free).vendor!==routes.get(paid).vendor)throw ambiguous();
+  }
+  return routes;
+}
+export async function collectRouteDirectory(offers){
   const url='https://commandcode.ai/models';
   async function get(url){
     const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
@@ -37,7 +66,7 @@ export async function collectRouteDirectory(){
   const links=$('a[href^="/models/"]').toArray().map(a=>a.attribs.href);
   const paths=[...new Set(links.filter(p=>/^[a-z0-9-]+$/.test(p.slice(8))))];
   for(const path of paths.slice(0,3)){
-    try{return routeDirectory(await get(new URL(path,url)));}
+    try{return routeDirectory(await get(new URL(path,url)),offers);}
     catch(error){console.warn('Directory at '+path+': '+error.message);}
   }
   throw Error('Command Code detailed route directory unavailable');

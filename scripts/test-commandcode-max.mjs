@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { parseMax, parsePricingDeals, parseDealDiscounts, applyDealMetadata } from "../opencli/clis/commandcode/max.js";
 import { planEconomics, planAdjustedTaskCost, monthlyUtilization, effectiveUsage } from "./lib/plan-economics.mjs";
 
-import {matchProviderModels} from './lib/provider-catalogue.mjs';
+import {routeDirectory} from './lib/route-evidence.mjs';
+import {bindProviderModels,matchProviderModels} from './lib/provider-catalogue.mjs';
 const catalogModel={name:'Future Pro',id:'Lab/Future-Pro',supported_endpoints:['/responses']};
 const offers=[{name:'Future Pro'},{name:'Future Pro (latest)'}];
 assert.deepEqual(matchProviderModels([catalogModel],offers),{'Future Pro':'Lab/Future-Pro'});
@@ -77,3 +78,40 @@ assert.equal(effectiveUsage(mimo).max10EffectiveUsageUsd,750);
 assert.equal(planAdjustedTaskCost(3,mimo,economics),2);
 
 console.log("ok: CommandCode Max parser handles discounts, deal multipliers, effective usage, plan adjustment, and FREE rows");
+
+// Exercise the reference-indexed directory, including repeated comparison rows.
+{
+  const name='Muse Ember 1.1',id='meta/muse-ember-1.1';
+  const paid={name,free:false,inputPerM:0.07,outputPerM:0.35};
+  const gratis={name,free:true,inputPerM:0,outputPerM:0};
+  const api=[id,id+':free'].map(id=>({name,id,supported_endpoints:['/responses']}));
+  const directory=(ids,group)=>{
+    const pool=[];
+    const ref=value=>pool.push(value)-1;
+    for(const routeId of ids){
+      const o=routeId===id?paid:gratis;
+      const record={name,id:routeId,slug:routeId,vendor:'Meta',reasoning:true,reasoningEfforts:[ref('max')],inputCost:o.inputPerM,outputCost:o.outputPerM};
+      ref(Object.fromEntries(Object.entries(record).map(([k,v])=>['_'+ref(k),ref(v)])));
+    }
+    const html='<script>enqueue('+JSON.stringify(JSON.stringify(pool))+')</script>';
+    const routes=routeDirectory(html,group);
+    return group.map(o=>({...o,routeCapabilities:routes.get(o)}));
+  };
+  for(const group of [[paid,gratis],[gratis,paid]]){
+    const resolved=directory([id,id+':free',id],group);
+    assert.equal(resolved.find(o=>!o.free).routeCapabilities.id,id);
+    assert.equal(resolved.find(o=>o.free).routeCapabilities.id,id+':free');
+    assert.equal(bindProviderModels(api,resolved)[name],id+':free');
+    assert.throws(()=>bindProviderModels(api.slice(1),resolved),/ambiguous/);
+    assert.throws(()=>bindProviderModels([...api,{...api[0],id:id+'-other'}],resolved),/ambiguous/);
+    assert.throws(()=>bindProviderModels([api[0],{...api[1],supported_endpoints:[]}],resolved),/ambiguous/);
+  }
+  assert.throws(()=>directory([id,id+':free'],[paid,{...gratis,inputPerM:0.1}]),/Ambiguous/);
+  assert.throws(()=>directory([id,id+'-other'],[paid,gratis]),/Ambiguous/);
+  assert.throws(()=>directory([id,id+':free'],[paid]),/Ambiguous/);
+  // A promotional free plan can share one route with the paid offer (SubQ).
+  const shared=directory([id],[paid,gratis]);
+  assert.equal(bindProviderModels([api[0]],shared)[name],id);
+  assert.equal(bindProviderModels([{...api[0],id:id+'-20261214'}],shared)[name],id+'-20261214');
+  assert.throws(()=>bindProviderModels(api,shared),/ambiguous/);
+}

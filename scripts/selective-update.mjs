@@ -13,7 +13,7 @@ import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMap
 import {fetchArtificialAnalysisCyberIndex} from './aa-cyber-index.mjs';
 import {caiIndexPercent,detectCodingAgentVersionFromRows} from './lib/cai-version-fallback.mjs';
 
-import {matchProviderModels,providerCatalogueUrl} from './lib/provider-catalogue.mjs';
+import {bindProviderModels,providerCatalogueUrl} from './lib/provider-catalogue.mjs';
 
 export function isolatedOutput(root,output){
   if(!output)throw new Error('v10 requires --output-dir; published artifacts must not be overwritten');
@@ -46,7 +46,7 @@ async function collect(root,config){
     return {...offer,mapping:candidates.length===1?{slug:candidates[0],status:'exact'}:{status:'unscored',reason:'No unambiguous verified AA identity'}};
   });
   const slugs=[...new Set(offers.map(o=>o.mapping.slug).filter(Boolean))],observations=[];
-  const routes=await collectRouteDirectory();
+  const routes=await collectRouteDirectory(offers);
   const byPage=new Map();
   let next=0;
   await Promise.all(Array.from({length:Math.min(6,slugs.length)},async()=>{
@@ -57,7 +57,7 @@ async function collect(root,config){
   }));
   const chosen=new Map();
   for(const offer of offers){
-    const route=routes.get(offer.name);
+    const route=routes.get(offer);
     if(!route)throw Error('Missing advertised route for '+offer.name);
     offer.routeCapabilities=route;
     offer.targetReasoningEffort=maximumEffort(route);
@@ -100,13 +100,7 @@ async function collect(root,config){
     const response=await fetch(providerCatalogueUrl,{signal:AbortSignal.timeout(10000)});
     if(!response.ok)throw new Error('HTTP '+response.status);
     const rows=(await response.json()).data;
-    providerModels=matchProviderModels(rows,offers);
-    for(const offer of offers){
-      const row=rows.find(row=>row.id===providerModels[offer.name]);
-      if(row)offer.routeCapabilities.endpoints=row.supported_endpoints;
-    }
-    const discrepancies=[...rows.filter(row=>!offers.some(o=>o.name===row.name)).map(row=>row.name+' absent from Max'),...offers.filter(o=>o.mapping.identityStatus!=='external_verified_noncomparable'&&!(providerModels[o.name]===o.routeCapabilities.id||providerModels[o.name]?.slice(0,-9)===o.routeCapabilities.id&&/-\d{8}$/.test(providerModels[o.name]))).map(o=>o.name+' missing or ambiguous in API')];
-    if(discrepancies.length)throw Error(discrepancies.join(', '));
+    providerModels=bindProviderModels(rows,offers);
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
   const taskUsage=await collectTaskChart(taskSuite.map(t=>t.key));

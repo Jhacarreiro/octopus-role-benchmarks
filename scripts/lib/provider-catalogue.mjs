@@ -34,3 +34,31 @@ export function matchProviderModels(rows, offers) {
   }
   return Object.fromEntries([...matches].filter(([, id]) => id !== null));
 }
+
+// Validate every advertised ID, including paid routes superseded in the ranking.
+export function bindProviderModels(rows,offers){
+  const selected=new Map(), discrepancies=[];
+  const byName=Map.groupBy(rows,row=>row.name);
+  const groups=Map.groupBy(offers,offer=>offer.name);
+  for(const name of byName.keys())if(!groups.has(name))discrepancies.push(name+' absent from Max');
+  for(const [name,group] of groups){
+    if(group.every(o=>o.mapping?.identityStatus==='external_verified_noncomparable'))continue;
+    const available=byName.get(name)??[];
+    const matched=new Set();
+    for(const offer of group){
+      const route=offer.routeCapabilities;
+      const candidates=available.filter(row=>row.id===route.id||
+        (typeof row.id==='string'&&/-\d{8}$/.test(row.id)&&row.id.slice(0,-9)===route.id));
+      const id=matchProviderModels(candidates,[offer])[name];
+      if(typeof id!=='string')continue;
+      route.endpoints=candidates[0].supported_endpoints;
+      matched.add(id);
+      if(!selected.has(name)||offer.free)selected.set(name,id);
+    }
+    if(matched.size!==new Set(group.map(o=>o.routeCapabilities.id)).size||available.some(row=>!matched.has(row.id))){
+      discrepancies.push(name+' missing or ambiguous in API');
+    }
+  }
+  if(discrepancies.length)throw Error(discrepancies.join(', '));
+  return Object.fromEntries(selected);
+}
