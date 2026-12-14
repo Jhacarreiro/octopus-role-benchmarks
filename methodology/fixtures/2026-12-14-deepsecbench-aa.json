@@ -1,12 +1,47 @@
 {
-  "capturedAt": "2026-12-14T11:02:55.171Z",
+  "capturedAt": "2026-12-14T11:30:38.241Z",
   "rows": [
+    {
+      "slug": "gpt-6-2-astra",
+      "id": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+      "release": "gpt-6-2-astra",
+      "effort": "max",
+      "score": 0.467980295566502
+    },
+    {
+      "slug": "gpt-6-2-astra-xhigh",
+      "id": "592572d5-f789-4106-abbc-fadf2206d10b",
+      "release": "gpt-6-2-astra",
+      "effort": "xhigh",
+      "score": 0.527460968919504
+    },
+    {
+      "slug": "gpt-6-2-astra-high",
+      "id": "fe959a7a-944c-4ba8-8e41-349712599b39",
+      "release": "gpt-6-2-astra",
+      "effort": "high",
+      "score": 0.440726868456926
+    },
     {
       "slug": "claude-opus-5-5",
       "id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
       "release": "claude-opus-5-5",
       "effort": "max",
       "score": 0.26894153661864
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "id": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+      "release": "gpt-6-2-sol",
+      "effort": "max",
+      "score": 0.515716801387236
+    },
+    {
+      "slug": "gpt-6-2-astra-medium",
+      "id": "8cec011f-c959-4726-8668-2ee2409a6bca",
+      "release": "gpt-6-2-astra",
+      "effort": "medium",
+      "score": 0.564348618603025
     },
     {
       "slug": "gpt-6-astra",
@@ -16,11 +51,46 @@
       "score": 0.369261477045908
     },
     {
+      "slug": "gpt-6-2-sol-xhigh",
+      "id": "27c326a6-ec9b-415f-a29e-b1f4927484dc",
+      "release": "gpt-6-2-sol",
+      "effort": "xhigh",
+      "score": 0.489228648255904
+    },
+    {
+      "slug": "gpt-6-2-sol-high",
+      "id": "cd85e412-c43f-4535-bf8e-5ba113d97ca3",
+      "release": "gpt-6-2-sol",
+      "effort": "high",
+      "score": 0.493448901431163
+    },
+    {
+      "slug": "gpt-6-2-sol-medium",
+      "id": "82b37079-56d9-4451-8a1a-22b0a921f4f8",
+      "release": "gpt-6-2-sol",
+      "effort": "medium",
+      "score": 0.454783485941796
+    },
+    {
       "slug": "claude-fable-5-1",
       "id": "3e87c73e-a257-495e-9730-367a66229811",
       "release": "claude-fable-5-1",
       "effort": "max",
       "score": 0.23461876950156
+    },
+    {
+      "slug": "kimi-k3-1-pro",
+      "id": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+      "release": "kimi-k3-1-pro",
+      "effort": "max",
+      "score": 0.36705502364748
+    },
+    {
+      "slug": "gpt-6-2-astra-low",
+      "id": "cc93ecfd-845e-455d-9642-6799d7133b7e",
+      "release": "gpt-6-2-astra",
+      "effort": "low",
+      "score": 0.393894633185623
     },
     {
       "slug": "claude-opus-5",
@@ -37,11 +107,34 @@
       "score": 0.463158172139356
     },
     {
+      "slug": "gpt-6-2-sol-low",
+      "id": "a77965fb-2117-4e2c-bd8b-80b5579a7e7e",
+      "release": "gpt-6-2-sol",
+      "effort": "low",
+      "score": 0.278733197082232
+    },
+    {
+      "slug": "step-5",
+      "id": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+      "release": "step-5",
+      "effort": null,
+      "score": 0.258689993109257,
+      "reasoningTokens": 189835
+    },
+    {
       "slug": "grok-4-7",
       "id": "59627802-1546-422c-9a65-65b61c022d36",
       "release": "grok-4-7",
       "effort": "xhigh",
       "score": 0.269178891978752
+    },
+    {
+      "slug": "tencent-hy4",
+      "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+      "release": "tencent-hy4",
+      "effort": null,
+      "score": 0.255936728426039,
+      "reasoningTokens": 543927
     },
     {
       "slug": "deepseek-v4-1-flash-1017",
@@ -65,6 +158,14 @@
       "score": 0.242861348248454
     },
     {
+      "slug": "reflection-beam-2-0-pre-rl-checkpoint",
+      "id": "ebc6fe75-1350-43c7-b456-63c3a959bdee",
+      "release": "reflection-beam-2-0-pre-rl-checkpoint",
+      "effort": null,
+      "score": 0.155104342921602,
+      "reasoningTokens": 865409
+    },
+    {
       "slug": "gemini-3-8-flash",
       "id": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
       "release": "gemini-3-8-flash",
@@ -76,7 +177,16 @@
       "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
       "release": "mimo-v2-6-pro",
       "effort": null,
-      "score": 0.26237518589335
+      "score": 0.26237518589335,
+      "reasoningTokens": 408145
+    },
+    {
+      "slug": "step-5-preview",
+      "id": "094ea3e3-ce41-419e-8bd1-723389663158",
+      "release": "step-5-preview",
+      "effort": null,
+      "score": 0.158112846668792,
+      "reasoningTokens": 385538
     },
     {
       "slug": "gpt-6-luna",
@@ -93,6 +203,28 @@
       "score": 0.198915233995969
     },
     {
+      "slug": "mistral-large-4",
+      "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
+      "release": "mistral-large-4",
+      "effort": "high",
+      "score": 0.1496138996139
+    },
+    {
+      "slug": "mistral-large-4-preview",
+      "id": "34fc646a-0174-470e-9e62-d8df452210b3",
+      "release": "mistral-large-4-preview",
+      "effort": null,
+      "score": 0.160214245442586,
+      "reasoningTokens": 262387
+    },
+    {
+      "slug": "mistral-large-4-medium",
+      "id": "27b24366-fd1a-44b7-8011-e24d7501318d",
+      "release": "mistral-large-4",
+      "effort": "medium",
+      "score": 0.0894998537584089
+    },
+    {
       "slug": "qwen3-8-27b",
       "id": "b01dee41-c62b-48ed-8d16-984adc405e5c",
       "release": "qwen3-8-27b",
@@ -104,21 +236,39 @@
       "id": "277f939a-985b-4b37-859d-b3eabc7c0b26",
       "release": "minimax-m3",
       "effort": null,
-      "score": 0.0106990014265335
+      "score": 0.0106990014265335,
+      "reasoningTokens": 317760
     },
     {
       "slug": "reflection-beam",
       "id": "69468cce-7b5c-414a-b498-41df4c34df85",
       "release": "reflection-beam",
       "effort": null,
-      "score": 0.0689289501590668
+      "score": 0.0689289501590668,
+      "reasoningTokens": 131181
     },
     {
       "slug": "nvidia-nemotron-3-ultra-550b-a55b",
       "id": "5b52def2-ac9b-4465-ad80-91ea8079e253",
       "release": "nemotron-3-ultra-550b-a55b",
       "effort": null,
-      "score": 0.010482180293501
+      "score": 0.010482180293501,
+      "reasoningTokens": 99831
+    },
+    {
+      "slug": "qwen3-8-2-4t-a95b",
+      "id": "8df710d3-9dae-4498-9b4e-9818238e6f31",
+      "release": "qwen3-8-2-4t-a95b",
+      "effort": null,
+      "score": 0.094607964382884,
+      "reasoningTokens": 314023
+    },
+    {
+      "slug": "gpt-6-sol-daybreak-blue",
+      "id": "93e12518-6e04-4713-b52d-2c56dac49c63",
+      "release": "gpt-6-sol-daybreak-blue",
+      "effort": "max",
+      "score": 0.481238141533251
     },
     {
       "slug": "muse-spark-1-3-xhigh",

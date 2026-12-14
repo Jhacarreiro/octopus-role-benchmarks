@@ -105,6 +105,18 @@ if(isSelective){
     const expected=snapshot.models.filter(m=>m.modelEligibility?.eligible).length;
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
+      if(role.externalBenchmark==='securityReview'){
+        const rows=load('<table>'+one('#rows').innerHTML+'</table>');
+        const measured=complete.filter(m=>m.roleScores[role.id].status==='valid');
+        if(!one('#catalogueCoverage').innerHTML.includes(measured.length+' observed +'))throw Error('Incorrect security offer count');
+        for(const m of measured){
+          const row=rows('tr').toArray().find(el=>rows(el).find('.model').text()===m.name);
+          const info=rows(row).find('td').eq(1).find('button').attr('data-estimate')??'';
+          const proof=m.benchmarkProvenance.securityReview;
+          if(!info.includes(proof.sourceUrl)||!info.includes(proof.sourceField)||rows(row).text().includes('ESTIMATED'))
+            throw Error('Missing direct review attribution for '+m.name);
+        }
+      }
       if(role.weights?.scicode && snapshot.models.some(m=>m.modelEligibility?.eligible && m.benchmarkProvenance.scicode?.effortBasis==='assumed-route-maximum') && !one('#rows').innerHTML.includes('Maximum effort assumed'))throw Error('Missing Kaggle effort disclosure on the ranked role');
       if(role.weights?.lcr&&snapshot.models.some(m=>m.modelEligibility?.eligible&&m.benchmarkProvenance.lcr?.implementation==='Kaggle Benchmarks')&&!one('#rows').innerHTML.includes('AA-LCR v1.1'))throw Error('Missing AA-LCR evidence in role view');
       if((one('#rows').innerHTML.match(/<tr>/g)||[]).length!==expected)throw new Error('A model disappeared when switching role: '+role.id);

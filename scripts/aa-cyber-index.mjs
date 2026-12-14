@@ -82,6 +82,7 @@ export async function fetchArtificialAnalysisCyberIndex({url=AA_CYBER_INDEX_URL,
 // frozen v9 comparison. Never relabel a composite score as review F2.
 export function legacyCyberConfig(active){
   const config=structuredClone(active);
+  delete config.benchmarks.securityReview;
   delete config.benchmarks.deepsecBenchAA;
   config.benchmarks.cyberIndex={
     sourceField:'cyberIndex',label:'Artificial Analysis Cyber Index v1',version:'1',

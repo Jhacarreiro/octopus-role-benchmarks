@@ -5,8 +5,8 @@
   "rawOffers": 118,
   "assessedOffers": 118,
   "counts": {
-    "complete-observed": 20,
-    "complete-with-estimates": 92,
+    "complete-observed": 23,
+    "complete-with-estimates": 89,
     "partial": 0,
     "unavailable": 2,
     "non-comparable": 2,
@@ -170,12 +170,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -185,7 +185,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -515,15 +515,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "deepsecBenchAA"
+                "securityReview"
               ],
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -691,7 +691,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 43.608375,
+          "score": 43.408375,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -701,7 +701,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -712,18 +712,18 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 82,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -734,7 +734,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -757,7 +757,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -768,7 +768,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -779,7 +779,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -790,7 +790,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -803,27 +803,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 41.380556,
+          "score": 41.180556,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -833,7 +833,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -844,18 +844,18 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 82,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -866,7 +866,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -947,7 +947,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 42.98,
+          "score": 42.73,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -957,18 +957,18 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 82,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -979,7 +979,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -991,7 +991,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 41.643333,
+          "score": 41.393333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -1001,18 +1001,18 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 82,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -1023,7 +1023,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -1034,7 +1034,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1138,15 +1138,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "deepsecBenchAA"
+                "securityReview"
               ],
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -1376,12 +1376,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -1391,7 +1391,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -1629,7 +1629,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 41.100667,
+          "score": 41.034,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -1652,12 +1652,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1698,27 +1698,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 43.412879,
+          "score": 43.346212,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1740,18 +1740,18 @@
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1762,7 +1762,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 33.321363,
+          "score": 33.23803,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1779,12 +1779,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1794,7 +1794,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 38.455939,
+          "score": 38.389273,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1811,12 +1811,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1826,7 +1826,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 39.643333,
+          "score": 39.56,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -1843,12 +1843,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1858,7 +1858,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 38.67,
+          "score": 38.586667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -1881,12 +1881,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 81,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -1916,6 +1916,34 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.255936728426039,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "tencent-hy4",
+        "effort": "high",
+        "effortBasis": "single-enabled-setting",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+        "release": "tencent-hy4",
+        "publishedEffort": null,
+        "reasoningTokens": 543927,
+        "identitySources": [
+          "https://commandcode.ai/models/hy4",
+          "https://cloud.tencent.com/document/product/1823/131208"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 0.687404,
         "creditBurnUsd": 1.031106,
@@ -2043,24 +2071,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 19.891523,
+          "status": "observed",
+          "score": 40.909091,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 40.909091,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -2323,6 +2344,32 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "CWE-bench v2",
+        "source": "cwe",
+        "sourceUrl": "https://cwe-bench.com/",
+        "sourceField": "Pass@1 (250 tasks)",
+        "rawValue": 47.3,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 9,
+        "publishedId": "Hy4 Preview",
+        "effort": "high",
+        "effortBasis": "published-protocol",
+        "capturedAt": "2026-12-14T11:30:38.364Z",
+        "harness": "opencode",
+        "edition": "December 12, 2026",
+        "identitySources": [
+          "https://commandcode.ai/models/hy4-preview",
+          "https://huggingface.co/tencent/Hy4-preview"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 0.783227,
         "creditBurnUsd": 1.17484,
@@ -2463,24 +2510,17 @@
           ]
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 19.891523,
+          "status": "observed",
+          "score": 32.5,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
-              "status": "estimated",
-              "anchors": [
-                "glm-5-3",
-                "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
-              ]
+              "value": 32.5,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -2822,12 +2862,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -2837,7 +2877,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -3015,6 +3055,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.36705502364748,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "kimi-k3-1-pro",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+        "release": "kimi-k3-1-pro",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 2.454133,
         "creditBurnUsd": 3.6812,
@@ -3099,12 +3162,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 36.705502,
+          "score": 77.272727,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 36.705502,
+              "value": 77.272727,
               "status": "observed"
             }
           ],
@@ -3264,6 +3327,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.124543341082697,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "kimi-k3",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
+        "release": "kimi-k3",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 3.263243,
         "creditBurnUsd": 4.894865,
@@ -3351,8 +3437,8 @@
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash",
-                "grok-4-7"
+                "grok-4-6-xhigh",
+                "gemini-3-8-flash"
               ]
             }
           ],
@@ -3362,12 +3448,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 12.454334,
+          "score": 3.78378,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.454334,
+              "value": 3.78378,
               "status": "observed"
             }
           ],
@@ -3402,8 +3488,8 @@
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash",
-                "grok-4-7"
+                "grok-4-6-xhigh",
+                "gemini-3-8-flash"
               ]
             }
           ],
@@ -3484,8 +3570,8 @@
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash",
-                "grok-4-7"
+                "grok-4-6-xhigh",
+                "gemini-3-8-flash"
               ]
             }
           ],
@@ -3522,8 +3608,8 @@
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash",
-                "grok-4-7"
+                "grok-4-6-xhigh",
+                "gemini-3-8-flash"
               ]
             }
           ],
@@ -3647,12 +3733,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -3662,7 +3748,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -3939,12 +4025,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -3954,7 +4040,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -4272,12 +4358,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -4287,7 +4373,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -4661,12 +4747,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -4676,7 +4762,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -4910,6 +4996,31 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 22.31,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "zai/glm-5.4",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Pi",
+        "identitySources": [
+          "https://commandcode.ai/models/glm-5-4",
+          "https://vercel.com/ai-gateway/models/zai/glm-5.4"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 3.388324,
         "creditBurnUsd": 5.082486,
@@ -5000,24 +5111,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 24.932483,
+          "status": "observed",
+          "score": 34.861592,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.932483,
-              "status": "estimated",
-              "anchors": [
-                "kimi-k3-1-pro",
-                "grok-4-7",
-                "deepseek-v4-1-flash-1017"
-              ]
+              "value": 34.861592,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -5232,6 +5336,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.198915233995969,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "glm-5-3-flash",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
+        "release": "glm-5-3-flash",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.388873,
         "creditBurnUsd": 0.58331,
@@ -5316,12 +5443,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "observed"
             }
           ],
@@ -5481,6 +5608,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.198915233995969,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "glm-5-3-flash",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
+        "release": "glm-5-3-flash",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.971299,
         "creditBurnUsd": 1.456948,
@@ -5565,12 +5715,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "observed"
             }
           ],
@@ -5730,6 +5880,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.242861348248454,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "glm-5-3",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "cd684ea4-b475-4269-b001-d469d06d8a7a",
+        "release": "glm-5-3",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 3.33951,
         "creditBurnUsd": 5.009265,
@@ -5814,12 +5987,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 24.286135,
+          "score": 22.727273,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.286135,
+              "value": 22.727273,
               "status": "observed"
             }
           ],
@@ -6072,12 +6245,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -6087,7 +6260,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -6384,12 +6557,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -6399,7 +6572,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -6773,12 +6946,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -6788,7 +6961,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -7162,12 +7335,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -7177,7 +7350,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -7433,7 +7606,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 53.705433,
+          "score": 53.105433,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -7456,12 +7629,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7502,27 +7675,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 25.854577,
+          "score": 50,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 25.854577,
+              "value": 50,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 59.91952,
+          "score": 60.638965,
           "inputs": [
             {
               "benchmark": "omniscience",
@@ -7537,30 +7710,30 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 56.365741,
+              "value": 60.763889,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7572,7 +7745,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 57.365606,
+          "score": 56.615606,
           "inputs": [
             {
               "benchmark": "hleDiamond",
@@ -7587,19 +7760,19 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7610,7 +7783,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 58.897088,
+          "score": 58.297088,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -7625,19 +7798,19 @@
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7648,7 +7821,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 51.206667,
+          "score": 50.456667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -7665,12 +7838,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7680,7 +7853,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 52.926667,
+          "score": 52.176667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -7703,12 +7876,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.666667,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
-                "claude-opus-5",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5",
+                "claude-opus-5"
               ]
             }
           ],
@@ -7817,22 +7990,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3-flash",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -8109,12 +8282,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -8124,7 +8297,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -8442,12 +8615,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -8457,7 +8630,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -8788,12 +8961,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -8803,7 +8976,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -9179,12 +9352,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -9194,7 +9367,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -9509,22 +9682,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -9713,7 +9886,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 37.445608,
+          "score": 37.775608,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -9736,12 +9909,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -9751,7 +9924,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 37.304099,
+          "score": 39.564099,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -9774,12 +9947,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -9789,27 +9962,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 4.416794,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 42.829924,
+          "score": 44.524924,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -9832,12 +10005,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -9847,7 +10020,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 29.919394,
+          "score": 30.414394,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -9864,12 +10037,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -9904,7 +10077,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 39.966667,
+          "score": 43.356667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -9921,12 +10094,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -9936,7 +10109,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 39.44,
+          "score": 42.925,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -9953,23 +10126,23 @@
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10084,8 +10257,8 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -10095,22 +10268,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3-flash"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -10142,8 +10315,8 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -10224,8 +10397,8 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -10262,8 +10435,8 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -10320,7 +10493,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 37.445608,
+          "score": 37.775608,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -10343,12 +10516,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10358,7 +10531,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 37.304099,
+          "score": 39.564099,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -10381,12 +10554,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10396,27 +10569,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 4.416794,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 42.829924,
+          "score": 44.524924,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -10439,12 +10612,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10454,7 +10627,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 29.919394,
+          "score": 30.414394,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -10471,12 +10644,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10511,7 +10684,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 39.966667,
+          "score": 43.356667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -10528,12 +10701,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10543,7 +10716,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 39.44,
+          "score": 42.925,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -10560,23 +10733,23 @@
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 50.333333,
+              "value": 61.633333,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 18.2,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "glm-5-3-flash"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -10602,6 +10775,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.249324826803397,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "deepseek-v4-1-flash-1017",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+        "release": "deepseek-v4-1-flash-1017",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.200702,
         "creditBurnUsd": 0.301053,
@@ -10686,12 +10882,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 24.932483,
+          "score": 31.818182,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.932483,
+              "value": 31.818182,
               "status": "observed"
             }
           ],
@@ -10851,6 +11047,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.249324826803397,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "deepseek-v4-1-flash-1017",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+        "release": "deepseek-v4-1-flash-1017",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.461969,
         "creditBurnUsd": 0.692953,
@@ -10935,12 +11154,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 24.932483,
+          "score": 31.818182,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.932483,
+              "value": 31.818182,
               "status": "observed"
             }
           ],
@@ -11100,6 +11319,33 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.249324826803397,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "deepseek-v4-1-flash-1017",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+        "release": "deepseek-v4-1-flash-1017",
+        "publishedEffort": "max",
+        "identitySources": [
+          "https://commandcode.ai/models/deepseek-v4-1-flash-ultrafast",
+          "https://x.com/CommandCodeAI/status/2118824521314783243"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 1.605614,
         "creditBurnUsd": 2.408421,
@@ -11214,24 +11460,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 19.891523,
+          "status": "observed",
+          "score": 31.818182,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 31.818182,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -11460,7 +11699,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 54.640917,
+          "score": 54.107583,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -11483,12 +11722,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11529,27 +11768,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 23.461877,
+          "score": 50,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 50,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 61.84303,
+          "score": 61.309697,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11570,19 +11809,19 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11593,7 +11832,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 57.159242,
+          "score": 56.492576,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11610,12 +11849,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11625,7 +11864,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 59.522598,
+          "score": 58.989265,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -11642,12 +11881,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11657,7 +11896,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 52.278333,
+          "score": 51.611667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -11674,12 +11913,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11689,7 +11928,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 54.135833,
+          "score": 53.469167,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -11712,12 +11951,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 85.333333,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "kimi-k3-1-pro",
-                "claude-fable-5-1"
+                "claude-sonnet-5-5",
+                "kimi-k3-1-pro"
               ]
             }
           ],
@@ -11883,12 +12122,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 15.490867,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 15.490867,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -11898,7 +12137,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -12257,12 +12496,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -12272,7 +12511,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -12564,12 +12803,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -12579,7 +12818,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -12741,6 +12980,31 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 16.41,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "alibaba/qwen3.8-max",
+        "effort": "xhigh",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Pi",
+        "identitySources": [
+          "https://commandcode.ai/models/qwen3-8-max",
+          "https://vercel.com/ai-gateway/models/alibaba/qwen3.8-max"
+        ]
+      },
       "aaLcr": {
         "value": 78.666667,
         "source": "Kaggle Benchmarks",
@@ -12883,24 +13147,17 @@
           ]
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 12.539185,
+          "status": "observed",
+          "score": 19.877883,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
-              "status": "estimated",
-              "anchors": [
-                "gemini-3-8-flash",
-                "qwen3-8-27b",
-                "muse-spark-1-3-xhigh"
-              ]
+              "value": 19.877883,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -13129,6 +13386,29 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.154908668430904,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "qwen3-8-27b",
+        "effort": "xhigh",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "b01dee41-c62b-48ed-8d16-984adc405e5c",
+        "release": "qwen3-8-27b",
+        "publishedEffort": "xhigh"
+      },
       "taskCost": {
         "planAdjustedUsd": 1.612853,
         "creditBurnUsd": 2.41928,
@@ -13213,12 +13493,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 15.490867,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 15.490867,
+              "value": 5.521782,
               "status": "observed"
             }
           ],
@@ -13515,12 +13795,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -13530,7 +13810,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -13901,12 +14181,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -13916,7 +14196,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -14257,12 +14537,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -14272,7 +14552,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -14563,12 +14843,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -14578,7 +14858,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -14876,12 +15156,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 15.490867,
+          "score": 5.521782,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 15.490867,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -14891,7 +15171,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -15128,7 +15408,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -15295,12 +15575,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -15310,7 +15590,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -15608,12 +15888,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -15623,7 +15903,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -15978,12 +16258,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -15993,7 +16273,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -16281,7 +16561,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 49.715592,
+          "score": 48.605592,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -16290,19 +16570,19 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 21.6,
+              "value": 20,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16312,19 +16592,19 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 30.3,
+              "value": 23.2,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16380,48 +16660,48 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 19.527363,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 19.527363,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 48.764722,
+          "score": 48.62899,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 57.407407,
+              "value": 56.365741,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16431,8 +16711,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16442,8 +16722,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16456,17 +16736,17 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 34.378333,
+          "score": 33.616363,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16476,19 +16756,19 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 30.3,
+              "value": 23.2,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16500,17 +16780,17 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 43.136942,
+          "score": 43.364214,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16520,8 +16800,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16531,8 +16811,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16544,17 +16824,17 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 49.238333,
+          "score": 48.518333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 21.6,
+              "value": 20,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16564,8 +16844,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16575,8 +16855,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16588,17 +16868,17 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 48.7775,
+          "score": 46.8775,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 21.6,
+              "value": 20,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16608,8 +16888,8 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
@@ -16619,19 +16899,19 @@
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 30.3,
+              "value": 23.2,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
-                "grok-4-7",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "grok-4-7"
               ]
             }
           ],
@@ -16795,12 +17075,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -16810,7 +17090,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -17168,12 +17448,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -17183,7 +17463,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -17422,6 +17702,34 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.26237518589335,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "mimo-v2-6-pro",
+        "effort": "high",
+        "effortBasis": "single-enabled-setting",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
+        "release": "mimo-v2-6-pro",
+        "publishedEffort": null,
+        "reasoningTokens": 408145,
+        "identitySources": [
+          "https://commandcode.ai/models/mimo-v2-6-pro",
+          "https://mimo.mi.com/docs/en-US/api/chat/responses-post"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 0.171453,
         "creditBurnUsd": 0.25718,
@@ -17536,24 +17844,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 19.891523,
+          "status": "observed",
+          "score": 53.348754,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
-              "status": "estimated",
-              "anchors": [
-                "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
-              ]
+              "value": 53.348754,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -17765,6 +18066,34 @@
         "effort": null
       },
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.26237518589335,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "mimo-v2-6-pro",
+        "effort": "high",
+        "effortBasis": "single-enabled-setting",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
+        "release": "mimo-v2-6-pro",
+        "publishedEffort": null,
+        "reasoningTokens": 408145,
+        "identitySources": [
+          "https://commandcode.ai/models/mimo-v2-6-pro-ultraspeed",
+          "https://mimo.mi.com/docs/en-US/api/chat/responses-post"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 1.714536,
         "creditBurnUsd": 2.571804,
@@ -17879,24 +18208,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 19.891523,
+          "status": "observed",
+          "score": 53.348754,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
-              "status": "estimated",
-              "anchors": [
-                "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
-              ]
+              "value": 53.348754,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -18223,22 +18545,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -18446,6 +18768,29 @@
       "targetReasoningEffort": null,
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.010482180293501,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "nvidia-nemotron-3-ultra-550b-a55b",
+        "effort": null,
+        "effortBasis": "fixed",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "5b52def2-ac9b-4465-ad80-91ea8079e253",
+        "release": "nemotron-3-ultra-550b-a55b",
+        "publishedEffort": null
+      },
       "taskCost": {
         "planAdjustedUsd": 1.81767,
         "creditBurnUsd": 2.726505,
@@ -18530,12 +18875,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "observed"
             }
           ],
@@ -18779,12 +19124,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -18794,7 +19139,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -19035,22 +19380,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 26.894154,
+          "score": 59.090909,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
+              "value": 59.090909,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5-5",
                 "gpt-6-2-astra",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -19207,6 +19552,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.23461876950156,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "claude-fable-5-1",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "3e87c73e-a257-495e-9730-367a66229811",
+        "release": "claude-fable-5-1",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 13.051379,
         "creditBurnUsd": 13.051379,
@@ -19291,12 +19659,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 23.461877,
+          "score": 21.022172,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 21.022172,
               "status": "observed"
             }
           ],
@@ -19568,12 +19936,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 23.461877,
+          "score": 21.022172,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 21.022172,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
@@ -19583,7 +19951,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -19774,6 +20142,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.26894153661864,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "claude-opus-5-5",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+        "release": "claude-opus-5-5",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 10.036202,
         "creditBurnUsd": 10.036202,
@@ -19858,12 +20249,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 26.894154,
+          "score": 59.090909,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
+              "value": 59.090909,
               "status": "observed"
             }
           ],
@@ -20023,6 +20414,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.258545770567787,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "claude-opus-5",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "b8fc61f7-5e9a-49e6-8547-6ac56db24627",
+        "release": "claude-opus-5",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 11.821496,
         "creditBurnUsd": 11.821496,
@@ -20107,12 +20521,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 25.854577,
+          "score": 50,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 25.854577,
+              "value": 50,
               "status": "observed"
             }
           ],
@@ -20384,12 +20798,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -20399,7 +20813,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -20724,12 +21138,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 4.416794,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -20739,7 +21153,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -20957,7 +21371,7 @@
       "name": "Claude Sonnet 5.5",
       "free": false,
       "routeId": "claude-sonnet-5-5",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
@@ -20967,6 +21381,31 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 37.5,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "anthropic/claude-sonnet-5.5",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Claude Code",
+        "identitySources": [
+          "https://commandcode.ai/models/claude-sonnet-5-5",
+          "https://vercel.com/ai-gateway/models/anthropic/claude-sonnet-5.5"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 6.680414,
         "creditBurnUsd": 10.020621,
@@ -21050,24 +21489,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 26.894154,
+          "status": "observed",
+          "score": 79.576631,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
-              "status": "estimated",
-              "anchors": [
-                "kimi-k3-1-pro",
-                "claude-opus-5-5",
-                "gpt-6-2-sol"
-              ]
+              "value": 79.576631,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "observed",
@@ -21223,6 +21655,31 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 14.94,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "anthropic/claude-sonnet-5",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Claude Code",
+        "identitySources": [
+          "https://commandcode.ai/models/claude-sonnet-5",
+          "https://vercel.com/ai-gateway/models/anthropic/claude-sonnet-5"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 9.043635,
         "creditBurnUsd": 9.043635,
@@ -21333,24 +21790,17 @@
           ]
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 12.539185,
+          "status": "observed",
+          "score": 18.215739,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
-              "status": "estimated",
-              "anchors": [
-                "qwen3-8-27b",
-                "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash"
-              ]
+              "value": 18.215739,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -21652,12 +22102,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -21667,7 +22117,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -21942,12 +22392,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -21957,7 +22407,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -22255,12 +22705,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -22270,7 +22720,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -22496,6 +22946,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.369261477045908,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-6-astra",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+        "release": "gpt-6-astra",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 6.244667,
         "creditBurnUsd": 6.244667,
@@ -22580,12 +23053,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 36.926148,
+          "score": 77.454241,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 36.926148,
+              "value": 77.454241,
               "status": "observed"
             }
           ],
@@ -22836,12 +23309,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 26.894154,
+          "score": 59.090909,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
+              "value": 59.090909,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -22851,7 +23324,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -23067,6 +23540,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.467980295566502,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-6-2-astra",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
+        "release": "gpt-6-2-astra",
+        "publishedEffort": "max"
+      },
       "sciCode": {
         "value": 53.608247,
         "source": "Kaggle Benchmarks",
@@ -23165,12 +23661,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 46.79803,
+          "score": 87.524622,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 46.79803,
+              "value": 87.524622,
               "status": "observed"
             }
           ],
@@ -23330,6 +23826,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.515716801387236,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-6-2-sol",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
+        "release": "gpt-6-2-sol",
+        "publishedEffort": "max"
+      },
       "sciCode": {
         "value": 50.859107,
         "source": "Kaggle Benchmarks",
@@ -23428,12 +23947,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 51.57168,
+          "score": 94.4082,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 51.57168,
+              "value": 94.4082,
               "status": "observed"
             }
           ],
@@ -23677,22 +24196,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 23.461877,
+          "score": 21.022172,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 21.022172,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-sol",
                 "claude-fable-5-1",
-                "gpt-6-2-astra"
+                "gemini-4-argon"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -23933,22 +24452,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 23.461877,
+          "score": 21.022172,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 21.022172,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
                 "claude-fable-5-1",
-                "gpt-6-2-sol"
+                "claude-sonnet-5-5"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -24105,6 +24624,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.463158172139356,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-6-sol",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
+        "release": "gpt-6-sol",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 2.4658,
         "creditBurnUsd": 2.4658,
@@ -24189,12 +24731,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 46.315817,
+          "score": 87.100397,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 46.315817,
+              "value": 87.100397,
               "status": "observed"
             }
           ],
@@ -24354,6 +24896,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.235268161578884,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-6-luna",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
+        "release": "gpt-6-luna",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.101304,
         "creditBurnUsd": 0.151956,
@@ -24438,12 +25003,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 23.526816,
+          "score": 21.156509,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.526816,
+              "value": 21.156509,
               "status": "observed"
             }
           ],
@@ -24720,12 +25285,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -24735,7 +25300,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -24926,6 +25491,29 @@
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.250534966955139,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gpt-5-6-terra",
+        "effort": "max",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "bcf8db0a-3bb6-4d82-9516-0f57370c85a6",
+        "release": "gpt-5-6-terra",
+        "publishedEffort": "max"
+      },
       "taskCost": {
         "planAdjustedUsd": 3.734902,
         "creditBurnUsd": 3.734902,
@@ -25010,12 +25598,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 25.053497,
+          "score": 33.482041,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 25.053497,
+              "value": 33.482041,
               "status": "observed"
             }
           ],
@@ -25259,12 +25847,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -25274,7 +25862,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -25552,12 +26140,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -25567,7 +26155,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -25810,7 +26398,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 45.586225,
+          "score": 46.142225,
           "inputs": [
             {
               "benchmark": "lcr",
@@ -25821,12 +26409,12 @@
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 49.6805,
+              "value": 51.7605,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -25836,19 +26424,19 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 25.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -25860,17 +26448,17 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 44.924972,
+          "score": 46.665988,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 49.6805,
+              "value": 51.7605,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -25880,19 +26468,19 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
-              "value": 56.83609,
+              "value": 62.202865,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -25902,8 +26490,8 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -25916,27 +26504,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 19.527363,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 19.527363,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 47.894167,
+          "score": 47.133434,
           "inputs": [
             {
               "benchmark": "lcr",
@@ -25947,23 +26535,23 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 59.027778,
+              "value": 55.902778,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -25973,8 +26561,8 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -25986,7 +26574,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 34.295,
+          "score": 34.02803,
           "inputs": [
             {
               "benchmark": "lcr",
@@ -25997,23 +26585,23 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 25.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -26024,7 +26612,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 41.288175,
+          "score": 42.243448,
           "inputs": [
             {
               "benchmark": "lcr",
@@ -26035,23 +26623,23 @@
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
-              "value": 16.666667,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
-              "value": 49.6805,
+              "value": 51.7605,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -26077,8 +26665,8 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -26088,8 +26676,8 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -26100,7 +26688,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 43.974167,
+          "score": 43.214167,
           "inputs": [
             {
               "benchmark": "lcr",
@@ -26115,8 +26703,8 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
@@ -26126,19 +26714,19 @@
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 25.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
-                "glm-5-3",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh",
+                "glm-5-3"
               ]
             }
           ],
@@ -26238,7 +26826,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -26450,12 +27038,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -26465,7 +27053,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -26693,6 +27281,31 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 35.19,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "google/gemini-4-carbon",
+        "effort": "high",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Pi",
+        "identitySources": [
+          "https://commandcode.ai/models/gemini-4-carbon",
+          "https://vercel.com/ai-gateway/models/google/gemini-4-carbon"
+        ]
+      },
       "aaLcr": {
         "value": 79.333333,
         "source": "Kaggle Benchmarks",
@@ -26783,24 +27396,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 26.894154,
+          "status": "observed",
+          "score": 72.727273,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
-              "status": "estimated",
-              "anchors": [
-                "gpt-6-2-astra",
-                "gpt-6-2-sol",
-                "claude-opus-5-5"
-              ]
+              "value": 72.727273,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "estimated",
@@ -27061,12 +27667,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 26.894154,
+          "score": 59.090909,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.894154,
+              "value": 59.090909,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -27076,7 +27682,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -27223,7 +27829,7 @@
       "name": "Gemini 4 Argon",
       "free": false,
       "routeId": "google/gemini-4-argon",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
@@ -27233,6 +27839,31 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "CWE-bench v2",
+        "source": "cwe",
+        "sourceUrl": "https://cwe-bench.com/",
+        "sourceField": "Pass@1 (250 tasks)",
+        "rawValue": 65,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 9,
+        "publishedId": "Gemini 4 Argon",
+        "effort": "high",
+        "effortBasis": "published-protocol",
+        "capturedAt": "2026-12-14T11:30:38.364Z",
+        "harness": "Antigravity",
+        "edition": "December 12, 2026",
+        "identitySources": [
+          "https://commandcode.ai/models/gemini-4-argon"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 3.530825,
         "creditBurnUsd": 3.530825,
@@ -27316,24 +27947,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 23.461877,
+          "status": "observed",
+          "score": 66.374269,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
-              "status": "estimated",
-              "anchors": [
-                "claude-fable-5-1",
-                "gpt-6-2-astra",
-                "gpt-6-2-sol"
-              ]
+              "value": 66.374269,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "observed",
@@ -27489,6 +28113,29 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.145379023883697,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "gemini-3-8-flash",
+        "effort": "high",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
+        "release": "gemini-3-8-flash",
+        "publishedEffort": "high"
+      },
       "taskCost": {
         "planAdjustedUsd": 4.028964,
         "creditBurnUsd": 6.043446,
@@ -27573,12 +28220,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 14.537902,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 4.416794,
               "status": "observed"
             }
           ],
@@ -27805,7 +28452,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -27843,7 +28490,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -27853,22 +28500,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -27901,7 +28548,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -27933,7 +28580,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -27990,7 +28637,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28022,7 +28669,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -28033,7 +28680,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "grok-4-7"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28095,7 +28742,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 33.6904,
+          "score": 32.8104,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -28118,12 +28765,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 30.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28161,7 +28808,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28171,22 +28818,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 4.416794,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -28219,7 +28866,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28229,7 +28876,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 28.787424,
+          "score": 27.467424,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -28246,12 +28893,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 30.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28308,7 +28955,7 @@
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28318,7 +28965,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 46.688333,
+          "score": 44.928333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -28340,18 +28987,18 @@
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 30.3,
+              "value": 21.5,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
                 "gemini-3-8-flash",
-                "muse-spark-1-3-xhigh"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -28489,12 +29136,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -28504,7 +29151,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -28779,12 +29426,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -28794,7 +29441,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -29035,12 +29682,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -29050,7 +29697,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -29356,12 +30003,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 23.461877,
+          "score": 21.022172,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 23.461877,
+              "value": 21.022172,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5",
@@ -29371,7 +30018,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -29758,12 +30405,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 24.932483,
+          "score": 31.818182,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.932483,
+              "value": 31.818182,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -29773,7 +30420,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -30139,12 +30786,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -30154,7 +30801,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -30436,12 +31083,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
@@ -30451,7 +31098,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -30608,6 +31255,29 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.125391849529781,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "muse-spark-1-3-xhigh",
+        "effort": "xhigh",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "d5170215-69be-4129-849b-26d8d8825bfc",
+        "release": "muse-spark-1-3",
+        "publishedEffort": "xhigh"
+      },
       "taskCost": {
         "planAdjustedUsd": 0.045995,
         "creditBurnUsd": 0.068993,
@@ -30699,12 +31369,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "observed"
             }
           ],
@@ -30984,22 +31654,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -31314,12 +31984,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31329,7 +31999,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -31627,12 +32297,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31642,7 +32312,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -31940,12 +32610,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -31955,7 +32625,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -32146,6 +32816,29 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.269178891978752,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "grok-4-7",
+        "effort": "xhigh",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "59627802-1546-422c-9a65-65b61c022d36",
+        "release": "grok-4-7",
+        "publishedEffort": "xhigh"
+      },
       "taskCost": {
         "planAdjustedUsd": 5.181026,
         "creditBurnUsd": 7.771539,
@@ -32230,12 +32923,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 26.917889,
+          "score": 68.181818,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 26.917889,
+              "value": 68.181818,
               "status": "observed"
             }
           ],
@@ -32385,7 +33078,7 @@
       "name": "Grok 4.6",
       "free": false,
       "routeId": "xai/grok-4.6",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
@@ -32395,6 +33088,31 @@
       "targetReasoningEffort": "xhigh",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "Vercel DeepsecBench",
+        "source": "vercel",
+        "sourceUrl": "https://vercel.com/ai-gateway/leaderboards/deepsecbench",
+        "sourceField": "F2",
+        "rawValue": 16.1,
+        "rawScale": [
+          0,
+          100
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "xai/grok-4.6",
+        "effort": "xhigh",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.499Z",
+        "harness": "Pi",
+        "identitySources": [
+          "https://commandcode.ai/models/grok-4-6",
+          "https://vercel.com/ai-gateway/models/xai/grok-4.6"
+        ]
+      },
       "taskCost": {
         "planAdjustedUsd": 3.119979,
         "creditBurnUsd": 4.679968,
@@ -32478,24 +33196,17 @@
           "missingComponents": []
         },
         "security-reviewer": {
-          "status": "estimated",
-          "score": 12.539185,
+          "status": "observed",
+          "score": 19.527363,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
-              "status": "estimated",
-              "anchors": [
-                "grok-4-7",
-                "muse-spark-1-3-xhigh",
-                "deepseek-v4-1-flash-1017"
-              ]
+              "value": 19.527363,
+              "status": "observed"
             }
           ],
-          "missingComponents": [
-            "deepsecBenchAA"
-          ]
+          "missingComponents": []
         },
         "code-reviewer": {
           "status": "observed",
@@ -32710,7 +33421,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32720,7 +33431,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 42.220021,
+          "score": 42.276687,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -32743,12 +33454,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 61.633333,
+              "value": 61.916667,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32758,27 +33469,27 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 45.316844,
+          "score": 45.359344,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -32801,12 +33512,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 61.633333,
+              "value": 61.916667,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32838,7 +33549,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32873,7 +33584,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 46.783333,
+          "score": 46.868333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -32890,12 +33601,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 61.633333,
+              "value": 61.916667,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32905,7 +33616,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 46.941667,
+          "score": 47.0125,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -32922,12 +33633,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 61.633333,
+              "value": 61.916667,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             },
             {
@@ -32938,7 +33649,7 @@
               "anchors": [
                 "gemini-3-8-flash",
                 "muse-spark-1-3-xhigh",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh"
               ]
             }
           ],
@@ -32964,6 +33675,29 @@
       "targetReasoningEffort": "high",
       "reference": null,
       "historicalCatalogueIntelligence": null,
+      "securityReview": {
+        "status": "observed",
+        "measurementKind": "observed",
+        "metricVersion": "matched-release-percentile-v1",
+        "implementation": "DeepsecBench-AA",
+        "source": "aa",
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/deepsecbench-aa",
+        "sourceField": "median F2",
+        "rawValue": 0.1496138996139,
+        "rawScale": [
+          0,
+          1
+        ],
+        "normalization": "matched-release-percentile-v1",
+        "referenceReleases": 11,
+        "publishedId": "mistral-large-4",
+        "effort": "high",
+        "effortBasis": "declared",
+        "capturedAt": "2026-12-14T11:30:38.241Z",
+        "modelUuid": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
+        "release": "mistral-large-4",
+        "publishedEffort": "high"
+      },
       "taskCost": {
         "planAdjustedUsd": 2.705678,
         "creditBurnUsd": 4.058517,
@@ -33055,12 +33789,12 @@
         },
         "security-reviewer": {
           "status": "observed",
-          "score": 14.96139,
+          "score": 4.545455,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.96139,
+              "value": 4.545455,
               "status": "observed"
             }
           ],
@@ -33295,7 +34029,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 46.637783,
+          "score": 46.90445,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -33303,9 +34037,9 @@
               "value": 53.521,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -33314,20 +34048,20 @@
               "value": 17.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -33336,9 +34070,9 @@
               "value": 23.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33394,70 +34128,70 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 24.286135,
+          "score": 19.527363,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 24.286135,
+              "value": 19.527363,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 50.123207,
+          "score": 48.345934,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 25.757576,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 57.407407,
+              "value": 55.902778,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 53.016667,
+              "value": 62.433333,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33470,28 +34204,28 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 38.851212,
+          "score": 34.03303,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 25.757576,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -33500,9 +34234,9 @@
               "value": 23.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33514,17 +34248,17 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 46.256593,
+          "score": 42.659623,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
-              "value": 25.757576,
+              "value": 17.171717,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -33533,20 +34267,20 @@
               "value": 53.521,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33558,7 +34292,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 43.561667,
+          "score": 46.72,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -33566,31 +34300,31 @@
               "value": 17.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 53.016667,
+              "value": 62.433333,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33602,7 +34336,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 42.970834,
+          "score": 45.658333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -33610,31 +34344,31 @@
               "value": 17.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 79.666667,
+              "value": 81,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 53.016667,
+              "value": 62.433333,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -33643,9 +34377,9 @@
               "value": 23.2,
               "status": "estimated",
               "anchors": [
+                "grok-4-6-xhigh",
                 "grok-4-7",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -33749,15 +34483,15 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 19.891523,
+          "score": 13.636364,
           "inputs": [
             {
               "method": "matched-role-diagnostics-v1",
               "covers": [
-                "deepsecBenchAA"
+                "securityReview"
               ],
               "weight": 1,
-              "value": 19.891523,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -34027,22 +34761,22 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 12.539185,
+          "score": 3.809559,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 12.539185,
+              "value": 3.809559,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
-                "gemini-3-8-flash",
-                "qwen3-8-27b"
+                "grok-4-6-xhigh",
+                "gemini-3-8-flash"
               ]
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -34383,12 +35117,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 14.537902,
+          "score": 4.416794,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 14.537902,
+              "value": 4.416794,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -34398,7 +35132,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -34746,12 +35480,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -34761,7 +35495,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -35002,12 +35736,12 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 1.048218,
+          "score": 0.318462,
           "inputs": [
             {
-              "benchmark": "deepsecBenchAA",
+              "benchmark": "securityReview",
               "weight": 1,
-              "value": 1.048218,
+              "value": 0.318462,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -35017,7 +35751,7 @@
             }
           ],
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -35203,7 +35937,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {
@@ -35299,7 +36033,7 @@
           "status": "unavailable",
           "score": null,
           "missingComponents": [
-            "deepsecBenchAA"
+            "securityReview"
           ]
         },
         "code-reviewer": {

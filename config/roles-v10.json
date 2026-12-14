@@ -246,6 +246,23 @@
       "lifecycle": "current",
       "experimental": true,
       "normalization": "raw-comparator"
+    },
+    "securityReview": {
+      "sourceField": "securityReview",
+      "label": "Security review percentile",
+      "version": "matched-release-percentile-v1",
+      "implementation": "Published review leaderboards",
+      "rawRange": [
+        0,
+        100
+      ],
+      "multiplier": 1,
+      "offset": 0,
+      "scale": "0-100",
+      "lifecycle": "current",
+      "experimental": false,
+      "external": true,
+      "normalization": "matched-release-percentile-v1"
     }
   },
   "roles": [
@@ -284,7 +301,7 @@
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
       "codingAdjusted": false,
-      "externalBenchmark": "deepsecBenchAA"
+      "externalBenchmark": "securityReview"
     },
     {
       "id": "code-reviewer",

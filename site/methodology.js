@@ -19,9 +19,16 @@ function coverageByRole(d){
     return '<tr><td>'+esc(label)+'</td><td>'+full+'/'+models.length+' ('+pct(full,models.length)+')</td><td>'+estimated+'</td><td>'+pct(observed,models.length)+'</td><td>'+identities.present+'/'+identities.total+'</td><td>'+identities.observedIntelligence+'</td></tr>';
   });
   const total=models.length*d.roles.length;
+  const measuredReviews=models.filter(m=>m.roleScores['security-reviewer']?.status==='valid')
+    .map(m=>m.benchmarkProvenance.securityReview).filter(Boolean);
+  const counts=new Map();
+  for(const r of measuredReviews)counts.set(r.implementation,1+(counts.get(r.implementation)??0));
+  const distinct=new Set(measuredReviews.map(r=>[r.source,r.publishedId,r.effort].join('/'))).size;
+  const reviewNote=counts.size?'<p><strong>Security Reviewer</strong> · '+[...counts].sort((a,b)=>b[1]-a[1])
+    .map(([source,n])=>esc(source)+' '+n).join(' · ')+' · '+distinct+' distinct measured configurations across '+measuredReviews.length+' offers. Serving variants can share one result.</p>':'';
   return '<h2>Coverage by role</h2><p><strong>'+measured+'/'+total+' fully measured scores ('+pct(measured,total)+')</strong> · Mean observed weight <strong>'+pct(weight,total)+'</strong></p>'
     +'<p>Each eligible offer counts once per role. A fully measured score requires every input. Mean observed weight also credits the measured parts of mixed scores. The last two columns count distinct mapped Artificial Analysis identities.</p>'
-    +'<div class="table-wrap"><table><thead><tr><th>Role</th><th>Fully measured offers</th><th>Estimated offers</th><th>Observed weight</th><th>Fully measured AA identities</th><th>Also observed Intelligence v5</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+    +reviewNote+'<div class="table-wrap"><table><thead><tr><th>Role</th><th>Fully measured offers</th><th>Estimated offers</th><th>Observed weight</th><th>Fully measured AA identities</th><th>Also observed Intelligence v5</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 }
 async function load(){
   try{
@@ -30,7 +37,7 @@ async function load(){
     document.querySelector('#methodStatus').innerHTML=`Snapshot <strong>${esc(d.date)}</strong> · methodology v${d.methodologyVersion}`;
     if(d.methodologyVersion>=10){
       document.querySelector('#coverage').innerHTML=coverageByRole(d);
-      document.querySelector('#caiCounts').textContent='CAI is not part of v10 role scores. Statistical Intelligence and CAI estimators are disabled. Documented role analogies rank by their point estimate and retain a separate heuristic range. Security estimates are labeled separately from observed DeepsecBench-AA F2. FrontierCode 2.0 and Terminal-Bench-Science are separate diagnostic panels.';
+      document.querySelector('#caiCounts').textContent='CAI is not part of v10 role scores. Statistical Intelligence and CAI estimators are disabled. Documented role analogies rank by their point estimate and retain a separate heuristic range. A security estimate never counts as a published review measurement. FrontierCode 2.0 and Terminal-Bench-Science are separate diagnostic panels.';
       document.querySelector('#validation').innerHTML='<h2>Complete model profiles</h2><p>Every eligible model has all eight role scores. Existing observations and their contributions remain exact. Missing contributions use up to three nearby, fully observed eight-role profiles, matched on at least two shared measured core benchmarks. External targets must first pass a documented evidence recipe; only measured reference profiles supply matching features. The point estimate supplies the missing contribution. Policy margins of 25, 35 or 40 points describe uncertainty in the reference transfer. These are heuristic analogies, not validated cross-domain predictions or confidence intervals. Raw missing benchmark fields stay absent; no AA measurement is invented. If the profile cannot be completed, the model is excluded from all rankings and portfolios with one model-level issue. All models with a complete role profile compete for each role within the applicable price limits. Each role records its observed and estimated contributions and their weights. Only the two newest numeric generations per series are active; Claude tiers are separate series. Historical rows remain diagnostic.</p>';
       document.querySelector('#rolesMethod').innerHTML='<h2>Selective role scores</h2>'+d.roles.map(r=>`<div class="role-method"><h3>${esc(r.label)}</h3><p>${esc(r.purpose)}</p><div class="weights">${Object.entries(r.weights??{[r.externalBenchmark]:1}).map(([key,w])=>`<span class="weight">${esc(d.benchmarks[key].label)} <strong>${Math.round(w*100)}%</strong></span>`).join('')}</div></div>`).join('');
       document.querySelectorAll('[data-legacy-methodology]').forEach(el=>{el.hidden=true;});

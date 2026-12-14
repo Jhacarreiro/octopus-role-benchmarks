@@ -1,3 +1,5 @@
+import {parseVercel,parseCwe} from './lib/review-boards.mjs';
+import {prepareReview,reviewPercentile} from './lib/security-review.mjs';
 import {attachDeepsec,collectDeepsec} from './aa-deepsecbench.mjs';
 import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import './test-benchmark-task-cost.mjs';
@@ -17,6 +19,7 @@ const root=path.resolve(import.meta.dirname,'..');
 const inputs=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-10-28-selective-inputs.json')));
 // Supplement the frozen route fixture with a separately dated AA directory.
 inputs.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
+inputs.reviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-review-boards.json')));
 const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
 // The same questions and unit prices can produce different task costs. AA's
@@ -61,11 +64,65 @@ validateRoleSnapshot(snapshot,config);
   }
   const model=snapshot.models.find(m=>Number.isFinite(m.benchmarks.deepsecBenchAA));
   const measured=inputs.deepsecBenchAA.rows.find(r=>r.id===model.aaModel.id);
-  assert.equal(model.roleScores['security-reviewer'].score,Number((measured.score*100).toFixed(6)));
+  assert.equal(model.benchmarks.deepsecBenchAA,Number((measured.score*100).toFixed(6)));
   assert.equal(model.benchmarkProvenance.deepsecBenchAA.capturedAt,inputs.deepsecBenchAA.capturedAt);
   const tainted=structuredClone(snapshot);
   tainted.models.find(m=>m.name===model.name).benchmarkProvenance.deepsecBenchAA.sourceUrl='https://example.test/composite';
   assert.throws(()=>validateRoleSnapshot(tainted,config),/Invalid DeepsecBench-AA evidence/);
+}
+{
+  // More settings for a release cannot give it additional weight. Values
+  // outside the measured interval retain their ordering, including zero.
+  const refs=new Map([['alpha',[20,20]],['beta',[80]]]);
+  assert.equal(reviewPercentile(20,refs),25);
+  assert.equal(reviewPercentile(50,refs),50);
+  assert.equal(reviewPercentile(0,refs),0);
+  assert.ok(reviewPercentile(10,refs)<reviewPercentile(15,refs));
+
+  const boards={aa:inputs.deepsecBenchAA,...inputs.reviewBoards};
+  const {select}=prepareReview(boards);
+  const route=(id,effort,release)=>({
+    targetReasoningEffort:effort,routeCapabilities:{id,reasoning:true,efforts:[effort],sourceUrl:'https://example.test/route'},
+    effortReference:release?boards.aa.rows.find(r=>r.release===release):undefined
+  });
+  const mimo='xiaomi/mimo-v2.6-pro',m=route(mimo,'high','mimo-v2-6-pro');
+  assert.equal(select(m,mimo).record.effortBasis,'single-enabled-setting');
+  const noTokens=structuredClone(boards);
+  delete noTokens.aa.rows.find(r=>r.release==='mimo-v2-6-pro').reasoningTokens;
+  assert.equal(prepareReview(noTokens).select(m,mimo),null);
+  const alt='google/gemini-4-carbon',other=route(alt,'high');
+  other.aaModel={release:'gemini-4-carbon',slug:'gemini-4-carbon',effort:'high'};
+  assert.equal(select(other,alt).record.source,'vercel');
+  assert.equal(select(other,alt+'-preview'),null);
+  assert.equal(select({...other,aaModel:{release:'gemini-4-neon'}},alt),null);
+  assert.equal(select({...other,targetReasoningEffort:'max'},alt),null);
+  const hy='tencent/hy4-preview';
+  assert.equal(select(route(hy,'high'),hy).record.source,'cwe');
+  const conflict=structuredClone(boards);
+  conflict.vercel.rows[0].score=conflict.vercel.rows[0].score>50?0:100;
+  assert.throws(()=>prepareReview(conflict),/Inconsistent DeepsecBench F2/);
+
+  const changed=structuredClone(snapshot);
+  const recorded=changed.models.find(m=>m.benchmarkProvenance.securityReview);
+  recorded.benchmarkProvenance.securityReview.rawValue=0.12345;
+  assert.throws(()=>validateRoleSnapshot(changed,config),/Invalid security review measurement/);
+}
+{
+  const columns=['#','Model','Score','Recall','Precision','FP','Cost','Total time','Tokens (K)','Harness'];
+  const header='<thead><tr>'+columns.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead>';
+  const link='<a href="/ai-gateway/models/lab/model"><span>Model <span>max</span></span><span>lab/model</span></a>';
+  const cells=['1',link,'50.00','50%','50%','1','$10','1h','100','Pi'];
+  const page='<table>'+header+'<tbody><tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr></tbody></table>';
+  assert.equal(parseVercel(page)[0].effort,'max');
+  assert.throws(()=>parseVercel(page.replace('50.00','')),/Invalid review/);
+  const combined='<div id="leaderboard">Results as of December 12, 2026, on all 250 tasks, public and held-out.'+
+    '<table><thead><tr><th>Pass@1</th></tr></thead><tbody><tr data-model="Sample">'+
+    '<td>1</td><td>Sample</td><td>Runner</td><td data-k="p1" data-p1-all="50" data-p1-public="70">50.0%</td>'+
+    '</tr></tbody></table></div><p>four rollouts on each of the 250 tasks, at high reasoning.</p>';
+  const html=combined.replace('data-model="Sample"','data-model="Sample" data-p1-all="50"');
+  assert.equal(parseCwe(html).rows[0].score,50);
+  assert.throws(()=>parseCwe(html.replace('50.0%','70.0%')),/Conflicting/);
+  assert.throws(()=>parseCwe(html.replace('250 tasks, public','100 tasks, public')),/protocol/);
 }
 const assessment=assessCatalogue(snapshot,inputs.offers);
 assert.equal(assessment.entries.length,inputs.offers.length,'Every raw offer must have an assessment');
@@ -222,6 +279,7 @@ assert.ok(portfolioIntelligence(prime)<prime.approximation.intelligence.estimate
 assert.equal(portfolioRoleQuality(prime,'implementer'),prime.roleScores.implementer.score);
 assert.ok(Number.isFinite(portfolioRoleQuality(prime,'security-reviewer')));
 assert.equal(prime.roleScores['security-reviewer'].status,'estimated');
+assert.equal(prime.benchmarks.securityReview,undefined,'An estimate has no measured review rank');
 assert.equal(prime.benchmarks.deepsecBenchAA,undefined,'Security analogy must not invent a measured F2');
 assert.equal(independentEvidence(prime,snapshot.models.find(m=>m.name==='Qwen 3.8 Max')),false,'A proxy and its anchor are not independent coding evidence');
 const omni=snapshot.models.find(m=>m.name==='Qwen 3.8 Omni Flash');
@@ -297,10 +355,11 @@ try{
     const counts=new Map();for(const p of Object.values(mode.selections))counts.set(p.family,(counts.get(p.family)??0)+1);
     assert.ok([...counts.values()].every(n=>n<=policy.maxSeatsPerFamily));
     const security=mode.selections['security-reviewer'];
-    const reviewerScore=snapshot.models.find(m=>m.name===security.model).benchmarks.deepsecBenchAA;
+    const selected=snapshot.models.find(m=>m.name===security.model);
+    const reviewerScore=selected.benchmarks.securityReview;
     if(Number.isFinite(reviewerScore)){
-      assert.equal(security.source,'deepsecBenchAA');
-      assert.equal(security.benchmarkProvenance.sourceUrl,'https://artificialanalysis.ai/evaluations/deepsecbench-aa');
+      assert.equal(security.source,'securityReview');
+      assert.deepEqual(security.benchmarkProvenance,selected.benchmarkProvenance.securityReview);
     }else{
       assert.equal(security.source,'estimated-role-quality');
       assert.equal(security.benchmarkProvenance?.measurementKind??'unavailable','unavailable');

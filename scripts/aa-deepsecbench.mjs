@@ -25,9 +25,11 @@ export async function collectDeepsec(request=fetch){
   if(!response.ok)throw Error('DeepsecBench-AA HTTP '+response.status);
   const data=await response.json();
   if(!Array.isArray(data))throw Error('Missing DeepsecBench-AA directory');
-  const rows=data.map(({slug,id,release,effort,score})=>{
+  const rows=data.map(({slug,id,release,effort,score,isReasoning,tokenCounts})=>{
     if(score!=null&&effort!=null&&!effort.slug)throw Error('Invalid DeepsecBench-AA effort for '+slug);
-    return {slug,id,release:release?.slug,effort:effort?.slug??null,score};
+    return {slug,id,release:release?.slug,effort:effort?.slug??null,score,
+      ...(effort==null&&isReasoning===true&&tokenCounts?.reasoningTokens>0
+        ?{reasoningTokens:tokenCounts.reasoningTokens}:{})};
   });
   const measured=indexDeepsecRows(rows);
   return {capturedAt:new Date().toISOString(),rows:[...measured.values()]};

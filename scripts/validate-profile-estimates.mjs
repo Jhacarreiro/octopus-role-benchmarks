@@ -1,14 +1,16 @@
 // The AA directory supplies held-out targets only. Production peers stay fixed.
 import fs from 'node:fs';
+import {prepareReview,reviewPercentile} from './lib/security-review.mjs';
 import {normalizeObservation} from './lib/role-scoring.mjs';
 
 const data=JSON.parse(fs.readFileSync(process.argv[2]??'data/latest.json'));
 const external=data.roles.find(r=>r.id==='security-reviewer').externalBenchmark;
+const review=data.securityReviewSources?prepareReview(data.securityReviewSources):null;
 const sources={
   briefcase:'aa-briefcase',gdpPdfAllPass:'gdp-pdf',lcr:'artificial-analysis-long-context-reasoning',
   hleDiamond:'hle-diamond',automationBenchPartialScore:'automationbench-aa',
   omniscience:'omniscience',terminalBench40:'terminalbench-4-0',scicode:'scicode',
-  cyberIndex:'artificial-analysis-cyber-index',deepsecBenchAA:'deepsecbench-aa'
+  cyberIndex:'artificial-analysis-cyber-index',deepsecBenchAA:'deepsecbench-aa',securityReview:'deepsecbench-aa'
 };
 const keys=[...new Set(data.roles.flatMap(r=>Object.keys(r.weights??{})))];
 const active=new Map(data.models.filter(m=>m.generationEligibility.eligible&&m.aaModel).map(m=>[m.aaModel.id,m]));
@@ -32,8 +34,22 @@ for(const key of [...keys,external]){
       target.vendor=creator.id;
       target.release=release.slug;
     }
-    target.benchmarks[key]=normalizeObservation(row.score,data.benchmarks[key]);
+    if(key==='securityReview'){
+      const captured=data.securityReviewSources.aa.rows.find(x=>x.id===row.id&&x.slug===row.slug);
+      if(!captured)continue;
+      target.benchmarks[key]=reviewPercentile(captured.score*100,review.panels.aa);
+    }else target.benchmarks[key]=normalizeObservation(row.score,data.benchmarks[key]);
     directory.set(id,target);
+  }
+}
+// The extra review boards cover some of the same AA feature identities.
+// Only an exact AA feature vector can join this holdout population.
+if(review)for(const [id,m] of active){
+  const target=directory.get(id);
+  const selected=review.select(m,data.sources.commandCodeMax.providerModels?.[m.name]);
+  if(target&&selected){
+    if(target.slug!==m.aaModel.slug)throw Error('Mismatched review validation identity');
+    target.benchmarks.securityReview=selected.score;
   }
 }
 for(const {aaModel} of anchors){

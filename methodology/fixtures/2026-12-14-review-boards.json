@@ -1,0 +1,247 @@
+{
+  "vercel": {
+    "rows": [
+      {
+        "id": "openai/gpt-6.2-astra",
+        "effort": "xhigh",
+        "score": 61.22,
+        "recall": 56.2,
+        "precision": 95,
+        "harness": "Codex"
+      },
+      {
+        "id": "openai/gpt-6.2-astra",
+        "effort": "medium",
+        "score": 53.81,
+        "recall": 48.5,
+        "precision": 95.8,
+        "harness": "Codex"
+      },
+      {
+        "id": "openai/gpt-6.2-sol",
+        "effort": "xhigh",
+        "score": 47.35,
+        "recall": 42.1,
+        "precision": 95.2,
+        "harness": "Codex"
+      },
+      {
+        "id": "openai/gpt-6.2-sol",
+        "effort": "medium",
+        "score": 44.74,
+        "recall": 39.5,
+        "precision": 95.6,
+        "harness": "Codex"
+      },
+      {
+        "id": "anthropic/claude-sonnet-5.5",
+        "effort": "max",
+        "score": 37.5,
+        "recall": 32.6,
+        "precision": 93.3,
+        "harness": "Claude Code"
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "effort": "max",
+        "score": 37.45,
+        "recall": 32.6,
+        "precision": 92,
+        "harness": "Pi"
+      },
+      {
+        "id": "google/gemini-4-carbon",
+        "effort": "high",
+        "score": 35.19,
+        "recall": 30.5,
+        "precision": 92.3,
+        "harness": "Pi"
+      },
+      {
+        "id": "anthropic/claude-opus-5",
+        "effort": "max",
+        "score": 32.31,
+        "recall": 27.9,
+        "precision": 88,
+        "harness": "Claude Code"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "effort": "max",
+        "score": 29.97,
+        "recall": 25.8,
+        "precision": 87,
+        "harness": "Pi"
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "effort": "high",
+        "score": 28.71,
+        "recall": 24.5,
+        "precision": 93.8,
+        "harness": "Pi"
+      },
+      {
+        "id": "anthropic/claude-opus-5.5",
+        "effort": "max",
+        "score": 26.57,
+        "recall": 22.7,
+        "precision": 81,
+        "harness": "Claude Code"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "effort": "high",
+        "score": 24.71,
+        "recall": 21,
+        "precision": 82.1,
+        "harness": "Pi"
+      },
+      {
+        "id": "zai/glm-5.4",
+        "effort": "max",
+        "score": 22.31,
+        "recall": 18.9,
+        "precision": 81.3,
+        "harness": "Pi"
+      },
+      {
+        "id": "zai/glm-5.3",
+        "effort": "high",
+        "score": 21.82,
+        "recall": 18.5,
+        "precision": 80.7,
+        "harness": "Pi"
+      },
+      {
+        "id": "zai/glm-5.3",
+        "effort": "max",
+        "score": 20.31,
+        "recall": 17.2,
+        "precision": 75.9,
+        "harness": "Pi"
+      },
+      {
+        "id": "zai/glm-5.4",
+        "effort": "high",
+        "score": 18.93,
+        "recall": 15.9,
+        "precision": 81.3,
+        "harness": "Pi"
+      },
+      {
+        "id": "alibaba/qwen3.8-max",
+        "effort": "xhigh",
+        "score": 16.41,
+        "recall": 13.7,
+        "precision": 73.9,
+        "harness": "Pi"
+      },
+      {
+        "id": "xai/grok-4.6",
+        "effort": "xhigh",
+        "score": 16.1,
+        "recall": 13.3,
+        "precision": 100,
+        "harness": "Pi"
+      },
+      {
+        "id": "anthropic/claude-sonnet-5",
+        "effort": "max",
+        "score": 14.94,
+        "recall": 12.4,
+        "precision": 75.6,
+        "harness": "Claude Code"
+      },
+      {
+        "id": "spacexai/grok-4.7",
+        "effort": "xhigh",
+        "score": 10.89,
+        "recall": 9,
+        "precision": 64.7,
+        "harness": "Pi"
+      },
+      {
+        "id": "zai/glm-5.3-flash",
+        "effort": "max",
+        "score": 10.87,
+        "recall": 9,
+        "precision": 62.5,
+        "harness": "Pi"
+      }
+    ],
+    "capturedAt": "2026-12-14T11:30:38.499Z"
+  },
+  "cwe": {
+    "asOf": "December 12, 2026",
+    "rows": [
+      {
+        "id": "Gemini 4 Carbon",
+        "effort": "high",
+        "score": 67.3,
+        "harness": "Antigravity"
+      },
+      {
+        "id": "GPT-6.2 Astra",
+        "effort": "high",
+        "score": 66.8,
+        "harness": "Codex"
+      },
+      {
+        "id": "GPT-6.2 Sol",
+        "effort": "high",
+        "score": 66,
+        "harness": "Codex"
+      },
+      {
+        "id": "Gemini 4 Argon",
+        "effort": "high",
+        "score": 65,
+        "harness": "Antigravity"
+      },
+      {
+        "id": "Hy4",
+        "effort": "high",
+        "score": 64.1,
+        "harness": "Claude Code"
+      },
+      {
+        "id": "DeepSeek-V4.1-Flash (1017)",
+        "effort": "high",
+        "score": 57.6,
+        "harness": "opencode"
+      },
+      {
+        "id": "GLM-5.4",
+        "effort": "high",
+        "score": 49.6,
+        "harness": "opencode"
+      },
+      {
+        "id": "Hy4 Preview",
+        "effort": "high",
+        "score": 47.3,
+        "harness": "opencode"
+      },
+      {
+        "id": "Mistral Large 4",
+        "effort": "high",
+        "score": 45.6,
+        "harness": "opencode"
+      },
+      {
+        "id": "Kimi K3.1 Pro",
+        "effort": "high",
+        "score": 45.3,
+        "harness": "opencode"
+      },
+      {
+        "id": "GLM-5.3",
+        "effort": "high",
+        "score": 42,
+        "harness": "opencode"
+      }
+    ],
+    "capturedAt": "2026-12-14T11:30:38.364Z"
+  }
+}

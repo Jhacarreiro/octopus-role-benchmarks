@@ -143,8 +143,8 @@
         "initialCostUsd": 25.104536,
         "optimizedCostUsd": 10.811441,
         "savingPercent": 56.934311,
-        "positivePointLoss": 14.60922,
-        "meanPositivePointLoss": 1.826153,
+        "positivePointLoss": 15.20922,
+        "meanPositivePointLoss": 1.901153,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -152,12 +152,12 @@
             "from": "Claude Sonnet 5.5",
             "to": "MiniMax M4",
             "initialQuality": 57.668183,
-            "quality": 53.705433,
-            "pointLoss": 3.96275,
+            "quality": 53.105433,
+            "pointLoss": 4.56275,
             "initialCostUsd": 6.680414,
             "costUsd": 1.158184,
             "savingPercent": 82.662991,
-            "requiredSavingPercent": 59.44125,
+            "requiredSavingPercent": 68.44125,
             "observedIntelligence": 46.6982704751241,
             "roleEvidence": "estimated"
           },
@@ -217,7 +217,7 @@
           },
           "security-reviewer": {
             "model": "GPT-6.2 Sol",
-            "quality": 51.57168,
+            "quality": 94.4082,
             "costUsd": 1.01438
           },
           "code-reviewer": {
@@ -372,7 +372,7 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 154,
+        "visitedNodes": 131,
         "initialCostUsd": 25.104536,
         "optimizedCostUsd": 9.853959,
         "savingPercent": 60.748291,
@@ -450,7 +450,7 @@
           },
           "security-reviewer": {
             "model": "GPT-6.2 Sol",
-            "quality": 51.57168,
+            "quality": 94.4082,
             "costUsd": 1.01438
           },
           "code-reviewer": {
