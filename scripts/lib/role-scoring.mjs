@@ -63,7 +63,7 @@ export function validateRoleConfig(config){
   if(config.profileCompletion?.enabled){
     const p=config.profileCompletion;
     if(p.medianBenchmarks!==undefined&&(!Array.isArray(p.medianBenchmarks)||p.maxAnchors!==3||
-      p.medianBenchmarks.some(k=>!config.benchmarks[k]||config.benchmarks[k].experimental||k==='cyberIndex')))
+      p.medianBenchmarks.some(k=>!config.benchmarks[k]||config.benchmarks[k].experimental)))
       throw Error('Invalid median benchmark policy');
     if(!config.approximations?.enabled||config.coverageScope!=='all-roles'||p.method!=='observed-profile-envelope-v1'||[p.minSharedBenchmarks,p.minAnchors,p.maxAnchors,p.reviewDays].some(n=>!Number.isInteger(n)||n<1)||[p.margin,p.securityMargin,p.externalMargin].some(n=>!finite(n)||n>100)||p.minSharedBenchmarks<2||p.minAnchors<2||p.maxAnchors<p.minAnchors||p.maxAnchors>5||p.reviewDays>30||p.margin<25||p.securityMargin<35||p.externalMargin<40)throw new Error('Invalid complete-model profile policy');
   }
@@ -238,6 +238,11 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
       weights.hle=weights.hleDiamond;
       delete weights.hleDiamond;
     }
+  }
+  // The initial Diamond policy kept the external role on the minimum.
+  if(archived&&snapshot.approximationPolicy?.medianBenchmarks&&!snapshot.approximationPolicy.medianBenchmarks.includes('cyberIndex')){
+    const prior=config.profileCompletion.medianBenchmarks.filter(key=>key!=='cyberIndex');
+    config={...config,profileCompletion:{...config.profileCompletion,medianBenchmarks:prior}};
   }
   if(archived&&!snapshot.approximationPolicy?.medianBenchmarks){
     config={...config,profileCompletion:{...config.profileCompletion,medianBenchmarks:undefined,reportUncertainty:false}};

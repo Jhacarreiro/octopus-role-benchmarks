@@ -4129,7 +4129,8 @@
       "lcr",
       "hleDiamond",
       "scicode",
-      "omniscience"
+      "omniscience",
+      "cyberIndex"
     ],
     "maxSeatsPerPortfolio": null,
     "roleRanking": "point-estimate"
@@ -16192,9 +16193,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 25,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 57.8125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -16246,11 +16247,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 89.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -16259,7 +16260,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -16271,10 +16272,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 100
         },
         "code-reviewer": {
@@ -18637,9 +18638,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 39.457515,
-          "rankingQuality": 39.457515,
-          "rankingValue": 57.8125,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
+          "rankingValue": 67.1875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -18691,11 +18692,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 39.457515,
+                "reference": 44.304834,
                 "lower": 0,
                 "upper": 89.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -18704,7 +18705,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 39.457515,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -18716,10 +18717,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 39.457515,
+            "downsidePoints": 44.304834,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 43.75,
+          "balancedQualityPercentile": 56.25,
           "balancedAffordabilityPercentile": 100
         },
         "code-reviewer": {
@@ -20880,9 +20881,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 44.304834,
-          "rankingQuality": 44.304834,
-          "rankingValue": 67.1875,
+          "score": 56.811676,
+          "rankingQuality": 56.811676,
+          "rankingValue": 92.96875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -20934,11 +20935,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 44.304834,
+                "reference": 56.811676,
                 "lower": 9.304834,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -20947,7 +20948,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 44.304834,
+              "value": 56.811676,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -20959,10 +20960,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 47.506842,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 56.25,
+          "balancedQualityPercentile": 90.625,
           "balancedAffordabilityPercentile": 100
         },
         "code-reviewer": {
@@ -22509,9 +22510,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 34.375,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 57.8125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -22563,11 +22564,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -22576,7 +22577,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -22588,10 +22589,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 100
         },
         "code-reviewer": {
@@ -23916,9 +23917,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 37.5,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 67.96875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -23970,11 +23971,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -23983,7 +23984,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -23995,10 +23996,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -25586,9 +25587,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 37.5,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 67.96875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -25640,11 +25641,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -25653,7 +25654,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -25665,10 +25666,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -26934,9 +26935,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 23.4375,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 56.25,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -26988,11 +26989,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -27001,7 +27002,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -27013,10 +27014,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 93.75
         },
         "code-reviewer": {
@@ -30873,8 +30874,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -30927,11 +30928,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -30940,7 +30941,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -30952,7 +30953,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -32281,8 +32282,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -32335,11 +32336,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -32348,7 +32349,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -32360,7 +32361,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -33819,8 +33820,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -33873,11 +33874,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -33886,7 +33887,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -33898,7 +33899,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -35618,8 +35619,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -35672,11 +35673,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -35685,7 +35686,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -35697,7 +35698,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -37338,9 +37339,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 56.432341,
-          "rankingQuality": 56.432341,
-          "rankingValue": 67.1875,
+          "score": 56.811676,
+          "rankingQuality": 56.811676,
+          "rankingValue": 74.21875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -37392,11 +37393,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 56.432341,
+                "reference": 56.811676,
                 "lower": 21.432341,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -37405,7 +37406,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 56.432341,
+              "value": 56.811676,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -37417,10 +37418,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 35.379335,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 81.25,
+          "balancedQualityPercentile": 90.625,
           "balancedAffordabilityPercentile": 25
         },
         "code-reviewer": {
@@ -41821,8 +41822,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -41875,11 +41876,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -41888,7 +41889,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -41900,7 +41901,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -43156,8 +43157,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -43210,11 +43211,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -43223,7 +43224,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -43235,7 +43236,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -44955,8 +44956,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -45009,11 +45010,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -45022,7 +45023,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -45034,7 +45035,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -46754,8 +46755,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -46808,11 +46809,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -46821,7 +46822,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -46833,7 +46834,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -48475,9 +48476,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 37.746116,
-          "rankingQuality": 37.746116,
-          "rankingValue": 43.75,
+          "score": 56.432341,
+          "rankingQuality": 56.432341,
+          "rankingValue": 76.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -48529,11 +48530,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 37.746116,
+                "reference": 56.432341,
                 "lower": 2.7461160000000007,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -48542,7 +48543,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 37.746116,
+              "value": 56.432341,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -48554,10 +48555,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 53.686225,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 37.5,
+          "balancedQualityPercentile": 81.25,
           "balancedAffordabilityPercentile": 62.5
         },
         "code-reviewer": {
@@ -50043,9 +50044,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 49.923553,
-          "rankingQuality": 49.923553,
-          "rankingValue": 71.09375,
+          "score": 56.432341,
+          "rankingQuality": 56.432341,
+          "rankingValue": 82.8125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -50097,11 +50098,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 49.923553,
+                "reference": 56.432341,
                 "lower": 14.923552999999998,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -50110,7 +50111,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 49.923553,
+              "value": 56.432341,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -50122,10 +50123,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 41.508788,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 65.625,
+          "balancedQualityPercentile": 81.25,
           "balancedAffordabilityPercentile": 87.5
         },
         "code-reviewer": {
@@ -51341,8 +51342,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -51395,11 +51396,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 89.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -51408,7 +51409,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -51420,7 +51421,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         }
@@ -52321,8 +52322,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 25.14495,
+          "rankingQuality": 25.14495,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -52375,11 +52376,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 25.14495,
                 "lower": 0,
                 "upper": 74.457515,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -52388,7 +52389,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 25.14495,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -52400,7 +52401,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 25.14495,
             "appliedPenalty": 0
           }
         },
@@ -53990,8 +53991,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -54044,11 +54045,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -54057,7 +54058,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -54069,7 +54070,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -55836,9 +55837,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 18.75,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -55890,11 +55891,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 89.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -55903,7 +55904,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -55915,10 +55916,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         },
         "synthesizer": {
@@ -57032,9 +57033,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 28.125,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -57086,11 +57087,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -57099,7 +57100,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -57111,10 +57112,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -58292,9 +58293,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 32.8125,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 56.25,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -58346,11 +58347,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -58359,7 +58360,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -58371,10 +58372,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 93.75
         },
         "code-reviewer": {
@@ -59883,9 +59884,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 39.457515,
-          "rankingQuality": 39.457515,
-          "rankingValue": 56.25,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
+          "rankingValue": 65.625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -59937,11 +59938,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 39.457515,
+                "reference": 44.304834,
                 "lower": 4.457515000000001,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -59950,7 +59951,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 39.457515,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -59962,10 +59963,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 39.847319,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 43.75,
+          "balancedQualityPercentile": 56.25,
           "balancedAffordabilityPercentile": 93.75
         },
         "code-reviewer": {
@@ -61454,9 +61455,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 25,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 48.4375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -61508,11 +61509,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -61521,7 +61522,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -61533,10 +61534,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 62.5
         },
         "code-reviewer": {
@@ -65175,9 +65176,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 34.375,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 64.84375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -65229,11 +65230,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -65242,7 +65243,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -65254,10 +65255,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 62.5
         }
       },
@@ -66139,9 +66140,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
-          "rankingValue": 15.625,
+          "score": 37.746116,
+          "rankingQuality": 37.746116,
+          "rankingValue": 39.0625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -66193,11 +66194,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 37.746116,
                 "lower": 0,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -66206,7 +66207,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 37.746116,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -66218,10 +66219,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 37.746116,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 6.25,
+          "balancedQualityPercentile": 37.5,
           "balancedAffordabilityPercentile": 43.75
         },
         "code-reviewer": {
@@ -67758,9 +67759,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 39.457515,
-          "rankingQuality": 39.457515,
-          "rankingValue": 54.6875,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 71.09375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -67812,11 +67813,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 39.457515,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -67825,7 +67826,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 39.457515,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -67837,10 +67838,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 39.457515,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 43.75,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 87.5
         },
         "code-reviewer": {
@@ -69252,9 +69253,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 18.75,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 49.21875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -69306,11 +69307,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -69319,7 +69320,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -69331,10 +69332,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 0
         }
       },
@@ -70149,9 +70150,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 20.3125,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 50.78125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -70203,11 +70204,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 1.3757009999999994,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -70216,7 +70217,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -70228,10 +70229,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 48.547852,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -71286,9 +71287,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 10.9375,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 34.375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -71340,11 +71341,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -71353,7 +71354,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -71365,10 +71366,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -73999,8 +74000,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -74053,11 +74054,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -74066,7 +74067,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -74078,7 +74079,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -75747,8 +75748,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -75801,11 +75802,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -75814,7 +75815,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -75826,7 +75827,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -77436,8 +77437,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 25.14495,
+          "rankingQuality": 25.14495,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -77490,11 +77491,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 25.14495,
                 "lower": 0,
                 "upper": 74.457515,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -77503,7 +77504,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 25.14495,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -77515,7 +77516,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 25.14495,
             "appliedPenalty": 0
           }
         },
@@ -78938,8 +78939,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -78992,11 +78993,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -79005,7 +79006,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -79017,7 +79018,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -80485,9 +80486,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 39.457515,
-          "rankingQuality": 39.457515,
-          "rankingValue": 54.6875,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 71.09375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -80539,11 +80540,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 39.457515,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -80552,7 +80553,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 39.457515,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -80564,10 +80565,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 39.457515,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 43.75,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 87.5
         }
       },
@@ -81489,9 +81490,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 18.75,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -81543,11 +81544,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -81556,7 +81557,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -81568,10 +81569,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -83114,9 +83115,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 31.25,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 61.71875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -83168,11 +83169,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -83181,7 +83182,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -83193,10 +83194,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 50
         }
       },
@@ -84025,9 +84026,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 32.8125,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 63.28125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -84079,11 +84080,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -84092,7 +84093,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -84104,10 +84105,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 56.25
         },
         "code-reviewer": {
@@ -85422,9 +85423,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 26.5625,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
+          "rankingValue": 59.375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -85476,11 +85477,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 44.304834,
                 "lower": 0,
                 "upper": 96.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -85489,7 +85490,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -85501,10 +85502,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 44.304834,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 56.25,
           "balancedAffordabilityPercentile": 68.75
         },
         "code-reviewer": {
@@ -87148,9 +87149,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 18.75,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -87202,11 +87203,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -87215,7 +87216,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -87227,10 +87228,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -88936,8 +88937,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -88990,11 +88991,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -89003,7 +89004,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -89015,7 +89016,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -90669,9 +90670,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 42.1875,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 72.65625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -90723,11 +90724,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -90736,7 +90737,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -90748,10 +90749,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 93.75
         }
       },
@@ -91710,9 +91711,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 32.8125,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 63.28125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -91764,11 +91765,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -91777,7 +91778,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -91789,10 +91790,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 56.25
         }
       },
@@ -92751,9 +92752,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 42.1875,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 72.65625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -92805,11 +92806,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -92818,7 +92819,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
@@ -92830,10 +92831,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 93.75
         }
       },
@@ -94635,9 +94636,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 20.3125,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 53.125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -94689,11 +94690,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -94702,7 +94703,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -94714,10 +94715,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 81.25
         },
         "code-reviewer": {
@@ -95804,9 +95805,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 28.663615,
-          "rankingQuality": 28.663615,
-          "rankingValue": 14.0625,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
+          "rankingValue": 23.4375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -95858,11 +95859,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 28.663615,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -95871,7 +95872,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 28.663615,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "claude-opus-5-5",
@@ -95883,10 +95884,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 28.663615,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 18.75,
+          "balancedQualityPercentile": 31.25,
           "balancedAffordabilityPercentile": 0
         },
         "code-reviewer": {
@@ -98050,8 +98051,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
+          "score": 36.375701,
+          "rankingQuality": 36.375701,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -98104,11 +98105,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 36.375701,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -98117,7 +98118,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 36.375701,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -98129,7 +98130,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 36.375701,
             "appliedPenalty": 0
           }
         },
@@ -100585,9 +100586,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
-          "rankingValue": 4.6875,
+          "score": 56.432341,
+          "rankingQuality": 56.432341,
+          "rankingValue": 60.9375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -100639,11 +100640,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 56.432341,
                 "lower": 0,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -100652,7 +100653,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 56.432341,
               "status": "estimated",
               "anchors": [
                 "claude-fable-5-1",
@@ -100664,10 +100665,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 56.432341,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 6.25,
+          "balancedQualityPercentile": 81.25,
           "balancedAffordabilityPercentile": 0
         },
         "code-reviewer": {
@@ -101841,8 +101842,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -101895,11 +101896,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -101908,7 +101909,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -101920,7 +101921,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -103508,8 +103509,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -103562,11 +103563,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -103575,7 +103576,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -103587,7 +103588,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -105234,9 +105235,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 28.663615,
-          "rankingQuality": 28.663615,
-          "rankingValue": 15.625,
+          "score": 37.746116,
+          "rankingQuality": 37.746116,
+          "rankingValue": 29.6875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -105288,11 +105289,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 28.663615,
+                "reference": 37.746116,
                 "lower": 0,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -105301,7 +105302,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 28.663615,
+              "value": 37.746116,
               "status": "estimated",
               "anchors": [
                 "kimi-k3-1-pro",
@@ -105313,10 +105314,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 28.663615,
+            "downsidePoints": 37.746116,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 18.75,
+          "balancedQualityPercentile": 37.5,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -106494,9 +106495,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 10.9375,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 34.375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -106548,11 +106549,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -106561,7 +106562,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -106573,10 +106574,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -108194,8 +108195,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 25.14495,
+          "rankingQuality": 25.14495,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -108248,11 +108249,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 25.14495,
                 "lower": 0,
                 "upper": 74.457515,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -108261,7 +108262,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 25.14495,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -108273,7 +108274,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 25.14495,
             "appliedPenalty": 0
           }
         },
@@ -109739,9 +109740,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 44.304834,
-          "rankingQuality": 44.304834,
-          "rankingValue": 64.0625,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 71.09375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -109793,11 +109794,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 44.304834,
+                "reference": 49.923553,
                 "lower": 9.304834,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -109806,7 +109807,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 44.304834,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -109818,10 +109819,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 40.618719,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 56.25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 87.5
         },
         "code-reviewer": {
@@ -111100,9 +111101,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 14.0625,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 46.875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -111154,11 +111155,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -111167,7 +111168,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -111179,10 +111180,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 56.25
         },
         "code-reviewer": {
@@ -113822,9 +113823,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 28.663615,
-          "rankingQuality": 28.663615,
-          "rankingValue": 15.625,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
+          "rankingValue": 25,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -113876,11 +113877,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 28.663615,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -113889,7 +113890,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 28.663615,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -113901,10 +113902,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 28.663615,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 18.75,
+          "balancedQualityPercentile": 31.25,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -117463,8 +117464,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -117517,11 +117518,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -117530,7 +117531,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-sol",
@@ -117542,7 +117543,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           }
         },
@@ -118617,8 +118618,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
+          "score": 37.746116,
+          "rankingQuality": 37.746116,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -118671,11 +118672,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 37.746116,
                 "lower": 0,
                 "upper": 99.065108,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -118684,7 +118685,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 37.746116,
               "status": "estimated",
               "anchors": [
                 "claude-fable-5-1",
@@ -118696,7 +118697,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 37.746116,
             "appliedPenalty": 0
           }
         },
@@ -121812,8 +121813,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -121866,11 +121867,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 1.3757009999999994,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -121879,7 +121880,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -121891,7 +121892,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 48.547852,
             "appliedPenalty": 0
           }
         },
@@ -123390,8 +123391,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -123444,11 +123445,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 49.923553,
                 "lower": 0,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -123457,7 +123458,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -123469,7 +123470,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 49.923553,
             "appliedPenalty": 0
           }
         },
@@ -124544,8 +124545,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 39.457515,
-          "rankingQuality": 39.457515,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -124598,11 +124599,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 39.457515,
+                "reference": 44.304834,
                 "lower": 4.457515000000001,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -124611,7 +124612,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 39.457515,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -124623,7 +124624,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 39.847319,
             "appliedPenalty": 0
           }
         },
@@ -125788,8 +125789,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -125842,11 +125843,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -125855,7 +125856,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -125867,7 +125868,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -127566,8 +127567,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -127620,11 +127621,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 44.304834,
                 "lower": 1.3757009999999994,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -127633,7 +127634,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -127645,7 +127646,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 42.929133,
             "appliedPenalty": 0
           }
         },
@@ -130101,8 +130102,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 25.14495,
+          "rankingQuality": 25.14495,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -130155,11 +130156,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 25.14495,
                 "lower": 0,
                 "upper": 74.457515,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -130168,7 +130169,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 25.14495,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -130180,7 +130181,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 25.14495,
             "appliedPenalty": 0
           }
         },
@@ -131969,9 +131970,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 28.663615,
-          "rankingQuality": 28.663615,
-          "rankingValue": 25,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
+          "rankingValue": 34.375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -132023,11 +132024,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 28.663615,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -132036,7 +132037,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 28.663615,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -132048,10 +132049,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 28.663615,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 18.75,
+          "balancedQualityPercentile": 31.25,
           "balancedAffordabilityPercentile": 43.75
         },
         "code-reviewer": {
@@ -133253,9 +133254,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 28.663615,
-          "rankingQuality": 28.663615,
-          "rankingValue": 15.625,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
+          "rankingValue": 25,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -133307,11 +133308,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 28.663615,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -133320,7 +133321,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 28.663615,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "gpt-6-2-astra",
@@ -133332,10 +133333,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 28.663615,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 18.75,
+          "balancedQualityPercentile": 31.25,
           "balancedAffordabilityPercentile": 6.25
         },
         "code-reviewer": {
@@ -134421,9 +134422,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
-          "rankingValue": 10.9375,
+          "score": 37.26601,
+          "rankingQuality": 37.26601,
+          "rankingValue": 29.6875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -134475,11 +134476,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 37.26601,
                 "lower": 0,
                 "upper": 72.746116,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -134488,7 +134489,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 37.26601,
               "status": "estimated",
               "anchors": [
                 "claude-fable-5-1",
@@ -134500,10 +134501,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 37.26601,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 6.25,
+          "balancedQualityPercentile": 31.25,
           "balancedAffordabilityPercentile": 25
         },
         "code-reviewer": {
@@ -136664,8 +136665,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -136718,11 +136719,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 44.304834,
                 "lower": 0,
                 "upper": 91.43234100000001,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -136731,7 +136732,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -136743,7 +136744,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 44.304834,
             "appliedPenalty": 0
           }
         },
@@ -138370,8 +138371,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -138424,11 +138425,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -138437,7 +138438,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -138449,7 +138450,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -140001,8 +140002,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -140055,11 +140056,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -140068,7 +140069,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -140080,7 +140081,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -141541,8 +141542,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -141595,11 +141596,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -141608,7 +141609,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -141620,7 +141621,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -142694,8 +142695,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -142748,11 +142749,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -142761,7 +142762,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -142773,7 +142774,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -143888,9 +143889,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.019523,
-          "rankingQuality": 25.019523,
-          "rankingValue": 4.6875,
+          "score": 36.375701,
+          "rankingQuality": 36.375701,
+          "rankingValue": 18.75,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -143942,11 +143943,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.019523,
+                "reference": 36.375701,
                 "lower": 0,
                 "upper": 84.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -143955,7 +143956,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.019523,
+              "value": 36.375701,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
@@ -143967,10 +143968,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.019523,
+            "downsidePoints": 36.375701,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 6.25,
+          "balancedQualityPercentile": 25,
           "balancedAffordabilityPercentile": 0
         },
         "code-reviewer": {
@@ -145390,9 +145391,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 56.432341,
-          "rankingQuality": 56.432341,
-          "rankingValue": 64.0625,
+          "score": 56.811676,
+          "rankingQuality": 56.811676,
+          "rankingValue": 71.09375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -145444,11 +145445,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 56.432341,
+                "reference": 56.811676,
                 "lower": 16.432341,
                 "upper": 100,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -145457,7 +145458,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 56.432341,
+              "value": 56.811676,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -145469,10 +145470,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 40,
+            "downsidePoints": 40.379335,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 81.25,
+          "balancedQualityPercentile": 90.625,
           "balancedAffordabilityPercentile": 12.5
         },
         "code-reviewer": {
@@ -147038,9 +147039,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 42.1875,
+          "score": 49.923553,
+          "rankingQuality": 49.923553,
+          "rankingValue": 72.65625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -147092,11 +147093,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 49.923553,
                 "lower": 1.3757009999999994,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -147105,7 +147106,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 49.923553,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
@@ -147117,10 +147118,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 48.547852,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 65.625,
           "balancedAffordabilityPercentile": 93.75
         },
         "code-reviewer": {
@@ -148575,9 +148576,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 25,
+          "score": 44.304834,
+          "rankingQuality": 44.304834,
+          "rankingValue": 57.8125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -148629,11 +148630,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 44.304834,
                 "lower": 0,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -148642,7 +148643,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 44.304834,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
@@ -148654,10 +148655,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 44.304834,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 56.25,
           "balancedAffordabilityPercentile": 62.5
         },
         "code-reviewer": {
@@ -151014,9 +151015,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 25,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 48.4375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -151068,11 +151069,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -151081,7 +151082,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -151093,10 +151094,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 62.5
         }
       },
@@ -152005,9 +152006,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 25,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 48.4375,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -152059,11 +152060,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -152072,7 +152073,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -152084,10 +152085,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 62.5
         },
         "code-reviewer": {
@@ -153657,9 +153658,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 34.375,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 57.8125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -153711,11 +153712,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -153724,7 +153725,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -153736,10 +153737,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 100
         },
         "code-reviewer": {
@@ -155304,8 +155305,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
+          "score": 25.14495,
+          "rankingQuality": 25.14495,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -155358,11 +155359,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 25.14495,
                 "lower": 0,
                 "upper": 74.457515,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -155371,7 +155372,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 25.14495,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -155383,7 +155384,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 25.14495,
             "appliedPenalty": 0
           }
         },
@@ -157781,9 +157782,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 44.304834,
-          "rankingQuality": 44.304834,
-          "rankingValue": 51.5625,
+          "score": 56.432341,
+          "rankingQuality": 56.432341,
+          "rankingValue": 70.3125,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -157835,11 +157836,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 44.304834,
+                "reference": 56.432341,
                 "lower": 9.304834,
                 "upper": 91.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -157848,7 +157849,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 44.304834,
+              "value": 56.432341,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -157860,10 +157861,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 35,
+            "downsidePoints": 47.127507,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 56.25,
+          "balancedQualityPercentile": 81.25,
           "balancedAffordabilityPercentile": 37.5
         },
         "code-reviewer": {
@@ -159036,8 +159037,8 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
           "rankingValue": null,
           "coverageWeight": 0,
           "missingComponents": [
@@ -159090,11 +159091,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 79.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -159103,7 +159104,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "gemini-3-8-flash",
@@ -159115,7 +159116,7 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           }
         },
@@ -161927,9 +161928,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 36.375701,
-          "rankingQuality": 36.375701,
-          "rankingValue": 34.375,
+          "score": 56.432341,
+          "rankingQuality": 56.432341,
+          "rankingValue": 76.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -161981,11 +161982,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 36.375701,
+                "reference": 56.432341,
                 "lower": 0,
                 "upper": 96.811676,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -161994,7 +161995,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 36.375701,
+              "value": 56.432341,
               "status": "estimated",
               "anchors": [
                 "grok-4-7",
@@ -162006,10 +162007,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 36.375701,
+            "downsidePoints": 56.432341,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 25,
+          "balancedQualityPercentile": 81.25,
           "balancedAffordabilityPercentile": 62.5
         },
         "code-reviewer": {
@@ -164483,9 +164484,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 28.125,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -164537,11 +164538,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.304834,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -164550,7 +164551,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "muse-spark-1-3-xhigh",
@@ -164562,10 +164563,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         }
       },
@@ -165256,9 +165257,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 25.14495,
-          "rankingQuality": 25.14495,
-          "rankingValue": 31.25,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 54.6875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -165310,11 +165311,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 25.14495,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 89.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -165323,7 +165324,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 25.14495,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
@@ -165335,10 +165336,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 25.14495,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 12.5,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 87.5
         },
         "code-reviewer": {
@@ -166831,9 +166832,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 18.75,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 51.5625,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -166885,11 +166886,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -166898,7 +166899,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -166910,10 +166911,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 75
         },
         "code-reviewer": {
@@ -167992,9 +167993,9 @@
           "status": "estimated",
           "completeness": "estimated",
           "measurementKind": "estimated",
-          "score": 13.078414,
-          "rankingQuality": 13.078414,
-          "rankingValue": 21.875,
+          "score": 39.457515,
+          "rankingQuality": 39.457515,
+          "rankingValue": 54.6875,
           "coverageWeight": 0,
           "missingComponents": [
             "cyberIndex"
@@ -168046,11 +168047,11 @@
             "observedComponents": [],
             "estimatedComponents": {
               "cyberIndex": {
-                "reference": 13.078414,
+                "reference": 39.457515,
                 "lower": 0,
                 "upper": 84.923553,
                 "weight": 1,
-                "aggregation": "minimum"
+                "aggregation": "median"
               }
             },
             "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
@@ -168059,7 +168060,7 @@
             {
               "benchmark": "cyberIndex",
               "weight": 1,
-              "value": 13.078414,
+              "value": 39.457515,
               "status": "estimated",
               "anchors": [
                 "nvidia-nemotron-3-ultra-550b-a55b",
@@ -168071,10 +168072,10 @@
           "rankingBasis": "point-estimate",
           "uncertainty": {
             "estimatedWeight": 1,
-            "downsidePoints": 13.078414,
+            "downsidePoints": 39.457515,
             "appliedPenalty": 0
           },
-          "balancedQualityPercentile": 0,
+          "balancedQualityPercentile": 43.75,
           "balancedAffordabilityPercentile": 87.5
         },
         "code-reviewer": {

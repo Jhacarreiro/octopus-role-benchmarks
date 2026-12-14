@@ -372,7 +372,7 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 35,
+        "visitedNodes": 59,
         "initialCostUsd": 30.221092,
         "optimizedCostUsd": 7.268777,
         "savingPercent": 75.947999,

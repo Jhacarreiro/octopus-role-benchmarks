@@ -1057,7 +1057,8 @@
       "lcr",
       "hleDiamond",
       "scicode",
-      "omniscience"
+      "omniscience",
+      "cyberIndex"
     ],
     "method": "observed-profile-envelope-v1",
     "minSharedBenchmarks": 2,
