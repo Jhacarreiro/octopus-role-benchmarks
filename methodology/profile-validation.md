@@ -1,6 +1,6 @@
 # Profile estimates, 14 December 2026
 
-Run `node scripts/validate-profile-estimates.mjs data/2026-12-14.json` with network access. The snapshot fixes the 17 complete production references. The script fetches live Artificial Analysis directories, so subsequent results may differ. The measurements below are from 14 December. Historical models and alternate reasoning settings are validation targets only. They never add candidates or peers.
+Run `node scripts/validate-profile-estimates.mjs data/2026-12-14.json` with network access. The snapshot fixes the 18 complete production references. The script fetches live Artificial Analysis directories, so subsequent results may differ. The measurements below are from 14 December. Historical models and alternate reasoning settings are validation targets only. They never add candidates or peers.
 
 Join by model UUID and check slug consistency. Mask the target component, require two other measured weighted components and select the three nearest references by mean absolute distance. Compare excluding the identity, the whole release or the entire vendor. The release test averages absolute errors within each release first, giving every release equal weight. The other tests weight each identity equally. All pairs show mean absolute error in points, minimum → median.
 
@@ -8,35 +8,53 @@ Join by model UUID and check slug consistency. Mask the target component, requir
 
 | Component | Measured | Usable | Identity excluded | Releases | Release excluded | Vendor excluded |
 |---|---:|---:|---:|---:|---:|---:|
-| Briefcase |323|316|9.911 → 17.921|192|11.225 → 23.302|10.928 → 18.133|
-| GDP PDF All Pass |317|317|5.341 → 6.705|193|4.489 → 8.117|5.662 → 7.059|
-| LCR |597|248|11.800 → 12.414|160|15.652 → 16.544|11.910 → 12.357|
-| HLE Diamond |229|229|7.047 → 7.000|134|5.581 → 7.598|8.532 → 7.842|
-| Automation |317|316|10.416 → 19.416|192|9.972 → 25.366|11.731 → 20.735|
-| Omniscience |203|203|6.580 → 7.418|111|7.348 → 8.962|6.802 → 7.776|
-| Terminal Bench |289|289|6.650 → 8.381|180|4.893 → 7.923|6.877 → 10.617|
-| SciCode |253|246|6.297 → 6.145|158|6.905 → 7.552|6.504 → 6.911|
-| Security review percentile |46|45|23.432 → 17.920|36|20.219 → 17.477|25.845 → 21.501|
+| Briefcase |323|316|9.914 → 17.940|192|11.251 → 23.352|10.914 → 18.169|
+| GDP PDF All Pass |317|317|5.375 → 6.766|193|4.577 → 8.217|5.669 → 7.102|
+| LCR |597|248|11.766 → 12.453|160|15.638 → 16.577|11.868 → 12.404|
+| HLE Diamond |229|229|7.186 → 6.949|134|5.671 → 7.481|8.686 → 7.751|
+| Automation |317|316|10.389 → 19.349|192|9.958 → 25.274|11.533 → 20.656|
+| Omniscience |203|203|6.635 → 7.340|111|7.406 → 8.780|6.950 → 7.584|
+| Terminal Bench |289|289|6.546 → 8.514|180|4.815 → 7.944|6.933 → 10.674|
+| SciCode |253|246|6.345 → 6.261|158|6.923 → 7.617|6.461 → 6.965|
+| Security review percentile |46|45|23.781 → 18.766|36|20.640 → 18.422|26.253 → 22.624|
 
 ## Active AA identities
 
-Use AA feature identities for this validation, including models measured by a secondary security source. The security sample has the 40 AA directory configurations and six additional reviewed results with AA feature identities. One of the 46 lacks two shared features. Of the 26 distinct active review measurements, 22 have AA feature identities. The remaining four enter coverage and scoring only. The previous snapshot-based analysis also included Kaggle fallbacks for LCR and SciCode. The samples overlap.
+Use AA feature identities for this validation, including models measured by a secondary security source. The security sample has the 40 AA directory configurations and six additional reviewed results with AA feature identities. One of the 46 lacks two shared features. Of the 26 distinct active review measurements, 24 have AA feature identities. The remaining two enter coverage and scoring only. The previous snapshot-based analysis also included Kaggle fallbacks for LCR and SciCode. The samples overlap.
 
 | Component | Identities | Identity excluded | Vendor excluded | Profile rule |
 |---|---:|---:|---:|---|
-| Briefcase |43|8.670 → 7.828|9.927 → 8.206|median|
-| GDP PDF All Pass |43|5.158 → 4.102|5.567 → 4.544|median|
-| LCR |31|3.634 → 2.957|3.839 → 2.968|median|
-| HLE Diamond |40|10.135 → 7.390|11.540 → 8.192|median|
-| Automation |43|10.125 → 12.710|10.528 → 13.413|minimum|
-| Omniscience |36|5.479 → 6.120|5.201 → 6.266|median|
-| Terminal Bench |39|10.710 → 10.477|10.813 → 11.914|minimum|
-| SciCode |31|6.550 → 4.463|6.373 → 4.492|median|
-| Security review percentile |22|19.385 → 16.975|17.558 → 19.939|minimum|
+| Briefcase |46|8.534 → 7.303|9.651 → 7.715|median|
+| GDP PDF All Pass |46|5.361 → 4.270|5.652 → 4.687|median|
+| LCR |33|3.687 → 3.323|3.889 → 3.303|median|
+| HLE Diamond |43|10.670 → 7.095|11.791 → 8.037|median|
+| Automation |46|10.072 → 11.865|10.192 → 12.676|minimum|
+| Omniscience |39|5.661 → 6.232|5.473 → 5.855|median|
+| Terminal Bench |42|10.089 → 10.510|10.726 → 11.279|minimum|
+| SciCode |33|6.459 → 4.708|6.205 → 4.546|median|
+| Security review percentile |24|20.961 → 18.085|19.398 → 21.320|minimum|
+
+## Code Reviewer
+
+The same 74 eligible offers went from 29 to **33 fully measured Code Reviewer scores (44.59%)**. The other 41 contain estimates. Counting distinct AA model IDs gives 29 measured configurations, up from 27. Variants with different prices can use one capability measurement. The weights and the eligibility rules are unchanged.
+
+| Offer | Setting | Terminal Bench 4.0 (35%) | SciCode (30%) | AA-LCR (20%) | AA-Omniscience (15%) | Code Reviewer |
+|---|---|---:|---:|---:|---:|---:|
+| [DeepSeek V4.1 Flash Ultrafast](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) | Max | 33.84 | 55.90 | 82.67 | 50.45 | 52.72 |
+| [MiMo V2.6 Pro](https://artificialanalysis.ai/models/mimo-v2-6-pro) and [Pro UltraSpeed](https://commandcode.ai/models/mimo-v2-6-pro-ultraspeed) | High | 34.85 | 60.88 | 86.33 | 47.77 | 54.89 |
+| [MiMo V2.6 Flash](https://artificialanalysis.ai/models/mimo-v2-6-flash) | High | 22.73 | 51.27 | 74.33 | 44.58 | 44.89 |
+
+All inputs use the published scoring scale after normalization to 0–100. The table rounds for display. AA-Omniscience maps its original −100 to 100 range to 0–100.
+
+- [Command Code](https://www.linkedin.com/posts/commandcodeai_last-week-in-command-code-a-quick-recap-activity-7525584532977111040-J52k) identifies Ultrafast as release 1017. The route and the AA UUID are pinned to this release. The other two 1017 routes already use that Max result.
+- [Xiaomi](https://mimo.mi.com/docs/en-US/api/chat/responses-post) documents one enabled reasoning mode for all three MiMo V2.6 routes. [Tencent](https://cloud.tencent.com/document/product/1823/131208) documents High as the only enabled mode for Hy4. When AA omits the level, the route ID must match the provider, High must be the maximum, and the same release and UUID must show reasoning enabled with positive [AA-Omniscience reasoning tokens](https://artificialanalysis.ai/api/evaluations/omniscience/models). The snapshot retains the null source effort separately from the verified mode in `aaModel.effortEvidence`. An unsupported identity or inconclusive evidence leaves the estimate in place.
+- For this publication we independently checked the AA directories for all eight weighted inputs. All 30 available results across these four AA identities matched the source scores and included reasoning tokens. [Hy4](https://artificialanalysis.ai/models/tencent-hy4) has Terminal Bench and Omniscience but lacks SciCode and AA-LCR. Its Code Reviewer score remains half estimated by weight. Its Strategist score is fully measured.
+
+The four additional offers gained seven fully measured roles each. The extra Strategist result for Hy4 brings the total gain to 29 role scores. Security Reviewer already used the matching release evidence and stays at 30/74. The lineup choices and plan-adjusted costs did not change.
 
 ## Security Reviewer
 
-Run `node scripts/validate-review-sources.mjs data/2026-12-14.json` offline to reproduce the source counts and matched comparisons. The [coverage table](https://benchmark.gallivanter.biz/methodology.html#coverage) counts each eligible catalogue offer once. On 14 December the eight roles have 264/592 fully measured scores (44.6%). The mean observed contribution is 56.4% when also counting observed parts of mixed scores.
+Run `node scripts/validate-review-sources.mjs data/2026-12-14.json` offline to reproduce the source counts and matched comparisons. The [coverage table](https://benchmark.gallivanter.biz/methodology.html#coverage) counts each eligible catalogue offer once. On 14 December the eight roles have 293/592 fully measured scores (49.5%). The mean observed contribution is 62.0% when also counting observed parts of mixed scores.
 
 ### Source selection
 
@@ -60,7 +78,7 @@ The first source covers 22 offers, the second adds six and the third adds two. T
 | Tencent Hy4 Preview | high | CWE-bench v2 | 47.30 | 32.50 |
 
 - [Tencent](https://cloud.tencent.com/document/product/1823/131208) documents high as the sole enabled Hy4 setting. [Xiaomi](https://mimo.mi.com/docs/en-US/api/chat/responses-post) maps enabled efforts to a single thinking mode. Both [MiMo Pro](https://commandcode.ai/models/mimo-v2-6-pro) and [UltraSpeed](https://commandcode.ai/models/mimo-v2-6-pro-ultraspeed) offer off or high. The [AA directory](https://artificialanalysis.ai/api/evaluations/deepsecbench-aa/models) reports 543,927 reasoning tokens for Hy4 and 408,145 for MiMo. Require positive reasoning tokens and matching release and UUID. An unspecified setting alone never qualifies.
-- The [Command Code announcement](https://x.com/CommandCodeAI/status/2118824521314783243) and [weekly recap](https://www.linkedin.com/posts/commandcodeai_last-week-in-command-code-a-quick-recap-activity-7525584532977111040-J52k) identify [Ultrafast](https://commandcode.ai/models/deepseek-v4-1-flash-ultrafast) as release 1017. Its maximum effort matches the AA measurement. No other benchmark fields are inferred from that announcement.
+- The [Command Code announcement](https://x.com/CommandCodeAI/status/2118824521314783243) and [weekly recap](https://www.linkedin.com/posts/commandcodeai_last-week-in-command-code-a-quick-recap-activity-7525584532977111040-J52k) identify [Ultrafast](https://commandcode.ai/models/deepseek-v4-1-flash-ultrafast) as release 1017. Its maximum effort matches the AA measurement. The same release supplies the weighted measurements listed under Code Reviewer.
 - [Qwen 3.8 Max](https://vercel.com/ai-gateway/models/alibaba/qwen3.8-max) matches the [original route](https://commandcode.ai/models/qwen3-8-max). The 0902, Prime and open-weight variants stay separate. The [Hy4 Preview](https://huggingface.co/tencent/Hy4-preview) score uses the explicit Preview row. CWE-bench specifies high effort. We exclude MiniMax M3.1 Flash because its individual max label conflicts with that setting. We also exclude unverified defaults and effort mismatches, including Inkling.
 
 ### Normalization and limits
@@ -83,10 +101,10 @@ On the new scale, the three-peer median lowers error in the wider directory. On 
 
 ## Other profile inputs and uncertainty
 
-For other inputs we retain the rules selected on active models, the population used in lineups. The wider results limit generalization. In particular, the minimum performs better for Briefcase, GDP PDF All Pass and LCR across the full directory. SciCode has mixed results. With the new reference pool, both active Omniscience holdouts now favor the minimum. Flag this for a separate review of the weighted inputs. This security change keeps the existing weighted-input rules. Reassess before expanding the eligible population. This is a policy review, not an automatic rule switch.
+For other inputs we retain the rules selected on active models, the population used in lineups. The wider results limit generalization. In particular, the minimum performs better for Briefcase, GDP PDF All Pass and LCR across the full directory. SciCode has mixed results. With the new reference pool, both active Omniscience holdouts now favor the minimum. Flag this for a separate review of the weighted inputs. The coverage update keeps the existing weighted-input rules. Reassess before expanding the eligible population. This is a policy review, not an automatic rule switch.
 
 With two peers keep the minimum throughout. Reviewed recipes and whole-role diagnostics keep their specific methods. The sample informed the choice of rule. It cannot establish future accuracy or performance for models missing several inputs.
 
-HLE Diamond replaces text-only HLE at unchanged weights (Architect 10%, Implementer 15%, Researcher 20%). Measured coverage increases from 37 to 42 of 74 eligible offers. Legacy HLE may support evidence checks or matching when fewer than two weighted observations exist. It never counts as a Diamond measurement. Only Haiku 4.5 needs this matching fallback in the active sample.
+HLE Diamond replaces text-only HLE at unchanged weights (Architect 10%, Implementer 15%, Researcher 20%). Diamond covers 47 of 74 eligible offers. Legacy HLE covers 41. Legacy HLE may support evidence checks or matching when fewer than two weighted observations exist. It never counts as a Diamond measurement. Only Haiku 4.5 needs this matching fallback in the active sample.
 
 Ranking uses point estimates. Estimated weight is the sum of missing input weights. Downside is the distance from the point estimate to the heuristic lower bound. For profile estimates, that bound uses the lowest peer value less the margin, clipped at zero, with measured terms preserved. Applied penalty is zero. Portfolio Intelligence eligibility retains its own policy.

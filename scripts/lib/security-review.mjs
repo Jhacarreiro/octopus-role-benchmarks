@@ -1,6 +1,6 @@
 import {deepsecUrl,indexDeepsecRows} from '../aa-deepsecbench.mjs';
 import {vercelUrl,cweUrl,indexReviewBoard} from './review-boards.mjs';
-import {maximumEffort} from './route-evidence.mjs';
+import {maximumEffort,singleSettingSources} from './route-evidence.mjs';
 
 export const reviewVersion='matched-release-percentile-v1';
 const sources={
@@ -8,16 +8,11 @@ const sources={
   vercel:{url:vercelUrl,label:'Vercel DeepsecBench',metric:'F2'},
   cwe:{url:cweUrl,label:'CWE-bench v2',metric:'Pass@1 (250 tasks)'}
 };
-const native={
-  'tencent-hy4':'https://cloud.tencent.com/document/product/1823/131208',
-  'mimo-v2-6-pro':'https://mimo.mi.com/docs/en-US/api/chat/responses-post'
-};
-
 // Hy4 and MiMo V2.6 Pro only have one enabled reasoning setting. The score
 // alone is insufficient. Verify reasoning tokens in the evaluation itself.
 function aaEffort(row){
   if(row.effort!=null)return row.effort;
-  if(Object.hasOwn(native,row.release)&&row.slug===row.release&&
+  if(Object.hasOwn(singleSettingSources,row.release)&&row.slug===row.release&&
      Number.isSafeInteger(row.reasoningTokens)&&row.reasoningTokens>0)return 'high';
   return null;
 }
@@ -135,7 +130,7 @@ export function prepareReview(boards){
   }
   function select(m,providerId){
     const primary=m.aaModel,match=aa.get(primary?.slug);
-    if(match&&match.id===primary.id&&match.release===primary.release&&
+    if(match&&!primary.effortEvidence&&match.id===primary.id&&match.release===primary.release&&
        match.effort===(primary.effort??null))
       return evidence('aa',match,match.effort,match.effort==null?'fixed':'declared');
 
@@ -150,7 +145,7 @@ export function prepareReview(boards){
     if(source==='aa'){
       const row=aa.get(id);
       if(!row||row.release!==release||aaEffort(row)!==effort||linked&&row.id!==linked.id)return null;
-      if(row.effort==null)links.push(native[release]);
+      if(row.effort==null)links.push(singleSettingSources[release]);
       return evidence(source,row,effort,row.effort==null?'single-enabled-setting':'declared',links);
     }
     const row=columns[source].get(id+'@'+effort);

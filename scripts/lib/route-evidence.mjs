@@ -87,6 +87,34 @@ export function maximumEffort(route){
   return effortOrder.filter(e=>route.efforts.includes(e)).at(-1);
 }
 
+// A missing effort label is normally insufficient. For these specific
+// releases the publisher documents exactly one enabled reasoning mode.
+export const singleSettingSources={
+  'tencent-hy4':'https://cloud.tencent.com/document/product/1823/131208',
+  'mimo-v2-6-pro':'https://mimo.mi.com/docs/en-US/api/chat/responses-post',
+  'mimo-v2-6-flash':'https://mimo.mi.com/docs/en-US/api/chat/responses-post'
+};
+const nativeRoutes=new Map([
+  ['xiaomi/mimo-v2.6-pro','mimo-v2-6-pro'],
+  ['xiaomi/mimo-v2.6-pro-ultraspeed','mimo-v2-6-pro'],
+  ['xiaomi/mimo-v2.6-flash','mimo-v2-6-flash'],
+  ['tencent/hy4','tencent-hy4']
+]);
+
+// Keep AA's null effort intact. The token record is independent evidence
+// that AA evaluated the reasoning mode on this exact model UUID.
+export function singleSettingEvidence(route,providerId,source,usage){
+  const release=nativeRoutes.get(route?.id);
+  if(!release||providerId!==route.id||!route.reasoning||maximumEffort(route)!=='high'||
+     source?.slug!==release||source.release!==release||source.effort!==null||!source.id||
+     usage?.id!==source.id||usage.slug!==release||usage.release!==release||
+     usage.effort!==null||usage.reasoning!==true)return null;
+  const tokens=usage.counts?.omniscience?.reasoning;
+  if(!Number.isSafeInteger(tokens)||tokens<=0)return null;
+  return {basis:'single-enabled-setting',effort:'high',sourceUrl:singleSettingSources[release],
+    evaluation:'omniscience',reasoningTokens:tokens};
+}
+
 export function selectRouteObservation(original,variants,route){
   if(!original?.id)return original;
   const target=maximumEffort(route);

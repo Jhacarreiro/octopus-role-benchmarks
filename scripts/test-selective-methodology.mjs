@@ -449,7 +449,21 @@ assert.equal(latestCatalogMapping(latestOffer,[{slug:'deepseek-v4-1-flash'},{slu
 // injected transport. Both references and target must receive identical tasks.
 {
   const {collectDiagnostics}=await import('./lib/own-evaluation.mjs');
-  const {selectRouteObservation,maximumEffort,effortReference,executionEffort}=await import('./lib/route-evidence.mjs');
+  const {selectRouteObservation,maximumEffort,effortReference,executionEffort,singleSettingEvidence}=await import('./lib/route-evidence.mjs');
+  // A reasoning-capable route can also be evaluated with reasoning off.
+  const flash={id:'xiaomi/mimo-v2.6-flash',reasoning:true,efforts:['off','high']};
+  const aa={id:'measured',slug:'mimo-v2-6-flash',release:'mimo-v2-6-flash',effort:null};
+  const usage={...aa,reasoning:true,counts:{omniscience:{reasoning:500}}};
+  const proof=(record,route=flash)=>singleSettingEvidence(route,route.id,aa,record);
+  assert.equal(proof(usage)?.effort,'high');
+  assert.equal(proof({...usage,counts:{omniscience:{reasoning:0}}}),null);
+  assert.equal(proof({...usage,reasoning:false}),null);
+  assert.equal(proof({...usage,id:'other-mode'}),null);
+  assert.equal(proof(usage,{...flash,efforts:['off','high','max']}),null);
+  assert.equal(proof(usage,{...flash,id:'xiaomi/mimo-v2.6-pro'}),null);
+  assert.equal(singleSettingEvidence(flash,'unverified',aa,usage),null);
+  assert.equal(singleSettingEvidence(flash,flash.id,{...aa,effort:'low'},usage),null);
+
   const measured=snapshot.models.filter(m=>Number.isFinite(m.aaModel?.intelligenceIndex)&&config.roles.every(r=>m.roleScores[r.id]?.status==='valid'));
   const refs=[measured[0],measured.find(m=>m.aaModel.slug!==measured[0].aaModel.slug)];
   const offers=refs.map(m=>({...structuredClone(inputs.offers.find(o=>o.name===m.name)),routeCapabilities:{id:m.name,efforts:[],reasoning:true}}));

@@ -19,7 +19,7 @@ function estimateIcon(m,role=state.role){
       security.publishedId+' · '+(security.effort??'fixed')+(security.harness?' · '+security.harness:''),
       'Review percentile '+fmt(m.benchmarks.securityReview)+' · '+security.referenceReleases+' reference releases',
       ...(security.effortBasis==='single-enabled-setting'?['Only one reasoning setting is available when enabled. The evaluation recorded reasoning tokens.']:[]),
-      security.sourceUrl,...(security.identitySources??[])
+      security.sourceUrl,...(security.identitySources??(m.mapping?.routeId?[m.mapping.externalSource.url]:[]))
     ].join('\n');
     return '<button type="button" class="estimate-icon" aria-label="Measured security review evidence for '+esc(m.name)+'" data-estimate="'+esc(detail)+'" aria-describedby="estimate-tooltip">'+INFO_SVG+'</button>';
   }
@@ -30,12 +30,21 @@ function estimateIcon(m,role=state.role){
     const effort=evidence.effortBasis==='assumed-route-maximum'?'Maximum effort assumed ('+evidence.effort+'). Kaggle did not publish the setting.':evidence.effortBasis==='declared'?'Published reasoning effort: '+evidence.effort+'.':'Fixed route with no selectable effort.';
     return label+' '+fmt(m.benchmarks[key])+'% · Kaggle. '+effort+(evidence.evaluatedAt?' Evaluated '+evidence.evaluatedAt.slice(0,10)+'.':'')+' '+evidence.sourceUrl;
   }).join('\n');
+  const mode=m?.aaModel?.effortEvidence;
+  const source=m?.mapping?.externalSource;
+  const identity=m?.aaModel&&(mode||m.mapping?.routeId) ? [
+    m.aaModel.variantName+' · '+(mode?.effort??m.aaModel.effort),
+    m.mapping.reason,
+    ...(mode?['AA lists reasoning without a level. The same model recorded '+mode.reasoningTokens.toLocaleString('en-US')+' reasoning tokens in AA-Omniscience.']:[]),
+    m.benchmarkProvenance.intelligenceIndex.sourceUrl,source?.url
+  ].filter(Boolean).join('\n'):'';
+  const evidenceDetail=[identity,kaggleDetail].filter(Boolean).join('\n');
   if(state.data?.methodologyVersion>=10&&m?.roleScores?.[role]?.status!=='estimated'){
-    return kaggleDetail?'<button type="button" class="estimate-icon" aria-label="Kaggle benchmark evidence" data-estimate="'+esc(kaggleDetail)+'" aria-describedby="estimate-tooltip">'+INFO_SVG+'</button>':'';
+    return evidenceDetail?'<button type="button" class="estimate-icon" aria-label="'+(identity?'Model and reasoning evidence':'Kaggle benchmark evidence')+'" data-estimate="'+esc(evidenceDetail)+'" aria-describedby="estimate-tooltip">'+INFO_SVG+'</button>':'';
   }
   if(m?.approximation){
     const p=m.approximation,i=p.intelligence,r=m.roleScores[role],estimated=r.status==='estimated';
-    const detail=[...(kaggleDetail?[kaggleDetail]:[]),`${m.name} / ${role}: ${estimated?'ESTIMATED':'OBSERVED'}`,`Ranking score: ${fmt(r.rankingQuality)}`,...(estimated?[...(r.uncertainty?[`Estimated weight: ${fmt(100*r.uncertainty.estimatedWeight)}%`,`Downside to lower bound: ${fmt(r.uncertainty.downsidePoints)} points`,`Ranking penalty applied: ${fmt(r.uncertainty.appliedPenalty)} points`]:[]),`Observed anchors: ${r.provenance.anchors.join(', ')}`,`Heuristic range ${fmt(r.scoreRange.lower)}–${fmt(r.scoreRange.upper)}. Not a calibrated confidence interval.`,...(r.inputs??[]).map(input=>(input.benchmark??input.covers.join(' + '))+' '+fmt(input.value)+' ('+(r.provenance.estimatedComponents?.[input.benchmark]?.aggregation??input.status)+', '+Math.round(input.weight*100)+'%)'),...(r.provenance.observedComponents?.length?[`Preserved measured components: ${r.provenance.observedComponents.join(', ')}`]:[]),...(role==='security-reviewer'?['Estimated review percentile. No matching published security result.']:[])]:[`Observed AA identity: ${m.aaModel?.slug}`]),Number.isFinite(m.aaModel?.intelligenceIndex)?`Observed Intelligence v5: ${fmt(m.aaModel.intelligenceIndex)}`:Number.isFinite(i.cutoffLowerBound)?`Conservative Intelligence policy value: ${fmt(i.cutoffLowerBound)} (estimated from v5 anchors)`:'General Intelligence Index unavailable',...(estimated?[`Review after ${p.reviewAfter}.`,...(r.provenance.sources??p.sources).map(x=>`Source: ${x.url}`)]:[])].join('\n');
+    const detail=[...(evidenceDetail?[evidenceDetail]:[]),`${m.name} / ${role}: ${estimated?'ESTIMATED':'OBSERVED'}`,`Ranking score: ${fmt(r.rankingQuality)}`,...(estimated?[...(r.uncertainty?[`Estimated weight: ${fmt(100*r.uncertainty.estimatedWeight)}%`,`Downside to lower bound: ${fmt(r.uncertainty.downsidePoints)} points`,`Ranking penalty applied: ${fmt(r.uncertainty.appliedPenalty)} points`]:[]),`Observed anchors: ${r.provenance.anchors.join(', ')}`,`Heuristic range ${fmt(r.scoreRange.lower)}–${fmt(r.scoreRange.upper)}. Not a calibrated confidence interval.`,...(r.inputs??[]).map(input=>(input.benchmark??input.covers.join(' + '))+' '+fmt(input.value)+' ('+(r.provenance.estimatedComponents?.[input.benchmark]?.aggregation??input.status)+', '+Math.round(input.weight*100)+'%)'),...(r.provenance.observedComponents?.length?[`Preserved measured components: ${r.provenance.observedComponents.join(', ')}`]:[]),...(role==='security-reviewer'?['Estimated review percentile. No matching published security result.']:[])]:[`Observed AA identity: ${m.aaModel?.slug}`]),Number.isFinite(m.aaModel?.intelligenceIndex)?`Observed Intelligence v5: ${fmt(m.aaModel.intelligenceIndex)}`:Number.isFinite(i.cutoffLowerBound)?`Conservative Intelligence policy value: ${fmt(i.cutoffLowerBound)} (estimated from v5 anchors)`:'General Intelligence Index unavailable',...(estimated?[`Review after ${p.reviewAfter}.`,...(r.provenance.sources??p.sources).map(x=>`Source: ${x.url}`)]:[])].join('\n');
     return `<button type="button" class="estimate-icon" aria-label="Benchmark provenance${estimated?': estimated role analogy':''} for ${esc(m.name)}" data-estimate="${esc(detail)}" aria-describedby="estimate-tooltip">${INFO_SVG}</button>`;
   }
   const intel=m?.benchmarkProvenance?.intelligenceIndex;

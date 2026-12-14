@@ -300,6 +300,17 @@
         "url": "https://commandcode.ai/models/claude-sonnet-4-6"
       },
       "reason": "Command Code links the adaptive AA entry. The current model page presents multiple efforts at one URL: this UUID is Max, distinct from the non-reasoning High observation under the base slug."
+    },
+    "DeepSeek V4.1 Flash Ultrafast": {
+      "status": "commercial_variant",
+      "slug": "deepseek-v4-1-flash-1017",
+      "verifiedModelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
+      "routeId": "deepseek/deepseek-v4.1-flash-ultrafast",
+      "externalSource": {
+        "label": "Command Code release announcement",
+        "url": "https://www.linkedin.com/posts/commandcodeai_last-week-in-command-code-a-quick-recap-activity-7525584532977111040-J52k"
+      },
+      "reason": "Command Code identifies Ultrafast as the accelerated 1017 release. Use the same capability results at the same effort and keep the commercial route and prices separate."
     }
   }
 }

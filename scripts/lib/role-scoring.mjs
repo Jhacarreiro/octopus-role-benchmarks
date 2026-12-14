@@ -4,7 +4,7 @@ import {legacyCyberConfig} from '../aa-cyber-index.mjs';
 import {applyBenchmarkTaskCosts,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
 import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
-import {maximumEffort} from './route-evidence.mjs';
+import {maximumEffort,singleSettingEvidence} from './route-evidence.mjs';
 import {applyDiagnostics} from './own-evaluation.mjs';
 import {effectiveRecipes} from './recipe-review.mjs';
 import {compatibleIndexFamily,declaredSuite,intelligenceEvidence} from './aa-index.mjs';
@@ -37,7 +37,7 @@ export function assessCatalogue(snapshot,offers){
     const task=m.taskEfficiency;
     const cost=task?.tokenEvidence?{planAdjustedUsd:task.planAdjustedCostPerTaskUsd,creditBurnUsd:task.commandCodeCostPerTaskUsd,tokenBasis:task.costBasis,estimatedBuckets:task.tokenEvidence.estimatedBuckets,...(task.tokenEvidence.tests?{exactTests:task.tokenEvidence.exactTests,measuredPercent:task.tokenEvidence.observedPercent,requestedEffort:task.tokenEvidence.requestedEffort,references:task.tokenEvidence.references.map(r=>r.slug)}:{})}:null;
     const status=m.mapping.identityStatus==='external_verified_noncomparable'?'non-comparable':complete?(statuses.includes('estimated')?'complete-with-estimates':'complete-observed'):statuses.some(s=>s!=='unavailable')?'partial':'unavailable';
-    return {offer:index+1,name:m.name,free:!!m.free,routeId:offer.routeCapabilities?.id,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,...(snapshot.routeCoverageVersion?{portfolioConsidered:!!m.modelEligibility?.eligible,portfolioIntelligence:finite(portfolioIntelligence(m))?portfolioIntelligence(m):null,portfolioIntelligenceKind:finite(m.aaModel?.intelligenceIndex)?'observed':m.approximation?.intelligence.status??'unavailable',effort:m.aaModel?.effort??null,...(snapshot.routeCoverageVersion===2?{targetReasoningEffort:m.targetReasoningEffort,reference:m.effortReference??null,historicalCatalogueIntelligence:m.routeCapabilities.catalogueIntelligence??null}:{})}:{}),...alternateMeasurements,...(cost?{taskCost:cost}:{}),reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
+    return {offer:index+1,name:m.name,free:!!m.free,routeId:offer.routeCapabilities?.id,status,historical:m.generationEligibility?.eligible===false,rankingEligible:m.modelEligibility?.eligible??false,...(snapshot.routeCoverageVersion?{portfolioConsidered:!!m.modelEligibility?.eligible,portfolioIntelligence:finite(portfolioIntelligence(m))?portfolioIntelligence(m):null,portfolioIntelligenceKind:finite(m.aaModel?.intelligenceIndex)?'observed':m.approximation?.intelligence.status??'unavailable',effort:m.aaModel?.effort??null,...(m.aaModel?.effortEvidence?{effortEvidence:m.aaModel.effortEvidence}:{}),...(snapshot.routeCoverageVersion===2?{targetReasoningEffort:m.targetReasoningEffort,reference:m.effortReference??null,historicalCatalogueIntelligence:m.routeCapabilities.catalogueIntelligence??null}:{})}:{}),...alternateMeasurements,...(cost?{taskCost:cost}:{}),reason:m.modelEligibility?.reason??null,aaSlug:m.aaModel?.slug??null,intelligence:m.aaModel?.intelligenceIndex??null,intelligenceVersion:m.aaModel?.intelligenceIndexVersion??null,roles};
   });
   const counts=Object.fromEntries(['complete-observed','complete-with-estimates','partial','unavailable','non-comparable','superseded'].map(s=>[s,entries.filter(e=>e.status===s).length]));
   return {schemaVersion:1,generatedAt:snapshot.generatedAt,methodologyVersion:snapshot.methodologyVersion,rawOffers:offers.length,assessedOffers:entries.length,counts,entries};
@@ -166,11 +166,25 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
   const generationPolicy=config.generationPolicy;
   const windows=generationPolicy.enabled?generationWindows(retained,generationPolicy):null;
   const validationIssues=[];
+  const taskRows=new Map(taskUsage?.rows?.map(r=>[r.slug,r]));
   const models=retained.map(offer=>{
-    const mapping=selectiveMapping(offer,config);
+    const ref=offer.effortReference;
+    const candidate=ref&&sources.get(ref.slug);
+    const effortEvidence=routeCoverageVersion===2&&ref&&candidate?.id&&ref.id===candidate.id&&
+      ref.effort===null&&ref.release===candidate.release&&
+      singleSettingEvidence(offer.routeCapabilities,providerModels?.[offer.name],candidate,taskRows.get(ref.slug));
+    const mapping=effortEvidence?{
+      slug:ref.slug,verifiedModelUuid:ref.id,identityStatus:'public_verified',
+      reason:'AA measured the only enabled reasoning mode for this release.',
+      externalSource:{label:'Publisher reasoning settings',url:effortEvidence.sourceUrl}
+    }:selectiveMapping(offer,config);
     const generation=windows?generationEligibility({...offer,mapping},windows,generationPolicy):null;
     const source=mapping.slug?sources.get(mapping.slug):null;
     const m={...offer,mapping,aaModel:source&&!source.sourceUnavailableReason?{slug:source.slug,id:source.id,variantName:source.name,release:source.release,effort:source.effort,intelligenceIndex:null,intelligenceIndexVersion:null}:null,benchmarks:{},benchmarkProvenance:{},roleScores:{},experimentalBenchmarks:{},diagnostics:{codingAgent:source?.codingAgentObserved?.status==='observed'?source.codingAgentObserved:null},taskEfficiency:null,caiStar:null,codingAgent:null};
+    if(effortEvidence){
+      delete m.effortReference;
+      m.aaModel.effortEvidence=effortEvidence;
+    }
     if(generation)m.generationEligibility=generation;
     const measuredReview=review?.select(m,providerModels?.[m.name]);
     if(measuredReview){
@@ -318,7 +332,15 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
     const projected=expected[index];
     if(snapshot.routeCoverageVersion===2){
       const target=maximumEffort(m.routeCapabilities);
-      if(m.targetReasoningEffort!==target||target&&m.aaModel&&m.aaModel.effort!==target)throw Error('Maximum reasoning effort mismatch: '+m.name);
+      const providerId=snapshot.sources.commandCodeMax.providerModels?.[m.name];
+      if(m.mapping.routeId&&(m.mapping.routeId!==m.routeCapabilities.id||m.mapping.routeId!==providerId))
+        throw Error('Verified serving route mismatch: '+m.name);
+      const proof=m.aaModel?.effortEvidence;
+      if(proof){
+        const verified=singleSettingEvidence(m.routeCapabilities,providerId,m.aaModel,snapshot.costBasis?.measurements?.[m.aaModel.slug]);
+        if(!verified||JSON.stringify(verified)!==JSON.stringify(proof))throw Error('Invalid reasoning mode evidence: '+m.name);
+      }
+      if(m.targetReasoningEffort!==target||target&&m.aaModel&&(m.aaModel.effort??proof?.effort)!==target)throw Error('Maximum reasoning effort mismatch: '+m.name);
     }
     const external=new Set();
     if(review){

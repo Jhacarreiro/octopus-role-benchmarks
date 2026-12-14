@@ -105,6 +105,17 @@ if(isSelective){
     const expected=snapshot.models.filter(m=>m.modelEligibility?.eligible).length;
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
+      if(role.id==='code-reviewer'){
+        const rows=load('<table>'+one('#rows').innerHTML+'</table>');
+        for(const m of complete.filter(m=>m.aaModel?.effortEvidence||m.mapping?.routeId)){
+          const row=rows('tr').toArray().find(el=>rows(el).find('.model').text()===m.name);
+          const info=rows(row).find('td').eq(1).find('button').attr('data-estimate')??'';
+          if(!info.includes(m.mapping.externalSource.url)||!info.includes(m.benchmarkProvenance.intelligenceIndex.sourceUrl))
+            throw Error('Missing model or reasoning attribution for '+m.name);
+          if(rows(row).text().includes('ESTIMATED')!==m.roleScores[role.id].inputs.some(i=>i.status!=='observed'))
+            throw Error('Incorrect Code Reviewer measurement label for '+m.name);
+        }
+      }
       if(role.externalBenchmark==='securityReview'){
         const rows=load('<table>'+one('#rows').innerHTML+'</table>');
         const measured=complete.filter(m=>m.roleScores[role.id].status==='valid');

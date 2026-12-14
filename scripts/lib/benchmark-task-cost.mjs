@@ -73,6 +73,13 @@ function effortDistance(row,route){
   return (route.routeCapabilities.efforts.includes(row.effort)?0:20)+Math.abs(order.indexOf(row.effort)-order.indexOf(target));
 }
 
+function matchesSetting(model,row){
+  const target=model.targetReasoningEffort??null;
+  if(target===null)return row.id===model.aaModel?.id;
+  return row.effort===target||(row.effort===null&&row.id===model.aaModel?.id&&
+    model.aaModel?.effortEvidence?.effort===target);
+}
+
 function comparisonGroups(model,rows,bySlug,policy){
   const link=model.aaModel??model.effortReference;
   const linked=link&&bySlug.get(link.slug);
@@ -83,7 +90,7 @@ function comparisonGroups(model,rows,bySlug,policy){
   const sorted=peers.toSorted((a,b)=>effortDistance(a,model)-effortDistance(b,model)||a.slug.localeCompare(b.slug));
   const release=link?.release;
   const siblings=sorted.filter(r=>release&&r.release===release);
-  const exact=linked?.reasoning===mode&&model.aaModel&&(target===null||linked.effort===target)?linked:
+  const exact=linked?.reasoning===mode&&model.aaModel&&matchesSetting(model,linked)?linked:
     target!==null?siblings.find(r=>r.effort===target):null;
   if(target!==null&&siblings.filter(r=>r.effort===target).length>1)throw Error('Ambiguous task effort: '+model.name);
   const groups=[];
@@ -193,7 +200,7 @@ export function validateBenchmarkTaskCost(model,basis){
       if(p.kind==='observed'){
         const r=donors[0],release=model.aaModel?.release??model.effortReference?.release;
         if(donors.length!==1||r.id!==e.exact?.modelUuid||r.release!==release||
-          (e.requestedEffort===null?r.id!==model.aaModel?.id:r.effort!==e.requestedEffort))fail();
+          !matchesSetting(model,r))fail();
       }else for(const s of p.slugs)refs.add(s);
       for(const k of p.buckets){
         if(seen.has(k)||!taskBuckets.includes(k))fail();

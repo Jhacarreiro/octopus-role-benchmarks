@@ -5,8 +5,8 @@
   "rawOffers": 118,
   "assessedOffers": 118,
   "counts": {
-    "complete-observed": 23,
-    "complete-with-estimates": 89,
+    "complete-observed": 26,
+    "complete-with-estimates": 86,
     "partial": 0,
     "unavailable": 2,
     "non-comparable": 2,
@@ -1629,7 +1629,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 41.034,
+          "score": 41.234,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -1652,12 +1652,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1708,7 +1708,7 @@
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1718,7 +1718,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 43.346212,
+          "score": 43.546212,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1740,18 +1740,18 @@
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1762,7 +1762,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 33.23803,
+          "score": 33.48803,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1779,12 +1779,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1794,7 +1794,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 38.389273,
+          "score": 38.589273,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -1811,12 +1811,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1826,7 +1826,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 39.56,
+          "score": 39.81,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -1843,12 +1843,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1858,7 +1858,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 38.586667,
+          "score": 38.836667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -1881,12 +1881,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
                 "qwen3-8-27b",
-                "grok-4-6-xhigh"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -1905,16 +1905,18 @@
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 9.571361,
-      "portfolioIntelligenceKind": "estimated",
+      "portfolioIntelligence": 34.5713610139983,
+      "portfolioIntelligenceKind": "observed",
       "effort": null,
-      "targetReasoningEffort": "high",
-      "reference": {
-        "slug": "tencent-hy4",
-        "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
-        "release": "tencent-hy4",
-        "effort": null
+      "effortEvidence": {
+        "basis": "single-enabled-setting",
+        "effort": "high",
+        "sourceUrl": "https://cloud.tencent.com/document/product/1823/131208",
+        "evaluation": "omniscience",
+        "reasoningTokens": 48123059
       },
+      "targetReasoningEffort": "high",
+      "reference": null,
       "historicalCatalogueIntelligence": null,
       "securityReview": {
         "status": "observed",
@@ -1947,55 +1949,44 @@
       "taskCost": {
         "planAdjustedUsd": 0.687404,
         "creditBurnUsd": 1.031106,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite",
-          "output"
-        ],
-        "exactTests": 0,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
         "measuredPercent": {
-          "nonCacheInput": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "output": 0
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
         },
         "requestedEffort": "high",
-        "references": [
-          "tencent-hy4"
-        ]
+        "references": []
       },
       "reason": null,
-      "aaSlug": null,
-      "intelligence": null,
-      "intelligenceVersion": null,
+      "aaSlug": "tencent-hy4",
+      "intelligence": 34.5713610139983,
+      "intelligenceVersion": "5.0.2",
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 44.026225,
+          "score": 45.882775,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 49.6805,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 47.1395,
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 15.4,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 21.6,
+              "status": "observed"
+            },
+            {
+              "benchmark": "hleDiamond",
+              "weight": 0.1,
+              "value": 32.7,
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
@@ -2007,65 +1998,39 @@
                 "glm-5-3-flash",
                 "glm-5-3"
               ]
-            },
-            {
-              "benchmark": "hleDiamond",
-              "weight": 0.1,
-              "value": 18.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
             }
           ],
           "missingComponents": [
-            "briefcase",
-            "gdpPdfAllPass",
-            "lcr",
-            "hleDiamond"
+            "lcr"
           ]
         },
         "strategist": {
-          "status": "estimated",
+          "status": "observed",
           "score": 45.914302,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 47.1395,
-              "status": "estimated",
-              "anchors": [
-                "tencent-hy4"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
               "value": 21.6,
-              "status": "estimated",
-              "anchors": [
-                "tencent-hy4"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
               "value": 65.610182,
-              "status": "estimated",
-              "anchors": [
-                "tencent-hy4"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
               "value": 52.7,
-              "status": "estimated",
-              "anchors": [
-                "tencent-hy4"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -2085,18 +2050,19 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 51.828232,
+          "score": 53.756641,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 32.828283,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 37.373737,
+              "status": "observed"
+            },
+            {
+              "benchmark": "omniscience",
+              "weight": 0.15,
+              "value": 52.7,
+              "status": "observed"
             },
             {
               "benchmark": "scicode",
@@ -2119,40 +2085,28 @@
                 "glm-5-3-flash",
                 "glm-5-3"
               ]
-            },
-            {
-              "benchmark": "omniscience",
-              "weight": 0.15,
-              "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
             }
           ],
           "missingComponents": [
-            "terminalBench40",
             "scicode",
-            "lcr",
-            "omniscience"
+            "lcr"
           ]
         },
         "implementer": {
           "status": "estimated",
-          "score": 42.42697,
+          "score": 47.329242,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 32.828283,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 37.373737,
+              "status": "observed"
+            },
+            {
+              "benchmark": "hleDiamond",
+              "weight": 0.15,
+              "value": 32.7,
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
@@ -2164,50 +2118,27 @@
                 "glm-5-3-flash",
                 "glm-5-3"
               ]
-            },
-            {
-              "benchmark": "hleDiamond",
-              "weight": 0.15,
-              "value": 18.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
             }
           ],
           "missingComponents": [
-            "terminalBench40",
-            "lcr",
-            "hleDiamond"
+            "lcr"
           ]
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 48.160902,
+          "score": 49.317007,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
-              "value": 32.828283,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 37.373737,
+              "status": "observed"
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
-              "value": 49.6805,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 47.1395,
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
@@ -2222,25 +2153,24 @@
             }
           ],
           "missingComponents": [
-            "terminalBench40",
-            "briefcase",
             "lcr"
           ]
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 42.065,
+          "score": 45.53,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 15.4,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 21.6,
+              "status": "observed"
+            },
+            {
+              "benchmark": "omniscience",
+              "weight": 0.3,
+              "value": 52.7,
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
@@ -2252,39 +2182,33 @@
                 "glm-5-3-flash",
                 "glm-5-3"
               ]
-            },
-            {
-              "benchmark": "omniscience",
-              "weight": 0.3,
-              "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
             }
           ],
           "missingComponents": [
-            "gdpPdfAllPass",
-            "lcr",
-            "omniscience"
+            "lcr"
           ]
         },
         "researcher": {
           "status": "estimated",
-          "score": 40.8725,
+          "score": 46.195,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 15.4,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
+              "value": 21.6,
+              "status": "observed"
+            },
+            {
+              "benchmark": "omniscience",
+              "weight": 0.25,
+              "value": 52.7,
+              "status": "observed"
+            },
+            {
+              "benchmark": "hleDiamond",
+              "weight": 0.2,
+              "value": 32.7,
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
@@ -2296,35 +2220,10 @@
                 "glm-5-3-flash",
                 "glm-5-3"
               ]
-            },
-            {
-              "benchmark": "omniscience",
-              "weight": 0.25,
-              "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
-            },
-            {
-              "benchmark": "hleDiamond",
-              "weight": 0.2,
-              "value": 18.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash",
-                "glm-5-3"
-              ]
             }
           ],
           "missingComponents": [
-            "gdpPdfAllPass",
-            "lcr",
-            "omniscience",
-            "hleDiamond"
+            "lcr"
           ]
         }
       }
@@ -2399,7 +2298,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 44.026225,
+          "score": 43.996225,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -2409,7 +2308,7 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2420,7 +2319,7 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2431,18 +2330,18 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 18.2,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -2455,7 +2354,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 44.581519,
+          "score": 44.296403,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -2465,7 +2364,7 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2476,29 +2375,29 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
-              "value": 60.368628,
+              "value": 58.623409,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 50.45,
+              "value": 50.333333,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -2524,7 +2423,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 51.828232,
+          "score": 52.748232,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -2534,18 +2433,18 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 55.902778,
+              "value": 59.027778,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2556,18 +2455,18 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 50.45,
+              "value": 50.333333,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -2648,7 +2547,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 42.065,
+          "score": 42.03,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -2658,7 +2557,7 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2669,18 +2568,18 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 50.45,
+              "value": 50.333333,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -2692,7 +2591,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 40.8725,
+          "score": 40.783333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -2702,7 +2601,7 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
@@ -2713,29 +2612,29 @@
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 50.45,
+              "value": 50.333333,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 18.2,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
                 "glm-5-3",
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -3321,7 +3220,7 @@
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 5.695297,
+      "portfolioIntelligence": 4.940288,
       "portfolioIntelligenceKind": "estimated",
       "effort": "max",
       "targetReasoningEffort": "max",
@@ -11309,13 +11208,13 @@
       "name": "DeepSeek V4.1 Flash Ultrafast",
       "free": false,
       "routeId": "deepseek/deepseek-v4.1-flash-ultrafast",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 22.404177,
-      "portfolioIntelligenceKind": "estimated",
-      "effort": null,
+      "portfolioIntelligence": 32.4041772319906,
+      "portfolioIntelligenceKind": "observed",
+      "effort": "max",
       "targetReasoningEffort": "max",
       "reference": null,
       "historicalCatalogueIntelligence": null,
@@ -11340,121 +11239,86 @@
         "capturedAt": "2026-12-14T11:30:38.241Z",
         "modelUuid": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
         "release": "deepseek-v4-1-flash-1017",
-        "publishedEffort": "max",
-        "identitySources": [
-          "https://commandcode.ai/models/deepseek-v4-1-flash-ultrafast",
-          "https://x.com/CommandCodeAI/status/2118824521314783243"
-        ]
+        "publishedEffort": "max"
       },
       "taskCost": {
         "planAdjustedUsd": 1.605614,
         "creditBurnUsd": 2.408421,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite",
-          "output"
-        ],
-        "exactTests": 0,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
         "measuredPercent": {
-          "nonCacheInput": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "output": 0
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
         },
         "requestedEffort": "max",
-        "references": [
-          "deepseek-v4-1-flash-1017"
-        ]
+        "references": []
       },
       "reason": null,
-      "aaSlug": null,
-      "intelligence": null,
-      "intelligenceVersion": null,
+      "aaSlug": "deepseek-v4-1-flash-1017",
+      "intelligence": 32.4041772319906,
+      "intelligenceVersion": "5.0.2",
       "roles": {
         "architect": {
-          "status": "estimated",
+          "status": "observed",
           "score": 47.447783,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 53.521,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
               "value": 17.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
               "value": 25.3,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "strategist": {
-          "status": "estimated",
+          "status": "observed",
           "score": 47.610593,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 53.521,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
               "value": 17.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
               "value": 66.640954,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
               "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -11473,189 +11337,138 @@
           "missingComponents": []
         },
         "code-reviewer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 52.715101,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
               "value": 33.838384,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
               "value": 55.902778,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
               "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.764697,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
               "value": 33.838384,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
               "value": 25.3,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer-heavy": {
-          "status": "estimated",
+          "status": "observed",
           "score": 50.492956,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
               "value": 33.838384,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
               "value": 53.521,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "synthesizer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 43.541667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
               "value": 17.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
               "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "researcher": {
-          "status": "estimated",
+          "status": "observed",
           "score": 43.499167,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
               "value": 17.2,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 82.666667,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
               "value": 50.45,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
               "value": 25.3,
-              "status": "estimated",
-              "anchors": [
-                "deepseek-v4-1-flash-1017"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -12010,39 +11823,39 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 43.608375,
+          "score": 45.344583,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 47.3075,
+              "value": 50.425,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 16.4,
+              "value": 17.2,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 82,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12052,8 +11865,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -12066,39 +11879,39 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 41.871408,
+          "score": 44.991428,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 47.3075,
+              "value": 50.425,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
-              "value": 16.4,
+              "value": 17.2,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
-              "value": 48.242444,
+              "value": 58.623409,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12108,8 +11921,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -12122,17 +11935,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 5.521782,
+          "score": 13.636364,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 5.521782,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -12142,39 +11955,39 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 41.380556,
+          "score": 52.344066,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 5.555556,
+              "value": 32.828283,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 51.62037,
+              "value": 55.902778,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 82,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12184,8 +11997,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -12266,28 +12079,28 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 42.98,
+          "score": 43.506667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 16.4,
+              "value": 17.2,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 82,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12297,8 +12110,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -12310,28 +12123,28 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 41.643333,
+          "score": 42.05,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 16.4,
+              "value": 17.2,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 82,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12341,8 +12154,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
@@ -12352,8 +12165,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -15156,17 +14969,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 5.521782,
+          "score": 13.636364,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 5.521782,
+              "value": 13.636364,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "deepseek-v4-1-flash-1017",
-                "qwen3-8-27b"
+                "mimo-v2-6-pro",
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -17687,20 +17500,22 @@
       "name": "MiMo V2.6 Pro",
       "free": false,
       "routeId": "xiaomi/mimo-v2.6-pro",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 4.940288,
-      "portfolioIntelligenceKind": "estimated",
+      "portfolioIntelligence": 29.9402883598371,
+      "portfolioIntelligenceKind": "observed",
       "effort": null,
-      "targetReasoningEffort": "high",
-      "reference": {
-        "slug": "mimo-v2-6-pro",
-        "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
-        "release": "mimo-v2-6-pro",
-        "effort": null
+      "effortEvidence": {
+        "basis": "single-enabled-setting",
+        "effort": "high",
+        "sourceUrl": "https://mimo.mi.com/docs/en-US/api/chat/responses-post",
+        "evaluation": "omniscience",
+        "reasoningTokens": 18706032
       },
+      "targetReasoningEffort": "high",
+      "reference": null,
       "historicalCatalogueIntelligence": null,
       "securityReview": {
         "status": "observed",
@@ -17733,112 +17548,81 @@
       "taskCost": {
         "planAdjustedUsd": 0.171453,
         "creditBurnUsd": 0.25718,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite",
-          "output"
-        ],
-        "exactTests": 0,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
         "measuredPercent": {
-          "nonCacheInput": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "output": 0
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
         },
         "requestedEffort": "high",
-        "references": [
-          "mimo-v2-6-pro"
-        ]
+        "references": []
       },
       "reason": null,
-      "aaSlug": null,
-      "intelligence": null,
-      "intelligenceVersion": null,
+      "aaSlug": "mimo-v2-6-pro",
+      "intelligence": 29.9402883598371,
+      "intelligenceVersion": "5.0.2",
       "roles": {
         "architect": {
-          "status": "estimated",
+          "status": "observed",
           "score": 46.277917,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "strategist": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.878095,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
               "value": 58.623409,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -17857,189 +17641,138 @@
           "missingComponents": []
         },
         "code-reviewer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 54.892525,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
               "value": 60.87963,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.772424,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer-heavy": {
-          "status": "estimated",
+          "status": "observed",
           "score": 50.597235,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "synthesizer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.553333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "researcher": {
-          "status": "estimated",
+          "status": "observed",
           "score": 42.325,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -18051,20 +17784,22 @@
       "name": "MiMo V2.6 Pro UltraSpeed",
       "free": false,
       "routeId": "xiaomi/mimo-v2.6-pro-ultraspeed",
-      "status": "complete-with-estimates",
+      "status": "complete-observed",
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 4.940288,
-      "portfolioIntelligenceKind": "estimated",
+      "portfolioIntelligence": 29.9402883598371,
+      "portfolioIntelligenceKind": "observed",
       "effort": null,
-      "targetReasoningEffort": "high",
-      "reference": {
-        "slug": "mimo-v2-6-pro",
-        "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
-        "release": "mimo-v2-6-pro",
-        "effort": null
+      "effortEvidence": {
+        "basis": "single-enabled-setting",
+        "effort": "high",
+        "sourceUrl": "https://mimo.mi.com/docs/en-US/api/chat/responses-post",
+        "evaluation": "omniscience",
+        "reasoningTokens": 18706032
       },
+      "targetReasoningEffort": "high",
+      "reference": null,
       "historicalCatalogueIntelligence": null,
       "securityReview": {
         "status": "observed",
@@ -18097,112 +17832,81 @@
       "taskCost": {
         "planAdjustedUsd": 1.714536,
         "creditBurnUsd": 2.571804,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite",
-          "output"
-        ],
-        "exactTests": 0,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
         "measuredPercent": {
-          "nonCacheInput": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "output": 0
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
         },
         "requestedEffort": "high",
-        "references": [
-          "mimo-v2-6-pro"
-        ]
+        "references": []
       },
       "reason": null,
-      "aaSlug": null,
-      "intelligence": null,
-      "intelligenceVersion": null,
+      "aaSlug": "mimo-v2-6-pro",
+      "intelligence": 29.9402883598371,
+      "intelligenceVersion": "5.0.2",
       "roles": {
         "architect": {
-          "status": "estimated",
+          "status": "observed",
           "score": 46.277917,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "strategist": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.878095,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
               "value": 58.623409,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -18221,189 +17925,138 @@
           "missingComponents": []
         },
         "code-reviewer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 54.892525,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
               "value": 60.87963,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.772424,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer-heavy": {
-          "status": "estimated",
+          "status": "observed",
           "score": 50.597235,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
               "value": 34.848485,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
               "value": 50.425,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "synthesizer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.553333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "researcher": {
-          "status": "estimated",
+          "status": "observed",
           "score": 42.325,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
               "value": 19.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 86.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
               "value": 47.766667,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
               "value": 15.2,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-pro"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -18419,126 +18072,97 @@
       "historical": false,
       "rankingEligible": true,
       "portfolioConsidered": true,
-      "portfolioIntelligence": 1.828708,
-      "portfolioIntelligenceKind": "estimated",
+      "portfolioIntelligence": 26.8287082454669,
+      "portfolioIntelligenceKind": "observed",
       "effort": null,
-      "targetReasoningEffort": "high",
-      "reference": {
-        "slug": "mimo-v2-6-flash",
-        "id": "127de816-57d3-4037-8484-480a613cd413",
-        "release": "mimo-v2-6-flash",
-        "effort": null
+      "effortEvidence": {
+        "basis": "single-enabled-setting",
+        "effort": "high",
+        "sourceUrl": "https://mimo.mi.com/docs/en-US/api/chat/responses-post",
+        "evaluation": "omniscience",
+        "reasoningTokens": 35442718
       },
+      "targetReasoningEffort": "high",
+      "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
         "planAdjustedUsd": 0.085687,
         "creditBurnUsd": 0.12853,
-        "tokenBasis": "estimated_model_task_tokens",
-        "estimatedBuckets": [
-          "nonCacheInput",
-          "cacheRead",
-          "cacheWrite",
-          "output"
-        ],
-        "exactTests": 0,
+        "tokenBasis": "observed_model_task_tokens",
+        "estimatedBuckets": [],
+        "exactTests": 9,
         "measuredPercent": {
-          "nonCacheInput": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0,
-          "output": 0
+          "nonCacheInput": 100,
+          "cacheRead": 100,
+          "cacheWrite": 100,
+          "output": 100
         },
         "requestedEffort": "high",
-        "references": [
-          "mimo-v2-6-flash"
-        ]
+        "references": []
       },
       "reason": null,
-      "aaSlug": null,
-      "intelligence": null,
-      "intelligenceVersion": null,
+      "aaSlug": "mimo-v2-6-flash",
+      "intelligence": 26.8287082454669,
+      "intelligenceVersion": "5.0.2",
       "roles": {
         "architect": {
-          "status": "estimated",
+          "status": "observed",
           "score": 40.688317,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 49.337,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
               "value": 9,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
               "value": 13.7,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "strategist": {
-          "status": "estimated",
+          "status": "observed",
           "score": 42.526069,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
               "value": 49.337,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
               "value": 9,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "automationBenchPartialScore",
               "weight": 0.15,
               "value": 64.051683,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
               "value": 44.583333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -18564,189 +18188,138 @@
           ]
         },
         "code-reviewer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 44.890657,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
               "value": 22.727273,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "scicode",
               "weight": 0.3,
               "value": 51.273148,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
               "value": 44.583333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 34.274697,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
               "value": 22.727273,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
               "value": 13.7,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "implementer-heavy": {
-          "status": "estimated",
+          "status": "observed",
           "score": 42.361889,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.45,
               "value": 22.727273,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
               "value": 49.337,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "synthesizer": {
-          "status": "estimated",
+          "status": "observed",
           "score": 36.008333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
               "value": 9,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
               "value": 44.583333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
         },
         "researcher": {
-          "status": "estimated",
+          "status": "observed",
           "score": 35.169167,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
               "value": 9,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
               "value": 74.333333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
               "value": 44.583333,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
               "value": 13.7,
-              "status": "estimated",
-              "anchors": [
-                "mimo-v2-6-flash"
-              ]
+              "status": "observed"
             }
           ],
           "missingComponents": []
@@ -19860,7 +19433,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 50.240467,
+          "score": 47.550467,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -19883,12 +19456,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -19898,7 +19471,7 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 49.967829,
+          "score": 46.807829,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -19921,12 +19494,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -19936,17 +19509,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 21.022172,
+          "score": 22.727273,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 21.022172,
+              "value": 22.727273,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -19956,7 +19529,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 59.936262,
+          "score": 57.566262,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -19979,12 +19552,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -19994,7 +19567,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 52.757878,
+          "score": 48.722878,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -20011,12 +19584,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -20051,7 +19624,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 52.028333,
+          "score": 47.288333,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -20068,12 +19641,12 @@
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -20083,7 +19656,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 53.9475,
+          "score": 44.6175,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -20100,23 +19673,23 @@
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -25209,7 +24782,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 47.3539,
+          "score": 47.3239,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -25232,12 +24805,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 18.2,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25273,9 +24846,9 @@
               "value": 50.45,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25285,17 +24858,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 13.636364,
+          "score": 22.727273,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 13.636364,
+              "value": 22.727273,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25331,9 +24904,9 @@
               "value": 50.45,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25343,7 +24916,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 47.669394,
+          "score": 47.624394,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -25360,12 +24933,12 @@
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 18.2,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25420,9 +24993,9 @@
               "value": 50.45,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -25432,7 +25005,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 45.4125,
+          "score": 45.3525,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -25452,20 +25025,20 @@
               "value": 50.45,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 18.2,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "glm-5-3",
-                "deepseek-v4-1-flash-1017",
-                "glm-5-3-flash"
+                "deepseek-v4-1-flash-1017"
               ]
             }
           ],
@@ -29891,28 +29464,28 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 51.663133,
+          "score": 45.214583,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 57.444,
+              "value": 50.425,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.25,
-              "value": 21.6,
+              "value": 19.2,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -29921,20 +29494,20 @@
               "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -29947,28 +29520,28 @@
         },
         "strategist": {
           "status": "estimated",
-          "score": 52.419167,
+          "score": 45.620617,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 57.444,
+              "value": 50.425,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.2,
-              "value": 21.6,
+              "value": 19.2,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -29977,20 +29550,20 @@
               "value": 56.573556,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.2,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30003,17 +29576,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 21.022172,
+          "score": 22.727273,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 21.022172,
+              "value": 22.727273,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30023,17 +29596,17 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 58.635884,
+          "score": 53.791137,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.35,
-              "value": 41.919192,
+              "value": 34.848485,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -30042,9 +29615,9 @@
               "value": 59.027778,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -30053,20 +29626,20 @@
               "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30079,17 +29652,17 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 51.788182,
+          "score": 43.510758,
           "inputs": [
             {
               "benchmark": "terminalBench40",
               "weight": 0.6,
-              "value": 41.919192,
+              "value": 34.848485,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -30098,20 +29671,20 @@
               "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30157,17 +29730,17 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 50.281667,
+          "score": 44.461667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.45,
-              "value": 21.6,
+              "value": 19.2,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -30176,20 +29749,20 @@
               "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30201,17 +29774,17 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 52.560834,
+          "score": 42.510834,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
               "weight": 0.3,
-              "value": 21.6,
+              "value": 19.2,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
@@ -30220,31 +29793,31 @@
               "value": 79.666667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 68.816667,
+              "value": 53.016667,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 44.8,
+              "value": 17.9,
               "status": "estimated",
               "anchors": [
+                "mimo-v2-6-pro",
                 "claude-opus-5",
-                "glm-5-3",
-                "claude-fable-5-1"
+                "glm-5-3"
               ]
             }
           ],
@@ -30717,7 +30290,7 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 47.036925,
+          "score": 47.570258,
           "inputs": [
             {
               "benchmark": "briefcase",
@@ -30740,12 +30313,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30786,17 +30359,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 13.636364,
+          "score": 22.727273,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 13.636364,
+              "value": 22.727273,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30806,7 +30379,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 55.141515,
+          "score": 56.612349,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -30823,23 +30396,23 @@
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 55.902778,
+              "value": 59.027778,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30850,7 +30423,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 48.310455,
+          "score": 48.977121,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -30867,12 +30440,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30882,7 +30455,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 52.163366,
+          "score": 52.696699,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -30899,12 +30472,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30914,7 +30487,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 46.365,
+          "score": 47.031667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -30931,12 +30504,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -30946,7 +30519,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 45.280833,
+          "score": 45.9475,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -30969,12 +30542,12 @@
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 80,
+              "value": 82.666667,
               "status": "estimated",
               "anchors": [
                 "deepseek-v4-1-flash-1017",
                 "glm-5-3",
-                "glm-5-3-flash"
+                "mimo-v2-6-pro"
               ]
             }
           ],
@@ -33747,8 +33320,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -33802,7 +33375,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 49.31745,
+          "score": 50.25495,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -33819,12 +33392,12 @@
             {
               "benchmark": "scicode",
               "weight": 0.3,
-              "value": 55.902778,
+              "value": 59.027778,
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             },
             {
@@ -33834,8 +33407,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -33867,8 +33440,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -33899,8 +33472,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -33931,8 +33504,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -33969,8 +33542,8 @@
               "status": "estimated",
               "anchors": [
                 "glm-5-3-flash",
-                "glm-5-3",
-                "deepseek-v4-1-flash-1017"
+                "mimo-v2-6-pro",
+                "glm-5-3"
               ]
             }
           ],
@@ -35018,17 +34591,17 @@
       "roles": {
         "architect": {
           "status": "estimated",
-          "score": 42.242267,
+          "score": 43.318375,
           "inputs": [
             {
               "benchmark": "briefcase",
               "weight": 0.45,
-              "value": 44.568,
+              "value": 47.3075,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
@@ -35038,30 +34611,30 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.1,
-              "value": 18.2,
+              "value": 15.3,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35117,17 +34690,17 @@
         },
         "security-reviewer": {
           "status": "estimated",
-          "score": 4.416794,
+          "score": 5.521782,
           "inputs": [
             {
               "benchmark": "securityReview",
               "weight": 1,
-              "value": 4.416794,
+              "value": 5.521782,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35137,7 +34710,7 @@
         },
         "code-reviewer": {
           "status": "estimated",
-          "score": 41.247222,
+          "score": 40.995556,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -35146,8 +34719,8 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
@@ -35157,30 +34730,30 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.15,
-              "value": 50.333333,
+              "value": 47.766667,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35193,7 +34766,7 @@
         },
         "implementer": {
           "status": "estimated",
-          "score": 26.396667,
+          "score": 26.128334,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -35202,30 +34775,30 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.15,
-              "value": 18.2,
+              "value": 15.3,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35237,7 +34810,7 @@
         },
         "implementer-heavy": {
           "status": "estimated",
-          "score": 34.365467,
+          "score": 35.457625,
           "inputs": [
             {
               "benchmark": "terminalBench40",
@@ -35246,30 +34819,30 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "briefcase",
               "weight": 0.35,
-              "value": 44.568,
+              "value": 47.3075,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.2,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35281,7 +34854,7 @@
         },
         "synthesizer": {
           "status": "estimated",
-          "score": 42.813333,
+          "score": 42.21,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -35290,30 +34863,30 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.3,
-              "value": 50.333333,
+              "value": 47.766667,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
@@ -35325,7 +34898,7 @@
         },
         "researcher": {
           "status": "estimated",
-          "score": 41.476667,
+          "score": 40.421667,
           "inputs": [
             {
               "benchmark": "gdpPdfAllPass",
@@ -35334,41 +34907,41 @@
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "lcr",
               "weight": 0.25,
-              "value": 81.333333,
+              "value": 82,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "omniscience",
               "weight": 0.25,
-              "value": 50.333333,
+              "value": 47.766667,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             },
             {
               "benchmark": "hleDiamond",
               "weight": 0.2,
-              "value": 18.2,
+              "value": 15.3,
               "status": "estimated",
               "anchors": [
                 "qwen3-8-27b",
-                "glm-5-3-flash",
-                "gemini-3-8-flash"
+                "mimo-v2-6-pro",
+                "glm-5-3-flash"
               ]
             }
           ],
