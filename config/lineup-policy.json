@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 22,
+  "schemaVersion": 23,
   "poolPrecheck": {
     "minFamilies": 5,
     "floorStep": 0.005
@@ -28,7 +28,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 15% savings for that role.",
+      "description": "Balanced requires at least 15% savings per point of role quality lost. If Budget exceeds half the cost, Balanced keeps more of its highest-scoring choices.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -60,7 +60,7 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Every active general-purpose model within the price limits competes for each role. After maximizing role quality, each point lost in a replacement requires at least 10% savings for that role.",
+      "description": "Budget costs at most half as much as Balanced, both before and after plan adjustments. Each point lost in a cost-saving swap must save at least 10% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -84,7 +84,8 @@
         "maxSwaps": null,
         "maxSearchNodes": 1000000
       },
-      "initialSelection": "quality"
+      "initialSelection": "quality",
+      "maxBalancedCostShare": 0.5
     }
   },
   "swapEvaluation": {

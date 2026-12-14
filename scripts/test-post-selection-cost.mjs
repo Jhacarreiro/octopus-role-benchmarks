@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {optimizePostSelectionCost,scorePriceExchange} from './lib/post-selection-cost.mjs';
+import {budgetFits,optimizePostSelectionCost,scorePriceExchange} from './lib/post-selection-cost.mjs';
 import {portfolioRoleQuality} from './lib/role-approximations.mjs';
 
 const roles=['architect','strategist','security-reviewer','code-reviewer','implementer','implementer-heavy','synthesizer','researcher'];
@@ -11,11 +11,35 @@ function model(name,role,{cost=1,quality=80,intelligence=80,family=name}={}){
 function setup(modeId='budget'){
   const originals=roles.map(r=>model('initial-'+r,r));
   const assign=new Map(roles.map((r,i)=>[r,originals[i]]));
-  const summarizeAssign=assign=>({totalPlanAdjustedCost:[...assign.values()].reduce((sum,m)=>sum+m.cost,0),totalQuality:[...assign].reduce((sum,[r,m])=>sum+portfolioRoleQuality(m,r),0),placementInversionCost:0,signature:roles.map(r=>assign.get(r)?.name??'').join('|')});
+  const summarizeAssign=assign=>({totalCreditBurn:[...assign.values()].reduce((sum,m)=>sum+(m.gross??m.cost),0),totalPlanAdjustedCost:[...assign.values()].reduce((sum,m)=>sum+m.cost,0),totalQuality:[...assign].reduce((sum,[r,m])=>sum+portfolioRoleQuality(m,r),0),placementInversionCost:0,signature:roles.map(r=>assign.get(r)?.name??'').join('|')});
   const settings={enabled:true,objective:'minimize-plan-adjusted-cost',exchangeRule:'price-saving-percent-per-quality-point',savingPercentPerPoint:modeId==='budget'?10:15,measuredReplacementsOnly:true,maxIntelligenceExceptions:null,maxSwaps:null,maxSearchNodes:100000};
   const policy={minFamilies:5,maxFamilies:8,maxSeatsPerFamily:2,codingConstraints:{heavyDifferentFromImplementer:true,reviewerDifferentFromImplementer:true,reviewerDifferentFromHeavy:true,heavyMinimumImplementerQualityDelta:2,reviewerMinimumReviewerQualityDelta:2},modes:{[modeId]:{minFamilies:5,postSelectionOptimization:settings}}};
   return {roles,originals,initial:{...summarizeAssign(assign),assign,familyCount:8},pool:originals.slice(),policy,modeId,intelligenceThreshold:60,generationEligibleForRole:()=>true,costOf:m=>m.cost,familyOf:m=>m.family,summarizeAssign,estimatedLimit:1};
 }
+
+// The cap must hold for both cost measures before and after publication rounding.
+const cycle=(adjusted,gross=adjusted)=>({totalPlanAdjustedCost:adjusted,totalCreditBurn:gross});
+assert.ok(budgetFits(cycle(5),cycle(10),.5));
+assert.ok(budgetFits(cycle(0),cycle(0),.5));
+assert.ok(!budgetFits(cycle(4,5.000001),cycle(10),.5));
+assert.ok(!budgetFits(cycle(5.0000001,4),cycle(10),.5));
+assert.ok(!budgetFits(cycle(1.0000006),cycle(2.0000012),.5));
+assert.throws(()=>budgetFits(cycle(1),cycle(2),NaN),/share/);
+
+// Restore only the low-return swap, keeping the better saving and the same Budget.
+const paired=setup('balanced');
+paired.policy.modes.budget={maxBalancedCostShare:.5};
+paired.pool.push(model('weaker','architect',{quality:76,cost:.4}),model('efficient','strategist',{quality:79,cost:.5}));
+const apart=optimizePostSelectionCost({...paired,budget:cycle(3)});
+assert.equal(apart.report.changes.length,2);
+assert.equal(apart.report.savingPercentPerPoint,15);
+const near=optimizePostSelectionCost({...paired,budget:cycle(3,3.75)});
+assert.equal(near.result.totalCreditBurn,7.5);
+assert.equal(near.result.assign.get('architect'),paired.initial.assign.get('architect'));
+assert.equal(near.result.assign.get('strategist').name,'efficient');
+assert.equal(near.report.savingPercentPerPoint,16);
+assert.ok(near.result.totalQuality>apart.result.totalQuality);
+assert.equal(optimizePostSelectionCost({...paired,budget:cycle(4)}).result,paired.initial);
 
 // Points are absolute role-score points, with continuous proportional savings.
 for(const rate of [10,15]){

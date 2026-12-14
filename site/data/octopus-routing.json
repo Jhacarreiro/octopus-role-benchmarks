@@ -6,15 +6,15 @@
   "roles": {
     "architect": {
       "provider": "commandcode",
-      "model": "minimax/minimax-m4",
-      "benchmarkModel": "MiniMax M4",
+      "model": "claude-sonnet-5-5",
+      "benchmarkModel": "Claude Sonnet 5.5",
       "reasoningEffort": "max"
     },
     "strategist": {
       "provider": "commandcode",
-      "model": "meta/muse-ember-1.1:free",
-      "benchmarkModel": "Muse Ember 1.1",
-      "reasoningEffort": "max"
+      "model": "Qwen/Qwen4-Max",
+      "benchmarkModel": "Qwen 4 Max",
+      "reasoningEffort": "xhigh"
     },
     "security-reviewer": {
       "provider": "commandcode",
@@ -42,8 +42,8 @@
     },
     "synthesizer": {
       "provider": "commandcode",
-      "model": "meta/muse-ember-1.1:free",
-      "benchmarkModel": "Muse Ember 1.1",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "benchmarkModel": "Kimi K3.1 Pro",
       "reasoningEffort": "max"
     },
     "researcher": {

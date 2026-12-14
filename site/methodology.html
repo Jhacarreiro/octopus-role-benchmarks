@@ -52,12 +52,12 @@
           </article>
           <article>
             <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-5 0h10M3 7l9-2 9 2M5 7l-3 7a4 4 0 0 0 6 0L5 7zm14 0-3 7a4 4 0 0 0 6 0l-3-7zM2 14h6m8 0h6"/></svg>Balanced</h3>
-            <p>Skip the highest price tier. Each quality point lost must save at least 15% on that role.</p>
+            <p>Skip the highest price tier. Keep stronger models when the cost gets too close to Budget.</p>
             <div class="split"><span>Ranking weights</span><strong>75% quality · 25% affordability</strong></div>
           </article>
           <article>
             <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V6a2 2 0 0 1 2-2h13v4M3 6a2 2 0 0 0 2 2h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6zm18 6h-5a2 2 0 0 0 0 4h5"/></svg>Budget</h3>
-            <p>Skip the two highest price tiers. Each quality point lost must save at least 10% on that role.</p>
+            <p>Skip the two highest price tiers. Spend at most half as much as Balanced, before and after plan adjustments.</p>
             <div class="split"><span>Ranking weights</span><strong>40% quality · 60% affordability</strong></div>
           </article>
         </div>
@@ -78,10 +78,17 @@
             <summary>How do price limits and replacements work?</summary>
             <div class="copy">
               <p>Balanced and Budget remove every offer tied at the excluded price levels, using plan-adjusted dollars per task rounded to six decimals. They then remove prices more than two population standard deviations above the remaining mean. Free offers count in both calculations.</p>
-              <p>Each mode looks for the cheapest qualifying lineup using the same candidates. We compare every replacement with the original choice for that role. A saving in one role cannot cover a loss in another.</p>
-              <p class="example"><strong>Example</strong> If a replacement loses half a quality point on the 0–100 scale, it must save at least 7.5% in Balanced or 5% in Budget.</p>
-              <p>Percentage saved equals the drop in cost divided by the original cost, multiplied by 100. A replacement can never cost more. If the original is free, the replacement must also be free and match or improve its score.</p>
-              <p>A free replacement for a paid model can give up at most 6.67 points in Balanced or 10 in Budget. There is no separate limit on swaps, average loss or total savings. If the search cannot finish within its limits, the initial lineup stands.</p>
+              <p>We start with the highest-scoring team in each price range. Each replacement must save at least 10% per quality point lost in Budget. Balanced starts at 15%. We compare each role with its original choice, using plan-adjusted costs.</p>
+              <p class="example"><strong>Example</strong> Losing half a point on the 0–100 scale requires 5% savings in Budget and at least 7.5% in Balanced.</p>
+              <p>A replacement cannot cost more. If the original is free, the replacement must also be free and match or improve its score. If the search reaches its limit, we keep the initial choices.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How does Budget stay at or below half the cost of Balanced?</summary>
+            <div class="copy">
+              <p>We compare the same eight tasks twice, at gross prices and after plan adjustments. Budget must pass both checks.</p>
+              <p>If the costs are too close, we keep Budget and try to improve Balanced first. We raise the savings required per point lost to the next whole percentage above the least rewarding swap. We then compare all eight roles again against the original choices.</p>
+              <p>If even the strongest eligible Balanced lineup leaves too little room, we pick the highest-scoring Budget team that fits both limits. The same diversity and coding rules still apply.</p>
             </div>
           </details>
           <details>

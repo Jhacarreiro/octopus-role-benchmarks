@@ -7,7 +7,7 @@ import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independen
 import { isLatestGenerationModel, isLatestGenerationOrBeatsLatest, modelFamily } from './lib/model-family.mjs';
 import { planEconomics, billingCategory as validatedBillingCategory, planAdjustedTaskCost, monthlyUtilization as planMonthlyUtilization } from './lib/plan-economics.mjs';
 import {filterPortfolioPrices} from './lib/portfolio-price-filter.mjs';
-import {optimizePostSelectionCost} from './lib/post-selection-cost.mjs';
+import {budgetFits,optimizePostSelectionCost} from './lib/post-selection-cost.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const check=process.argv.includes('--check');
@@ -251,9 +251,39 @@ function insertBudgetState(list,state){
   return [...list.filter(existing=>!budgetDominates(state,existing)),state];
 }
 
+// An optimistic quality bound for a capped Budget. Ignore seat constraints and
+// keep only improvements in quality as the remaining roles get more expensive.
+// Each cost measure gives an independent upper bound on the same assignment.
+function remainingQuality(order,choices,costOf,limit){
+  const frontier=[];
+  frontier[order.length]=[{cost:0,quality:0}];
+  for(let i=order.length-1;i>=0;i--){
+    const role=order[i],rows=[];
+    for(const model of choices[role]){
+      const cost=costOf(model),quality=roleQuality(model,role);
+      for(const rest of frontier[i+1]){
+        if(cost+rest.cost>limit+EPS)break;
+        rows.push({cost:cost+rest.cost,quality:quality+rest.quality});
+      }
+    }
+    rows.sort((a,b)=>a.cost-b.cost||b.quality-a.quality);
+    frontier[i]=[];
+    for(const row of rows)if(row.quality>(frontier[i].at(-1)?.quality??-Infinity))frontier[i].push(row);
+  }
+  return (index,spent)=>{
+    const rows=frontier[index];
+    let lo=0,hi=rows.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(rows[mid].cost+spent<=limit+EPS)lo=mid+1;else hi=mid;
+    }
+    return rows[lo-1]?.quality??-Infinity;
+  };
+}
+
 // Exact quality-first search. The optimistic remaining-role bound only prunes
 // branches that cannot match the best complete portfolio's quality.
-function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
+function optimizePureQuality(modeId,pool,{allowNoFeasible=false,balanced=null}={}){
   const mode=policy.modes[modeId],constraints=policy.codingConstraints;
   const min=mode.minFamilies??policy.minFamilies,max=policy.maxFamilies,seats=policy.maxSeatsPerFamily;
   const coding=['code-reviewer','implementer-heavy','implementer'];
@@ -288,7 +318,10 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
     }
     return !reviewer||reviewerQualityPasses(reviewer,[impl,heavy],constraints.reviewerMinimumReviewerQualityDelta);
   }
-  function search(index,quality){
+  const costs=balanced&&new Map(pool.map(m=>[m,{adjusted:planAdjustedCost(m),gross:creditBurn(m)}]));
+  const adjustedBound=balanced&&remainingQuality(order,choices,planAdjustedCost,balanced.totalPlanAdjustedCost*mode.maxBalancedCostShare);
+  const grossBound=balanced&&remainingQuality(order,choices,creditBurn,balanced.totalCreditBurn*mode.maxBalancedCostShare);
+  function search(index,quality,adjusted=0,gross=0){
     if(best&&quality+tail[index][estimatedLimit-approximationSeats(assign)]<best.totalQuality-1e-9||counts.size+order.length-index<min)return;
     if(index===order.length){
       if(counts.size<min)return;
@@ -298,10 +331,19 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
     }
     const role=order[index];
     for(const model of choices[role]){
+      const nextQuality=quality+roleQuality(model,role);
+      if(best&&nextQuality+tail[index+1][estimatedLimit]<best.totalQuality-1e-9)break;
+      const price=costs?.get(model);
+      const nextAdjusted=adjusted+(price?.adjusted??0),nextGross=gross+(price?.gross??0);
+      if(balanced){
+        const bound=Math.min(adjustedBound(index+1,nextAdjusted),grossBound(index+1,nextGross));
+        if(bound===-Infinity||best&&nextQuality+bound<best.totalQuality-1e-9)continue;
+        if(index+1===order.length&&!budgetFits({totalPlanAdjustedCost:nextAdjusted,totalCreditBurn:nextGross},balanced,mode.maxBalancedCostShare))continue;
+      }
       const family=familyOf(model),count=counts.get(family)??0;
       if(count>=seats)continue;
       assign.set(role,model);counts.set(family,count+1);
-      if(counts.size<=max&&withinSeatLimits(assign)&&validCoding())search(index+1,quality+roleQuality(model,role));
+      if(counts.size<=max&&withinSeatLimits(assign)&&validCoding())search(index+1,nextQuality,nextAdjusted,nextGross);
       assign.delete(role);if(count)counts.set(family,count);else counts.delete(family);
     }
   }
@@ -508,7 +550,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
   return best;
 }
 
-function solveMode(modeId,mode){
+function solveMode(modeId,mode,{budget=null,balanced=null}={}){
   const requested=Number(mode.requestedIntelligenceFloor);
   if(mode.initialSelection==='quality'&&requested!==0)fail('Quality-first selection requires no relative Intelligence floor');
   const step=Number(policy.poolPrecheck?.floorStep??0.005);
@@ -531,11 +573,14 @@ function solveMode(modeId,mode){
         priceFilter:prepared.priceFilter,
         bestEligibleIntelligence:prepared.bestEligibleIntelligence
       };
-      const result=optimize(modeId,poolInfo.pool,{allowNoFeasible:true});
+      const result=balanced
+        ? optimizePureQuality(modeId,poolInfo.pool,{allowNoFeasible:true,balanced})
+        : optimize(modeId,poolInfo.pool,{allowNoFeasible:true});
+      if(balanced&&!result)fail('No complete Budget lineup within the gross and plan-adjusted cost limits of Balanced');
       if(result){
         poolInfo.candidatesByRole=result.candidatesByRole;
-        if(latest.methodologyVersion>=10&&mode.postSelectionOptimization?.enabled){
-          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit,vendorLimit});
+        if(!balanced&&latest.methodologyVersion>=10&&mode.postSelectionOptimization?.enabled){
+          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit,vendorLimit,budget});
           return {poolInfo,result:refined.result,postSelectionOptimization:refined.report};
         }
         return {poolInfo,result,postSelectionOptimization:null};
@@ -568,8 +613,22 @@ const out={
 };
 if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2'].includes(latest.costBasis?.id))out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
 
+// Preserve an affordable Budget first. Restore quality in Balanced before
+// considering a new, cost-constrained starting lineup for Budget.
+const solved={};
+if(latest.methodologyVersion>=10){
+  const {budget,balanced}=policy.modes,share=budget.maxBalancedCostShare;
+  solved.budget=solveMode('budget',budget);
+  solved.balanced=solveMode('balanced',balanced,{budget:solved.budget.result});
+  const reference=solved.balanced.result;
+  const constrained=!budgetFits(solved.budget.result,reference,share);
+  if(constrained)solved.budget=solveMode('budget',budget,{balanced:reference});
+  if(!budgetFits(solved.budget.result,reference,share))fail('Budget exceeds its share of Balanced');
+  out.policy.maxBudgetShareOfBalanced=share;
+  solved.budget.costConstrained=constrained;
+}
 for(const [modeId,mode] of Object.entries(policy.modes)){
-  const {poolInfo,result,postSelectionOptimization}=solveMode(modeId,mode);
+  const {poolInfo,result,postSelectionOptimization,costConstrained}=solved[modeId]??solveMode(modeId,mode);
   if(!withinVendorLimit(result.assign,vendorLimit))fail(modeId+': final portfolio exceeds the vendor seat limit');
   const selections={};
   for(const role of roles){
@@ -605,8 +664,8 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
   const capacity20=result.monthlyUtilization<=EPS?null:round(economics.max20Scale/result.monthlyUtilization,3);
   out.modes[modeId]={
     label:mode.label??modeId,
-    description:mode.description,
-    objective:mode.objective,
+    description:costConstrained?'Budget maximizes role quality within half the gross and plan-adjusted cost of Balanced.':mode.description,
+    objective:costConstrained?'maximize-role-quality-within-balanced-cost-share':mode.objective,
     initialSelection:mode.initialSelection??(modeId==='quality'?'quality':'weighted'),
     minFamilies:Number(mode.minFamilies??policy.minFamilies??1),
     requestedIntelligenceFloor:poolInfo.requested,
