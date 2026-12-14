@@ -157,7 +157,7 @@ const budgetRows=one('#rows').innerHTML;
 if(isSelective){
   eval(fs.readFileSync(new URL('../site/methodology.js',import.meta.url),'utf8'));
   await new Promise(r=>setTimeout(r,25));
-  if(!one('#coverage').innerHTML.includes('Estimated offers'))throw new Error('Measured and estimated coverage must remain separate');
+  const coverage=load(one('#coverage').innerHTML);
   // Derive both totals independently from raw measurements. Counting all
   // ranked scores as observations would also credit the estimated terms.
   const data=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
@@ -165,9 +165,22 @@ if(isSelective){
     Object.entries(r.weights??{[r.externalBenchmark]:1}).reduce((a,[key,w])=>a+(Number.isFinite(m.benchmarks[key])?w:0),0)));
   const measured=weights.filter(w=>Math.abs(1-w)<1e-8).length;
   const avg=(100*weights.reduce((a,w)=>a+w,0)/weights.length).toFixed(1);
-  const summary=load(one('#coverage').innerHTML)('p').first().text();
-  if(!summary.includes(measured+'/'+weights.length)||!summary.includes(avg+'%'))throw Error('Coverage summary disagrees with measured role inputs');
-  if(!one('#validation').innerHTML.includes('confidence intervals'))throw new Error('Heuristic uncertainty must be explained');
+  const percent=(n,total)=>(100*n/total).toFixed(1)+'%';
+  if(coverage('.share').text()!==percent(measured,weights.length)||coverage('.observed').text()!==avg+'%')
+    throw Error('Coverage summary disagrees with measured role inputs');
+  const offers=data.models.filter(m=>m.modelEligibility?.eligible);
+  for(const [index,role] of data.roles.entries()){
+    const row=coverage('details[data-role="'+role.id+'"]');
+    const full=offers.filter((_,i)=>Math.abs(weights[i*data.roles.length+index]-1)<1e-8).length;
+    const count=selector=>parseInt(row.find('summary '+selector).text(),10);
+    if(count('.measured')!==full||count('.estimated')!==offers.length-full||
+        row.find('summary .percent > span').first().text()!==percent(full,offers.length))
+      throw Error('Incorrect measured and estimated offer counts for '+role.id);
+    for(const [key,value] of Object.entries(role.weights??{[role.externalBenchmark]:1})){
+      const term=row.find('dt').filter((_,el)=>coverage(el).text()===data.benchmarks[key].label);
+      if(term.next('dd').text()!==Math.round(100*value)+'%')throw Error('Incorrect weight for '+role.id+'/'+key);
+    }
+  }
 }
 
 console.log('ok: site renders from same-origin data with raw GitHub unavailable, and mode buttons work');

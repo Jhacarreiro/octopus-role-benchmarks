@@ -18,47 +18,133 @@
   <meta name="twitter:description" content="How Octopus Role Benchmarks compares model capabilities, cost and role-specific quality.">
   <meta name="twitter:image" content="https://benchmark.gallivanter.biz/social-preview.png">
   <title>Methodology · Octopus Role Benchmarks</title>
-  <meta name="description" content="Transparent methodology and reverse validation for Octopus Role Benchmarks.">
-  <link rel="stylesheet" href="./style.css?v=20260907b">
+  <meta name="description" content="Compare benchmark coverage, role weights, costs and lineup selection rules.">
+  <link rel="stylesheet" href="./methodology.css?v=20261214f">
 </head>
-<body><main>
-<header><div><h1>Methodology</h1><p>How role quality and benchmark-vs-cost Ranking Value are produced.</p></div><div class="header-links"><a class="repo" href="./">Ranking</a><a class="repo" href="https://github.com/Jhacarreiro/octopus-role-benchmarks">GitHub</a></div></header>
-<div id="methodStatus" class="status">Loading methodology…</div>
-<section class="methodology prose">
-  <h2>Role quality and portfolio modes</h2>
-  <p>The detailed ranking table exposes role-quality signals and cost-per-quality values. The eight recommendation cards are generated separately as constrained portfolios: <strong>Quality</strong>, <strong>Balanced</strong> and <strong>Budget</strong>.</p>
-  <div class="formula"><strong>Quality</strong><code>all active general-purpose models → compare each model for every role → maximize total Role Quality</code></div>
-  <div class="formula"><strong>Balanced</strong><code>exclude highest price level (all ties) &rarr; cost cutoff across all remaining models (mean + 2&sigma;) &rarr; compare all remaining models for every role &rarr; maximize total Role Quality &rarr; minimize cost with at least 15% role savings per quality point lost</code></div>
-  <div class="formula"><strong>Budget</strong><code>exclude two highest distinct price levels (all ties) &rarr; cost cutoff across all remaining models (mean + 2&sigma;) &rarr; compare all remaining models for every role &rarr; maximize total Role Quality &rarr; minimize cost with at least 10% role savings per quality point lost</code></div>
-  <p>Balanced first excludes the highest distinct plan-adjusted task-price level; Budget excludes the two highest levels, including every tie at six-decimal USD precision. The mean and population standard deviation are then calculated across every candidate left after the price-level exclusions, including free offers, and prices above mean + 2&sigma; are excluded. Removed prices do not contribute to those statistics. The full catalog sets one two-generation window per series before prices are evaluated. A named product tier cannot extend that window. Every surviving model competes for all eight roles. All three initial portfolios maximize total role quality, with placement and cost breaking exact ties. Quality requires at least four families; Balanced and Budget at least five. Every mode allows at most two seats per family and two per model vendor across the eight roles. The Command Code directory identifies each model’s vendor. For example, Muse Ember and every Muse Spark variant count together under Meta. This limit also applies to replacements during cost optimization.</p>
-  <p>The initial selection has no mandatory models, manual Fable blacklist, or per-role quality floor. The cost pass exchanges role-quality points for proportional price savings against that initial selection. Code Reviewer must use a different model family from both implementation roles and exceed both models by at least 2.0 points on the same Code Reviewer quality metric. Reviewers and workers use their point estimates when a measurement is unavailable. This applies to initial selection and subsequent cost optimization. Implementer Heavy must differ from Implementer and exceed its Implementer coding-quality score (same role-specific benchmark metric for both models) by at least 2.0 points in Quality, Balanced and Budget.</p>
-  <h3>Cost optimization after initial selection</h3>
-  <p>After initial selection, Balanced and Budget search for the cheapest complete portfolio. For each role, <code>saving % = 100 × (1 − replacement cost / initial cost)</code> and <code>point loss = max(0, initial quality − replacement quality)</code>. Balanced requires <code>saving % &ge; 15 &times; point loss</code>; Budget requires <code>saving % &ge; 10 &times; point loss</code>. Points are absolute points on the 0–100 role-quality scale. Fractional losses scale continuously: 0.5 points require 7.5% savings in Balanced or 5% in Budget.</p>
-  <p>There is no separate per-role or mean loss cap, swap-count limit, or minimum total-savings percentage. Large savings can justify large score losses: a free replacement can lose up to 6.67 points in Balanced or 10 in Budget. Replacements cannot cost more; if the initial role is already free, only a free equal-or-better score qualifies. Each comparison uses that snapshot's fixed initial role selection, never a preceding replacement. A gain in one role does not finance another role's loss.</p>
-  <p>Each mode publishes its actual candidate list for every role. Both cost passes compare the same eligible models as the initial selection, including candidates with labeled role estimates. The reported uncertainty range is separate from the score used for all eight seats. Family diversity, coding independence and relative role-quality requirements apply to the whole portfolio. An incomplete bounded cost search preserves the initial portfolio.</p>
-  <h3>Published measurements for missing role inputs</h3>
-  <p>Code Reviewer requires Terminal Bench 4.0 (35%), SciCode (30%), AA-LCR (20%) and AA-Omniscience (15%). Each offer counts as fully measured only when all four inputs are observed. Faster serving variants can share the same model measurement and keep their own prices.</p>
-  <p>When Artificial Analysis lists reasoning without a level, we check the exact model and the publisher’s supported modes. For <a href="https://mimo.mi.com/docs/en-US/api/chat/responses-post">MiMo V2.6</a> and <a href="https://cloud.tencent.com/document/product/1823/131208">Tencent Hy4</a>, only one reasoning mode exists when enabled. We require reasoning tokens for the same model ID and a matching route maximum. See the <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md#code-reviewer">source checks and results</a>.</p>
-  <p>AA-LCR v1.1 also draws on the overall score for the 100 tasks on the Artificial Analysis Kaggle leaderboard. The exact model and reasoning setting take priority. For a model-level entry with unspecified effort, the report labels the maximum-setting assumption. Each role publishes the measured or estimated value and weight for its inputs. A whole-role diagnostic identifies the inputs assessed together.</p>
-  <p>SciCode carries 30% of the Code Reviewer score. Artificial Analysis is the primary source. When it lacks an observation, the ranking can use the same model on Kaggle's <a href="https://www.kaggle.com/benchmarks/open-benchmarks/scicode-subproblem-with-background">SciCode Subproblem With Background</a>. A setting published by Kaggle must match the route maximum. If Kaggle omits the setting, the ranking assumes the maximum and labels that assumption in the model's information button. Each observation retains its source, task revision and original score.</p>
-  <h3>HLE Diamond and uncertainty</h3>
-  <p>HLE Diamond accounts for 10% of Architect, 15% of Implementer and 20% of Researcher. Legacy HLE carries no weight. It can help identify comparable models for sparse profiles and never supplies a Diamond score.</p>
-  <p>For missing profile inputs we use the median of three measured peers for Briefcase, GDP PDF All Pass, LCR, HLE Diamond, SciCode and Omniscience. We keep the minimum for Automation, Terminal Bench and Security Reviewer, and whenever only two peers qualify. Reviewed analogies and whole-role diagnostics follow their own evidence rules.</p>
-  <p>The point estimate determines quality. The information button shows how much of the role was estimated, the distance to the heuristic lower bound and the applied ranking penalty (currently zero). The range is not a confidence interval. <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md">Validation results</a></p>
-  <p>Validation uses all comparable Artificial Analysis results, including historical models and alternate reasoning settings. We also report the active subset and group variants by release. Only eligible catalogue models can enter a lineup or supply measured profile references.</p>
-  <h3>Security Reviewer</h3>
-  <p>Use the first verified result for the same release and reasoning setting. The order is <a href="https://artificialanalysis.ai/evaluations/deepsecbench-aa">DeepsecBench-AA</a> median F2, <a href="https://vercel.com/ai-gateway/leaderboards/deepsecbench">Vercel DeepsecBench</a> F2, then <a href="https://cwe-bench.com/">CWE-bench v2</a> combined Pass@1 across 250 tasks. The last source includes both review and repair. Each offer counts once.</p>
-  <p>These evaluations differ in environment and metric. Each result gets a percentile within its own source, using reference releases measured at matching settings by at least two sources. Each reference release has equal weight. We interpolate between the ranks of neighboring results. A result of 80 means the 80th reference percentile. See the info button for the original metric and the <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md#security-reviewer">comparison and limitations</a>.</p>
-  <p>The ranking tables retain their 75% quality / 25% affordability Balanced view and 40% / 60% Budget view. These weighted table scores do not select the recommended portfolios. Portfolio selection starts from pure role quality; price then affects the explicit per-role exchanges and hard price filters. Placement cannot sacrifice initial quality.</p>
-</section>
-<section id="coverage" class="methodology"></section>
-<section class="methodology prose">
-  <h2>CommandCode cost per Intelligence Index task</h2>
-  <p>Use the weighted-average Intelligence Index task at the selected model and reasoning effort. Each evaluation contributes its published weight times the tokens per task. Output includes answer and reasoning tokens. Each evaluation supplies separate counts for uncached input, cache reads and cache writes. We verify their sum against total input before pricing. We retain direct measurements and fill individual gaps from identified references with the same reasoning mode. Cost / Task shows the target setting, coverage and source of each estimate. CommandCode rates and plan allowances determine the final price. This benchmark average is shared across roles; actual costs vary with the task.</p>
-  <code class="formula-code">task cost = model-specific task token quantities × CommandCode input/cache/output prices</code>
-  <p>If CommandCode exposes no separate cache rate, normal input price is used. Active CommandCode promotions are retained.</p>
-</section>
-<section class="methodology prose" data-legacy-methodology>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a class="brand" href="./"><img src="./favicon.svg" width="36" height="36" alt="">Octopus Role Benchmarks</a>
+      <nav aria-label="Site">
+        <a href="./">Ranking</a>
+        <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Methodology</h1>
+        <p id="methodStatus"></p>
+        <p>How we score models and choose a lineup for each budget.</p>
+      </div>
+      <section id="coverage" aria-label="Coverage by role">
+        <p class="loading" role="status">Loading coverage…</p>
+        <noscript><a href="./data/latest.json">Download the latest benchmark data</a></noscript>
+      </section>
+
+      <section id="lineups" class="chapter">
+        <h2>How we choose a lineup</h2>
+        <p>The ranking compares models for one role. A lineup fills eight roles together, balancing quality, cost and diversity across the team.</p>
+        <div class="modes">
+          <article>
+            <h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Quality</h3>
+            <p>Choose the strongest team from all eligible offers. Price only breaks ties.</p>
+            <div class="split"><span>Ranking weights</span><strong>100% quality</strong></div>
+          </article>
+          <article>
+            <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-5 0h10M3 7l9-2 9 2M5 7l-3 7a4 4 0 0 0 6 0L5 7zm14 0-3 7a4 4 0 0 0 6 0l-3-7zM2 14h6m8 0h6"/></svg>Balanced</h3>
+            <p>Skip the highest price tier. Each quality point lost must save at least 15% on that role.</p>
+            <div class="split"><span>Ranking weights</span><strong>75% quality · 25% affordability</strong></div>
+          </article>
+          <article>
+            <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7V6a2 2 0 0 1 2-2h13v4M3 6a2 2 0 0 0 2 2h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6zm18 6h-5a2 2 0 0 0 0 4h5"/></svg>Budget</h3>
+            <p>Skip the two highest price tiers. Each quality point lost must save at least 10% on that role.</p>
+            <div class="split"><span>Ranking weights</span><strong>40% quality · 60% affordability</strong></div>
+          </article>
+        </div>
+        <div class="guide">
+          <details>
+            <summary>Which models can work together?</summary>
+            <div class="copy">
+              <p>Each mode starts with the highest total role quality. Placement and then cost break exact ties. The ranking weights above apply only to the individual role table.</p>
+              <ul>
+                <li>Quality needs at least four model families. Balanced and Budget need five. Each family and each vendor can fill at most two seats. Command Code groups Muse Ember and Muse Spark under Meta, for example.</li>
+                <li>Code Reviewer must belong to a different family from both implementers and beat each by at least two points on the Code Reviewer score.</li>
+                <li>Implementer Heavy must be a different model and beat the regular implementer by at least two points on the Implementer score.</li>
+              </ul>
+              <p>These rules also apply to replacements. Every eligible model can compete for every role after price filtering. There are no mandatory models or extra minimum scores for individual roles.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do price limits and replacements work?</summary>
+            <div class="copy">
+              <p>Balanced and Budget remove every offer tied at the excluded price levels, using plan-adjusted dollars per task rounded to six decimals. They then remove prices more than two population standard deviations above the remaining mean. Free offers count in both calculations.</p>
+              <p>Each mode looks for the cheapest qualifying lineup using the same candidates. We compare every replacement with the original choice for that role. A saving in one role cannot cover a loss in another.</p>
+              <p class="example"><strong>Example</strong> If a replacement loses half a quality point on the 0–100 scale, it must save at least 7.5% in Balanced or 5% in Budget.</p>
+              <p>Percentage saved equals the drop in cost divided by the original cost, multiplied by 100. A replacement can never cost more. If the original is free, the replacement must also be free and match or improve its score.</p>
+              <p>A free replacement for a paid model can give up at most 6.67 points in Balanced or 10 in Budget. There is no separate limit on swaps, average loss or total savings. If the search cannot finish within its limits, the initial lineup stands.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How much does a task cost?</summary>
+            <div class="copy">
+              <p>Cost per task uses the weighted average of the Artificial Analysis Intelligence Index tasks for each model and reasoning setting. The same average applies to every role. Actual usage varies by task.</p>
+              <p>We check that uncached input, cache reads and cache writes add up to total input. Output includes answers and reasoning. We apply Command Code prices, promotions and plan allowances. Where there is no separate cache price, we use the input rate.</p>
+              <p>Missing token counts use references with the same reasoning mode. The cost information in the ranking shows the target setting, measured share and sources of estimates.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="chapter" id="sources" data-current-methodology>
+        <h2>Scores and sources</h2>
+        <p>Each role uses its own set of benchmarks. We put the results on a 0–100 scale and apply the weights shown for that role.</p>
+        <div class="guide">
+          <details>
+            <summary>Which offers and reasoning settings qualify?</summary>
+            <div class="copy">
+              <p>We keep the two newest generations in each series before filtering by price. Claude tiers are separate series. Other named tiers cannot extend the window. Historical models remain available for validation.</p>
+              <p>Each eligible offer needs a complete profile for all eight roles. A profile can include labeled estimates. If a role cannot be scored, the offer stays out of all rankings and lineups.</p>
+              <p>We use the maximum reasoning effort available on each route. If Artificial Analysis omits the level, we verify the release, model ID and recorded reasoning tokens for models with just one enabled mode. See the settings for <a href="https://mimo.mi.com/docs/en-US/api/chat/responses-post">MiMo V2.6</a> and <a href="https://cloud.tencent.com/document/product/1823/131208">Tencent Hy4</a>.</p>
+              <p>Faster variants can share a capability measurement while keeping separate prices. The <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md#code-reviewer">Code Reviewer source checks</a> show how we verify these matches.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do we estimate missing results?</summary>
+            <div class="copy" id="validation">
+              <p>We keep every measured input and its weight. To fill a gap, we compare the model with up to three peers that have measurements for every role. They must share at least two measured benchmarks with the model.</p>
+              <ul>
+                <li>With three peers we use the median for Briefcase, GDP PDF All Pass, AA-LCR, HLE Diamond, SciCode and Omniscience.</li>
+                <li>We use the lowest result for Automation, Terminal Bench and Security Reviewer, and whenever only two peers qualify.</li>
+                <li>Models without a direct match require documented evidence. Some use a separate comparison or a whole-role diagnostic.</li>
+              </ul>
+              <p>The point estimate counts toward quality. The ranking shows the estimated share, the distance to the lower bound and the penalty, currently zero. Margins of 25, 35 or 40 points describe uncertainty. These ranges are heuristic and should not be read as statistical confidence intervals.</p>
+              <p>We check estimates against known results, including historical releases and alternate settings. We also check the active group separately. Only eligible, fully measured profiles can serve as peers. <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md">See validation results</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Which tests supply the scores?</summary>
+            <div class="copy">
+              <p><strong>SciCode and long-context reasoning.</strong> When Artificial Analysis lacks a score, we check Kaggle’s <a href="https://www.kaggle.com/benchmarks/open-benchmarks/scicode-subproblem-with-background">SciCode Subproblem With Background</a> and the overall result for all 100 tasks on <a href="https://www.kaggle.com/benchmarks/artificial-analysis/aa-lcr/versions/1">AA-LCR</a>. A published effort must match the route maximum. If Kaggle omits it, the ranking flags the assumed maximum.</p>
+              <p><strong>HLE Diamond.</strong> It contributes 10% to Architect, 15% to Implementer and 20% to Researcher. The older HLE can help match a model to peers when data is sparse, but carries no weight.</p>
+              <p>FrontierCode 2.0 and Terminal-Bench-Science are diagnostics. The Coding Agent Index has no weight in this version. We disable statistical estimators for that index and the Intelligence Index.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do we compare Security Reviewer results?</summary>
+            <div class="copy" id="review-method">
+              <p>We use one published result per offer, matching the release and reasoning setting. We check the sources in this order.</p>
+              <ol>
+                <li><a href="https://artificialanalysis.ai/evaluations/deepsecbench-aa">DeepsecBench-AA</a> uses median F2.</li>
+                <li><a href="https://vercel.com/ai-gateway/leaderboards/deepsecbench">Vercel DeepsecBench</a> reports F2 in a different environment.</li>
+                <li><a href="https://cwe-bench.com/">CWE-bench v2</a> includes review and repair. We use combined Pass@1 across 250 tasks.</li>
+              </ol>
+              <p>Each score becomes a percentile within its own source. Reference releases must appear at the same setting in at least two sources. Each release has equal weight, and we interpolate between neighboring ranks. A score of 80 means the 80th reference percentile.</p>
+              <p>The ranking shows the original result. <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md#security-reviewer">See the comparison and its limitations</a>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- Historic snapshots keep their own validation and scoring notes. -->
+      <section class="methodology prose" data-legacy-methodology hidden>
   <h2>CAI*: current observation, calibrated history, then estimator</h2>
   <p id="caiCounts"></p>
   <p>If the current Coding Agent Index version has not re-evaluated a family, a prior observed CAI may be mapped onto the current scale with a validated overlap-derived degradation factor. Only families with neither current nor calibratable historical CAI use the estimator:</p>
@@ -66,16 +152,26 @@
   <p><strong>Ridge (λ=1)</strong> uses SciCode, HLE, LCR, GDPval, AA-Omniscience Index (normalized to 0–100) and log(Output Tokens/Task). <strong>5NN</strong> uses SciCode, HLE and LCR, standardized across the observed CAI training set, with Euclidean distance and inverse-distance weighting over the five nearest models.</p>
   <p>The estimator is trained only on unique model families with current-version observed AA Coding Agent results. Calibrated historical values never train the estimator, and commercial CommandCode variants never count as extra training examples.</p><p><strong>SciCode fallback:</strong> current observation first; otherwise a last observed value no older than 14 days may be used only after overlap calibration against current observations passes MAE/max-error guardrails. The calibration factor is capped at 1. Ridge is a third-line fallback and is usable only when its original leave-one-out guardrails pass; otherwise the family is source-incomplete.</p>
 </section>
-<section id="validation" class="methodology"></section>
-<section id="rolesMethod" class="methodology"></section>
-<section class="methodology prose" data-legacy-methodology>
+<section id="legacyValidation" data-legacy-methodology hidden></section>
+<section id="legacyRoles" data-legacy-methodology hidden></section>
+<section class="methodology prose" data-legacy-methodology hidden>
   <h2>Coverage and failure rules</h2>
   <p>Universal weighted-role components, CommandCode Cost per Task and final CAI* must cover the scored model-family universe according to the published coverage rules. Security Reviewer is role-specific and uses direct Artificial Analysis Cyber Index coverage instead. Stealth/unresolved rows remain visible as UNSCORED. Validation continues to fail closed when estimator/ranking guardrails are breached.</p>
   <p>Raw model mappings, current/historical-calibrated/estimated CAI*, SciCode fallback provenance and calibration diagnostics, Ridge/5NN components, role scores, task costs and final Ranking Values are all preserved in the public JSON snapshot.</p>
 </section>
-<section>
-  <h2>Portfolio regeneration</h2>
-  <p>After refreshes, Octopus regenerates the complete Quality, Balanced and Budget portfolios under the current deterministic policy. Review data records portfolio-level changes rather than evaluating independent hand-picked seat swaps.</p>
-  <p>The policy file contains rules, not selected model names. Generated selections and their per-role candidate lists, family counts, costs and Balanced/Budget price exclusions are published in <code>site/data/lineups.json</code>.</p>
-</section>
-</main><script src="./methodology.js?v=20261214d" defer></script></body></html>
+    </main>
+    <footer>
+      <div>
+        <h2>Benchmark data</h2>
+        <p>Each refresh rebuilds all three lineups from the same rules.</p>
+      </div>
+      <nav aria-label="Benchmark data">
+        <a href="./data/latest.json">Scores</a>
+        <a href="./data/lineups.json">Lineups</a>
+        <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/config/lineup-policy.json">Selection policy</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="./methodology.js?v=20261214f" defer></script>
+</body>
+</html>
