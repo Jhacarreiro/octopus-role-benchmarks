@@ -44,13 +44,22 @@ for(const name of [...a.keys()].filter(n=>b.has(n)).sort()){
 const oldS=selections(oldL),newS=selections(newL),roleChanges=[];
 for(const [key,model] of newS){const before=oldS.get(key);if(before&&before!==model){const [mode,role]=key.split("|");roleChanges.push(`• ${mode}/${role}: ${before} → ${model}`)}}
 const refreshChanged=JSON.stringify(oldR)!==JSON.stringify(newR);
-const material=coverageChanges.length||added.length||removed.length||priceChanges.length||roleChanges.length||refreshChanged;
+const material=newR.status==="error"||coverageChanges.length||added.length||removed.length||priceChanges.length||roleChanges.length||refreshChanged;
 let message="NO_REPLY";
-if(material){
+if(newR.status==='error'){
+  const lastDate=newR.lastValidatedBenchmark?.date??newR.lastSuccessfulSnapshot?.date??oldD?.benchmarkDate??oldD?.date;
+  message=[
+    "🧭 Octopus benchmark — revisão semanal",
+    "❌ A atualização falhou.",
+    newR.errorSummary||"Causa desconhecida.",
+    "",
+    "Lineups não reavaliadas. Mantêm-se as anteriores.",
+    lastDate?"Última atualização válida: "+lastDate:"Data da última atualização válida indisponível."
+  ].join("\n");
+}else if(material){
   const mode=newR?.mode?` · ${newR.mode}`:"";
   const icon=newR?.status==="success"?"✅":newR?.status==="partial"?"⚠️":"❌";
   const lines=["🧭 Octopus benchmark — revisão semanal",`Snapshot: ${oldD?.date??"—"} → ${newD?.date??"—"}`,`${icon} Refresh: ${newR?.status??"unknown"}${mode}${newR?.message?` — ${newR.message}`:""}`,""];
-  if(newR.status==='error')lines.push(newR.errorSummary??'Falha na validação.', '');
   if(coverageChanges.length){
     const admitted=coverageChanges.filter(x=>x.considered).map(x=>x.name);
     const excluded=coverageChanges.filter(x=>!x.considered).map(x=>x.name);

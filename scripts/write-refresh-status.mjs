@@ -35,6 +35,22 @@ function summarizeLog(file){
       .split(/\r?\n/)
       .map(s=>s.trim())
       .filter(Boolean);
+    if(clean.includes('Error: Command Code detailed route directory unavailable')){
+      const reasons=new Set();
+      for(const line of clean){
+        const reason=/^Directory at \/models\/[a-z0-9-]+: (.+)$/.exec(line)?.[1];
+        if(!reason)continue;
+        if(reason.startsWith('Ambiguous Command Code route: ')){
+          reasons.add('O Command Code apresenta variantes diferentes com o mesmo nome ('+reason.slice('Ambiguous Command Code route: '.length,140)+').');
+        }else if(reason.startsWith('Missing Command Code vendor for ')){
+          reasons.add('O Command Code não indica o fornecedor de '+reason.slice('Missing Command Code vendor for '.length,140)+'.');
+        }else if(/^Command Code directory HTTP \d{3}$/.test(reason)){
+          reasons.add('O catálogo do Command Code devolveu '+reason.slice(-8)+'.');
+        }else if(reason.includes('timeout'))reasons.add('O pedido ao Command Code excedeu o tempo limite.');
+        else reasons.add('Não foi possível ler os detalhes dos modelos do Command Code.');
+      }
+      return [...reasons].join(' ')||'Não foi possível obter o catálogo detalhado do Command Code.';
+    }
     const candidates=clean.filter(s=>/^(error:|error\b|.*failed\b|.*failure\b|.*coverage\b|.*row count\b|.*quality floor\b)/i.test(s));
     const coverage=clean.find(s=>s.startsWith('Error: Incomplete active role candidates:')||s.startsWith('Error: Provider/catalogue discrepancy:')||s.startsWith('Error: Alternative evaluation failed:')||s.startsWith('Error: Kaggle SciCode collection failed:')||s.startsWith('Error: Kaggle AA-LCR collection failed:'));
     const line=(coverage||candidates.at(-1)||clean.at(-1)||'').replace(/\s+/g,' ').trim();

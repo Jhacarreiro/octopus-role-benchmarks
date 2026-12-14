@@ -34,7 +34,7 @@
     "audit:public": "node scripts/audit-public.mjs",
     "test:selective": "node scripts/test-selective-methodology.mjs",
     "compare:methodologies": "node scripts/compare-methodologies.mjs",
-    "test:publication": "node scripts/test-publication.mjs",
+    "test:publication": "node scripts/test-publication.mjs && node scripts/test-weekly-review.mjs",
     "test:portfolio-prices": "node scripts/test-portfolio-price-filter.mjs",
     "test:post-selection": "node scripts/test-post-selection-cost.mjs"
   },

@@ -51,11 +51,6 @@ globalThis.fetch=async (url)=>{
     payload.validationIssues=[{benchmark:'scicode',targetSlug:'fixture-model',status:'stale',reason:'fixture validation failure',lastObserved:{observedAt:'2026-09-16T12:39:00.000Z'}}];
     payload.counts={...payload.counts,partialRows:1};
   }
-  if(rel==='data/refresh-status.json'){
-    payload.status='partial';
-    payload.message='Published with partial validation.';
-    payload.validationIssues=[{benchmark:'scicode',targetSlug:'fixture-model',status:'stale',reason:'fixture validation failure',lastObserved:{observedAt:'2026-09-16T12:39:00.000Z'}}];
-  }
   return {ok:true,status:200,json:async()=>payload};
 };
 
@@ -87,7 +82,7 @@ if(isSelective){
   const snapshot=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
   const general=snapshot.models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping?.identityStatus!=='external_verified_noncomparable');
   const complete=general.filter(m=>snapshot.roles.every(r=>Number.isFinite(m.roleScores[r.id]?.rankingQuality))&&m.modelEligibility?.eligible);
-  if(!one('#status').innerHTML.includes(complete.length+'/'+general.length+' active general-purpose offers'))throw new Error('Dashboard coverage does not match the general-purpose catalogue');
+  if(!one('#catalogueCoverage').innerHTML.includes(complete.length+'/'+general.length+' active general-purpose offers'))throw new Error('Dashboard coverage does not match the general-purpose catalogue');
   if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2'].includes(snapshot.costBasis?.id)){
     const table=load('<table>'+one('#rows').innerHTML+'</table>');
     for(const m of general.filter(m=>m.modelEligibility?.eligible)){
@@ -116,8 +111,9 @@ if(isSelective){
     }
     one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:'implementer'}})}});
   }
-}else if(!one('#status').innerHTML.includes('Benchmark partially validated')) throw new Error('partial validation state not shown in status');
-if(!one('#refreshAlert').innerHTML.includes('fixture-model')||!one('#refreshAlert').innerHTML.includes('stale')) throw new Error('partial validation issue details not shown');
+}
+const published=JSON.parse(fs.readFileSync(process.env.SELECTIVE_SNAPSHOT??new URL('../site/data/latest.json',import.meta.url),'utf8'));
+if(one('#status').textContent!=='Last updated: '+(published.benchmarkDate||published.date)||code.includes('refresh-status.json'))throw Error('Show only the published benchmark date');
 
 const before=one('#lineup').innerHTML;
 const qualityButton={dataset:{lineupMode:'quality'}};
