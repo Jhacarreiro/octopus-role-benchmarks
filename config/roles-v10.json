@@ -987,6 +987,43 @@
         ],
         "reviewAfter": "2026-12-03",
         "reason": "The provider identifies the Spark Open coding route and compares the Spark releases. Its legacy scores and the unsupported Xhigh mode are excluded from target measurements."
+      },
+      {
+        "model": "Flint 1.1",
+        "kind": "external-comparison",
+        "anchors": [
+          "qwen3-8-27b"
+        ],
+        "roles": [
+          "implementer",
+          "implementer-heavy"
+        ],
+        "margin": 30,
+        "sources": [
+          {
+            "url": "https://recursive.com/updates/introducing-recursive-flint",
+            "summary": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences.",
+            "capturedAt": "2026-12-03",
+            "claims": [
+              "Flint",
+              "25–40",
+              "Terminal-Bench 2.1",
+              "mini-swe-agent"
+            ]
+          },
+          {
+            "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
+            "summary": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+            "capturedAt": "2026-12-14",
+            "claims": [
+              "Compared with Flint",
+              "64.5% on Terminal-Bench 2.1",
+              "91.5% on SWE-bench Pro v2"
+            ]
+          }
+        ],
+        "reviewAfter": "2026-12-14",
+        "reason": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain."
       }
     ]
   },

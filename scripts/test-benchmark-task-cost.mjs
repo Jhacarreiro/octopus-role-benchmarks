@@ -29,3 +29,15 @@ assert.throws(()=>applyBenchmarkTaskCosts([model],new Map([[low.slug,{...low,tas
 validateBenchmarkTaskCost(model,{...basis,capturedAt:chart.capturedAt,economics});
 e.tests.briefcase.parts.find(p=>p.kind!=='observed').slugs=[off.slug];
 assert.throws(()=>validateBenchmarkTaskCost(model,{...basis,capturedAt:chart.capturedAt,economics}),/Invalid benchmark task cost/);
+
+import {joinEvaluations} from './lib/aa-task-chart.mjs';
+{
+  const row={id:'a',slug:'a',tokenCounts:{inputTokens:10,answerTokens:3,reasoningTokens:4,outputTokens:7},
+    evalCacheTokens:{nonCacheInput:0,cacheRead:7.25,cacheWrite:2.75}};
+  const join=rows=>joinEvaluations([{key:'test',slug:'sample',rows}]);
+  const [measured,partial]=join([row,{...row,id:'b',slug:'b',evalCacheTokens:null}]);
+  assert.deepEqual(taskQuantities(measured,'test'),{output:7,nonCacheInput:0,cacheRead:7.25,cacheWrite:2.75});
+  assert.deepEqual(taskQuantities(partial,'test'),{output:7});
+  assert.throws(()=>join([{...row,evalCacheTokens:{...row.evalCacheTokens,cacheWrite:3}}]),/Invalid AA input split/);
+  assert.throws(()=>join([row,row]),/identity/);
+}

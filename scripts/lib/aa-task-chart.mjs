@@ -1,70 +1,46 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import {chromium} from 'playwright-core';
-
 export const chartUrl='https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index';
+const endpoint=slug=>'https://artificialanalysis.ai/api/evaluations/'+slug+'/models';
+const quantity=value=>Number.isFinite(value)&&value>=0;
 
-function executable(){
-  if(process.env.AA_CHROMIUM_PATH)return process.env.AA_CHROMIUM_PATH;
-  const candidates=[chromium.executablePath(),'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/chromium','/usr/bin/google-chrome'];
-  const root=process.env.PLAYWRIGHT_BROWSERS_PATH;
-  if(root&&fs.existsSync(root)){
-    const builds=fs.readdirSync(root).filter(name=>/^chromium-\d+$/.test(name)).sort((a,b)=>Number(b.slice(9))-Number(a.slice(9)));
-    for(const build of builds)for(const dir of ['chrome-linux64','chrome-linux'])candidates.push(path.join(root,build,dir,'chrome'));
+// The composite chart only publishes totals. Each component publishes the
+// measured input split directly, including fractional cache reads and writes.
+export function joinEvaluations(evaluations){
+  const models=new Map();
+  for(const {key,slug,rows} of evaluations){
+    const seen=new Set();
+    let measured=0;
+    for(const r of rows){
+      const t=r.tokenCounts,cache=r.evalCacheTokens;
+      if(!t)continue;
+      const label=slug+'/'+r.slug;
+      if(!r.id||!r.slug||seen.has(r.id))throw Error('Invalid AA evaluation identity: '+label);
+      seen.add(r.id);
+      const identity={id:r.id,slug:r.slug,release:r.release?.slug??null,effort:r.effort?.slug??null,reasoning:r.isReasoning};
+      const model=models.get(r.id)??{...identity,name:r.name,counts:{}};
+      if(Object.keys(identity).some(k=>model[k]!==identity[k]))throw Error('Conflicting AA evaluation identity: '+label);
+      const count={input:t.inputTokens,answer:t.answerTokens,reasoning:t.reasoningTokens};
+      if(!Object.values(count).every(quantity)||count.answer+count.reasoning!==t.outputTokens)throw Error('Invalid AA token counts: '+label);
+      if(cache){
+        const {nonCacheInput,cacheRead,cacheWrite}=cache;
+        if(![nonCacheInput,cacheRead,cacheWrite].every(quantity)||Math.abs(nonCacheInput+cacheRead+cacheWrite-count.input)>0.001)throw Error('Invalid AA input split: '+label);
+        count.inputSplit={nonCacheInput,cacheRead,cacheWrite};
+        measured++;
+      }
+      model.counts[key]=count;
+      models.set(r.id,model);
+    }
+    if(!measured)throw Error('Missing AA input measurements: '+slug);
   }
-  const found=candidates.find(file=>fs.existsSync(file));
-  if(!found)throw Error('AA task chart requires Chromium. Set AA_CHROMIUM_PATH to an installed browser.');
-  return found;
+  return [...models.values()];
 }
 
-// Read only the public evaluation chart's loaded model directory in a fresh browser.
-function publicDirectory(keys){
-  const node=document.querySelector('main')??document.body;
-  const fiber=node&&Object.keys(node).find(k=>k.startsWith('__reactFiber$'));
-  if(!fiber)return false;
-  let root=node[fiber];
-  while(root.return)root=root.return;
-  let rows=[];
-  const visited=new Set();
-  function inspect(value){
-    if(!value||typeof value!=='object'||visited.has(value))return;
-    visited.add(value);
-    if(Array.isArray(value)){
-      if(value.length>rows.length&&value[0]&&Object.hasOwn(value[0],'canonicalEvalTokenCounts'))rows=value;
-      else if(value.length<100)for(const item of value)inspect(item);
-      return;
-    }
-    if(value.$$typeof||value.nodeType||('tag' in value&&'return' in value))return;
-    for(const [key,item] of Object.entries(value)){
-      if(!['stateNode','children','_owner','alternate','return','child','sibling','deps','_debugOwner'].includes(key))inspect(item);
-    }
+export async function collectTaskChart(suite){
+  const evaluations=[];
+  for(const {key,slug} of suite){
+    const response=await fetch(endpoint(slug),{signal:AbortSignal.timeout(20000)});
+    if(!response.ok)throw Error('AA evaluation '+slug+' HTTP '+response.status);
+    evaluations.push({key,slug,rows:await response.json()});
   }
-  const queue=[root];
-  while(queue.length){
-    const fiber=queue.pop();
-    if(fiber.child)queue.push(fiber.child);
-    if(fiber.sibling)queue.push(fiber.sibling);
-    if(fiber.memoizedProps?.initialModels||fiber.memoizedProps?.value?.allModels){
-      inspect(fiber.memoizedProps);inspect(fiber.memoizedState);inspect(fiber.alternate?.memoizedState);
-    }
-  }
-  if(rows.length<100)return false; // The initial chart preview contains only a few selected models.
-  return rows.map(v=>({id:v.id,slug:v.slug,name:v.name,release:v.release?.slug??null,effort:v.effort?.slug??null,
-    reasoning:typeof v.isReasoning==='boolean'?v.isReasoning:null,cacheHitRate:v.cacheHitRate??null,
-    counts:Object.fromEntries(keys.filter(k=>v.canonicalEvalTokenCounts?.[k]).map(k=>{
-      const b=v.canonicalEvalTokenCounts[k];
-      return [k,Object.fromEntries(['input','answer','reasoning','cacheableInput'].filter(f=>Object.hasOwn(b,f)).map(f=>[f,b[f]]))];
-    }))}));
-}
-
-export async function collectTaskChart(keys){
-  const browser=await chromium.launch({executablePath:executable(),headless:true,timeout:20000});
-  try{
-    const page=await browser.newPage();
-    await page.goto(chartUrl,{waitUntil:'domcontentloaded',timeout:45000});
-    const result=await page.waitForFunction(publicDirectory,keys,{polling:600,timeout:45000});
-    const rows=await result.jsonValue();
-    if(rows.some(r=>!r.id||!r.slug)||new Set(rows.map(r=>r.id)).size!==rows.length||new Set(rows.map(r=>r.slug)).size!==rows.length)throw Error('Invalid AA task chart identities');
-    return {version:2,capturedAt:new Date().toISOString(),sourceUrl:chartUrl,rows};
-  }finally{await browser.close();}
+  return {version:2,capturedAt:new Date().toISOString(),sourceUrl:chartUrl,
+    evaluationUrls:Object.fromEntries(suite.map(t=>[t.key,endpoint(t.slug)])),rows:joinEvaluations(evaluations)};
 }

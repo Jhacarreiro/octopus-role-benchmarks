@@ -1,26 +1,26 @@
 {
   "schemaVersion": 3,
-  "status": "error",
-  "attemptedAt": "2026-12-14T07:17:10.810Z",
+  "status": "success",
+  "attemptedAt": "2026-12-14T09:25:09.009Z",
   "lastSuccessfulSnapshot": {
-    "date": "2026-12-03",
-    "generatedAt": "2026-12-03T14:28:37.480Z"
+    "date": "2026-12-14",
+    "generatedAt": "2026-12-14T09:12:26.988Z"
   },
   "lastPublishedSnapshot": {
-    "date": "2026-12-03",
-    "generatedAt": "2026-12-03T14:28:37.480Z",
-    "benchmarkDate": "2026-12-03",
-    "benchmarkGeneratedAt": "2026-12-03T14:28:37.480Z",
-    "lineupInputsRefreshedAt": "2026-12-03T16:41:27.914Z"
+    "date": "2026-12-14",
+    "generatedAt": "2026-12-14T09:12:26.988Z",
+    "benchmarkDate": "2026-12-14",
+    "benchmarkGeneratedAt": "2026-12-14T09:12:26.988Z",
+    "lineupInputsRefreshedAt": "2026-12-14T09:13:17.948Z"
   },
   "lastValidatedBenchmark": {
-    "date": "2026-12-03",
-    "generatedAt": "2026-12-03T14:28:37.480Z"
+    "date": "2026-12-14",
+    "generatedAt": "2026-12-14T09:12:26.988Z"
   },
-  "mode": null,
+  "mode": "full",
   "message": null,
-  "stage": "update",
-  "errorSummary": "Error: Command Code detailed route directory unavailable",
+  "stage": null,
+  "errorSummary": null,
   "validationIssues": [],
   "runUrl": null
 }

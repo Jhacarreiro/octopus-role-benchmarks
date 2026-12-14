@@ -52,9 +52,28 @@ export function parseArtificialAnalysisCyberIndex(html){
   if(!bySlug.size)throw new Error('Artificial Analysis Cyber Index parser found no scored model rows');
   return bySlug;
 }
+export function parseCyberScores(rows){
+  const bySlug=new Map();
+  const components=values=>({
+    cweBench:values?.['cwe-bench-aa']??null,
+    deepsecBench:values?.['deepsecbench-aa']??null,
+    cybergymE2e:values?.['cybergym-e2e-aa']??null
+  });
+  for(const row of rows){
+    if(row.score==null)continue;
+    if(!row.slug||!row.id||bySlug.has(row.slug)||!Number.isFinite(row.score)||row.score<0||row.score>100)
+      throw Error('Invalid AA Cyber Index row: '+row.slug);
+    bySlug.set(row.slug,{id:row.id,slug:row.slug,name:row.name,value:row.score,
+      components:components(row.scoreByEvaluation),safetyBlocks:components(row.refusalRateByEvaluation)});
+  }
+  if(!bySlug.size)throw Error('Missing AA Cyber Index scores');
+  return bySlug;
+}
+
 export async function fetchArtificialAnalysisCyberIndex({url=AA_CYBER_INDEX_URL,timeoutMs=20000}={}){
-  const response=await fetch(url,{headers:{'User-Agent':UA,'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(timeoutMs)});
-  if(!response.ok)throw new Error(`Artificial Analysis Cyber Index fetch failed HTTP ${response.status}`);
-  const bySlug=parseArtificialAnalysisCyberIndex(await response.text());
+  const api=url.replace('/evaluations/','/api/evaluations/')+'/models';
+  const response=await fetch(api,{headers:{'User-Agent':UA,'Accept':'application/json'},signal:AbortSignal.timeout(timeoutMs)});
+  if(!response.ok)throw Error('Artificial Analysis Cyber Index HTTP '+response.status);
+  const bySlug=parseCyberScores(await response.json());
   return {sourceUrl:url,fetchedAt:new Date().toISOString(),version:'v1',bySlug};
 }

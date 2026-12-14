@@ -21,6 +21,7 @@ export function taskQuantities(row,key){
   const b=row.counts[key],q={};
   if(!b)return q;
   if(quantity(b.answer)&&quantity(b.reasoning))q.output=b.answer+b.reasoning;
+  if(b.inputSplit)return {...q,...b.inputSplit};
   if(!Object.hasOwn(b,'cacheableInput'))return q;
   if(b.cacheableInput===null){
     if(quantity(b.input))q.nonCacheInput=b.input;
@@ -170,7 +171,7 @@ export function applyBenchmarkTaskCosts(models,sources,usage,policy,economics){
         exact:exact?{...ref(exact),tokens:observed}:null,exactTests,observedPercent:weight,observedSubtotal,tests,
         references:[...references].sort().map(slug=>ref(bySlug.get(slug)))}};
   }
-  return {suite:taskSuite,controls,sourceUrl:usage.sourceUrl,methodologyUrl:'https://artificialanalysis.ai/methodology/intelligence-benchmarking',
+  return {suite:taskSuite,controls,evaluationUrls:usage.evaluationUrls,sourceUrl:usage.sourceUrl,methodologyUrl:'https://artificialanalysis.ai/methodology/intelligence-benchmarking',
     measurements:Object.fromEntries([...measurements.entries()].sort(([a],[b])=>a.localeCompare(b)))};
 }
 

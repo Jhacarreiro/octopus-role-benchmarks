@@ -71,8 +71,8 @@ async function probe(model,providerId,token,request,questions=cases){
   let payload={model:providerId,messages,max_tokens:budget,...(effort?{reasoning_effort:effort}:{})};
   if(endpoint==='/responses')payload={model:providerId,input:prompt,max_output_tokens:budget,...(effort?{reasoning:{effort}}:{})};
   if(endpoint==='/messages')payload={model:providerId,messages,max_tokens:budget,...(effort?{output_config:{effort}}:{})};
-  if(extended)payload.stream=true;
-  const response=await request('https://api.commandcode.ai/provider/v1'+endpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(extended?240000:45000)});
+  payload.stream=true;
+  const response=await request('https://api.commandcode.ai/provider/v1'+endpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(240000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const {output,reason}=await readDiagnosticReply(response,endpoint);
   // A single task has a published, identical output-token limit for all routes.

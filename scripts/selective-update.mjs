@@ -93,7 +93,7 @@ async function collect(root,config){
   }catch{ /* CAI is optional diagnostic evidence, with no estimator or weight. */ }
   // A specialist source failure leaves only that role unavailable.
   let cyberSourceIssue=null;
-  try{const cyber=await fetchArtificialAnalysisCyberIndex();for(const r of observations)r.cyberIndex=cyber.bySlug.get(r.slug)?.value??null;}
+  try{const cyber=await fetchArtificialAnalysisCyberIndex();for(const r of observations){const row=cyber.bySlug.get(r.slug);r.cyberIndex=row&&row.id===r.id?row.value:null;}}
   catch(e){cyberSourceIssue=String(e.message);}
   let providerModels={};
   try{
@@ -103,7 +103,7 @@ async function collect(root,config){
     providerModels=bindProviderModels(rows,offers);
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
-  const taskUsage=await collectTaskChart(taskSuite.map(t=>t.key));
+  const taskUsage=await collectTaskChart(taskSuite);
   return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,cyberSourceIssue};
 }
 export async function runSelectiveUpdate(root,args){
