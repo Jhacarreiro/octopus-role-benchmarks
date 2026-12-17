@@ -26,7 +26,7 @@ function parseLeaderboard(payload, capturedAt, spec) {
     if (row.candidateClass !== 'BENCHMARK_CANDIDATE_CLASS_MODEL_VERSION' && !(spec === lcr && configured)) continue;
     const settings = configured ? [row.modelVersionConfigName, row.modelVersionConfigSlug].map(configEffort).filter(Boolean) : [];
     if (configured && !settings.length) continue;
-    const tasks = row.taskResults?.filter(t => spec === lcr ? t.benchmarkTaskName === '(Overall)' : spec.taskPattern.test(t.benchmarkTaskSlug));
+    const tasks = row.taskResults?.filter(t => spec === lcr ? (t.benchmarkTaskName === '(Overall)' || t.benchmarkTaskName === 'Overall Score') : spec.taskPattern.test(t.benchmarkTaskSlug));
     if (!tasks?.length) continue;
     if (tasks.length !== 1) throw Error('Ambiguous Kaggle '+spec.label+' task for ' + row.modelVersionSlug);
     const [task] = tasks;

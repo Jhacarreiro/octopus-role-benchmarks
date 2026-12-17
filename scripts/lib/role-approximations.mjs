@@ -88,12 +88,6 @@ export function applyRoleRanking(models,policy,roles,referenceModels=[],reportUn
           const anchor=donors.filter(a=>Object.keys(weights).every(k=>finite(a.benchmarks[k]))).sort((a,b)=>a.roleScores[spec.id].score-b.roleScores[spec.id].score)[0];
           if(!anchor)throw Error('Missing component reference for '+model.name+'/'+spec.id);
           for(const key of missing)inputs.push({benchmark:key,weight:weights[key],value:anchor.benchmarks[key],status:'estimated',anchors:[anchor.aaModel.slug]});
-        }else if(provenance?.method?.startsWith('matched-role-diagnostics')){
-          // A whole-role diagnostic supplies one estimate for the uncovered weight.
-          // Its tasks do not measure each of the missing benchmarks independently.
-          const weight=missing.reduce((total,k)=>total+weights[k],0);
-          const observed=inputs.reduce((total,input)=>total+input.weight*input.value,0);
-          inputs.push({method:provenance.method,covers:missing,weight,value:(role.score-observed)/weight,status:'estimated',anchors:provenance.anchors});
         }else throw Error('Missing role evidence for '+model.name+'/'+spec.id);
       }
       const total=inputs.reduce((sum,input)=>sum+input.weight*input.value,0);

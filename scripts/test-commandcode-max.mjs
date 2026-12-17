@@ -114,4 +114,14 @@ console.log("ok: CommandCode Max parser handles discounts, deal multipliers, eff
   assert.equal(bindProviderModels([api[0]],shared)[name],id);
   assert.equal(bindProviderModels([{...api[0],id:id+'-20261214'}],shared)[name],id+'-20261214');
   assert.throws(()=>bindProviderModels(api,shared),/ambiguous/);
+  // A dated Max listing sharing a route ID with a sibling "(latest)" offer binds cleanly.
+  const siblingOffers=[
+    {name:'DeepSeek V4.1 Flash (latest)',free:false,routeCapabilities:{id:'deepseek/deepseek-v4.1-flash',endpoints:[]}},
+    {name:'DeepSeek V4.1 Flash 1214',free:false,routeCapabilities:{id:'deepseek/deepseek-v4.1-flash',endpoints:[]}}
+  ];
+  const siblingApi=[{id:'deepseek/deepseek-v4.1-flash',name:'DeepSeek V4.1 Flash (latest)',supported_endpoints:['/chat/completions']}];
+  const siblingBound=bindProviderModels(siblingApi,siblingOffers);
+  assert.equal(siblingBound['DeepSeek V4.1 Flash (latest)'],'deepseek/deepseek-v4.1-flash');
+  assert.equal(siblingBound['DeepSeek V4.1 Flash 1214'],'deepseek/deepseek-v4.1-flash');
+  assert.throws(()=>bindProviderModels(siblingApi,[...siblingOffers,{name:'Unlisted Model',free:false,routeCapabilities:{id:'other/unlisted',endpoints:[]}}]),/Unlisted Model missing or ambiguous/);
 }

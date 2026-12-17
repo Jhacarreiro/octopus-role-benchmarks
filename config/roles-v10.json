@@ -1,6 +1,6 @@
 {
   "schemaVersion": 10,
-  "coveragePolicy": 1.0,
+  "coveragePolicy": 1,
   "costBasis": {
     "default": "modelTask",
     "modelTask": {
@@ -263,6 +263,23 @@
       "experimental": false,
       "external": true,
       "normalization": "matched-release-percentile-v1"
+    },
+    "codeReview": {
+      "sourceField": "codeReview",
+      "label": "Code review percentile",
+      "version": "matched-release-percentile-v1",
+      "implementation": "Bug Hunt Bench + CodeReviewBench",
+      "rawRange": [
+        0,
+        100
+      ],
+      "multiplier": 1,
+      "offset": 0,
+      "scale": "0-100",
+      "lifecycle": "current",
+      "experimental": false,
+      "external": true,
+      "normalization": "matched-release-percentile-v1"
     }
   },
   "roles": [
@@ -307,15 +324,10 @@
       "id": "code-reviewer",
       "label": "Code Reviewer",
       "purpose": "Independent review of code, edge cases, regressions and implementation quality.",
-      "weights": {
-        "terminalBench40": 0.35,
-        "scicode": 0.3,
-        "lcr": 0.2,
-        "omniscience": 0.15
-      },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
-      "codingAdjusted": false
+      "codingAdjusted": false,
+      "externalBenchmark": "codeReview"
     },
     {
       "id": "implementer",
@@ -1055,6 +1067,14 @@
       "label": "Reflection Beam 1.0, verified CommandCode route and AA identity",
       "sourceUrl": "https://commandcode.ai/models/beam-free",
       "reason": "CommandCode serves reflection/beam:free, released 2026-10-16. AA reflection-beam and Reflection model card confirm the public 501B/23B model; previous stealth classification was incorrect."
+    },
+    {
+      "model": "Beam 1.0 Contributor",
+      "slug": "reflection-beam",
+      "id": "69468cce-7b5c-414a-b498-41df4c34df85",
+      "label": "Reflection Beam 1.0 Contributor, verified CommandCode route and AA identity",
+      "sourceUrl": "https://commandcode.ai/models/beam-contributor-free",
+      "reason": "CommandCode serves reflection/beam-contributor:free as the Contributor tier of Reflection Beam 1.0. Uses the verified AA reflection-beam benchmark identity while retaining its separate free pricing."
     },
     {
       "model": "Qwen 3.6 Max Preview",

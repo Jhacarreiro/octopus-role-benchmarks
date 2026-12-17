@@ -36,6 +36,7 @@ function coverageByRole(d){
         <p><strong>${pct(observed,models.length)}</strong> of this role’s total weight comes from measured results.</p>
         <p>Of the ${identities.total} distinct models matched to Artificial Analysis, ${identities.present} have a fully measured score for this role. Of those, ${identities.observedIntelligence} also have a measured Intelligence Index v5.</p>
         ${id==='security-reviewer'?reviewSources(models):''}
+        ${id==='code-reviewer'?codeReviewSources(models):''}
       </div>
     </details>`;
   });
@@ -61,6 +62,17 @@ function coverageByRole(d){
     ${rows.join('')}
     <p class="hint">Open a role to see its benchmarks and weights.</p>
   </div>`;
+}
+
+function codeReviewSources(models){
+  const reviews=models.filter(m=>m.roleScores['code-reviewer']?.status==='valid')
+    .map(m=>m.benchmarkProvenance.codeReview).filter(Boolean);
+  if(!reviews.length)return '';
+  const counts=new Map();
+  for(const r of reviews)counts.set(r.implementation,1+(counts.get(r.implementation)??0));
+  const distinct=new Set(reviews.map(r=>[r.source,r.publishedId,r.effort].join('/'))).size;
+  const sources=[...counts].sort((a,b)=>b[1]-a[1]).map(([source,n])=>esc(source)+' ('+n+')').join(' · ');
+  return `<p>${sources}</p><p>${reviews.length} offers share ${distinct} distinct measured configurations. <a href="#code-review-method">How the sources compare</a></p>`;
 }
 
 function reviewSources(models){

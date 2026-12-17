@@ -10,6 +10,17 @@ async function fetchFirst(urls){let err;for(const url of urls){const controller=
 async function load(){try{[state.data,state.lineups]=await Promise.all([fetchFirst(['./data/latest.json',DATA_REMOTE]),fetchFirst(['./data/lineups.json',LINEUPS_REMOTE])])}catch(e){$('#status').textContent='Unable to load current data: '+e;return}if(state.data.methodologyVersion>=10&&(state.lineups.methodologyVersion!==state.data.methodologyVersion||state.lineups.snapshotGeneratedAt!==state.data.generatedAt||state.lineups.taskUsageCapturedAt!==state.data.costBasis?.capturedAt||state.lineups.approximationPolicy?.roleRanking!==state.data.approximationPolicy?.roleRanking||JSON.stringify(state.lineups.approximationPolicy?.medianBenchmarks)!==JSON.stringify(state.data.approximationPolicy?.medianBenchmarks))){state.lineups=null;$('#lineupNote').textContent='Portfolio unavailable: snapshot and portfolio methodology versions or generation times do not match.';}renderLineup();renderRoles();render()}
 const INFO_SVG='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".65" fill="currentColor" stroke="none"/></svg>';
 function estimateIcon(m,role=state.role){
+  const codeRev=role==='code-reviewer'&&m?.benchmarkProvenance?.codeReview;
+  if(codeRev?.measurementKind==='observed'&&m.roleScores[role].status==='valid'){
+    const compLines=(codeRev.components??[]).map(c=>c.implementation+' · '+c.sourceField+' '+fmt(c.rawValue)+(c.rawScale[1]===100?'/100':'/'+c.rawScale[1])+' (p'+fmt(c.percentile)+')');
+    const detail=[
+      codeRev.implementation+' · '+codeRev.sourceField,
+      ...(compLines.length?compLines:[codeRev.publishedId+' · '+(codeRev.effort??'default')+(codeRev.harness?' · '+codeRev.harness:'')]),
+      'Code review percentile '+fmt(m.benchmarks.codeReview)+' · '+codeRev.referenceReleases+' reference releases',
+      ...(codeRev.identitySources??[codeRev.sourceUrl])
+    ].join('\n');
+    return '<button type="button" class="estimate-icon" aria-label="Measured code review evidence for '+esc(m.name)+'" data-estimate="'+esc(detail)+'" aria-describedby="estimate-tooltip">'+INFO_SVG+'</button>';
+  }
   const security=role==='security-reviewer'&&m?.benchmarkProvenance?.securityReview;
   if(security?.measurementKind==='observed'&&m.roleScores[role].status==='valid'){
     const points=security.rawScale[1]===1?security.rawValue*100:security.rawValue;
@@ -134,7 +145,7 @@ function render(){
     const activeModels=d.models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping?.identityStatus!=='external_verified_noncomparable');
     $('#catalogueCoverage').innerHTML=`Methodology v10 · ${complete?.completeOffers??0}/${activeModels.length} active general-purpose offers evaluated for all 8 roles · ${coverage?.offers??0} observed + ${coverage?.estimatedOffers??0} estimated for ${esc(state.role)}${complete?.completeOffers?' · '+(100*coverage.offers/complete.completeOffers).toFixed(1)+'% measured':''}`;
     const modeDescription=state.mode==='quality'?'Quality ignores price.':state.mode==='budget'?'Budget uses 40% role-quality percentile and 60% affordability percentile.':'Table rankings: Balanced uses 75% role-quality percentile and 25% affordability percentile. Recommended portfolios start from pure role quality; Balanced/Budget have no relative Intelligence floor.';
-    $('#modeNote').innerHTML=modeDescription+' Every eligible model is evaluated for all eight roles. Missing inputs use labeled estimates. Security Reviewer uses within-source percentiles. The info button gives the original result and source for each measurement. Ranking uses the point estimate. The info button shows estimated weight and downside separately. Only the two latest catalog generations per series are active; Claude tiers are separate series. Coding scores have no CAI* overlay.';
+    $('#modeNote').innerHTML=modeDescription+' Every eligible model is evaluated for all eight roles. Missing inputs use labeled estimates. Security Reviewer and Code Reviewer use within-source percentiles. The info button gives the original result and source for each measurement. Ranking uses the point estimate. The info button shows estimated weight and downside separately. Only the two latest catalog generations per series are active; Claude tiers are separate series. Coding scores have no CAI* overlay.';
   }
   const globalRank=new Map(state.data.models.filter(m=>metricValue(m)!=null).sort((a,b)=>metricValue(b)-metricValue(a)).map((m,i)=>[m,i+1]));
   renderUnranked();

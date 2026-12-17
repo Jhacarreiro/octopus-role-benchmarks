@@ -117,8 +117,8 @@
               <p>We keep every measured input and its weight. To fill a gap, we compare the model with up to three peers that have measurements for every role. They must share at least two measured benchmarks with the model.</p>
               <ul>
                 <li>With three peers we use the median for Briefcase, GDP PDF All Pass, AA-LCR, HLE Diamond, SciCode and Omniscience.</li>
-                <li>We use the lowest result for Automation, Terminal Bench and Security Reviewer, and whenever only two peers qualify.</li>
-                <li>Models without a direct match require documented evidence. Some use a separate comparison or a whole-role diagnostic.</li>
+                <li>We use the lowest result for Automation, Terminal Bench, Code Reviewer and Security Reviewer, and whenever only two peers qualify.</li>
+                <li>Models without a direct match require documented evidence, such as a verified external comparison. Offers without public evidence stay excluded.</li>
               </ul>
               <p>The point estimate counts toward quality. The ranking shows the estimated share, the distance to the lower bound and the penalty, currently zero. Margins of 25, 35 or 40 points describe uncertainty. These ranges are heuristic and should not be read as statistical confidence intervals.</p>
               <p>We check estimates against known results, including historical releases and alternate settings. We also check the active group separately. Only eligible, fully measured profiles can serve as peers. <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md">See validation results</a>.</p>
@@ -143,6 +143,18 @@
               </ol>
               <p>Each score becomes a percentile within its own source. Reference releases must appear at the same setting in at least two sources. Each release has equal weight, and we interpolate between neighboring ranks. A score of 80 means the 80th reference percentile.</p>
               <p>The ranking shows the original result. <a href="https://github.com/Jhacarreiro/octopus-role-benchmarks/blob/main/methodology/profile-validation.md#security-reviewer">See the comparison and its limitations</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do we compare Code Reviewer results?</summary>
+            <div class="copy" id="code-review-method">
+              <p>We match published results by release and effort across two external code review benchmarks.</p>
+              <ol>
+                <li><a href="https://bughunt.productcompass.pm/">Bug Hunt Bench</a> measures real planted bugs fixed across 105 cases.</li>
+                <li><a href="https://codereviewbench.com/leaderboard">CodeReviewBench (Kodus)</a> measures balanced F2 across 245 confirmed bugs in merged PRs.</li>
+              </ol>
+              <p>Each score is calibrated to a percentile over the shared reference panel of models measured on both boards. When an offer is measured on both boards we average both percentiles; when measured on one board we use that board’s percentile.</p>
+              <p>The ranking shows the original result(s) and harness for every measured offer.</p>
             </div>
           </details>
         </div>

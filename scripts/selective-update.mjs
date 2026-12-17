@@ -2,7 +2,6 @@ import {collectTaskChart} from './lib/aa-task-chart.mjs';
 import {taskSuite} from './lib/benchmark-task-cost.mjs';
 import {collectKaggleSciCode,collectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import {generationWindows,generationEligibility} from './lib/generation-window.mjs';
-import {collectDiagnostics} from './lib/own-evaluation.mjs';
 import {collectRouteDirectory,selectRouteObservation,maximumEffort,effortReference} from './lib/route-evidence.mjs';
 import {reviewSources,routeRecipes} from './lib/recipe-review.mjs';
 import fs from 'node:fs';
@@ -11,6 +10,7 @@ import {spawnSync} from 'node:child_process';
 import {releaseObservations} from './lib/aa-observations.mjs';
 import {buildRoleSnapshot,validateRoleSnapshot,selectiveMapping,latestCatalogMapping,datedRelease,validReleaseDate} from './lib/role-scoring.mjs';
 import {collectReviewBoards} from './lib/review-boards.mjs';
+import {collectCodeReviewBoards} from './lib/code-review-boards.mjs';
 import {collectDeepsec} from './aa-deepsecbench.mjs';
 import {caiIndexPercent,detectCodingAgentVersionFromRows} from './lib/cai-version-fallback.mjs';
 
@@ -49,7 +49,7 @@ export async function deepSeekAnnouncement(day,request=fetch){
   }
 }
 
-async function collect(root,config){
+export async function collect(root,config){
   const home=path.join(root,'.opencli-home');
   const bin=path.join(root,'node_modules/@jackwener/opencli/dist/src/main.js');
   const environment={...process.env,HOME:home,...(process.platform==='win32'?{USERPROFILE:home}:{})};
@@ -70,7 +70,7 @@ async function collect(root,config){
     return {...offer,mapping:candidates.length===1?{slug:candidates[0],status:'exact'}:{status:'unscored',reason:'No unambiguous verified AA identity'}};
   });
   const series=[...new Set(config.latestCatalogAliases?.filter(r=>offers.some(o=>o.name===r.model)).map(r=>r.baseSlug))];
-  const dated=catalog.filter(r=>series.some(base=>datedRelease(r.slug,base))).map(r=>r.slug);
+  const dated=catalog.filter(r=>series.some(base=>r.slug===base||datedRelease(r.slug,base))).map(r=>r.slug);
   const slugs=[...new Set([...offers.map(o=>o.mapping.slug).filter(Boolean),...dated])],observations=[];
   const routes=await collectRouteDirectory(offers);
   const byPage=new Map();
@@ -92,7 +92,14 @@ async function collect(root,config){
     const latest=latestCatalogMapping(offer,byPage,config,day);
     if(latest){
       offer.mapping=latest;
-      if(announced&&datedRelease(latest.slug,'deepseek-v4-1-flash')&&announced.releaseDate>latest.releaseDate)offer.mapping.pendingRelease=announced;
+      if(announced&&(latest.slug==='deepseek-v4-1-flash'||datedRelease(latest.slug,'deepseek-v4-1-flash'))&&announced.releaseDate>latest.releaseDate)offer.mapping.pendingRelease=announced;
+    }else if(!offer.mapping?.slug){
+      const dsTag=offer.name.match(/^DeepSeek V4\.1 Flash (\d{4})$/i)?.[1];
+      const baseVariants=dsTag?byPage.get('deepseek-v4-1-flash'):null;
+      const baseMatch=baseVariants?.find(v=>v?.id&&v.release==='deepseek-v4-1-flash'&&validReleaseDate('deepseek-v4-1-flash-'+dsTag,v.releaseDate));
+      if(baseMatch){
+        offer.mapping={slug:'deepseek-v4-1-flash',releaseDate:baseMatch.releaseDate,status:'exact',reason:'AA currently hosts this dated release at the base slug.'};
+      }
     }
     const slug=offer.mapping.slug;
     if(!slug)continue;
@@ -125,7 +132,7 @@ async function collect(root,config){
     const version=detectCodingAgentVersionFromRows(coding);
     for(const source of observations){const rows=coding.filter(r=>r.hostModelSlug===source.slug);if(rows.length===1&&Number.isFinite(rows[0].indexScore))source.codingAgentObserved={status:'observed',value:caiIndexPercent(rows[0].indexScore),scale:'0-100',version,sourceUrl:'https://artificialanalysis.ai/agents/coding-agents',capturedAt:new Date().toISOString()};}
   }catch{ /* CAI is optional diagnostic evidence, with no estimator or weight. */ }
-  const [deepsecBenchAA,reviewBoards]=await Promise.all([collectDeepsec(),collectReviewBoards()]);
+  const [deepsecBenchAA,reviewBoards,codeReviewBoards]=await Promise.all([collectDeepsec(),collectReviewBoards(),collectCodeReviewBoards()]);
   let providerModels={};
   try{
     const response=await fetch(providerCatalogueUrl,{signal:AbortSignal.timeout(10000)});
@@ -135,7 +142,7 @@ async function collect(root,config){
   }catch(error){throw Error('Provider/catalogue discrepancy: '+error.message);}
   const [kaggleSciCode,kaggleLcr]=await Promise.all([collectKaggleSciCode(generatedAt),collectKaggleLcr(generatedAt)]);
   const taskUsage=await collectTaskChart(taskSuite);
-  return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,deepsecBenchAA,reviewBoards};
+  return {offers,observations,taskUsage,providerModels,kaggleSciCode,kaggleLcr,rawOfferCount:maxRows.length,generatedAt,recipeReviews,routeCoverageVersion:2,deepsecBenchAA,reviewBoards,codeReviewBoards};
 }
 export async function runSelectiveUpdate(root,args){
   const arg=name=>{const index=args.indexOf(name);return index<0?null:args[index+1];};
@@ -144,10 +151,6 @@ export async function runSelectiveUpdate(root,args){
   const inputs=arg('--inputs')?JSON.parse(fs.readFileSync(path.resolve(arg('--inputs')))):await collect(root,config);
   const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
   let snapshot=buildRoleSnapshot({...inputs,config,policy});
-  if(inputs.routeCoverageVersion&&!arg('--inputs')){
-    inputs.ownEvaluation=await collectDiagnostics(snapshot);
-    if(inputs.ownEvaluation)snapshot=buildRoleSnapshot({...inputs,config,policy});
-  }
   fs.mkdirSync(output,{recursive:true});
   fs.writeFileSync(path.join(output,'inputs.json'),JSON.stringify(inputs,null,2)+'\n');
   validateRoleSnapshot(snapshot,config);

@@ -18,7 +18,6 @@ if(snapshotPath&&!outputPath)throw new Error('--snapshot requires --output for a
 const latest=JSON.parse(fs.readFileSync(snapshotPath??path.join(root,'data','latest.json'),'utf8'));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config','lineup-policy.json'),'utf8'));
 const roles=latest.roles.map(r=>r.id);
-const securityMetric=latest.methodologyVersion>=10?latest.roles.find(r=>r.id==='security-reviewer')?.externalBenchmark:'cyberbench';
 const EPS=1e-12;
 
 function fail(msg){throw new Error(`lineup policy: ${msg}`)}
@@ -114,10 +113,6 @@ function generationEligibleForRole(model,role){
 }
 
 if(!base.length)fail('no eligible portfolio candidates');
-if(latest.routeCoverageVersion){
-  const missing=latest.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&!base.includes(m));
-  if(missing.length)throw Error('Models missing from portfolio consideration: '+missing.map(m=>m.name).join(', '));
-}
 for(const m of base){
   billingCategory(m);
   if(!Number.isFinite(creditBurn(m))||creditBurn(m)<0)fail(`${m.name}: missing task credit burn`);
@@ -577,6 +572,7 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
   const selections={};
   for(const role of roles){
     const m=result.assign.get(role);
+    const externalMetric=latest.methodologyVersion>=10?latest.roles.find(r=>r.id===role)?.externalBenchmark:(role==='security-reviewer'?'cyberbench':null);
     selections[role]={
       model:m.name,
       family:familyOf(m),
@@ -593,8 +589,8 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       max20MonthlyUsageLimitUsd:m.max20MonthlyUsageLimitUsd??null,
       intelligenceIndex:Number.isFinite(intelligence(m))?round(intelligence(m),4):null,
       ...(m.approximation?{measurementKind:m.roleScores[role].status==='estimated'?'estimated':'observed',approximation:m.approximation,roleEstimate:m.roleScores[role]}:{}),
-      source:m.roleScores[role]?.status==='estimated'?(m.roleScores[role].rankingBasis==='point-estimate'?'estimated-role-quality':'conservative-role-approximation'):role==='security-reviewer'?securityMetric:'scored',
-      benchmarkProvenance:role==='security-reviewer'?(m.benchmarkProvenance?.[securityMetric]??null):null,
+      source:m.roleScores[role]?.status==='estimated'?(m.roleScores[role].rankingBasis==='point-estimate'?'estimated-role-quality':'conservative-role-approximation'):externalMetric??'scored',
+      benchmarkProvenance:externalMetric?(m.benchmarkProvenance?.[externalMetric]??null):null,
       free:m.free===true,
       discountPercent:m.discountPercent??null,
       dealDiscountPercent:m.dealDiscountPercent??null,

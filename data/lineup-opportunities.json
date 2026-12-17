@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "snapshotDate": "2026-12-14",
-  "generatedAt": "2026-12-14T09:12:26.988Z",
+  "snapshotDate": "2026-12-17",
+  "generatedAt": "2026-12-17T10:52:29.459Z",
   "policySchemaVersion": 23,
   "applyAutomatically": false,
   "scope": "regenerate-full-portfolio",
@@ -44,8 +44,8 @@
           "requestedPriceLevels": 1,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 74,
-          "referencePriceLevels": 69,
+          "referenceModels": 70,
+          "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147
           ],
@@ -54,12 +54,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 73,
-        "referenceFamilies": 25,
+        "referenceModels": 69,
+        "referenceFamilies": 23,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.434366,
-        "populationStdDevCostPerTaskUsd": 3.270057,
-        "cutoffCostPerTaskUsd": 8.974479,
+        "meanCostPerTaskUsd": 2.590503,
+        "populationStdDevCostPerTaskUsd": 3.303575,
+        "cutoffCostPerTaskUsd": 9.197652,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
         "excluded": [
           {
@@ -103,14 +103,6 @@
             "planAdjustedCostPerTaskUsd": 11.821496
           },
           {
-            "model": "Claude Sonnet 5",
-            "reason": "statistical-outlier",
-            "family": "anthropic",
-            "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 9.043635,
-            "planAdjustedCostPerTaskUsd": 9.043635
-          },
-          {
             "model": "Fugu Ultra",
             "reason": "statistical-outlier",
             "family": "sakana ai",
@@ -129,25 +121,39 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 67,
-          "strategist": 67,
-          "security-reviewer": 67,
-          "code-reviewer": 67,
-          "implementer": 67,
-          "implementer-heavy": 67,
-          "synthesizer": 67,
-          "researcher": 67
+          "architect": 64,
+          "strategist": 64,
+          "security-reviewer": 64,
+          "code-reviewer": 64,
+          "implementer": 64,
+          "implementer-heavy": 64,
+          "synthesizer": 64,
+          "researcher": 64
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 10,
-        "initialCostUsd": 25.104536,
-        "optimizedCostUsd": 21.24488,
-        "savingPercent": 15.374337,
-        "positivePointLoss": 0.061667,
-        "meanPositivePointLoss": 0.007708,
+        "visitedNodes": 28,
+        "initialCostUsd": 34.447373,
+        "optimizedCostUsd": 28.454687,
+        "savingPercent": 17.396642,
+        "positivePointLoss": 0.994503,
+        "meanPositivePointLoss": 0.124313,
         "intelligenceExceptions": [],
         "changes": [
+          {
+            "role": "code-reviewer",
+            "from": "GPT-6.3 Astra",
+            "to": "GPT-6.2 Astra",
+            "initialQuality": 96.875,
+            "quality": 95.942164,
+            "pointLoss": 0.932836,
+            "initialCostUsd": 6.130936,
+            "costUsd": 3.997906,
+            "savingPercent": 34.791262,
+            "requiredSavingPercent": 23.3209,
+            "observedIntelligence": 62.189304109902,
+            "roleEvidence": "valid"
+          },
           {
             "role": "researcher",
             "from": "Gemini 4 Neon",
@@ -166,12 +172,12 @@
         "initialSelections": {
           "architect": {
             "model": "Claude Sonnet 5.5",
-            "quality": 57.668183,
+            "quality": 57.661208,
             "costUsd": 6.680414
           },
           "strategist": {
             "model": "Qwen 4 Max",
-            "quality": 55.428429,
+            "quality": 55.416954,
             "costUsd": 2.457075
           },
           "security-reviewer": {
@@ -180,14 +186,14 @@
             "costUsd": 1.01438
           },
           "code-reviewer": {
-            "model": "Kimi K3.1 Pro",
-            "quality": 68.745934,
-            "costUsd": 2.454133
+            "model": "GPT-6.3 Astra",
+            "quality": 96.875,
+            "costUsd": 6.130936
           },
           "implementer": {
-            "model": "GPT-6.2 Sol",
-            "quality": 67.077273,
-            "costUsd": 1.01438
+            "model": "Claude Sonnet 5.5",
+            "quality": 66.843485,
+            "costUsd": 6.680414
           },
           "implementer-heavy": {
             "model": "Gemini 4 Carbon",
@@ -233,8 +239,8 @@
           "requestedPriceLevels": 2,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 74,
-          "referencePriceLevels": 69,
+          "referenceModels": 70,
+          "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147,
             14.477391
@@ -245,12 +251,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 72,
-        "referenceFamilies": 25,
+        "referenceModels": 68,
+        "referenceFamilies": 23,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.267102,
-        "populationStdDevCostPerTaskUsd": 2.966386,
-        "cutoffCostPerTaskUsd": 5.233487,
+        "meanCostPerTaskUsd": 2.415696,
+        "populationStdDevCostPerTaskUsd": 2.994266,
+        "cutoffCostPerTaskUsd": 5.409962,
         "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
           {
@@ -276,14 +282,6 @@
             "billingCategory": "standard",
             "creditBurnPerTaskUsd": 10.028465,
             "planAdjustedCostPerTaskUsd": 6.685643
-          },
-          {
-            "model": "Qwen 3.8 Max",
-            "reason": "statistical-outlier",
-            "family": "alibaba",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 8.109197,
-            "planAdjustedCostPerTaskUsd": 5.406131
           },
           {
             "model": "Claude Fable 5.1",
@@ -360,36 +358,36 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 62,
-          "strategist": 62,
-          "security-reviewer": 62,
-          "code-reviewer": 62,
-          "implementer": 62,
-          "implementer-heavy": 62,
-          "synthesizer": 62,
-          "researcher": 62
+          "architect": 59,
+          "strategist": 59,
+          "security-reviewer": 59,
+          "code-reviewer": 59,
+          "implementer": 59,
+          "implementer-heavy": 59,
+          "synthesizer": 59,
+          "researcher": 59
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 73,
-        "initialCostUsd": 14.859037,
-        "optimizedCostUsd": 9.653257,
-        "savingPercent": 35.034437,
-        "positivePointLoss": 23.243528,
-        "meanPositivePointLoss": 2.905441,
+        "visitedNodes": 84,
+        "initialCostUsd": 18.788206,
+        "optimizedCostUsd": 8.277775,
+        "savingPercent": 55.941645,
+        "positivePointLoss": 32.309327,
+        "meanPositivePointLoss": 4.038666,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "MiniMax M4",
             "to": "Flint 1.1",
-            "initialQuality": 53.105433,
-            "quality": 43.408375,
-            "pointLoss": 9.697058,
+            "initialQuality": 53.102058,
+            "quality": 43.306,
+            "pointLoss": 9.796058,
             "initialCostUsd": 1.158184,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 96.97058,
+            "requiredSavingPercent": 97.96058,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           },
@@ -397,40 +395,82 @@
             "role": "strategist",
             "from": "Qwen 4 Max",
             "to": "Muse Ember 1.1",
-            "initialQuality": 55.428429,
-            "quality": 50.931959,
-            "pointLoss": 4.49647,
+            "initialQuality": 55.416954,
+            "quality": 50.939159,
+            "pointLoss": 4.477795,
             "initialCostUsd": 2.457075,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 44.9647,
+            "costUsd": 0.051515,
+            "savingPercent": 97.903388,
+            "requiredSavingPercent": 44.77795,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "valid"
           },
           {
+            "role": "code-reviewer",
+            "from": "GPT-6.2 Astra",
+            "to": "Gemini 4 Carbon",
+            "initialQuality": 95.942164,
+            "quality": 93.423508,
+            "pointLoss": 2.518656,
+            "initialCostUsd": 3.997906,
+            "costUsd": 2.585182,
+            "savingPercent": 35.336599,
+            "requiredSavingPercent": 25.18656,
+            "observedIntelligence": 60.1267489305361,
+            "roleEvidence": "valid"
+          },
+          {
+            "role": "implementer",
+            "from": "Gemini 4 Argon",
+            "to": "MiniMax M4",
+            "initialQuality": 62.664091,
+            "quality": 56.615606,
+            "pointLoss": 6.048485,
+            "initialCostUsd": 3.530825,
+            "costUsd": 1.158184,
+            "savingPercent": 67.197921,
+            "requiredSavingPercent": 60.48485,
+            "observedIntelligence": 46.6982704751241,
+            "roleEvidence": "estimated"
+          },
+          {
             "role": "synthesizer",
             "from": "Muse Spark 1.3",
-            "to": "Beam 1.0 Contributor",
+            "to": "Flint 1.1",
             "initialQuality": 51.08,
-            "quality": 42.03,
-            "pointLoss": 9.05,
+            "quality": 42.21,
+            "pointLoss": 8.87,
             "initialCostUsd": 1.590521,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 90.5,
+            "requiredSavingPercent": 88.7,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
+          },
+          {
+            "role": "researcher",
+            "from": "Gemini 4 Carbon",
+            "to": "GPT-6.2 Sol",
+            "initialQuality": 61.360833,
+            "quality": 60.7625,
+            "pointLoss": 0.598333,
+            "initialCostUsd": 2.585182,
+            "costUsd": 1.01438,
+            "savingPercent": 60.761757,
+            "requiredSavingPercent": 5.98333,
+            "observedIntelligence": 57.2576209885477,
+            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
           "architect": {
             "model": "MiniMax M4",
-            "quality": 53.105433,
+            "quality": 53.102058,
             "costUsd": 1.158184
           },
           "strategist": {
             "model": "Qwen 4 Max",
-            "quality": 55.428429,
+            "quality": 55.416954,
             "costUsd": 2.457075
           },
           "security-reviewer": {
@@ -439,19 +479,19 @@
             "costUsd": 1.01438
           },
           "code-reviewer": {
-            "model": "Kimi K3.1 Pro",
-            "quality": 68.745934,
-            "costUsd": 2.454133
+            "model": "GPT-6.2 Astra",
+            "quality": 95.942164,
+            "costUsd": 3.997906
           },
           "implementer": {
-            "model": "GPT-6.2 Sol",
-            "quality": 67.077273,
-            "costUsd": 1.01438
+            "model": "Gemini 4 Argon",
+            "quality": 62.664091,
+            "costUsd": 3.530825
           },
           "implementer-heavy": {
-            "model": "Gemini 4 Carbon",
-            "quality": 64.620873,
-            "costUsd": 2.585182
+            "model": "Kimi K3.1 Pro",
+            "quality": 67.870764,
+            "costUsd": 2.454133
           },
           "synthesizer": {
             "model": "Muse Spark 1.3",

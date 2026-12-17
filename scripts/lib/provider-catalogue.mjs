@@ -45,15 +45,29 @@ export function bindProviderModels(rows,offers){
     if(group.every(o=>o.mapping?.identityStatus==='external_verified_noncomparable'))continue;
     const available=byName.get(name)??[];
     const matched=new Set();
-    for(const offer of group){
-      const route=offer.routeCapabilities;
-      const candidates=available.filter(row=>row.id===route.id||
-        (typeof row.id==='string'&&/-\d{8}$/.test(row.id)&&row.id.slice(0,-9)===route.id));
-      const id=matchProviderModels(candidates,[offer])[name];
-      if(typeof id!=='string')continue;
-      route.endpoints=candidates[0].supported_endpoints;
-      matched.add(id);
-      if(!selected.has(name)||offer.free)selected.set(name,id);
+    if(available.length===0){
+      for(const offer of group){
+        const route=offer.routeCapabilities;
+        const candidates=rows.filter(row=>row.id===route.id&&groups.get(row.name)?.some(o=>o.routeCapabilities?.id===route.id));
+        if(candidates.length!==1)continue;
+        const [row]=candidates;
+        const id=matchProviderModels([row],[{...offer,name:row.name}])[row.name];
+        if(typeof id!=='string')continue;
+        route.endpoints=row.supported_endpoints;
+        matched.add(id);
+        if(!selected.has(name)||offer.free)selected.set(name,id);
+      }
+    }else{
+      for(const offer of group){
+        const route=offer.routeCapabilities;
+        const candidates=available.filter(row=>row.id===route.id||
+          (typeof row.id==='string'&&/-\d{8}$/.test(row.id)&&row.id.slice(0,-9)===route.id));
+        const id=matchProviderModels(candidates,[offer])[name];
+        if(typeof id!=='string')continue;
+        route.endpoints=candidates[0].supported_endpoints;
+        matched.add(id);
+        if(!selected.has(name)||offer.free)selected.set(name,id);
+      }
     }
     if(matched.size!==new Set(group.map(o=>o.routeCapabilities.id)).size||available.some(row=>!matched.has(row.id))){
       discrepancies.push(name+' missing or ambiguous in API');

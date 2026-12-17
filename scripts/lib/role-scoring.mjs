@@ -1,11 +1,11 @@
 import {prepareReview,reviewVersion} from './security-review.mjs';
+import {prepareCodeReview,codeReviewVersion} from './code-review.mjs';
 import {attachDeepsec,deepsecUrl} from '../aa-deepsecbench.mjs';
 import {legacyCyberConfig} from '../aa-cyber-index.mjs';
 import {applyBenchmarkTaskCosts,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
 import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
 import {maximumEffort,singleSettingEvidence,selectRouteObservation} from './route-evidence.mjs';
-import {applyDiagnostics} from './own-evaluation.mjs';
 import {effectiveRecipes} from './recipe-review.mjs';
 import {compatibleIndexFamily,declaredSuite,intelligenceEvidence} from './aa-index.mjs';
 import {applyBalancedScores} from './balanced-score.mjs';
@@ -30,6 +30,8 @@ export function assessCatalogue(snapshot,offers){
     const alternateMeasurements={};
     const review=m.benchmarkProvenance.securityReview;
     if(review)alternateMeasurements.securityReview=review;
+    const codeRev=m.benchmarkProvenance.codeReview;
+    if(codeRev)alternateMeasurements.codeReview=codeRev;
     for(const [metric,field] of [['scicode','sciCode'],['lcr','aaLcr']]){
       const proof=m.benchmarkProvenance[metric];
       if(proof?.implementation==='Kaggle Benchmarks')alternateMeasurements[field]={value:m.benchmarks[metric],source:proof.implementation,url:proof.sourceUrl,effort:proof.effort,effortBasis:proof.effortBasis};
@@ -75,6 +77,9 @@ export function validateRoleConfig(config){
   if(config.benchmarks.securityReview&&(config.benchmarks.securityReview.version!==reviewVersion||
       config.roles.find(r=>r.id==='security-reviewer')?.externalBenchmark!=='securityReview'))
     throw Error('Inconsistent Security Reviewer configuration');
+  if(config.benchmarks.codeReview&&(config.benchmarks.codeReview.version!==codeReviewVersion||
+      config.roles.find(r=>r.id==='code-reviewer')?.externalBenchmark!=='codeReview'))
+    throw Error('Inconsistent Code Reviewer configuration');
   const identityNames=new Set();
   for(const v of config.verifiedIdentities??[]){if(identityNames.has(v.model)||!v.slug||!v.id||!/^https:\/\//.test(v.sourceUrl))throw new Error('Invalid verified selective identity');identityNames.add(v.model);}
   for(const r of config.roles){
@@ -87,23 +92,32 @@ export function datedRelease(slug,base){
   return typeof slug==='string'&&slug.startsWith(base+'-')&&/^\d{4}$/.test(slug.slice(base.length+1));
 }
 
-export function validReleaseDate(slug,date){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!slug.endsWith('-'+date.slice(5).replace('-','')))return false;
+function validIsoDate(date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
   const time=Date.parse(date);
   return finite(time)&&new Date(time).toISOString().slice(0,10)===date;
 }
+export function validReleaseDate(slug,date){
+  return validIsoDate(date)&&slug.endsWith('-'+date.slice(5).replace('-',''));
+}
+export function seriesRelease(slug,base){
+  return slug===base||datedRelease(slug,base);
+}
+export function validSeriesReleaseDate(slug,base,date){
+  return datedRelease(slug,base)?validReleaseDate(slug,date):slug===base&&validIsoDate(date);
+}
 
 // The sitemap suffix is MMDD. Only the exact AA model object supplies the
-// year. A listing without measurements at the requested effort can wait.
+// year. An undated base slug can also hold the newest release before archiving.
 export function latestCatalogMapping(offer,pages,config,asOf){
   const rule=config.latestCatalogAliases?.find(r=>r.model===offer.name);
   if(!rule)return null;
   const fields=config.roles.flatMap(role=>Object.keys(role.weights??{}).map(key=>config.benchmarks[key].sourceField));
   let latest;
   for(const [slug,variants] of pages){
-    if(!datedRelease(slug,rule.baseSlug))continue;
+    if(!seriesRelease(slug,rule.baseSlug))continue;
     const row=selectRouteObservation(variants[0],variants,offer.routeCapabilities);
-    if(!row?.id||row.release!==slug||!validReleaseDate(slug,row.releaseDate)||row.releaseDate>asOf)continue;
+    if(!row?.id||row.release!==slug||!validSeriesReleaseDate(slug,rule.baseSlug,row.releaseDate)||!(Date.parse(asOf)-Date.parse(row.releaseDate)>=86400000))continue;
     if(!fields.some(field=>finite(row[field])))continue;
     if(!latest||row.releaseDate>latest.releaseDate)latest=row;
   }
@@ -128,7 +142,7 @@ function completeProfiles(models,config,generatedAt,version,reviews,referenceRow
     if(version!==2||!row?.id||row.id!==info.id||row.slug!==info.slug||!info.release||row.release!==info.release||row.effort!==info.effort||m.aaModel||m.targetReasoningEffort===row.effort||m.targetReasoningEffort!==maximumEffort(m.routeCapabilities))throw Error('Invalid cross-effort evidence for '+m.name);
     const benchmarks={};
     for(const [key,spec] of Object.entries(config.benchmarks)){
-      if(spec.experimental||key==='securityReview')continue;
+      if(spec.experimental||key==='securityReview'||key==='codeReview')continue;
       const value=normalizeObservation(row[spec.sourceField],spec);
       if(finite(value))benchmarks[key]=value;
     }
@@ -157,12 +171,14 @@ function snapshotApproximationPolicy(config){
   const policy=config.approximations;
   return policy?.enabled?{enabled:true,method:policy.method,...(config.profileCompletion?.medianBenchmarks?{medianBenchmarks:config.profileCompletion.medianBenchmarks}:{}),maxSeatsPerPortfolio:policy.maxSeatsPerPortfolio,...(policy.roleRanking?{roleRanking:policy.roleRanking}:{})}:{enabled:false};
 }
-export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoards,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,ownEvaluation=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
+export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoards,codeReviewBoards,config,policy,generatedAt,rawOfferCount=offers.length,providerModels=null,frozenCosts=null,routeCoverageVersion=null,recipeReviews=null,kaggleSciCode=null,kaggleLcr=null,taskUsage=null}){
   validateRoleConfig(config);
   if(config.benchmarks.deepsecBenchAA)observations=attachDeepsec(observations,deepsecBenchAA);
   const securityReviewSources=config.benchmarks.securityReview
     ?{aa:deepsecBenchAA,vercel:reviewBoards?.vercel,cwe:reviewBoards?.cwe}:null;
   const review=securityReviewSources?prepareReview(securityReviewSources):null;
+  const codeReviewSources=config.benchmarks.codeReview&&codeReviewBoards?{bughunt:codeReviewBoards.bughunt,codereviewbench:codeReviewBoards.codereviewbench}:null;
+  const codeRev=codeReviewSources?prepareCodeReview(codeReviewSources):null;
   const sources=new Map();
   for(const row of observations){if(sources.has(row.slug))throw new Error(`Duplicate AA identity ${row.slug}`);sources.set(row.slug,row);}
   if(!observations.length||observations.every(r=>r.sourceUnavailableReason))throw new Error('Global AA extraction failure');
@@ -202,7 +218,7 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
     const source=mapping.slug?sources.get(mapping.slug):null;
     if(mapping.latestCatalogResolved&&mapping.releaseDate){
       const base=config.latestCatalogAliases?.find(r=>r.model===offer.name)?.baseSlug;
-      if(!base||!source?.id||!datedRelease(source.release,base)||!validReleaseDate(source.release,mapping.releaseDate)||
+      if(!base||!source?.id||!seriesRelease(source.release,base)||!validSeriesReleaseDate(source.release,base,mapping.releaseDate)||
          mapping.releaseDate!==source.releaseDate||mapping.releaseDate>generatedAt.slice(0,10))
         throw Error('Inconsistent dated AA observation for '+offer.name);
     }
@@ -216,6 +232,11 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
     if(measuredReview){
       m.benchmarks.securityReview=measuredReview.score;
       m.benchmarkProvenance.securityReview=measuredReview.record;
+    }
+    const measuredCodeReview=codeRev?.select(m);
+    if(measuredCodeReview){
+      m.benchmarks.codeReview=measuredCodeReview.score;
+      m.benchmarkProvenance.codeReview=measuredCodeReview.record;
     }
     const secondary={scicode:[kaggleSciCode,selectKaggleSciCode],lcr:[kaggleLcr,selectKaggleLcr]};
     for(const [key,[board,select]] of Object.entries(secondary)){
@@ -233,7 +254,7 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
     }
     if(!source.id||source.slug!==mapping.slug||mapping.verifiedModelUuid&&source.id!==mapping.verifiedModelUuid)throw new Error(`Unverified source identity for ${m.name}`);
     for(const [key,spec]of Object.entries(config.benchmarks)){
-      if(key==='securityReview')continue;
+      if(key==='securityReview'||key==='codeReview')continue;
       const raw=source[spec.sourceField]??null,value=normalizeObservation(raw,spec);
       const provenance={status:value==null?'unavailable':spec.lifecycle==='legacy'?'legacy':'observed',measurementKind:value==null?'unavailable':'observed',lifecycle:spec.lifecycle,metricVersion:spec.version,implementation:spec.implementation,rawValue:raw,rawScale:spec.rawRange,normalization:spec.normalization??'linear',sourceField:spec.sourceField,sourceUrl:spec.external?spec.sourceUrl:source.sourceUrl,modelUuid:source.id,effort:source.effort,capturedAt:key==='deepsecBenchAA'?deepsecBenchAA.capturedAt:generatedAt,evaluatedAt:null};
       if(m.benchmarkProvenance[key]?.implementation==='Kaggle Benchmarks'){
@@ -257,7 +278,6 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
   });
   const effortReferences=Object.fromEntries(models.filter(m=>m.effortReference).map(m=>[m.effortReference.slug,sources.get(m.effortReference.slug)]));
   const referenceModels=completeProfiles(models,config,generatedAt,routeCoverageVersion,recipeReviews,effortReferences,indexVersion);
-  applyDiagnostics(models,ownEvaluation,generatedAt,providerModels,config.approximations?.roleRanking==='point-estimate');
   applyRoleRanking(models,config.approximations,config.roles,referenceModels,config.profileCompletion?.reportUncertainty===true);
   for(const issue of validationIssues){
     const model=models.find(m=>issue.targetModel&&m.name===issue.targetModel||issue.targetSlug&&m.aaModel?.slug===issue.targetSlug);
@@ -291,13 +311,21 @@ export function buildRoleSnapshot({offers,observations,deepsecBenchAA,reviewBoar
   const coverage=Object.fromEntries(Object.keys(config.benchmarks).filter(k=>!config.benchmarks[k].experimental).map(k=>[k,{total:unique(mapped),present:unique(mapped.filter(m=>finite(m.benchmarks[k]))),missing:[...new Set(mapped.filter(m=>!finite(m.benchmarks[k])).map(m=>m.aaModel.slug))]}]));
   for(const c of Object.values(coverage))c.ratio=c.total?c.present/c.total:0;
   const modelCoverage={policy:'all-eight-roles-v1',activeOffers:models.filter(m=>m.generationEligibility?.eligible!==false).length,completeOffers:models.filter(m=>m.modelEligibility?.eligible).length,observedCompleteOffers:models.filter(m=>m.modelEligibility?.eligible&&config.roles.every(r=>m.roleScores[r.id].status==='valid')).length,excludedOffers:models.filter(m=>m.generationEligibility?.eligible!==false&&m.modelEligibility?.eligible===false).length};
-  return {...(securityReviewSources?{securityReviewSources}:{}),...(kaggleSciCode?{kaggleSciCode}:{}),...(kaggleLcr?{kaggleLcr}:{}),...(routeCoverageVersion?{routeCoverageVersion,recipeReviews,ownEvaluation,...(routeCoverageVersion===2?{effortReferences}:{})}:{}),schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:taskUsage&&Date.parse(taskUsage.capturedAt)>Date.parse(generatedAt)?taskUsage.capturedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy,approximationPolicy:snapshotApproximationPolicy(config),costBasis:{id:frozenCosts?'frozen-comparison':suiteEvidence?taskBasis:taskUsage?'per-model-aa-tokens-v1':'normalized_reference_v1',...(taskUsage&&!frozenCosts?{capturedAt:taskUsage.capturedAt,economics,...suiteEvidence}:{})},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
+  return {...(securityReviewSources?{securityReviewSources}:{}),...(codeReviewSources?{codeReviewSources}:{}),...(kaggleSciCode?{kaggleSciCode}:{}),...(kaggleLcr?{kaggleLcr}:{}),...(routeCoverageVersion?{routeCoverageVersion,recipeReviews,...(routeCoverageVersion===2?{effortReferences}:{})}:{}),schemaVersion:7,methodologyVersion:10,date:generatedAt.slice(0,10),generatedAt,benchmarkGeneratedAt:generatedAt,benchmarkDate:generatedAt.slice(0,10),lineupInputsRefreshedAt:taskUsage&&Date.parse(taskUsage.capturedAt)>Date.parse(generatedAt)?taskUsage.capturedAt:generatedAt,validationStatus:validationIssues.length?'partial':'valid',validationIssues,observationGaps,modelCoverage,coveragePolicy:1,coverageScope:config.coverageScope,intelligenceEstimator:{enabled:false},generationPolicy,approximationPolicy:snapshotApproximationPolicy(config),costBasis:{id:frozenCosts?'frozen-comparison':suiteEvidence?taskBasis:taskUsage?'per-model-aa-tokens-v1':'normalized_reference_v1',...(taskUsage&&!frozenCosts?{capturedAt:taskUsage.capturedAt,economics,...suiteEvidence}:{})},benchmarks:config.benchmarks,roles:config.roles,models,roleCoverage,coverage,
     sources:{commandCodeMax:{rows:rawOfferCount,...(providerModels?{providerModels}:{}),url:'https://commandcode.ai/docs/plans/max'},artificialAnalysis:{parserVersion:5,intelligenceIndexVersion:indexVersion,url:'https://artificialanalysis.ai/'}},
     counts:{commandCodeRows:rawOfferCount,retainedRows:models.length,activeRows:models.filter(m=>m.generationEligibility?.eligible!==false).length,historicalRows:models.filter(m=>m.generationEligibility?.eligible===false).length,approximatedRows:models.filter(m=>m.approximation).length,approximationPortfolioCandidates:models.filter(m=>m.approximation?.intelligence.status==='estimated').length,mappedRows:mapped.length,mappedFamilies:unique(mapped),observedOnlyRows:scored.filter(m=>!m.approximation).length,hybridRows:models.filter(m=>m.aaModel&&m.approximation).length,scoredRows:scored.length,scoredFamilies:unique(scored),partialScoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='partial_scored').length,partialRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status!=='exact').length,sourceIncompleteRows:models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping.status==='source_incomplete').length,unmatchedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel).length,unscoredRows:models.filter(m=>m.generationEligibility?.eligible!==false&&!m.aaModel&&!m.approximation).length,unrankedRows:models.filter(m=>m.generationEligibility?.eligible!==false&&(m.modelEligibility?.eligible===false||!Object.values(m.roleScores).some(s=>Number.isFinite(s.rankingQuality)))).length},
     efficiencyCoverage:{total:unique(mapped),present:unique(mapped.filter(m=>m.taskEfficiency)),ratio:1},caiStarCoverage:{total:unique(mapped),present:0,observed:0,estimated:0,historicalCalibrated:0,ratio:0,required:false},caiEstimator:{enabled:false},benchmarkFallbacksApplied:models.flatMap(m=>['scicode','lcr'].filter(metric=>m.benchmarkProvenance[metric]?.implementation==='Kaggle Benchmarks').map(benchmark=>({model:m.name,benchmark,source:'Kaggle Benchmarks',effortBasis:m.benchmarkProvenance[benchmark].effortBasis})))};
 }
 export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
   const reviewMetric=snapshot.roles?.find(r=>r.id==='security-reviewer')?.externalBenchmark;
+  const codeReviewRole=snapshot.roles?.find(r=>r.id==='code-reviewer');
+  if(archived&&codeReviewRole&&!codeReviewRole.externalBenchmark&&config.benchmarks.codeReview){
+    config=structuredClone(config);
+    delete config.benchmarks.codeReview;
+    const crRole=config.roles.find(r=>r.id==='code-reviewer');
+    delete crRole.externalBenchmark;
+    crRole.weights=structuredClone(codeReviewRole.weights);
+  }
   if(archived&&reviewMetric==='deepsecBenchAA'){
     config=structuredClone(config);
     delete config.benchmarks.securityReview;
@@ -336,6 +364,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
       throw Error('No active DeepsecBench-AA observations');
   }
   const review=config.benchmarks.securityReview?prepareReview(snapshot.securityReviewSources):null;
+  const codeRev=config.benchmarks.codeReview?prepareCodeReview(snapshot.codeReviewSources):null;
   const expectedApproximationPolicy=snapshotApproximationPolicy(config);
   if(JSON.stringify(snapshot.approximationPolicy)!==JSON.stringify(expectedApproximationPolicy))throw new Error('Inconsistent approximation policy');
   const generationPolicy=archived&&snapshot.generationPolicy?.retainLatestCommercialLine===true
@@ -348,12 +377,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
     return copy;
   });
   const referenceModels=completeProfiles(expected,config,snapshot.generatedAt,snapshot.routeCoverageVersion,snapshot.recipeReviews,snapshot.effortReferences,snapshot.sources.artificialAnalysis.intelligenceIndexVersion);
-  applyDiagnostics(expected,snapshot.ownEvaluation,snapshot.generatedAt,snapshot.sources.commandCodeMax.providerModels,config.approximations?.roleRanking==='point-estimate');
   applyRoleRanking(expected,config.approximations,config.roles,referenceModels,config.profileCompletion?.reportUncertainty===true);
-  if(snapshot.routeCoverageVersion){
-    const missing=snapshot.models.filter(m=>m.generationEligibility.eligible&&m.mapping.identityStatus!=='external_verified_noncomparable'&&(!m.modelEligibility.eligible||!config.roles.every(r=>finite(m.roleScores[r.id]?.rankingQuality))||!finite(m.taskEfficiency?.planAdjustedCostPerTaskUsd)));
-    if(missing.length)throw Error('Incomplete active role candidates: '+missing.map(m=>m.name+' ('+(m.modelEligibility.reason??'missing portfolio evidence')+')').join(', '));
-  }
   for(const [index,m]of snapshot.models.entries()){
     const projected=expected[index];
     if(snapshot.routeCoverageVersion===2){
@@ -377,6 +401,13 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
       if(selected)external.add('securityReview');
       if(m.aaModel&&selected?.record.source==='aa'&&selected.record.rawValue!==m.benchmarkProvenance.deepsecBenchAA?.rawValue)
         throw Error('Inconsistent AA and review evidence for '+m.name);
+    }
+    if(codeRev){
+      const selected=codeRev.select(m);
+      if(selected?.score!==m.benchmarks.codeReview||
+          JSON.stringify(selected?.record)!==JSON.stringify(m.benchmarkProvenance.codeReview))
+        throw Error('Invalid code review measurement for '+m.name);
+      if(selected)external.add('codeReview');
     }
     for(const [key,board,select,label] of [['scicode',snapshot.kaggleSciCode,selectKaggleSciCode,'SciCode'],['lcr',snapshot.kaggleLcr,selectKaggleLcr,'AA-LCR']]){
       const source=m.benchmarkProvenance[key];

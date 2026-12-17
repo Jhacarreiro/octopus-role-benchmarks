@@ -1,5 +1,6 @@
 import {parseVercel,parseCwe} from './lib/review-boards.mjs';
 import {prepareReview,reviewPercentile} from './lib/security-review.mjs';
+import {prepareCodeReview} from './lib/code-review.mjs';
 import {attachDeepsec,collectDeepsec} from './aa-deepsecbench.mjs';
 import {parseKaggleSciCode,selectKaggleSciCode,parseKaggleLcr,selectKaggleLcr} from './lib/kaggle-scicode.mjs';
 import './test-benchmark-task-cost.mjs';
@@ -20,6 +21,7 @@ const inputs=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/202
 // Supplement the frozen route fixture with a separately dated AA directory.
 inputs.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
 inputs.reviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-review-boards.json')));
+inputs.codeReviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-17-code-review-boards.json')));
 const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
 // The same questions and unit prices can produce different task costs. AA's
@@ -110,6 +112,15 @@ validateRoleSnapshot(snapshot,config);
   const recorded=changed.models.find(m=>m.benchmarkProvenance.securityReview);
   recorded.benchmarkProvenance.securityReview.rawValue=0.12345;
   assert.throws(()=>validateRoleSnapshot(changed,config),/Invalid security review measurement/);
+}
+{
+  const {panels,pairs}=prepareCodeReview(inputs.codeReviewBoards);
+  assert.ok(pairs.length>=8&&panels.bughunt.size===pairs.length);
+  const changed=structuredClone(snapshot);
+  const recorded=changed.models.find(m=>m.benchmarkProvenance.codeReview);
+  assert.ok(recorded,'Expected at least one codeReview measurement');
+  recorded.benchmarkProvenance.codeReview.rawValue=99.999;
+  assert.throws(()=>validateRoleSnapshot(changed,config),/Invalid code review measurement/);
 }
 {
   const columns=['#','Model','Score','Recall','Precision','FP','Cost','Total time','Tokens (K)','Harness'];
@@ -368,6 +379,14 @@ try{
       assert.equal(security.source,'estimated-role-quality');
       assert.equal(security.benchmarkProvenance?.measurementKind??'unavailable','unavailable');
     }
+    const codeRevSel=mode.selections['code-reviewer'];
+    const selectedCodeRev=snapshot.models.find(m=>m.name===codeRevSel.model);
+    if(Number.isFinite(selectedCodeRev.benchmarks.codeReview)){
+      assert.equal(codeRevSel.source,'codeReview');
+      assert.deepEqual(codeRevSel.benchmarkProvenance,selectedCodeRev.benchmarkProvenance.codeReview);
+    }else{
+      assert.equal(codeRevSel.source,'estimated-role-quality');
+    }
     const picks=mode.selections;
     assert.notEqual(picks['code-reviewer'].family,picks.implementer.family);
     assert.notEqual(picks['code-reviewer'].family,picks['implementer-heavy'].family);
@@ -454,13 +473,13 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
   const base='deepseek-v4-1-flash';
   const page=(tag,releaseDate,extra={})=>{
     const slug=base+'-'+tag;
-    const row={id:slug,slug,name:slug,release:{slug},releaseDate,effort:{slug:'max'},intelligenceIndex:null,scicode:0.5,...extra};
+    const row={id:slug,slug,name:slug,release:{slug},releaseDate,effort:{slug:'max'},intelligenceIndex:null,scicode:0.5,lcr:0.5,...extra};
     return [slug,[parseModelObservations(duplicateHtml([row]),slug)]];
   };
   const pages=new Map([
     page('0105','2027-01-05'),page('1214','2026-12-14'),page('1017','2026-10-17'),
     page('1231','2025-12-31'),page('0106','2027-01-06',{effort:{slug:'high'}}),
-    page('0107','2027-01-07',{scicode:null,hle:0.6,terminalBenchScience:0.5}),page('0108','2027-01-09'),
+    page('0107','2027-01-07',{scicode:null,lcr:null,hle:0.6,terminalBenchScience:0.5}),page('0108','2027-01-09'),
     page('0109-max','2027-01-09'),page('0230','2027-02-30'),page('0110',null)
   ]);
   const other='deepseek-v4-2-flash-0111';
@@ -470,10 +489,18 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
     const pick=day=>latestCatalogMapping(offer,pages,config,day).slug;
     assert.equal(pick('2026-11-30'),base+'-1017');
     assert.equal(pick('2027-01-04'),base+'-1214');
-    assert.equal(pick('2027-01-05'),base+'-0105');
+    assert.equal(pick('2027-01-05'),base+'-1214');
+    assert.equal(pick('2027-01-06'),base+'-0105');
     assert.equal(pick('2027-03-01'),base+'-0105');
     assert.throws(()=>latestCatalogMapping(offer,new Map(),config,'2027-01-05'),/No dated AA measurement/);
   }
+  const basePages=new Map([
+    [base,[{...pages.get(base+'-1017')[0],slug:base,release:base,releaseDate:'2026-12-14'}]],
+    page('1017','2026-10-17')
+  ]);
+  const baseOffer={name:'DeepSeek V4.1 Flash (latest)',routeCapabilities:{id:'DeepSeek V4.1 Flash (latest)',reasoning:true,efforts:['high','max']}};
+  assert.equal(latestCatalogMapping(baseOffer,basePages,config,'2026-12-15').slug,base);
+  assert.equal(latestCatalogMapping(baseOffer,basePages,config,'2026-12-14').slug,base+'-1017');
   assert.equal(latestCatalogMapping({name:'DeepSeek V4 Pro (latest)'},pages,config,'2027-01-05'),null);
   const notes=['## Date: 2027-01-05','### DeepSeek-V4.1-Flash-0105 Update','Compared with DeepSeek-V4.1-Flash-1214',
                '## Date: 2026-12-14','### DeepSeek-V4.1-Flash-1214 Update'].join('\n');
@@ -486,7 +513,6 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
 // Exercise the uncovered-model path with a real scoring fixture and an
 // injected transport. Both references and target must receive identical tasks.
 {
-  const {collectDiagnostics}=await import('./lib/own-evaluation.mjs');
   const {selectRouteObservation,maximumEffort,effortReference,executionEffort,singleSettingEvidence}=await import('./lib/route-evidence.mjs');
   // A reasoning-capable route can also be evaluated with reasoning off.
   const flash={id:'xiaomi/mimo-v2.6-flash',reasoning:true,efforts:['off','high']};
@@ -505,26 +531,12 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
   const measured=snapshot.models.filter(m=>Number.isFinite(m.aaModel?.intelligenceIndex)&&config.roles.every(r=>m.roleScores[r.id]?.status==='valid'));
   const refs=[measured[0],measured.find(m=>m.aaModel.slug!==measured[0].aaModel.slug)];
   const offers=refs.map(m=>({...structuredClone(inputs.offers.find(o=>o.name===m.name)),routeCapabilities:{id:m.name,efforts:[],reasoning:true}}));
-  offers.push({...offers[0],name:'New diagnostic model',routeCapabilities:{id:'probe-target',efforts:[],reasoning:true},mapping:{status:'unscored'}});
+  offers.push({...offers[0],name:'Uncovered stealth model',routeCapabilities:{id:'stealth/uncovered:free',efforts:[],reasoning:true},mapping:{status:'unscored'}});
   const fixture={...inputs,offers,rawOfferCount:offers.length,providerModels:Object.fromEntries(offers.map(o=>[o.name,o.routeCapabilities.id])),routeCoverageVersion:1};
-  const initial=build(fixture);
-  assert.throws(()=>validateRoleSnapshot(initial,config),/New diagnostic model/);
-  const prompts=[];
-  const request=async(url,{body})=>{
-    const payload=JSON.parse(body);prompts.push(payload.messages[0].content);
-    return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify([payload.model===refs[0].name?'durable unique operation key':'unknown',...Array(15).fill('unknown')])}}]})};
-  };
-  const observations=await collectDiagnostics(initial,{token:'fixture',request});
-  assert.equal(prompts.length,3);
-  assert.equal(new Set(prompts).size,1);
-  const complete=build({...fixture,ownEvaluation:observations});
-  validateRoleSnapshot(complete,config);
-  const fallback=complete.models.find(m=>m.name==='New diagnostic model');
-  assert.equal(fallback.aaModel,null);
-  assert.ok(Number.isFinite(portfolioIntelligence(fallback)));
-  assert.ok(config.roles.every(r=>Number.isFinite(portfolioRoleQuality(fallback,r.id))));
-  await assert.rejects(collectDiagnostics(initial,{token:'fixture',request:async()=>({ok:false,status:403})}),/New diagnostic model.*two measured references/);
-  const exactOffers=offers.slice(0,2).map(o=>({...o,targetReasoningEffort:null}));
+  const uncoveredSnap=build(fixture);
+  validateRoleSnapshot(uncoveredSnap,config);
+  assert.equal(uncoveredSnap.models.find(m=>m.name==='Uncovered stealth model').modelEligibility.eligible,false);
+  const exactOffers=offers.slice(0,2).map(o=>({...structuredClone(o),targetReasoningEffort:null}));
   const wrongMode=build({...fixture,offers:exactOffers,rawOfferCount:2,routeCoverageVersion:2});
   validateRoleSnapshot(wrongMode,config);
   const first=wrongMode.models[0];
@@ -532,42 +544,12 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
   first.targetReasoningEffort='max';
   first.aaModel.effort='low';
   assert.throws(()=>validateRoleSnapshot(wrongMode,config),/Maximum reasoning effort mismatch/);
-  const uninformative=structuredClone(observations);
-  for(const row of uninformative.anchors)row.correct=[...uninformative.runs[0].correct];
-  assert.throws(()=>build({...fixture,ownEvaluation:uninformative}),/did not distinguish/);
-  const {tieBreakCases}=await import('./lib/diagnostic-tiebreak.mjs');
-  const hardPrompts=new Map();
-  const tiedRequest=async(url,{body})=>{
-    const payload=JSON.parse(body),prompt=payload.messages[0].content;
-    const batch=tieBreakCases.filter(([,question])=>prompt.includes(question));
-    if(batch.length)hardPrompts.set(prompt,(hardPrompts.get(prompt)??0)+1);
-    const answers=batch.length?batch.map(([,q,answer])=>payload.model===refs[0].name?answer:'unknown'):Array(16).fill('unknown');
-    if(batch.length){
-      assert.equal(payload.stream,true);
-      assert.equal(payload.max_tokens,4096);
-      const capped=payload.model===refs[0].name && batch[0]===tieBreakCases[0];
-      const events=[{choices:[{delta:{reasoning_content:'ungraded'}}]},
-        {choices:[{delta:{content:capped?'':JSON.stringify(answers)},finish_reason:capped?'length':'stop'}]}];
-      const wire=events.map(event=>'data: '+JSON.stringify(event)+'\n\n').join('')+'data: [DONE]\n\n';
-      return new Response(wire,{headers:{'Content-Type':'text/event-stream'}});
-    }
-    return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(answers)}}]})};
-  };
-  const secondary=await collectDiagnostics(initial,{token:'fixture',request:tiedRequest});
-  assert.deepEqual([...hardPrompts.values()],Array(16).fill(3),'All three routes must see each task with a separate token budget');
-  assert.deepEqual(secondary.anchors.find(ref=>ref.model===refs[0].name).tieBreak.tokenLimitTasks,[1]);
-  const secondSnapshot=build({...fixture,ownEvaluation:secondary});
-  validateRoleSnapshot(secondSnapshot,config);
-  assert.equal(secondSnapshot.models.find(m=>m.name==='New diagnostic model').approximation.method,'matched-role-diagnostics-tiebreak-v1');
-  const doubleTie=structuredClone(secondary);
-  for(const a of doubleTie.anchors)a.tieBreak.correct=[...doubleTie.runs[0].tieBreak.correct];
-  const tiedSnapshot=build({...fixture,ownEvaluation:doubleTie});
-  validateRoleSnapshot(tiedSnapshot,config);
-  assert.ok(tiedSnapshot.models.at(-1).approximation.sources.some(s=>s.summary.includes('Both diagnostic rounds tied')));
-  const damagedSecond=structuredClone(secondary);damagedSecond.runs[0].tieBreak.version='different tasks';
-  assert.throws(()=>build({...fixture,ownEvaluation:damagedSecond}),/Inconsistent second diagnostic/);
-  const damaged=structuredClone(observations);damaged.anchors[0].providerId='other';
-  assert.throws(()=>build({...fixture,ownEvaluation:damaged}),/Inconsistent role diagnostic/);
+  const beamContrib=snapshot.models.find(m=>m.name==='Beam 1.0 Contributor');
+  if(beamContrib)assert.equal(beamContrib.aaModel?.slug,'reflection-beam');
+  const dsBoards=structuredClone(inputs.codeReviewBoards);
+  const {select:dsSelect}=prepareCodeReview(dsBoards);
+  const dsRolling=dsSelect({name:'DeepSeek V4.1 Flash (latest)',aaModel:{release:'deepseek-v4-1-flash-1017'},mapping:{latestCatalogResolved:true}});
+  assert.equal(dsRolling.record.components[0].publishedId,'DeepSeek V4.1 Flash 1214');
   const source={...inputs.observations.find(o=>o.slug===refs[0].aaModel.slug),release:'fixture',effort:'max'};
   const low={...source,slug:'fixture-low',effort:'low'};
   assert.equal(selectRouteObservation(source,[source,low],{reasoning:true,efforts:['low']})?.slug,low.slug);
@@ -621,6 +603,8 @@ const lcrRow={...unknown,taskResults:[{benchmarkTaskName:'(Overall)',taskVersion
   ...Array.from({length:100},(_,i)=>({benchmarkTaskName:'aa-lcr/task-'+String(i+1).padStart(3,'0'),taskVersion:7,displayType:'PERCENTAGES',result:{numericResult:{value:i===0?0:1}}}))]};
 const lcrBoard=parseKaggleLcr({rows:[lcrRow]},capturedAt);
 assert.equal(selectKaggleLcr(routed,lcrBoard,routeId).rawValue,.856);
+const lcrOverallScoreRow={...lcrRow,taskResults:lcrRow.taskResults.map(t=>t.benchmarkTaskName==='(Overall)'?{...t,benchmarkTaskName:'Overall Score'}:t)};
+assert.deepEqual(parseKaggleLcr({rows:[lcrOverallScoreRow]},capturedAt),lcrBoard);
 const partialRow={...lcrRow,modelVersionName:'Partial',modelVersionSlug:'partial',taskResults:lcrRow.taskResults.slice(0,-1)};
 assert.deepEqual(parseKaggleLcr({rows:[partialRow,lcrRow]},capturedAt),lcrBoard,'An incomplete third-party run cannot hide a valid measurement');
 const configured={...lcrRow,candidateClass:'BENCHMARK_CANDIDATE_CLASS_MODEL_VERSION_CONFIG',modelVersionConfigName:routed.name+' High Reasoning',modelVersionConfigSlug:routeId+'-high-reasoning'};
@@ -645,7 +629,13 @@ routeData.kaggleSciCode=board(unknown,kaggleRow('fugu-ultra',external.name,.42))
 const mixed=build(routeData), mixedTarget=mixed.models.find(m=>m.name===external.name);
 assert.equal(mixedTarget.aaModel,null);
 assert.equal(mixedTarget.benchmarks.scicode,42);
-assert.ok(mixedTarget.roleScores['code-reviewer'].provenance.observedComponents.includes('scicode'));
+const sciConfig=structuredClone(config);
+const crRole=sciConfig.roles.find(r=>r.id==='code-reviewer');
+delete sciConfig.benchmarks.codeReview;
+delete crRole.externalBenchmark;
+crRole.weights={terminalBench40:0.35,scicode:0.3,lcr:0.2,omniscience:0.15};
+const mixedSci=build(routeData,sciConfig), mixedSciTarget=mixedSci.models.find(m=>m.name===external.name);
+assert.ok(mixedSciTarget.roleScores['code-reviewer'].provenance.observedComponents.includes('scicode'));
 validateRoleSnapshot(mixed,config);
 }
 

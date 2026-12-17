@@ -105,7 +105,7 @@ if(isSelective){
     const expected=snapshot.models.filter(m=>m.modelEligibility?.eligible).length;
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
-      if(role.id==='code-reviewer'){
+      if(role.id==='code-reviewer'&&!role.externalBenchmark){
         const rows=load('<table>'+one('#rows').innerHTML+'</table>');
         for(const m of complete.filter(m=>m.aaModel?.effortEvidence||m.mapping?.routeId)){
           const row=rows('tr').toArray().find(el=>rows(el).find('.model').text()===m.name);
@@ -116,14 +116,14 @@ if(isSelective){
             throw Error('Incorrect Code Reviewer measurement label for '+m.name);
         }
       }
-      if(role.externalBenchmark==='securityReview'){
+      if(role.externalBenchmark==='securityReview'||role.externalBenchmark==='codeReview'){
         const rows=load('<table>'+one('#rows').innerHTML+'</table>');
         const measured=complete.filter(m=>m.roleScores[role.id].status==='valid');
-        if(!one('#catalogueCoverage').innerHTML.includes(measured.length+' observed +'))throw Error('Incorrect security offer count');
+        if(!one('#catalogueCoverage').innerHTML.includes(measured.length+' observed +'))throw Error('Incorrect external review offer count for '+role.id);
         for(const m of measured){
           const row=rows('tr').toArray().find(el=>rows(el).find('.model').text()===m.name);
           const info=rows(row).find('td').eq(1).find('button').attr('data-estimate')??'';
-          const proof=m.benchmarkProvenance.securityReview;
+          const proof=m.benchmarkProvenance[role.externalBenchmark];
           if(!info.includes(proof.sourceUrl)||!info.includes(proof.sourceField)||rows(row).text().includes('ESTIMATED'))
             throw Error('Missing direct review attribution for '+m.name);
         }
