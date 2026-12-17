@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {taskQuantities,taskSuite,applyBenchmarkTaskCosts,validateBenchmarkTaskCost} from './lib/benchmark-task-cost.mjs';
+import {taskQuantities,taskSuite,operationalSuite,taskBasis,applyBenchmarkTaskCosts,validateBenchmarkTaskCost} from './lib/benchmark-task-cost.mjs';
 
 const sample={input:100,answer:15,reasoning:5,cacheableInput:80};
 assert.deepEqual(taskQuantities({cacheHitRate:0.75,counts:{test:sample}},'test'),{output:20,nonCacheInput:0,cacheRead:60,cacheWrite:40});
@@ -21,14 +21,18 @@ const economics={monthlyPriceUsd:100,standardMonthlyUsageLimitUsd:100,premiumMon
 const basis=applyBenchmarkTaskCosts([model],sources,chart,{},economics);
 const e=model.taskEfficiency.tokenEvidence;
 assert.equal(e.tests.briefcase.tokens.output,40);
-assert.equal(e.observedPercent.output,15);
+assert.equal(e.observedPercent.output,18.75);
 assert.deepEqual(e.tests.briefcase.parts.find(p=>p.kind==='observed').buckets,['nonCacheInput','output']);
 assert.equal(e.tests.briefcase.tokens.cacheRead,80);
 assert.deepEqual(e.references.map(r=>r.slug),[low.slug]);
 assert.throws(()=>applyBenchmarkTaskCosts([model],new Map([[low.slug,{...low,taskTelemetry:{tokens:{output:observedOutput*2}}}]]),chart,{},economics),/weights disagree/);
-validateBenchmarkTaskCost(model,{...basis,capturedAt:chart.capturedAt,economics});
+assert.ok(operationalSuite.every(t=>t.key!=='terminalBenchScience'));
+assert.equal(e.tests.terminalBenchScience,undefined);
+assert.equal(Object.keys(model.taskEfficiency.byProfile).length,3);
+assert.ok(model.taskEfficiency.byProfile.coding.commandCodeCostPerTaskUsd>0);
+validateBenchmarkTaskCost(model,{...basis,id:taskBasis,capturedAt:chart.capturedAt,economics});
 e.tests.briefcase.parts.find(p=>p.kind!=='observed').slugs=[off.slug];
-assert.throws(()=>validateBenchmarkTaskCost(model,{...basis,capturedAt:chart.capturedAt,economics}),/Invalid benchmark task cost/);
+assert.throws(()=>validateBenchmarkTaskCost(model,{...basis,id:taskBasis,capturedAt:chart.capturedAt,economics}),/Invalid benchmark task cost/);
 
 import {joinEvaluations} from './lib/aa-task-chart.mjs';
 {

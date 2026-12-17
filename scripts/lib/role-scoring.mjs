@@ -2,7 +2,7 @@ import {prepareReview,reviewVersion} from './security-review.mjs';
 import {prepareCodeReview,codeReviewVersion} from './code-review.mjs';
 import {attachDeepsec,deepsecUrl} from '../aa-deepsecbench.mjs';
 import {legacyCyberConfig} from '../aa-cyber-index.mjs';
-import {applyBenchmarkTaskCosts,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
+import {applyBenchmarkTaskCosts,legacyTaskBasis,taskBasis,validateBenchmarkTaskCost} from './benchmark-task-cost.mjs';
 import {applyModelTaskCosts,repriceTask,taskBuckets} from './model-task-cost.mjs';
 import {selectKaggleSciCode,selectKaggleLcr} from './kaggle-scicode.mjs';
 import {maximumEffort,singleSettingEvidence,selectRouteObservation} from './route-evidence.mjs';
@@ -449,7 +449,7 @@ export function validateRoleSnapshot(snapshot,config,{archived=false}={}){
       }
     }
     if(m.aaModel||m.approximation){
-      if(snapshot.costBasis?.id===taskBasis)validateBenchmarkTaskCost(m,snapshot.costBasis);
+      if(snapshot.costBasis?.id===taskBasis||(archived&&snapshot.costBasis?.id===legacyTaskBasis))validateBenchmarkTaskCost(m,snapshot.costBasis);
       if(snapshot.costBasis?.id==='per-model-aa-tokens-v1'){
         const t=m.taskEfficiency,e=t?.tokenEvidence,profile=t?.costTokenProfile;
         if(!e||e.capturedAt!==snapshot.costBasis.capturedAt||!Array.isArray(e.estimatedBuckets)||!Array.isArray(e.references))throw Error('Missing token provenance for '+m.name);

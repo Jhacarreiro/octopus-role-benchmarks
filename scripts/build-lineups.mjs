@@ -24,7 +24,15 @@ function fail(msg){throw new Error(`lineup policy: ${msg}`)}
 function round(n,d=6){const p=10**d;return Math.round((n+Number.EPSILON)*p)/p}
 function benchmarkIdentity(m){return m.aaModel?.slug?`aa:${m.aaModel.slug}`:`model:${m.name}`}
 const intelligence=portfolioIntelligence;
-function creditBurn(m){return Number(m.taskEfficiency?.commandCodeCostPerTaskUsd)}
+const preferLatest=policy.preferLatestOnTie===true;
+function isLatestOffer(m){return Boolean(m?.mapping?.latestCatalogResolved||/\(latest\)\s*$/i.test(m?.name??''))}
+function latestOrder(a,b){return preferLatest?Number(isLatestOffer(b))-Number(isLatestOffer(a)):0}
+function roleProfileId(role){return latest.costBasis?.roleProfileByRole?.[role]??null}
+function creditBurn(m,role=null){
+  const profile=role?roleProfileId(role):null;
+  const v=profile?m?.taskEfficiency?.byProfile?.[profile]?.commandCodeCostPerTaskUsd:null;
+  return Number.isFinite(v)?v:Number(m?.taskEfficiency?.commandCodeCostPerTaskUsd);
+}
 const roleQuality=portfolioRoleQuality;
 const estimatedLimit=latest.approximationPolicy?.enabled?(latest.approximationPolicy.maxSeatsPerPortfolio??roles.length):0;
 if(latest.methodologyVersion>=10&&(!Number.isInteger(estimatedLimit)||estimatedLimit<0||estimatedLimit>roles.length))fail('Invalid approximation seat limit');
@@ -50,7 +58,7 @@ function placementStats(assign){
   for(const [higherRole,higherModel] of entries){
     for(const [lowerRole,lowerModel] of entries){
       if((placementRank.get(higherRole)??0)<=(placementRank.get(lowerRole)??0))continue;
-      const higherCost=planAdjustedCost(higherModel),lowerCost=planAdjustedCost(lowerModel);
+      const higherCost=planAdjustedCost(higherModel,higherRole),lowerCost=planAdjustedCost(lowerModel,lowerRole);
       if(lowerCost>higherCost+EPS){inversionCost+=lowerCost-higherCost;inversionCount++;}
     }
   }
@@ -61,6 +69,7 @@ function betterPlacement(a,b){
   if(Math.abs(a.placementInversionCost-b.placementInversionCost)>EPS)return a.placementInversionCost<b.placementInversionCost;
   if(a.placementInversionCount!==b.placementInversionCount)return a.placementInversionCount<b.placementInversionCount;
   if(Math.abs(a.totalQuality-b.totalQuality)>EPS)return a.totalQuality>b.totalQuality;
+  if(preferLatest&&a.latestSeatCount!==b.latestSeatCount)return a.latestSeatCount>b.latestSeatCount;
   return a.signature<b.signature;
 }
 
@@ -69,12 +78,12 @@ const economics=planEconomics(policy);
 function billingCategory(m){
   return validatedBillingCategory(m,economics);
 }
-function planAdjustedCost(m){
-  const adjusted=planAdjustedTaskCost(creditBurn(m),m,economics);
+function planAdjustedCost(m,role=null){
+  const adjusted=planAdjustedTaskCost(creditBurn(m,role),m,economics);
   return adjusted==null?NaN:adjusted;
 }
-function burnVector(m){
-  const raw=creditBurn(m);
+function burnVector(m,role=null){
+  const raw=creditBurn(m,role);
   if(!Number.isFinite(raw)||raw<0)fail(`${m.name}: invalid CommandCode credit burn`);
   const c=billingCategory(m);
   if(c==='standard')return {standard:raw,premium:0};
@@ -113,6 +122,7 @@ function generationEligibleForRole(model,role){
 }
 
 if(!base.length)fail('no eligible portfolio candidates');
+const hasProfileCosts=Boolean(latest.costBasis?.roleProfiles&&Object.keys(latest.costBasis.roleProfiles).length&&roles.every(r=>roleProfileId(r))&&base.every(m=>Object.keys(latest.costBasis.roleProfiles).every(id=>Number.isFinite(m.taskEfficiency?.byProfile?.[id]?.commandCodeCostPerTaskUsd))));
 for(const m of base){
   billingCategory(m);
   if(!Number.isFinite(creditBurn(m))||creditBurn(m)<0)fail(`${m.name}: missing task credit burn`);
@@ -125,6 +135,7 @@ const bestIntelligence=bestIntelligenceOf(intelligenceReference);
 
 function prepareModeUniverse(modeId,mode,requested){
   let universe=base.slice();
+  let poolByRole=Object.fromEntries(roles.map(r=>[r,universe]));
   let modeBestIntelligence=bestIntelligence;
   let priceFilter=null;
   if(mode.priceRankFilter&&!mode.priceOutlierFilter)fail(`${modeId}: ranked exclusions require the subsequent statistical price filter`);
@@ -133,62 +144,132 @@ function prepareModeUniverse(modeId,mode,requested){
     if(mode.priceRankFilter&&(mode.priceRankFilter.method!=='highest-distinct-cost-levels'||mode.priceRankFilter.costMetric!==metric||!Number.isInteger(mode.priceRankFilter.excludeHighestPriceLevels)||mode.priceRankFilter.excludeHighestPriceLevels<1))fail(`${modeId}: ranked price filter requires a positive level count and the same cost metric as the statistical filter`);
     const costFn=metric==='planAdjustedCostPerTaskUsd'?planAdjustedCost:creditBurn;
     const sigma=Number(mode.priceOutlierFilter.standardDeviations);
-    const filtered=filterPortfolioPrices(universe,{highestPriceLevels:mode.priceRankFilter?.excludeHighestPriceLevels??0,standardDeviations:sigma},costFn);
-    const {mean,sd,cutoff,referencePool}=filtered;
-    universe=filtered.models;
+    const highestPriceLevels=mode.priceRankFilter?.excludeHighestPriceLevels??0;
     const requiredFamilies=minimumFamilies(mode);
-    if(familyCount(universe)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(universe)} families (precheck requires ${requiredFamilies})`);
-    modeBestIntelligence=bestIntelligenceOf(universe);
-    priceFilter={
-      method:mode.priceOutlierFilter.method,
-      costMetric:metric,
-      standardDeviations:sigma,
-      filterOrder:['highest-price-levels','mean-plus-population-standard-deviations'],
-      rankFilter:{
-        method:'highest-distinct-cost-levels',
+    if(hasProfileCosts){
+      const profileIds=Object.keys(latest.costBasis.roleProfiles);
+      const byProfile={};
+      const surviving=new Set();
+      for(const profileId of profileIds){
+        const sampleRole=roles.find(r=>roleProfileId(r)===profileId);
+        const filtered=filterPortfolioPrices(base,{highestPriceLevels,standardDeviations:sigma},m=>costFn(m,sampleRole));
+        const {mean,sd,cutoff,referencePool}=filtered;
+        for(const m of filtered.models)surviving.add(m.name);
+        byProfile[profileId]={
+          label:latest.costBasis.roleProfiles[profileId].label,
+          roles:roles.filter(r=>roleProfileId(r)===profileId),
+          models:filtered.models,
+          rankFilter:{
+            method:'highest-distinct-cost-levels',
+            costMetric:metric,
+            requestedPriceLevels:highestPriceLevels,
+            tiePrecisionDecimals:6,
+            referencePopulation:'portfolio-candidates-before-intelligence-floor',
+            referenceModels:base.length,
+            referencePriceLevels:filtered.referencePriceLevels,
+            excludedPriceLevels:filtered.excludedPriceLevels,
+            excluded:filtered.rankedOut.map(m=>m.name)
+          },
+          referencePopulation:'all-portfolio-candidates-after-ranked-price-exclusions',
+          referenceModels:referencePool.length,
+          referenceFamilies:familyCount(referencePool),
+          meanCostPerTaskUsd:round(mean,6),
+          populationStdDevCostPerTaskUsd:round(sd,6),
+          cutoffCostPerTaskUsd:round(cutoff,6),
+          excluded:[...filtered.rankedOut,...filtered.outliers].map(m=>({
+            model:m.name,
+            reason:filtered.rankedOut.includes(m)?'highest-price-level':'statistical-outlier',
+            family:familyOf(m),
+            billingCategory:billingCategory(m),
+            creditBurnPerTaskUsd:round(creditBurn(m,sampleRole),6),
+            planAdjustedCostPerTaskUsd:round(planAdjustedCost(m,sampleRole),6)
+          }))
+        };
+      }
+      universe=base.filter(m=>surviving.has(m.name));
+      poolByRole=Object.fromEntries(roles.map(r=>[r,byProfile[roleProfileId(r)].models]));
+      for(const r of roles)if(!poolByRole[r].length)fail(`${modeId}/${r}: price filter leaves no candidates`);
+      if(familyCount(universe)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(universe)} families (precheck requires ${requiredFamilies})`);
+      modeBestIntelligence=bestIntelligenceOf(universe);
+      const excludedEverywhere=base.filter(m=>!surviving.has(m.name));
+      priceFilter={
+        scope:'per-role-workload-profile',
+        method:mode.priceOutlierFilter.method,
         costMetric:metric,
-        requestedPriceLevels:mode.priceRankFilter?.excludeHighestPriceLevels??0,
-        tiePrecisionDecimals:6,
-        referencePopulation:'portfolio-candidates-before-intelligence-floor',
-        referenceModels:base.length,
-        referencePriceLevels:filtered.referencePriceLevels,
-        excludedPriceLevels:filtered.excludedPriceLevels,
-        excluded:filtered.rankedOut.map(m=>m.name)
-      },
-      referencePopulation:'all-portfolio-candidates-after-ranked-price-exclusions',
-      referenceModels:referencePool.length,
-      referenceFamilies:familyCount(referencePool),
-      preFilterBestEligibleIntelligenceIndex:bestIntelligence==null?null:round(bestIntelligence,4),
-      meanCostPerTaskUsd:round(mean,6),
-      populationStdDevCostPerTaskUsd:round(sd,6),
-      cutoffCostPerTaskUsd:round(cutoff,6),
-      postFilterBestEligibleIntelligenceIndex:modeBestIntelligence==null?null:round(modeBestIntelligence,4),
-      excluded:[...filtered.rankedOut,...filtered.outliers].map(m=>({
-        model:m.name,
-        reason:filtered.rankedOut.includes(m)?'highest-price-level':'statistical-outlier',
-        family:familyOf(m),
-        billingCategory:billingCategory(m),
-        creditBurnPerTaskUsd:round(creditBurn(m),6),
-        planAdjustedCostPerTaskUsd:round(planAdjustedCost(m),6)
-      }))
-    };
+        standardDeviations:sigma,
+        filterOrder:['highest-price-levels','mean-plus-population-standard-deviations'],
+        preFilterBestEligibleIntelligenceIndex:bestIntelligence==null?null:round(bestIntelligence,4),
+        postFilterBestEligibleIntelligenceIndex:modeBestIntelligence==null?null:round(modeBestIntelligence,4),
+        byRole:Object.fromEntries(roles.map(r=>[r,roleProfileId(r)])),
+        byProfile:Object.fromEntries(Object.entries(byProfile).map(([id,{models,...rest}])=>[id,rest])),
+        excluded:excludedEverywhere.map(m=>({
+          model:m.name,
+          reason:'excluded-in-all-profiles',
+          family:familyOf(m),
+          billingCategory:billingCategory(m),
+          creditBurnPerTaskUsd:round(creditBurn(m),6),
+          planAdjustedCostPerTaskUsd:round(planAdjustedCost(m),6)
+        }))
+      };
+    }else{
+      const filtered=filterPortfolioPrices(universe,{highestPriceLevels,standardDeviations:sigma},costFn);
+      const {mean,sd,cutoff,referencePool}=filtered;
+      universe=filtered.models;
+      poolByRole=Object.fromEntries(roles.map(r=>[r,universe]));
+      if(familyCount(universe)<requiredFamilies)fail(`${modeId}: price filter leaves only ${familyCount(universe)} families (precheck requires ${requiredFamilies})`);
+      modeBestIntelligence=bestIntelligenceOf(universe);
+      priceFilter={
+        method:mode.priceOutlierFilter.method,
+        costMetric:metric,
+        standardDeviations:sigma,
+        filterOrder:['highest-price-levels','mean-plus-population-standard-deviations'],
+        rankFilter:{
+          method:'highest-distinct-cost-levels',
+          costMetric:metric,
+          requestedPriceLevels:highestPriceLevels,
+          tiePrecisionDecimals:6,
+          referencePopulation:'portfolio-candidates-before-intelligence-floor',
+          referenceModels:base.length,
+          referencePriceLevels:filtered.referencePriceLevels,
+          excludedPriceLevels:filtered.excludedPriceLevels,
+          excluded:filtered.rankedOut.map(m=>m.name)
+        },
+        referencePopulation:'all-portfolio-candidates-after-ranked-price-exclusions',
+        referenceModels:referencePool.length,
+        referenceFamilies:familyCount(referencePool),
+        preFilterBestEligibleIntelligenceIndex:bestIntelligence==null?null:round(bestIntelligence,4),
+        meanCostPerTaskUsd:round(mean,6),
+        populationStdDevCostPerTaskUsd:round(sd,6),
+        cutoffCostPerTaskUsd:round(cutoff,6),
+        postFilterBestEligibleIntelligenceIndex:modeBestIntelligence==null?null:round(modeBestIntelligence,4),
+        excluded:[...filtered.rankedOut,...filtered.outliers].map(m=>({
+          model:m.name,
+          reason:filtered.rankedOut.includes(m)?'highest-price-level':'statistical-outlier',
+          family:familyOf(m),
+          billingCategory:billingCategory(m),
+          creditBurnPerTaskUsd:round(creditBurn(m),6),
+          planAdjustedCostPerTaskUsd:round(planAdjustedCost(m),6)
+        }))
+      };
+    }
   }
-  return {universe,bestEligibleIntelligence:modeBestIntelligence,priceFilter};
+  return {universe,poolByRole,bestEligibleIntelligence:modeBestIntelligence,priceFilter};
 }
 
 function summarizeAssign(assign){
-  let totalQuality=0,totalBalanced=0,totalBudget=0,totalCreditBurn=0,totalPlanAdjustedCost=0,standardBurn=0,premiumBurn=0;
+  let totalQuality=0,totalBalanced=0,totalBudget=0,totalCreditBurn=0,totalPlanAdjustedCost=0,standardBurn=0,premiumBurn=0,latestSeatCount=0;
   for(const [role,m] of assign){
     totalQuality+=roleQuality(m,role);
     const balanced=roleBalanced(m,role);
     if(Number.isFinite(balanced))totalBalanced+=balanced;
     const budget=roleBudget(m,role);
     if(Number.isFinite(budget))totalBudget+=budget;
-    totalCreditBurn+=creditBurn(m);
-    totalPlanAdjustedCost+=planAdjustedCost(m);
-    const b=burnVector(m);
+    totalCreditBurn+=creditBurn(m,role);
+    totalPlanAdjustedCost+=planAdjustedCost(m,role);
+    const b=burnVector(m,role);
     standardBurn+=b.standard;
     premiumBurn+=b.premium;
+    if(isLatestOffer(m))latestSeatCount++;
   }
   const utilization=portfolioUtilization(standardBurn,premiumBurn);
   return {
@@ -200,6 +281,7 @@ function summarizeAssign(assign){
     standardBurn,
     premiumBurn,
     monthlyUtilization:utilization,
+    latestSeatCount,
     ...placementStats(assign),
     signature:[...assign].sort(([a],[b])=>a.localeCompare(b)).map(([r,m])=>`${r}:${m.name}`).join('|')
   };
@@ -224,6 +306,7 @@ function betterCandidate(modeId,a,b){
     if(a.placementInversionCount!==b.placementInversionCount)return a.placementInversionCount<b.placementInversionCount;
     if(Math.abs(a.totalPlanAdjustedCost-b.totalPlanAdjustedCost)>EPS)return a.totalPlanAdjustedCost<b.totalPlanAdjustedCost;
   }
+  if(preferLatest&&a.latestSeatCount!==b.latestSeatCount)return a.latestSeatCount>b.latestSeatCount;
   return a.signature<b.signature;
 }
 
@@ -241,6 +324,7 @@ function budgetDominates(a,b){
   if(A.placementInversionCount>B.placementInversionCount)return false;
   if(A.totalCreditBurn<B.totalCreditBurn-EPS)return true;
   if(A.totalCreditBurn>B.totalCreditBurn+EPS)return false;
+  if(preferLatest&&A.latestSeatCount!==B.latestSeatCount)return A.latestSeatCount>B.latestSeatCount;
   return A.signature<=B.signature;
 }
 function insertBudgetState(list,state){
@@ -250,17 +334,18 @@ function insertBudgetState(list,state){
 
 // Exact quality-first search. The optimistic remaining-role bound only prunes
 // branches that cannot match the best complete portfolio's quality.
-function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
+function optimizePureQuality(modeId,pool,{allowNoFeasible=false,poolByRole=null}={}){
   const mode=policy.modes[modeId],constraints=policy.codingConstraints;
   const min=minimumFamilies(mode),max=policy.maxFamilies,seats=policy.maxSeatsPerFamily;
   const coding=['code-reviewer','implementer-heavy','implementer'];
   const order=[...coding,...roles.filter(role=>!coding.includes(role))];
-  const choices=Object.fromEntries(order.map(role=>[role,pool.filter(model=>
+  const rolePool=role=>poolByRole?.[role]??pool;
+  const choices=Object.fromEntries(order.map(role=>[role,rolePool(role).filter(model=>
     generationEligibleForRole(model,role)&&Number.isFinite(roleQuality(model,role))
-  ).sort((a,b)=>roleQuality(b,role)-roleQuality(a,role)||planAdjustedCost(a)-planAdjustedCost(b)||a.name.localeCompare(b.name))]));
+  ).sort((a,b)=>roleQuality(b,role)-roleQuality(a,role)||planAdjustedCost(a,role)-planAdjustedCost(b,role)||latestOrder(a,b)||a.name.localeCompare(b.name))]));
   if(allRoleCandidates){
     for(const role of roles){
-      const missing=pool.filter(m=>!choices[role].includes(m));
+      const missing=rolePool(role).filter(m=>!choices[role].includes(m));
       if(missing.length)fail(modeId+'/'+role+' missing candidates: '+missing.map(m=>m.name).join(', '));
     }
   }
@@ -308,8 +393,8 @@ function optimizePureQuality(modeId,pool,{allowNoFeasible=false}={}){
   return best;
 }
 
-function optimize(modeId,pool,{allowNoFeasible=false}={}){
-  if(policy.modes[modeId].initialSelection==='quality')return optimizePureQuality(modeId,pool,{allowNoFeasible});
+function optimize(modeId,pool,{allowNoFeasible=false,poolByRole=null}={}){
+  if(policy.modes[modeId].initialSelection==='quality')return optimizePureQuality(modeId,pool,{allowNoFeasible,poolByRole});
   const minFamilies=minimumFamilies(policy.modes[modeId]);
   const maxFamilies=Number(policy.maxFamilies??roles.length);
   const maxSeats=Number(policy.maxSeatsPerFamily??roles.length);
@@ -317,7 +402,7 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
   const familyIndex=new Map(families.map((f,i)=>[f,i]));
   const roleCandidates={};
   for(const role of roles){
-    roleCandidates[role]=pool.filter(m=>
+    roleCandidates[role]=(poolByRole?.[role]??pool).filter(m=>
       generationEligibleForRole(m,role) &&
       Number.isFinite(roleQuality(m,role)) &&
       (modeId!=='balanced'||Number.isFinite(roleBalanced(m,role))) &&
@@ -408,7 +493,11 @@ function optimize(modeId,pool,{allowNoFeasible=false}={}){
                   candidate.placementInversionCount<prev.partial.placementInversionCount ||
                   (candidate.placementInversionCount===prev.partial.placementInversionCount && (
                     candidate.totalPlanAdjustedCost<prev.partial.totalPlanAdjustedCost-EPS ||
-                    (Math.abs(candidate.totalPlanAdjustedCost-prev.partial.totalPlanAdjustedCost)<=EPS && candidate.signature<prev.partial.signature)
+                    (Math.abs(candidate.totalPlanAdjustedCost-prev.partial.totalPlanAdjustedCost)<=EPS && (
+                      (preferLatest&&candidate.latestSeatCount!==prev.partial.latestSeatCount)
+                        ? candidate.latestSeatCount>prev.partial.latestSeatCount
+                        : candidate.signature<prev.partial.signature
+                    ))
                   ))
                 ))
               ))
@@ -520,6 +609,10 @@ function solveMode(modeId,mode){
     const threshold=prepared.bestEligibleIntelligence*effective;
     const rawPool=allRoleCandidates?prepared.universe:prepared.universe.filter(m=>intelligence(m)+EPS>=threshold);
     if(familyCount(rawPool)>=requiredFamilies){
+      const rolePools=Object.fromEntries(roles.map(r=>{
+        const rp=prepared.poolByRole[r];
+        return [r,allRoleCandidates?rp:rp.filter(m=>intelligence(m)+EPS>=threshold)];
+      }));
       const poolInfo={
         requested,
         effective:round(effective,3),
@@ -528,11 +621,11 @@ function solveMode(modeId,mode){
         priceFilter:prepared.priceFilter,
         bestEligibleIntelligence:prepared.bestEligibleIntelligence
       };
-      const result=optimize(modeId,poolInfo.pool,{allowNoFeasible:true});
+      const result=optimize(modeId,poolInfo.pool,{allowNoFeasible:true,poolByRole:rolePools});
       if(result){
         poolInfo.candidatesByRole=result.candidatesByRole;
         if(latest.methodologyVersion>=10&&mode.postSelectionOptimization?.enabled){
-          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit,vendorLimit});
+          const refined=optimizePostSelectionCost({roles,initial:result,pool:prepared.universe,poolByRole:rolePools,policy,modeId,intelligenceThreshold:poolInfo.threshold,generationEligibleForRole,costOf:planAdjustedCost,familyOf,summarizeAssign,estimatedLimit,vendorLimit});
           return {poolInfo,result:refined.result,postSelectionOptimization:refined.report};
         }
         return {poolInfo,result,postSelectionOptimization:null};
@@ -559,12 +652,13 @@ const out={
     ...(vendorLimit?{maxSeatsPerVendor:vendorLimit}:{}),
     allowRepeatedModel:policy.allowRepeatedModel===true,
     allowRepeatedBenchmarkIdentity:policy.allowRepeatedBenchmarkIdentity===true,
+    preferLatestOnTie:preferLatest,
     codingConstraints:policy.codingConstraints,
     planEconomics:policy.planEconomics
   },
   modes:{}
 };
-if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2'].includes(latest.costBasis?.id))out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
+if(latest.methodologyVersion>=10){out.methodologyVersion=latest.methodologyVersion;out.snapshotGeneratedAt=latest.generatedAt;if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2','per-benchmark-role-aa-tokens-v3'].includes(latest.costBasis?.id))out.taskUsageCapturedAt=latest.costBasis.capturedAt;out.intelligenceIndexVersion=latest.sources.artificialAnalysis.intelligenceIndexVersion;out.approximationPolicy=latest.approximationPolicy??{enabled:false};}
 
 for(const [modeId,mode] of Object.entries(policy.modes)){
   const {poolInfo,result,postSelectionOptimization}=solveMode(modeId,mode);
@@ -580,10 +674,11 @@ for(const [modeId,mode] of Object.entries(policy.modes)){
       benchmarkIdentity:benchmarkIdentity(m),
       ...(m.routeCapabilities?{benchmarkReasoningEffort:m.aaModel?.effort??null,selectableReasoningEffort:executionEffort(m)}:{}),
       quality:round(roleQuality(m,role),3),
-      costPerTaskUsd:round(creditBurn(m),6),
+      ...(hasProfileCosts?{costProfile:roleProfileId(role)}:{}),
+      costPerTaskUsd:round(creditBurn(m,role),6),
       ...(m.taskEfficiency?.tokenEvidence?{taskTokenBasis:m.taskEfficiency.costBasis}:{}),
-      creditBurnPerTaskUsd:round(creditBurn(m),6),
-      planAdjustedCostPerTaskUsd:round(planAdjustedCost(m),6),
+      creditBurnPerTaskUsd:round(creditBurn(m,role),6),
+      planAdjustedCostPerTaskUsd:round(planAdjustedCost(m,role),6),
       billingCategory:billingCategory(m),
       max10MonthlyUsageLimitUsd:m.max10MonthlyUsageLimitUsd??null,
       max20MonthlyUsageLimitUsd:m.max20MonthlyUsageLimitUsd??null,

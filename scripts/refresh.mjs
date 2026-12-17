@@ -5,6 +5,7 @@ import {spawnSync,execFileSync} from 'node:child_process';
 import {vendorKey} from './lib/provider-catalogue.mjs';
 import {runSelectiveUpdate} from './selective-update.mjs';
 import {validateRoleSnapshot,assessCatalogue} from './lib/role-scoring.mjs';
+import {taskBasis} from './lib/benchmark-task-cost.mjs';
 
 // Collect and validate an entire coherent publication before replacing any
 // public artifact. Backups remain in ignored staging storage for recovery.
@@ -18,7 +19,7 @@ export async function runPublicRefresh(root,args=[]){
   const options=['--output-dir',stage,...(index>=0?['--inputs',args[index+1]]:[])];
   const {snapshot}=await runSelectiveUpdate(root,options);
   validateRoleSnapshot(snapshot,config);
-  if(snapshot.costBasis?.id!=='per-benchmark-aa-tokens-v2')throw Error('Missing per-model task token capture; previous publication preserved');
+  if(snapshot.costBasis?.id!==taskBasis)throw Error('Missing per-model task token capture; previous publication preserved');
   if(snapshot.models.some(m=>!vendorKey(m)))throw Error('Missing Command Code vendor capture; previous publication preserved');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(snapshot.date)||!Number.isFinite(Date.parse(snapshot.generatedAt)))throw new Error('Invalid publication date');
   const collected=JSON.parse(fs.readFileSync(path.join(stage,'inputs.json')));

@@ -4,6 +4,8 @@ import {portfolioIntelligence,portfolioRoleQuality,approximationSeats,independen
 
 const EPS=1e-9;
 const round=n=>Math.round(n*1e6)/1e6;
+const isLatestOffer=m=>Boolean(m?.mapping?.latestCatalogResolved||/\(latest\)\s*$/i.test(m?.name??''));
+const latestOrder=(a,b)=>Number(isLatestOffer(b))-Number(isLatestOffer(a));
 export function scorePriceExchange(initialQuality,quality,initialCost,cost,savingPercentPerPoint){
   if(![initialQuality,quality,initialCost,cost,savingPercentPerPoint].every(Number.isFinite)||initialCost<0||cost<0||savingPercentPerPoint<=0)throw new Error('Invalid score/price exchange inputs');
   const pointLoss=Math.max(0,initialQuality-quality);
@@ -11,7 +13,7 @@ export function scorePriceExchange(initialQuality,quality,initialCost,cost,savin
   const requiredSavingPercent=pointLoss*savingPercentPerPoint;
   return {allowed:savingPercent+EPS>=requiredSavingPercent,pointLoss,savingPercent,requiredSavingPercent};
 }
-export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,intelligenceThreshold,generationEligibleForRole,costOf,familyOf,summarizeAssign,estimatedLimit,vendorLimit=policy.maxSeatsPerVendor}){
+export function optimizePostSelectionCost({roles,initial,pool,poolByRole,policy,modeId,intelligenceThreshold,generationEligibleForRole,costOf,familyOf,summarizeAssign,estimatedLimit,vendorLimit=policy.maxSeatsPerVendor}){
   const settings=policy.modes[modeId].postSelectionOptimization;
   if(!settings?.enabled)return {result:initial,report:null};
   if(!withinVendorLimit(initial.assign,vendorLimit))throw Error('Initial portfolio exceeds the vendor seat limit');
@@ -22,15 +24,16 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
   if(settings.objective!=='minimize-plan-adjusted-cost'||settings.exchangeRule!=='price-saving-percent-per-quality-point'||typeof settings.measuredReplacementsOnly!=='boolean'||settings.maxIntelligenceExceptions!==null||settings.maxSwaps!==null||!Number.isFinite(savingPercentPerPoint)||savingPercentPerPoint<=0||!Number.isInteger(maxSearchNodes)||maxSearchNodes<1)throw new Error('Invalid post-selection cost optimization policy');
   const minFamilies=policy.modes[modeId].minFamilies??policy.minFamilies,maxFamilies=policy.maxFamilies,maxSeats=policy.maxSeatsPerFamily;
   const constraints=policy.codingConstraints;
-  const reference=new Map(roles.map(role=>[role,{model:initial.assign.get(role),quality:portfolioRoleQuality(initial.assign.get(role),role),cost:costOf(initial.assign.get(role))}]));
+  const reference=new Map(roles.map(role=>[role,{model:initial.assign.get(role),quality:portfolioRoleQuality(initial.assign.get(role),role),cost:costOf(initial.assign.get(role),role)}]));
   const consideredByRole={};
   const candidates=Object.fromEntries(roles.map(role=>{
     const baseline=reference.get(role);
-    const rows=settings.measuredReplacementsOnly?pool.filter(m=>m===baseline.model||(m.roleScores[role]?.status==='valid'&&m.benchmarkProvenance?.intelligenceIndex?.status==='observed'&&indexVersion!=null&&m.aaModel?.intelligenceIndexVersion===indexVersion&&Number.isFinite(m.aaModel.intelligenceIndex)&&generationEligibleForRole(m,role))):pool.slice();
+    const rolePool=poolByRole?.[role]??pool;
+    const rows=settings.measuredReplacementsOnly?rolePool.filter(m=>m===baseline.model||(m.roleScores[role]?.status==='valid'&&m.benchmarkProvenance?.intelligenceIndex?.status==='observed'&&indexVersion!=null&&m.aaModel?.intelligenceIndexVersion===indexVersion&&Number.isFinite(m.aaModel.intelligenceIndex)&&generationEligibleForRole(m,role))):rolePool.slice();
     if(!rows.includes(baseline.model))rows.push(baseline.model);
     consideredByRole[role]=rows.length;
     if(!settings.measuredReplacementsOnly&&rows.some(m=>!Number.isFinite(portfolioRoleQuality(m,role))))throw Error('Missing replacement role quality: '+role);
-    return [role,rows.map(m=>({model:m,cost:costOf(m),quality:portfolioRoleQuality(m,role),loss:Math.max(0,baseline.quality-portfolioRoleQuality(m,role)),changed:m.name!==baseline.model.name})).filter(r=>Number.isFinite(r.cost)&&r.cost>=0&&Number.isFinite(r.quality)&&scorePriceExchange(baseline.quality,r.quality,baseline.cost,r.cost,savingPercentPerPoint).allowed).sort((a,b)=>a.cost-b.cost||a.loss-b.loss||a.model.name.localeCompare(b.model.name,'en'))];
+    return [role,rows.map(m=>({model:m,cost:costOf(m,role),quality:portfolioRoleQuality(m,role),loss:Math.max(0,baseline.quality-portfolioRoleQuality(m,role)),changed:m.name!==baseline.model.name})).filter(r=>Number.isFinite(r.cost)&&r.cost>=0&&Number.isFinite(r.quality)&&scorePriceExchange(baseline.quality,r.quality,baseline.cost,r.cost,savingPercentPerPoint).allowed).sort((a,b)=>a.cost-b.cost||a.loss-b.loss||(policy.preferLatestOnTie?latestOrder(a.model,b.model):0)||a.model.name.localeCompare(b.model.name,'en'))];
   }));
   const coding=['implementer','implementer-heavy','code-reviewer'];
   const order=[...coding,...roles.filter(r=>!coding.includes(r)).sort((a,b)=>candidates[a].length-candidates[b].length||a.localeCompare(b,'en'))];
@@ -54,6 +57,7 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
   function better(candidate){
     if(!best)return true;
     for(const [a,b]of [[candidate.totalPlanAdjustedCost,best.totalPlanAdjustedCost],[candidate.loss,best.loss],[candidate.changes,best.changes],[-candidate.totalQuality,-best.totalQuality],[candidate.placementInversionCost,best.placementInversionCost]])if(Math.abs(a-b)>EPS)return a<b;
+    if(policy.preferLatestOnTie&&(candidate.latestSeatCount??0)!==(best.latestSeatCount??0))return (candidate.latestSeatCount??0)>(best.latestSeatCount??0);
     return candidate.signature<best.signature;
   }
   function search(index,cost,loss,changes){
@@ -61,7 +65,7 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
     if(best&&cost+tail[index]>best.totalPlanAdjustedCost+EPS||counts.size+order.length-index<minFamilies)return;
     if(index===order.length){
       if(counts.size<minFamilies||counts.size>maxFamilies)return;
-      const candidate={...summarizeAssign(assign),assign:new Map(assign),familyCount:counts.size,loss,changes};
+      const candidate={latestSeatCount:[...assign.values()].filter(isLatestOffer).length,...summarizeAssign(assign),assign:new Map(assign),familyCount:counts.size,loss,changes};
       if(better(candidate))best=candidate;
       return;
     }
@@ -80,8 +84,9 @@ export function optimizePostSelectionCost({roles,initial,pool,policy,modeId,inte
   const chosen=applied?{...best,...(Number.isFinite(initial.pureBalancedOptimum)?{pureBalancedOptimum:initial.pureBalancedOptimum,balancedObjectiveLossPercent:100*(initial.pureBalancedOptimum-best.totalBalanced)/initial.pureBalancedOptimum}:{})}:initial;
   const changes=roles.flatMap(role=>{
     const previous=reference.get(role),m=chosen.assign.get(role);
-    const exchange=scorePriceExchange(previous.quality,portfolioRoleQuality(m,role),previous.cost,costOf(m),savingPercentPerPoint);
-    return m.name===previous.model.name?[]:[{role,from:previous.model.name,to:m.name,initialQuality:round(previous.quality),quality:round(portfolioRoleQuality(m,role)),pointLoss:round(exchange.pointLoss),initialCostUsd:round(previous.cost),costUsd:round(costOf(m)),savingPercent:round(exchange.savingPercent),requiredSavingPercent:round(exchange.requiredSavingPercent),observedIntelligence:m.aaModel?.intelligenceIndex??null,roleEvidence:m.roleScores[role].status}];
+    const roleCost=costOf(m,role);
+    const exchange=scorePriceExchange(previous.quality,portfolioRoleQuality(m,role),previous.cost,roleCost,savingPercentPerPoint);
+    return m.name===previous.model.name?[]:[{role,from:previous.model.name,to:m.name,initialQuality:round(previous.quality),quality:round(portfolioRoleQuality(m,role)),pointLoss:round(exchange.pointLoss),initialCostUsd:round(previous.cost),costUsd:round(roleCost),savingPercent:round(exchange.savingPercent),requiredSavingPercent:round(exchange.requiredSavingPercent),observedIntelligence:m.aaModel?.intelligenceIndex??null,roleEvidence:m.roleScores[role].status}];
   });
   const exceptions=roles.flatMap(role=>{const m=chosen.assign.get(role);return portfolioIntelligence(m)+EPS<intelligenceThreshold?[{role,model:m.name,observedIntelligence:portfolioIntelligence(m),initialThreshold:intelligenceThreshold}]:[];});
   return {result:chosen,report:{enabled:true,status:!completed?'search-limit':applied?'applied':'no-qualifying-savings',reference:'fixed-initial-portfolio-per-snapshot',exchangeRule:settings.exchangeRule,savingPercentPerPoint,maxSwaps:null,measuredReplacementsOnly:settings.measuredReplacementsOnly,consideredByRole,maxIntelligenceExceptions:null,searchCompleted:completed,visitedNodes:nodes,initialCostUsd:round(initial.totalPlanAdjustedCost),optimizedCostUsd:round(chosen.totalPlanAdjustedCost),savingPercent:round(applied?saving:0),positivePointLoss:round(applied?best.loss:0),meanPositivePointLoss:round(applied?best.loss/roles.length:0),...(Number.isFinite(initial.balancedObjectiveLossPercent)?{initialBalancedObjectiveLossPercent:round(initial.balancedObjectiveLossPercent)}:{}),intelligenceExceptions:exceptions,changes,initialSelections:Object.fromEntries([...reference].map(([role,r])=>[role,{model:r.model.name,quality:round(r.quality),costUsd:round(r.cost)}]))}};

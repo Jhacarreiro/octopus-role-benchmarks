@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "snapshotDate": "2026-12-17",
-  "generatedAt": "2026-12-17T13:41:53.590Z",
-  "policySchemaVersion": 23,
+  "generatedAt": "2026-12-17T14:20:43.863Z",
+  "policySchemaVersion": 24,
   "applyAutomatically": false,
   "scope": "regenerate-full-portfolio",
   "repetitionRule": "models and benchmark identities may repeat subject to seat limits and coding independence",
@@ -31,184 +31,463 @@
       "requestedIntelligenceFloor": 0,
       "effectiveIntelligenceFloor": 0,
       "priceFilter": {
+        "scope": "per-role-workload-profile",
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
-        "standardDeviations": 2,
+        "standardDeviations": 1,
         "filterOrder": [
           "highest-price-levels",
           "mean-plus-population-standard-deviations"
         ],
-        "rankFilter": {
-          "method": "highest-distinct-cost-levels",
-          "costMetric": "planAdjustedCostPerTaskUsd",
-          "requestedPriceLevels": 1,
-          "tiePrecisionDecimals": 6,
-          "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 71,
-          "referencePriceLevels": 68,
-          "excludedPriceLevels": [
-            26.5147
-          ],
-          "excluded": [
-            "Claude Fable 5.2"
-          ]
-        },
-        "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 70,
-        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.554016,
-        "populationStdDevCostPerTaskUsd": 3.29393,
-        "cutoffCostPerTaskUsd": 9.141876,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
+        "byRole": {
+          "architect": "research",
+          "strategist": "research",
+          "security-reviewer": "coding",
+          "code-reviewer": "coding",
+          "implementer": "coding",
+          "implementer-heavy": "coding",
+          "synthesizer": "synthesis",
+          "researcher": "research"
+        },
+        "byProfile": {
+          "coding": {
+            "label": "Coding & Review",
+            "roles": [
+              "security-reviewer",
+              "code-reviewer",
+              "implementer",
+              "implementer-heavy"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 1,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                38.674851
+              ],
+              "excluded": [
+                "Claude Fable 5.2"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 70,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 3.407393,
+            "populationStdDevCostPerTaskUsd": 4.441504,
+            "cutoffCostPerTaskUsd": 7.848897,
+            "excluded": [
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 38.674851,
+                "planAdjustedCostPerTaskUsd": 38.674851
+              },
+              {
+                "model": "Qwen 3.8 Max Prime",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 24.953574,
+                "planAdjustedCostPerTaskUsd": 16.635716
+              },
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 17.459649,
+                "planAdjustedCostPerTaskUsd": 17.459649
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 13.316805,
+                "planAdjustedCostPerTaskUsd": 13.316805
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 15.105038,
+                "planAdjustedCostPerTaskUsd": 15.105038
+              },
+              {
+                "model": "Claude Sonnet 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 11.993086,
+                "planAdjustedCostPerTaskUsd": 7.995391
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 17.164328,
+                "planAdjustedCostPerTaskUsd": 17.164328
+              },
+              {
+                "model": "Gemini 4 Neon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.86749,
+                "planAdjustedCostPerTaskUsd": 7.86749
+              },
+              {
+                "model": "Gemini 3.8 Flash",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 12.249622,
+                "planAdjustedCostPerTaskUsd": 8.166415
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 14.717471,
+                "planAdjustedCostPerTaskUsd": 14.717471
+              },
+              {
+                "model": "Grok 4.7",
+                "reason": "statistical-outlier",
+                "family": "xai",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 13.27139,
+                "planAdjustedCostPerTaskUsd": 8.847593
+              }
+            ]
+          },
+          "research": {
+            "label": "Research & Planning",
+            "roles": [
+              "architect",
+              "strategist",
+              "researcher"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 1,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                31.992537
+              ],
+              "excluded": [
+                "Claude Fable 5.2"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 70,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 2.075216,
+            "populationStdDevCostPerTaskUsd": 3.19396,
+            "cutoffCostPerTaskUsd": 5.269177,
+            "excluded": [
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 31.992537,
+                "planAdjustedCostPerTaskUsd": 31.992537
+              },
+              {
+                "model": "Qwen 3.8 Max Prime",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 22.199242,
+                "planAdjustedCostPerTaskUsd": 14.799495
+              },
+              {
+                "model": "Qwen 3.8 Max 0902",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 10.249558,
+                "planAdjustedCostPerTaskUsd": 6.833039
+              },
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 13.075239,
+                "planAdjustedCostPerTaskUsd": 13.075239
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 11.485493,
+                "planAdjustedCostPerTaskUsd": 11.485493
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 9.83785,
+                "planAdjustedCostPerTaskUsd": 9.83785
+              },
+              {
+                "model": "Claude Sonnet 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 10.896319,
+                "planAdjustedCostPerTaskUsd": 7.264213
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.728337,
+                "planAdjustedCostPerTaskUsd": 7.728337
+              },
+              {
+                "model": "GPT-6.3 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.86739,
+                "planAdjustedCostPerTaskUsd": 7.86739
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 6.518475,
+                "planAdjustedCostPerTaskUsd": 6.518475
+              }
+            ]
+          },
+          "synthesis": {
+            "label": "Synthesis",
+            "roles": [
+              "synthesizer"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 1,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                2.044028
+              ],
+              "excluded": [
+                "Claude Fable 5.1"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 70,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 0.177113,
+            "populationStdDevCostPerTaskUsd": 0.315349,
+            "cutoffCostPerTaskUsd": 0.492461,
+            "excluded": [
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 2.044028,
+                "planAdjustedCostPerTaskUsd": 2.044028
+              },
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.675359,
+                "planAdjustedCostPerTaskUsd": 1.675359
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.07163,
+                "planAdjustedCostPerTaskUsd": 1.07163
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.762082,
+                "planAdjustedCostPerTaskUsd": 0.762082
+              },
+              {
+                "model": "GPT-6.3 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.981794,
+                "planAdjustedCostPerTaskUsd": 0.981794
+              },
+              {
+                "model": "GPT-6.2 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.043841,
+                "planAdjustedCostPerTaskUsd": 1.043841
+              },
+              {
+                "model": "Gemini 4 Neon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.94518,
+                "planAdjustedCostPerTaskUsd": 0.94518
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.760978,
+                "planAdjustedCostPerTaskUsd": 0.760978
+              }
+            ]
+          }
+        },
         "excluded": [
           {
             "model": "Claude Fable 5.2",
-            "reason": "highest-price-level",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 26.5147,
-            "planAdjustedCostPerTaskUsd": 26.5147
-          },
-          {
-            "model": "Qwen 3.8 Max Prime",
-            "reason": "statistical-outlier",
-            "family": "alibaba",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 21.716086,
-            "planAdjustedCostPerTaskUsd": 14.477391
+            "creditBurnPerTaskUsd": 31.544047,
+            "planAdjustedCostPerTaskUsd": 31.544047
           },
           {
             "model": "Claude Fable 5.1",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.051379,
-            "planAdjustedCostPerTaskUsd": 13.051379
+            "creditBurnPerTaskUsd": 13.888543,
+            "planAdjustedCostPerTaskUsd": 13.888543
           },
           {
             "model": "Claude Opus 5.5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.036202,
-            "planAdjustedCostPerTaskUsd": 10.036202
+            "creditBurnPerTaskUsd": 11.099416,
+            "planAdjustedCostPerTaskUsd": 11.099416
           },
           {
             "model": "Claude Opus 5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 11.821496,
-            "planAdjustedCostPerTaskUsd": 11.821496
+            "creditBurnPerTaskUsd": 11.336973,
+            "planAdjustedCostPerTaskUsd": 11.336973
           },
           {
             "model": "Fugu Ultra",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "sakana ai",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.586203,
-            "planAdjustedCostPerTaskUsd": 10.586203
+            "creditBurnPerTaskUsd": 9.898286,
+            "planAdjustedCostPerTaskUsd": 9.898286
           }
         ]
       },
       "postSelectionOptimization": {
         "enabled": true,
-        "status": "applied",
+        "status": "no-qualifying-savings",
         "reference": "fixed-initial-portfolio-per-snapshot",
         "exchangeRule": "price-saving-percent-per-quality-point",
         "savingPercentPerPoint": 25,
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 65,
-          "strategist": 65,
-          "security-reviewer": 65,
-          "code-reviewer": 65,
-          "implementer": 65,
-          "implementer-heavy": 65,
-          "synthesizer": 65,
-          "researcher": 65
+          "architect": 61,
+          "strategist": 61,
+          "security-reviewer": 60,
+          "code-reviewer": 60,
+          "implementer": 60,
+          "implementer-heavy": 60,
+          "synthesizer": 63,
+          "researcher": 61
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 39,
-        "initialCostUsd": 34.447373,
-        "optimizedCostUsd": 28.454687,
-        "savingPercent": 17.396642,
-        "positivePointLoss": 2.866962,
-        "meanPositivePointLoss": 0.35837,
+        "visitedNodes": 12,
+        "initialCostUsd": 19.401526,
+        "optimizedCostUsd": 19.401526,
+        "savingPercent": 0,
+        "positivePointLoss": 0,
+        "meanPositivePointLoss": 0,
         "intelligenceExceptions": [],
-        "changes": [
-          {
-            "role": "code-reviewer",
-            "from": "GPT-6.3 Astra",
-            "to": "GPT-6.2 Astra",
-            "initialQuality": 96.875,
-            "quality": 95.942164,
-            "pointLoss": 0.932836,
-            "initialCostUsd": 6.130936,
-            "costUsd": 3.997906,
-            "savingPercent": 34.791262,
-            "requiredSavingPercent": 23.3209,
-            "observedIntelligence": 62.189304109902,
-            "roleEvidence": "valid"
-          },
-          {
-            "role": "implementer-heavy",
-            "from": "Gemini 4 Neon",
-            "to": "Gemini 4 Carbon",
-            "initialQuality": 54.98077,
-            "quality": 53.046644,
-            "pointLoss": 1.934126,
-            "initialCostUsd": 6.444838,
-            "costUsd": 2.585182,
-            "savingPercent": 59.887557,
-            "requiredSavingPercent": 48.35315,
-            "observedIntelligence": 60.1267489305361,
-            "roleEvidence": "valid"
-          }
-        ],
+        "changes": [],
         "initialSelections": {
           "architect": {
-            "model": "Claude Sonnet 5.5",
-            "quality": 49.129881,
-            "costUsd": 6.680414
+            "model": "MiniMax M4",
+            "quality": 42.16558,
+            "costUsd": 0.844569
           },
           "strategist": {
             "model": "Qwen 4 Max",
             "quality": 55.416954,
-            "costUsd": 2.457075
+            "costUsd": 2.382457
           },
           "security-reviewer": {
             "model": "GPT-6.2 Sol",
             "quality": 94.4082,
-            "costUsd": 1.01438
+            "costUsd": 1.296066
           },
           "code-reviewer": {
             "model": "GPT-6.3 Astra",
             "quality": 96.875,
-            "costUsd": 6.130936
+            "costUsd": 6.78982
           },
           "implementer": {
-            "model": "Claude Sonnet 5.5",
-            "quality": 54.087192,
-            "costUsd": 6.680414
+            "model": "Kimi K3.1 Pro",
+            "quality": 46.457596,
+            "costUsd": 2.355896
           },
           "implementer-heavy": {
-            "model": "Gemini 4 Neon",
-            "quality": 54.98077,
-            "costUsd": 6.444838
+            "model": "Gemini 4 Carbon",
+            "quality": 53.046644,
+            "costUsd": 3.744044
           },
           "synthesizer": {
             "model": "Kimi K3.1 Pro",
             "quality": 46.49,
-            "costUsd": 2.454133
+            "costUsd": 0.231161
           },
           "researcher": {
             "model": "Gemini 4 Carbon",
             "quality": 62.8475,
-            "costUsd": 2.585182
+            "costUsd": 1.757512
           }
         }
       },
@@ -226,134 +505,526 @@
       "requestedIntelligenceFloor": 0,
       "effectiveIntelligenceFloor": 0,
       "priceFilter": {
+        "scope": "per-role-workload-profile",
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
-        "standardDeviations": 1,
+        "standardDeviations": 0.5,
         "filterOrder": [
           "highest-price-levels",
           "mean-plus-population-standard-deviations"
         ],
-        "rankFilter": {
-          "method": "highest-distinct-cost-levels",
-          "costMetric": "planAdjustedCostPerTaskUsd",
-          "requestedPriceLevels": 2,
-          "tiePrecisionDecimals": 6,
-          "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 71,
-          "referencePriceLevels": 68,
-          "excludedPriceLevels": [
-            26.5147,
-            14.477391
-          ],
-          "excluded": [
-            "Qwen 3.8 Max Prime",
-            "Claude Fable 5.2"
-          ]
-        },
-        "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 69,
-        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.381213,
-        "populationStdDevCostPerTaskUsd": 2.98613,
-        "cutoffCostPerTaskUsd": 5.367343,
-        "postFilterBestEligibleIntelligenceIndex": 62.1893,
+        "postFilterBestEligibleIntelligenceIndex": 60.1267,
+        "byRole": {
+          "architect": "research",
+          "strategist": "research",
+          "security-reviewer": "coding",
+          "code-reviewer": "coding",
+          "implementer": "coding",
+          "implementer-heavy": "coding",
+          "synthesizer": "synthesis",
+          "researcher": "research"
+        },
+        "byProfile": {
+          "coding": {
+            "label": "Coding & Review",
+            "roles": [
+              "security-reviewer",
+              "code-reviewer",
+              "implementer",
+              "implementer-heavy"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 2,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                38.674851,
+                17.459649
+              ],
+              "excluded": [
+                "Claude Fable 5.2",
+                "Claude Fable 5.1"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 69,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 3.203737,
+            "populationStdDevCostPerTaskUsd": 4.13637,
+            "cutoffCostPerTaskUsd": 5.271922,
+            "excluded": [
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 38.674851,
+                "planAdjustedCostPerTaskUsd": 38.674851
+              },
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 17.459649,
+                "planAdjustedCostPerTaskUsd": 17.459649
+              },
+              {
+                "model": "Qwen 3.8 Max Prime",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 24.953574,
+                "planAdjustedCostPerTaskUsd": 16.635716
+              },
+              {
+                "model": "Qwen 3.8 Max 0902",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 11.515532,
+                "planAdjustedCostPerTaskUsd": 7.677021
+              },
+              {
+                "model": "Qwen 3.8 Max",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 11.40466,
+                "planAdjustedCostPerTaskUsd": 7.603107
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 13.316805,
+                "planAdjustedCostPerTaskUsd": 13.316805
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 15.105038,
+                "planAdjustedCostPerTaskUsd": 15.105038
+              },
+              {
+                "model": "Claude Sonnet 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 11.993086,
+                "planAdjustedCostPerTaskUsd": 7.995391
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 17.164328,
+                "planAdjustedCostPerTaskUsd": 17.164328
+              },
+              {
+                "model": "GPT-6.3 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 6.78982,
+                "planAdjustedCostPerTaskUsd": 6.78982
+              },
+              {
+                "model": "GPT-6.2 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 5.382594,
+                "planAdjustedCostPerTaskUsd": 5.382594
+              },
+              {
+                "model": "Gemini 4 Neon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.86749,
+                "planAdjustedCostPerTaskUsd": 7.86749
+              },
+              {
+                "model": "Gemini 4 Argon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 5.753845,
+                "planAdjustedCostPerTaskUsd": 5.753845
+              },
+              {
+                "model": "Gemini 3.8 Flash",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 12.249622,
+                "planAdjustedCostPerTaskUsd": 8.166415
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 14.717471,
+                "planAdjustedCostPerTaskUsd": 14.717471
+              },
+              {
+                "model": "Grok 4.7",
+                "reason": "statistical-outlier",
+                "family": "xai",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 13.27139,
+                "planAdjustedCostPerTaskUsd": 8.847593
+              }
+            ]
+          },
+          "research": {
+            "label": "Research & Planning",
+            "roles": [
+              "architect",
+              "strategist",
+              "researcher"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 2,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                31.992537,
+                14.799495
+              ],
+              "excluded": [
+                "Qwen 3.8 Max Prime",
+                "Claude Fable 5.2"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 69,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 1.890807,
+            "populationStdDevCostPerTaskUsd": 2.822896,
+            "cutoffCostPerTaskUsd": 3.302254,
+            "excluded": [
+              {
+                "model": "Qwen 3.8 Max Prime",
+                "reason": "highest-price-level",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 22.199242,
+                "planAdjustedCostPerTaskUsd": 14.799495
+              },
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 31.992537,
+                "planAdjustedCostPerTaskUsd": 31.992537
+              },
+              {
+                "model": "GLM-5.4",
+                "reason": "statistical-outlier",
+                "family": "z ai",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 6.636208,
+                "planAdjustedCostPerTaskUsd": 4.424139
+              },
+              {
+                "model": "Qwen 3.8 Max 0902",
+                "reason": "statistical-outlier",
+                "family": "alibaba",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 10.249558,
+                "planAdjustedCostPerTaskUsd": 6.833039
+              },
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 13.075239,
+                "planAdjustedCostPerTaskUsd": 13.075239
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 11.485493,
+                "planAdjustedCostPerTaskUsd": 11.485493
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 9.83785,
+                "planAdjustedCostPerTaskUsd": 9.83785
+              },
+              {
+                "model": "Claude Sonnet 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 10.896319,
+                "planAdjustedCostPerTaskUsd": 7.264213
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.728337,
+                "planAdjustedCostPerTaskUsd": 7.728337
+              },
+              {
+                "model": "GPT-6.3 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 7.86739,
+                "planAdjustedCostPerTaskUsd": 7.86739
+              },
+              {
+                "model": "GPT-6.2 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 3.392591,
+                "planAdjustedCostPerTaskUsd": 3.392591
+              },
+              {
+                "model": "Gemini 4 Neon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 4.387269,
+                "planAdjustedCostPerTaskUsd": 4.387269
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 6.518475,
+                "planAdjustedCostPerTaskUsd": 6.518475
+              }
+            ]
+          },
+          "synthesis": {
+            "label": "Synthesis",
+            "roles": [
+              "synthesizer"
+            ],
+            "rankFilter": {
+              "method": "highest-distinct-cost-levels",
+              "costMetric": "planAdjustedCostPerTaskUsd",
+              "requestedPriceLevels": 2,
+              "tiePrecisionDecimals": 6,
+              "referencePopulation": "portfolio-candidates-before-intelligence-floor",
+              "referenceModels": 71,
+              "referencePriceLevels": 68,
+              "excludedPriceLevels": [
+                2.044028,
+                1.675359
+              ],
+              "excluded": [
+                "Claude Fable 5.2",
+                "Claude Fable 5.1"
+              ]
+            },
+            "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
+            "referenceModels": 69,
+            "referenceFamilies": 24,
+            "meanCostPerTaskUsd": 0.155399,
+            "populationStdDevCostPerTaskUsd": 0.260542,
+            "cutoffCostPerTaskUsd": 0.28567,
+            "excluded": [
+              {
+                "model": "Claude Fable 5.2",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.675359,
+                "planAdjustedCostPerTaskUsd": 1.675359
+              },
+              {
+                "model": "Claude Fable 5.1",
+                "reason": "highest-price-level",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 2.044028,
+                "planAdjustedCostPerTaskUsd": 2.044028
+              },
+              {
+                "model": "Claude Opus 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.07163,
+                "planAdjustedCostPerTaskUsd": 1.07163
+              },
+              {
+                "model": "Claude Opus 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.762082,
+                "planAdjustedCostPerTaskUsd": 0.762082
+              },
+              {
+                "model": "Claude Sonnet 5.5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "standard",
+                "creditBurnPerTaskUsd": 0.603454,
+                "planAdjustedCostPerTaskUsd": 0.402303
+              },
+              {
+                "model": "Claude Sonnet 5",
+                "reason": "statistical-outlier",
+                "family": "anthropic",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.438962,
+                "planAdjustedCostPerTaskUsd": 0.438962
+              },
+              {
+                "model": "GPT-6.3 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.981794,
+                "planAdjustedCostPerTaskUsd": 0.981794
+              },
+              {
+                "model": "GPT-6.2 Astra",
+                "reason": "statistical-outlier",
+                "family": "openai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 1.043841,
+                "planAdjustedCostPerTaskUsd": 1.043841
+              },
+              {
+                "model": "Gemini 4 Neon",
+                "reason": "statistical-outlier",
+                "family": "google",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.94518,
+                "planAdjustedCostPerTaskUsd": 0.94518
+              },
+              {
+                "model": "Fugu Ultra",
+                "reason": "statistical-outlier",
+                "family": "sakana ai",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.760978,
+                "planAdjustedCostPerTaskUsd": 0.760978
+              },
+              {
+                "model": "Muse Wonder",
+                "reason": "statistical-outlier",
+                "family": "meta",
+                "billingCategory": "premium",
+                "creditBurnPerTaskUsd": 0.393476,
+                "planAdjustedCostPerTaskUsd": 0.393476
+              }
+            ]
+          }
+        },
         "excluded": [
           {
-            "model": "Qwen 3.8 Max Prime",
-            "reason": "highest-price-level",
-            "family": "alibaba",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 21.716086,
-            "planAdjustedCostPerTaskUsd": 14.477391
-          },
-          {
             "model": "Claude Fable 5.2",
-            "reason": "highest-price-level",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 26.5147,
-            "planAdjustedCostPerTaskUsd": 26.5147
-          },
-          {
-            "model": "Qwen 3.8 Max 0902",
-            "reason": "statistical-outlier",
-            "family": "alibaba",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 10.028465,
-            "planAdjustedCostPerTaskUsd": 6.685643
-          },
-          {
-            "model": "Qwen 3.8 Max",
-            "reason": "statistical-outlier",
-            "family": "alibaba",
-            "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 8.109197,
-            "planAdjustedCostPerTaskUsd": 5.406131
+            "creditBurnPerTaskUsd": 31.544047,
+            "planAdjustedCostPerTaskUsd": 31.544047
           },
           {
             "model": "Claude Fable 5.1",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 13.051379,
-            "planAdjustedCostPerTaskUsd": 13.051379
+            "creditBurnPerTaskUsd": 13.888543,
+            "planAdjustedCostPerTaskUsd": 13.888543
           },
           {
             "model": "Claude Opus 5.5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.036202,
-            "planAdjustedCostPerTaskUsd": 10.036202
+            "creditBurnPerTaskUsd": 11.099416,
+            "planAdjustedCostPerTaskUsd": 11.099416
           },
           {
             "model": "Claude Opus 5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 11.821496,
-            "planAdjustedCostPerTaskUsd": 11.821496
+            "creditBurnPerTaskUsd": 11.336973,
+            "planAdjustedCostPerTaskUsd": 11.336973
           },
           {
             "model": "Claude Sonnet 5.5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "standard",
-            "creditBurnPerTaskUsd": 10.020621,
-            "planAdjustedCostPerTaskUsd": 6.680414
+            "creditBurnPerTaskUsd": 10.158094,
+            "planAdjustedCostPerTaskUsd": 6.772063
           },
           {
             "model": "Claude Sonnet 5",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "anthropic",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 9.043635,
-            "planAdjustedCostPerTaskUsd": 9.043635
+            "creditBurnPerTaskUsd": 11.535161,
+            "planAdjustedCostPerTaskUsd": 11.535161
           },
           {
             "model": "GPT-6.3 Astra",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "openai",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 6.130936,
-            "planAdjustedCostPerTaskUsd": 6.130936
+            "creditBurnPerTaskUsd": 6.467906,
+            "planAdjustedCostPerTaskUsd": 6.467906
+          },
+          {
+            "model": "GPT-6.2 Astra",
+            "reason": "excluded-in-all-profiles",
+            "family": "openai",
+            "billingCategory": "premium",
+            "creditBurnPerTaskUsd": 4.093999,
+            "planAdjustedCostPerTaskUsd": 4.093999
           },
           {
             "model": "Gemini 4 Neon",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "google",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 6.444838,
-            "planAdjustedCostPerTaskUsd": 6.444838
+            "creditBurnPerTaskUsd": 5.697119,
+            "planAdjustedCostPerTaskUsd": 5.697119
           },
           {
             "model": "Fugu Ultra",
-            "reason": "statistical-outlier",
+            "reason": "excluded-in-all-profiles",
             "family": "sakana ai",
             "billingCategory": "premium",
-            "creditBurnPerTaskUsd": 10.586203,
-            "planAdjustedCostPerTaskUsd": 10.586203
+            "creditBurnPerTaskUsd": 9.898286,
+            "planAdjustedCostPerTaskUsd": 9.898286
           }
         ]
       },
@@ -366,122 +1037,122 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 59,
-          "strategist": 59,
-          "security-reviewer": 59,
-          "code-reviewer": 59,
-          "implementer": 59,
-          "implementer-heavy": 59,
-          "synthesizer": 59,
-          "researcher": 59
+          "architect": 58,
+          "strategist": 58,
+          "security-reviewer": 55,
+          "code-reviewer": 55,
+          "implementer": 55,
+          "implementer-heavy": 55,
+          "synthesizer": 60,
+          "researcher": 58
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 465,
-        "initialCostUsd": 20.812589,
-        "optimizedCostUsd": 10.793996,
-        "savingPercent": 48.137177,
-        "positivePointLoss": 21.385392,
-        "meanPositivePointLoss": 2.673174,
+        "visitedNodes": 155,
+        "initialCostUsd": 12.071789,
+        "optimizedCostUsd": 8.046899,
+        "savingPercent": 33.341288,
+        "positivePointLoss": 20.676386,
+        "meanPositivePointLoss": 2.584548,
         "intelligenceExceptions": [],
         "changes": [
           {
-            "role": "architect",
-            "from": "MiniMax M4",
-            "to": "Claude Haiku 5.5",
-            "initialQuality": 42.16558,
-            "quality": 37.490363,
-            "pointLoss": 4.675217,
-            "initialCostUsd": 1.158184,
-            "costUsd": 0.274005,
-            "savingPercent": 76.341871,
-            "requiredSavingPercent": 46.75217,
-            "observedIntelligence": 36.5350486385192,
-            "roleEvidence": "valid"
-          },
-          {
             "role": "strategist",
             "from": "Qwen 4 Max",
-            "to": "SubQ Savant 1.4",
-            "initialQuality": 55.416954,
-            "quality": 49.938961,
-            "pointLoss": 5.477993,
-            "initialCostUsd": 2.457075,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 54.77993,
-            "observedIntelligence": null,
-            "roleEvidence": "estimated"
-          },
-          {
-            "role": "implementer",
-            "from": "Kimi K3.1 Pro",
             "to": "DeepSeek V4.1 Flash (latest)",
-            "initialQuality": 46.457596,
-            "quality": 40.190414,
-            "pointLoss": 6.267182,
-            "initialCostUsd": 2.454133,
-            "costUsd": 0.285826,
-            "savingPercent": 88.353282,
-            "requiredSavingPercent": 62.67182,
+            "initialQuality": 55.416954,
+            "quality": 51.075901,
+            "pointLoss": 4.341053,
+            "initialCostUsd": 2.382457,
+            "costUsd": 0.21494,
+            "savingPercent": 90.978222,
+            "requiredSavingPercent": 43.41053,
             "observedIntelligence": 40.6424255197576,
             "roleEvidence": "valid"
           },
           {
-            "role": "synthesizer",
-            "from": "Muse Wonder",
+            "role": "implementer",
+            "from": "Muse Ember 1.1",
+            "to": "SubQ Savant 1.4",
+            "initialQuality": 40.560697,
+            "quality": 33.41302,
+            "pointLoss": 7.147677,
+            "initialCostUsd": 0.062404,
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 71.47677,
+            "observedIntelligence": null,
+            "roleEvidence": "estimated"
+          },
+          {
+            "role": "implementer-heavy",
+            "from": "MiniMax M4",
             "to": "Muse Ember 1.1",
-            "initialQuality": 44.0725,
-            "quality": 39.1075,
-            "pointLoss": 4.965,
-            "initialCostUsd": 4.560546,
-            "costUsd": 0.051515,
-            "savingPercent": 98.870413,
-            "requiredSavingPercent": 49.65,
+            "initialQuality": 45.687647,
+            "quality": 43.007491,
+            "pointLoss": 2.680156,
+            "initialCostUsd": 1.652567,
+            "costUsd": 0.062404,
+            "savingPercent": 96.223813,
+            "requiredSavingPercent": 26.80156,
             "observedIntelligence": 40.76129367865,
             "roleEvidence": "valid"
+          },
+          {
+            "role": "synthesizer",
+            "from": "Kimi K3.1 Pro",
+            "to": "Inkling 2 Small",
+            "initialQuality": 46.49,
+            "quality": 39.9825,
+            "pointLoss": 6.5075,
+            "initialCostUsd": 0.231161,
+            "costUsd": 0.026355,
+            "savingPercent": 88.598728,
+            "requiredSavingPercent": 65.075,
+            "observedIntelligence": null,
+            "roleEvidence": "estimated"
           }
         ],
         "initialSelections": {
           "architect": {
-            "model": "MiniMax M4",
-            "quality": 42.16558,
-            "costUsd": 1.158184
+            "model": "GPT-6.2 Sol",
+            "quality": 49.290193,
+            "costUsd": 0.945578
           },
           "strategist": {
             "model": "Qwen 4 Max",
             "quality": 55.416954,
-            "costUsd": 2.457075
+            "costUsd": 2.382457
           },
           "security-reviewer": {
             "model": "GPT-6.2 Sol",
             "quality": 94.4082,
-            "costUsd": 1.01438
+            "costUsd": 1.296066
           },
           "code-reviewer": {
-            "model": "GPT-6.2 Astra",
-            "quality": 95.942164,
-            "costUsd": 3.997906
+            "model": "Gemini 4 Carbon",
+            "quality": 93.423508,
+            "costUsd": 3.744044
           },
           "implementer": {
-            "model": "Kimi K3.1 Pro",
-            "quality": 46.457596,
-            "costUsd": 2.454133
+            "model": "Muse Ember 1.1",
+            "quality": 40.560697,
+            "costUsd": 0.062404
           },
           "implementer-heavy": {
-            "model": "Gemini 4 Carbon",
-            "quality": 53.046644,
-            "costUsd": 2.585182
+            "model": "MiniMax M4",
+            "quality": 45.687647,
+            "costUsd": 1.652567
           },
           "synthesizer": {
-            "model": "Muse Wonder",
-            "quality": 44.0725,
-            "costUsd": 4.560546
+            "model": "Kimi K3.1 Pro",
+            "quality": 46.49,
+            "costUsd": 0.231161
           },
           "researcher": {
             "model": "Gemini 4 Carbon",
             "quality": 62.8475,
-            "costUsd": 2.585182
+            "costUsd": 1.757512
           }
         }
       },

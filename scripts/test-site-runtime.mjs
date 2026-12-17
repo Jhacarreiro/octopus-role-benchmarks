@@ -75,7 +75,9 @@ for(const button of lineupButtons){
   const mode=expectedLineups.modes[button.dataset.lineupMode];
   if(!mode.candidatesByRole)continue;
   one('.lineup-modes').trigger('click',{target:{closest:()=>button}});
-  if(!one('#lineupNote').textContent.includes(mode.candidateModels+' models considered for each of the 8 roles'))throw Error('Missing candidate coverage for '+button.dataset.lineupMode);
+  const counts=Object.values(mode.candidatesByRole).map(l=>l.length),minC=Math.min(...counts),maxC=Math.max(...counts);
+  const expectedCoverage=minC===maxC?mode.candidateModels+' models considered for each of the 8 roles':`${minC}–${maxC} models considered per role across the 8 roles (${mode.candidateModels} unique)`;
+  if(!one('#lineupNote').textContent.includes(expectedCoverage))throw Error('Missing candidate coverage for '+button.dataset.lineupMode);
 }
 one('.lineup-modes').trigger('click',{target:{closest:()=>lineupButtons[1]}});
 if(isSelective){
@@ -83,13 +85,13 @@ if(isSelective){
   const general=snapshot.models.filter(m=>m.generationEligibility?.eligible!==false&&m.mapping?.identityStatus!=='external_verified_noncomparable');
   const complete=general.filter(m=>snapshot.roles.every(r=>Number.isFinite(m.roleScores[r.id]?.rankingQuality))&&m.modelEligibility?.eligible);
   if(!one('#catalogueCoverage').innerHTML.includes(complete.length+'/'+general.length+' active general-purpose offers'))throw new Error('Dashboard coverage does not match the general-purpose catalogue');
-  if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2'].includes(snapshot.costBasis?.id)){
+  if(['per-model-aa-tokens-v1','per-benchmark-aa-tokens-v2','per-benchmark-role-aa-tokens-v3'].includes(snapshot.costBasis?.id)){
     const table=load('<table>'+one('#rows').innerHTML+'</table>');
     for(const m of general.filter(m=>m.modelEligibility?.eligible)){
       const row=table('tr').toArray().find(tr=>table(tr).find('.model').text()===m.name);
       const note=table(row).children('td').eq(3).find('button').attr('aria-label')??'';
       const expected=m.taskEfficiency.tokenEvidence.estimatedBuckets.length?'Estimated token quantities':'Model and reasoning effort matched';
-      if(snapshot.costBasis.id==='per-benchmark-aa-tokens-v2'&&m.taskEfficiency.tokenEvidence.references.some(r=>!note.includes(r.slug)))throw Error('Missing task reference in ranked table: '+m.name);
+      if(['per-benchmark-aa-tokens-v2','per-benchmark-role-aa-tokens-v3'].includes(snapshot.costBasis.id)&&m.taskEfficiency.tokenEvidence.references.some(r=>!note.includes(r.slug)))throw Error('Missing task reference in ranked table: '+m.name);
       if(!note.startsWith(expected))throw Error('Missing cost provenance in the ranked table: '+m.name);
     }
   }

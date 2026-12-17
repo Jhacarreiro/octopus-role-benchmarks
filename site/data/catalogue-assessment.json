@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T13:41:53.590Z",
+  "generatedAt": "2026-12-17T14:20:43.863Z",
   "methodologyVersion": 10,
   "rawOffers": 116,
   "assessedOffers": 116,
@@ -46,7 +46,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -64,7 +64,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -84,7 +84,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -93,11 +93,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.285826,
-        "creditBurnUsd": 0.428739,
+        "planAdjustedUsd": 0.211552,
+        "creditBurnUsd": 0.317328,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -1172,11 +1172,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.037467,
-        "creditBurnUsd": 0.056201,
+        "planAdjustedUsd": 0.034961,
+        "creditBurnUsd": 0.052441,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -1435,7 +1435,7 @@
         "publishedId": "tencent-hy4",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
         "release": "tencent-hy4",
         "publishedEffort": null,
@@ -1446,11 +1446,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.687404,
-        "creditBurnUsd": 1.031106,
+        "planAdjustedUsd": 0.700763,
+        "creditBurnUsd": 1.051145,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -1695,7 +1695,7 @@
         "publishedId": "Hy4 Preview",
         "effort": "high",
         "effortBasis": "published-protocol",
-        "capturedAt": "2026-12-17T13:41:56.391Z",
+        "capturedAt": "2026-12-17T14:20:46.499Z",
         "harness": "opencode",
         "edition": "December 16, 2026",
         "identitySources": [
@@ -1704,8 +1704,8 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.783227,
-        "creditBurnUsd": 1.17484,
+        "planAdjustedUsd": 0.742583,
+        "creditBurnUsd": 1.113874,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -2049,8 +2049,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.194803,
-        "creditBurnUsd": 0.292205,
+        "planAdjustedUsd": 0.16896,
+        "creditBurnUsd": 0.25344,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -2060,10 +2060,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": null,
         "references": [
@@ -2361,7 +2361,7 @@
         "publishedId": "kimi-k3-1-pro",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
         "release": "kimi-k3-1-pro",
         "publishedEffort": "max"
@@ -2384,7 +2384,7 @@
         "publishedId": "Kimi K3.1 Pro + kimi-k3.1-pro",
         "effort": "max",
         "harness": "Claude Code / Moonshot API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -2402,7 +2402,7 @@
             "harness": "Claude Code / Moonshot API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -2422,7 +2422,7 @@
             "precision": 75.2,
             "bugsFound": 127,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -2431,11 +2431,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 2.454133,
-        "creditBurnUsd": 3.6812,
+        "planAdjustedUsd": 2.195156,
+        "creditBurnUsd": 3.292734,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -2673,7 +2673,7 @@
         "publishedId": "kimi-k3",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
         "release": "kimi-k3",
         "publishedEffort": "max"
@@ -2698,11 +2698,11 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.263243,
-        "creditBurnUsd": 4.894865,
+        "planAdjustedUsd": 1.954361,
+        "creditBurnUsd": 2.931541,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -2710,12 +2710,12 @@
           "cacheWrite",
           "output"
         ],
-        "exactTests": 7,
+        "exactTests": 6,
         "measuredPercent": {
-          "nonCacheInput": 70,
-          "cacheRead": 70,
-          "cacheWrite": 70,
-          "output": 70
+          "nonCacheInput": 66.25,
+          "cacheRead": 66.25,
+          "cacheWrite": 66.25,
+          "output": 66.25
         },
         "requestedEffort": "max",
         "references": [
@@ -2975,8 +2975,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.978843,
-        "creditBurnUsd": 1.468264,
+        "planAdjustedUsd": 0.778663,
+        "creditBurnUsd": 1.167994,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -2986,10 +2986,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": null,
         "references": [
@@ -3270,8 +3270,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.957685,
-        "creditBurnUsd": 2.936527,
+        "planAdjustedUsd": 1.557325,
+        "creditBurnUsd": 2.335987,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -3281,10 +3281,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": null,
         "references": [
@@ -3565,8 +3565,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.739318,
-        "creditBurnUsd": 2.608977,
+        "planAdjustedUsd": 2.029809,
+        "creditBurnUsd": 3.044714,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -3942,8 +3942,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.104256,
-        "creditBurnUsd": 1.656384,
+        "planAdjustedUsd": 1.288222,
+        "creditBurnUsd": 1.932333,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -4336,7 +4336,7 @@
         "publishedId": "zai/glm-5.4",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/glm-5-4",
@@ -4363,14 +4363,14 @@
         "harness": "Claude Code / Z.ai API",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.388324,
-        "creditBurnUsd": 5.082486,
+        "planAdjustedUsd": 3.095807,
+        "creditBurnUsd": 4.643711,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -4608,7 +4608,7 @@
         "publishedId": "glm-5-3-flash",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
         "release": "glm-5-3-flash",
         "publishedEffort": "max"
@@ -4631,7 +4631,7 @@
         "publishedId": "GLM-5.3 Flash + glm-5.3-flash",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -4649,7 +4649,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -4669,7 +4669,7 @@
             "precision": 69.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -4678,11 +4678,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.388873,
-        "creditBurnUsd": 0.58331,
+        "planAdjustedUsd": 0.352413,
+        "creditBurnUsd": 0.528619,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -4920,7 +4920,7 @@
         "publishedId": "glm-5-3-flash",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
         "release": "glm-5-3-flash",
         "publishedEffort": "max"
@@ -4943,7 +4943,7 @@
         "publishedId": "GLM-5.3 Flash + glm-5.3-flash",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -4961,7 +4961,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -4981,7 +4981,7 @@
             "precision": 69.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -4990,11 +4990,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.971299,
-        "creditBurnUsd": 1.456948,
+        "planAdjustedUsd": 0.880148,
+        "creditBurnUsd": 1.320222,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -5232,7 +5232,7 @@
         "publishedId": "glm-5-3",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "cd684ea4-b475-4269-b001-d469d06d8a7a",
         "release": "glm-5-3",
         "publishedEffort": "max"
@@ -5255,7 +5255,7 @@
         "publishedId": "GLM-5.3 + glm-5.3",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -5273,7 +5273,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -5293,7 +5293,7 @@
             "precision": 74.8,
             "bugsFound": 86,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -5302,11 +5302,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 3.33951,
-        "creditBurnUsd": 5.009265,
+        "planAdjustedUsd": 3.112219,
+        "creditBurnUsd": 4.668329,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -5527,8 +5527,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.518983,
-        "creditBurnUsd": 3.778475,
+        "planAdjustedUsd": 1.909069,
+        "creditBurnUsd": 2.863603,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -5538,10 +5538,10 @@
         ],
         "exactTests": 6,
         "measuredPercent": {
-          "nonCacheInput": 60,
-          "cacheRead": 60,
-          "cacheWrite": 60,
-          "output": 60
+          "nonCacheInput": 62.5,
+          "cacheRead": 62.5,
+          "cacheWrite": 62.5,
+          "output": 62.5
         },
         "requestedEffort": "max",
         "references": [
@@ -5803,8 +5803,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 5.375205,
-        "creditBurnUsd": 8.062807,
+        "planAdjustedUsd": 6.275909,
+        "creditBurnUsd": 9.413863,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -6180,8 +6180,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.720283,
-        "creditBurnUsd": 4.080424,
+        "planAdjustedUsd": 3.174769,
+        "creditBurnUsd": 4.762154,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -6557,8 +6557,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.064625,
-        "creditBurnUsd": 3.096938,
+        "planAdjustedUsd": 2.408614,
+        "creditBurnUsd": 3.612921,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -6953,14 +6953,14 @@
         "harness": "Claude Code / MiniMax API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.158184,
-        "creditBurnUsd": 1.737276,
+        "planAdjustedUsd": 1.154433,
+        "creditBurnUsd": 1.73165,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -7188,11 +7188,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.328021,
-        "creditBurnUsd": 0.492032,
+        "planAdjustedUsd": 0.298845,
+        "creditBurnUsd": 0.448268,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -7451,11 +7451,11 @@
         "harness": "Kodus balanced",
         "recall": 15.1,
         "precision": 58.7,
-        "capturedAt": "2026-12-17T13:41:56.438Z"
+        "capturedAt": "2026-12-17T14:20:46.522Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.830897,
-        "creditBurnUsd": 1.246346,
+        "planAdjustedUsd": 0.784869,
+        "creditBurnUsd": 1.177303,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -7753,8 +7753,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.626768,
-        "creditBurnUsd": 0.940152,
+        "planAdjustedUsd": 0.730931,
+        "creditBurnUsd": 1.096397,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -8070,8 +8070,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.37517,
-        "creditBurnUsd": 0.562755,
+        "planAdjustedUsd": 0.439169,
+        "creditBurnUsd": 0.658754,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -8447,8 +8447,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.474033,
-        "creditBurnUsd": 0.71105,
+        "planAdjustedUsd": 0.458674,
+        "creditBurnUsd": 0.688011,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -8817,7 +8817,7 @@
         "publishedId": "DeepSeek V4-Pro + deepseek-v4-pro",
         "effort": "max",
         "harness": "Claude Code / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -8835,7 +8835,7 @@
             "harness": "Claude Code / DeepSeek API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -8855,7 +8855,7 @@
             "precision": 70.7,
             "bugsFound": 58,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -8864,11 +8864,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.589711,
-        "creditBurnUsd": 0.884567,
+        "planAdjustedUsd": 0.52991,
+        "creditBurnUsd": 0.794865,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -9115,11 +9115,11 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.182632,
-        "creditBurnUsd": 0.273948,
+        "planAdjustedUsd": 0.132651,
+        "creditBurnUsd": 0.198976,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -9129,10 +9129,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "max",
         "references": [
@@ -9427,8 +9427,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.189886,
-        "creditBurnUsd": 0.284829,
+        "planAdjustedUsd": 0.141192,
+        "creditBurnUsd": 0.211788,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -9438,15 +9438,14 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": "max",
         "references": [
           "deepseek-v4-1-flash",
-          "deepseek-v4-1-flash-0910",
           "deepseek-v4-1-flash-1017",
           "deepseek-v4-pro"
         ]
@@ -9743,11 +9742,11 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.309865,
-        "creditBurnUsd": 1.964798,
+        "planAdjustedUsd": 0.766693,
+        "creditBurnUsd": 1.150039,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -9757,10 +9756,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "max",
         "references": [
@@ -10072,7 +10071,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -10090,7 +10089,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -10110,7 +10109,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -10119,11 +10118,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.285826,
-        "creditBurnUsd": 0.428739,
+        "planAdjustedUsd": 0.211552,
+        "creditBurnUsd": 0.317328,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -10368,7 +10367,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -10386,7 +10385,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -10406,7 +10405,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -10415,11 +10414,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.653569,
-        "creditBurnUsd": 0.980353,
+        "planAdjustedUsd": 0.458367,
+        "creditBurnUsd": 0.687551,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -10664,7 +10663,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -10682,7 +10681,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -10702,7 +10701,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -10711,11 +10710,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 2.286607,
-        "creditBurnUsd": 3.429911,
+        "planAdjustedUsd": 1.692413,
+        "creditBurnUsd": 2.53862,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -10962,14 +10961,14 @@
         "harness": "Kodus balanced",
         "recall": 40,
         "precision": 70,
-        "capturedAt": "2026-12-17T13:41:56.438Z"
+        "capturedAt": "2026-12-17T14:20:46.522Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.457075,
-        "creditBurnUsd": 3.685613,
+        "planAdjustedUsd": 2.382281,
+        "creditBurnUsd": 3.573422,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -11197,8 +11196,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.381036,
-        "creditBurnUsd": 0.571554,
+        "planAdjustedUsd": 0.424445,
+        "creditBurnUsd": 0.636667,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -11549,8 +11548,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 14.477391,
-        "creditBurnUsd": 21.716086,
+        "planAdjustedUsd": 13.902737,
+        "creditBurnUsd": 20.854105,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -11870,14 +11869,14 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 6.685643,
-        "creditBurnUsd": 10.028465,
+        "planAdjustedUsd": 6.418434,
+        "creditBurnUsd": 9.627651,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -12127,7 +12126,7 @@
         "publishedId": "alibaba/qwen3.8-max",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/qwen3-8-max",
@@ -12154,7 +12153,7 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "aaLcr": {
         "value": 78.666667,
@@ -12164,8 +12163,8 @@
         "effortBasis": "declared"
       },
       "taskCost": {
-        "planAdjustedUsd": 5.406131,
-        "creditBurnUsd": 8.109197,
+        "planAdjustedUsd": 4.52576,
+        "creditBurnUsd": 6.78864,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -12540,7 +12539,7 @@
         "publishedId": "qwen3-8-27b",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "b01dee41-c62b-48ed-8d16-984adc405e5c",
         "release": "qwen3-8-27b",
         "publishedEffort": "xhigh"
@@ -12563,7 +12562,7 @@
         "publishedId": "Qwen3.8-27B + qwen3.8-27b",
         "effort": "xhigh",
         "harness": "Claude Code / Alibaba API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -12581,7 +12580,7 @@
             "harness": "Claude Code / Alibaba API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -12601,7 +12600,7 @@
             "precision": 69.7,
             "bugsFound": 46,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -12610,11 +12609,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 1.612853,
-        "creditBurnUsd": 2.41928,
+        "planAdjustedUsd": 1.350132,
+        "creditBurnUsd": 2.025198,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -12835,8 +12834,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 3.436178,
-        "creditBurnUsd": 5.154267,
+        "planAdjustedUsd": 3.146767,
+        "creditBurnUsd": 4.720151,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -13209,8 +13208,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.298056,
-        "creditBurnUsd": 1.947084,
+        "planAdjustedUsd": 1.186808,
+        "creditBurnUsd": 1.780212,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -13583,8 +13582,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 7.235061,
-        "creditBurnUsd": 10.852591,
+        "planAdjustedUsd": 5.647245,
+        "creditBurnUsd": 8.470868,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -13594,10 +13593,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": null,
         "references": [
@@ -13897,8 +13896,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.186167,
-        "creditBurnUsd": 1.77925,
+        "planAdjustedUsd": 0.939567,
+        "creditBurnUsd": 1.409351,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -13908,10 +13907,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": null,
         "references": [
@@ -14217,11 +14216,11 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.384363,
-        "creditBurnUsd": 0.576545,
+        "planAdjustedUsd": 0.428213,
+        "creditBurnUsd": 0.642319,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -14611,8 +14610,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.437632,
-        "creditBurnUsd": 0.656448,
+        "planAdjustedUsd": 0.361948,
+        "creditBurnUsd": 0.542922,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -14622,10 +14621,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 45,
-          "cacheRead": 45,
-          "cacheWrite": 45,
-          "output": 45
+          "nonCacheInput": 58.75,
+          "cacheRead": 58.75,
+          "cacheWrite": 58.75,
+          "output": 58.75
         },
         "requestedEffort": null,
         "references": [
@@ -14912,8 +14911,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.12343,
-        "creditBurnUsd": 3.185145,
+        "planAdjustedUsd": 1.860263,
+        "creditBurnUsd": 2.790394,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -15223,8 +15222,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.763227,
-        "creditBurnUsd": 2.644841,
+        "planAdjustedUsd": 1.306362,
+        "creditBurnUsd": 1.959543,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -15601,8 +15600,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.985245,
-        "creditBurnUsd": 1.477868,
+        "planAdjustedUsd": 0.873674,
+        "creditBurnUsd": 1.310511,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -15907,8 +15906,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.552293,
-        "creditBurnUsd": 0.82844,
+        "planAdjustedUsd": 0.499708,
+        "creditBurnUsd": 0.749562,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -16280,8 +16279,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.252187,
-        "creditBurnUsd": 0.378281,
+        "planAdjustedUsd": 0.227199,
+        "creditBurnUsd": 0.340798,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -16677,7 +16676,7 @@
         "publishedId": "mimo-v2-6-pro",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
         "release": "mimo-v2-6-pro",
         "publishedEffort": null,
@@ -16707,14 +16706,14 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.171453,
-        "creditBurnUsd": 0.25718,
+        "planAdjustedUsd": 0.169562,
+        "creditBurnUsd": 0.254343,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -16959,7 +16958,7 @@
         "publishedId": "mimo-v2-6-pro",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
         "release": "mimo-v2-6-pro",
         "publishedEffort": null,
@@ -16989,14 +16988,14 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.714536,
-        "creditBurnUsd": 2.571804,
+        "planAdjustedUsd": 1.695621,
+        "creditBurnUsd": 2.543432,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -17243,14 +17242,14 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.085687,
-        "creditBurnUsd": 0.12853,
+        "planAdjustedUsd": 0.076941,
+        "creditBurnUsd": 0.115412,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -17495,17 +17494,17 @@
         "publishedId": "nvidia-nemotron-3-ultra-550b-a55b",
         "effort": null,
         "effortBasis": "fixed",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "5b52def2-ac9b-4465-ad80-91ea8079e253",
         "release": "nemotron-3-ultra-550b-a55b",
         "publishedEffort": null
       },
       "taskCost": {
-        "planAdjustedUsd": 1.81767,
-        "creditBurnUsd": 2.726505,
+        "planAdjustedUsd": 1.615806,
+        "creditBurnUsd": 2.423709,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -17733,11 +17732,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.410811,
-        "creditBurnUsd": 0.616217,
+        "planAdjustedUsd": 0.514925,
+        "creditBurnUsd": 0.772388,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -17991,14 +17990,14 @@
         "harness": "Claude Code",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 26.5147,
-        "creditBurnUsd": 26.5147,
+        "planAdjustedUsd": 31.544047,
+        "creditBurnUsd": 31.544047,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -18243,7 +18242,7 @@
         "publishedId": "claude-fable-5-1",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "3e87c73e-a257-495e-9730-367a66229811",
         "release": "claude-fable-5-1",
         "publishedEffort": "max"
@@ -18268,14 +18267,14 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 13.051379,
-        "creditBurnUsd": 13.051379,
+        "planAdjustedUsd": 13.888543,
+        "creditBurnUsd": 13.888543,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -18515,11 +18514,11 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 26.820726,
-        "creditBurnUsd": 26.820726,
+        "planAdjustedUsd": 26.555914,
+        "creditBurnUsd": 26.555914,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -18529,10 +18528,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "max",
         "references": [
@@ -18847,7 +18846,7 @@
         "publishedId": "claude-opus-5-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "2f3c4dc9-a450-4303-8697-0237257cf08f",
         "release": "claude-opus-5-5",
         "publishedEffort": "max"
@@ -18870,7 +18869,7 @@
         "publishedId": "Opus 5.5 + claude-opus-5.5",
         "effort": "max",
         "harness": "Claude Code / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -18888,7 +18887,7 @@
             "harness": "Claude Code",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -18908,7 +18907,7 @@
             "precision": 75.3,
             "bugsFound": 73,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -18917,11 +18916,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 10.036202,
-        "creditBurnUsd": 10.036202,
+        "planAdjustedUsd": 11.099416,
+        "creditBurnUsd": 11.099416,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -19159,7 +19158,7 @@
         "publishedId": "claude-opus-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "b8fc61f7-5e9a-49e6-8547-6ac56db24627",
         "release": "claude-opus-5",
         "publishedEffort": "max"
@@ -19184,14 +19183,14 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 11.821496,
-        "creditBurnUsd": 11.821496,
+        "planAdjustedUsd": 11.336973,
+        "creditBurnUsd": 11.336973,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -19431,11 +19430,11 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 13.095838,
-        "creditBurnUsd": 13.095838,
+        "planAdjustedUsd": 12.935199,
+        "creditBurnUsd": 12.935199,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -19445,10 +19444,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "max",
         "references": [
@@ -19746,8 +19745,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 14.278936,
-        "creditBurnUsd": 14.278936,
+        "planAdjustedUsd": 14.64721,
+        "creditBurnUsd": 14.64721,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -19757,10 +19756,10 @@
         ],
         "exactTests": 1,
         "measuredPercent": {
-          "nonCacheInput": 15,
-          "cacheRead": 15,
-          "cacheWrite": 15,
-          "output": 15
+          "nonCacheInput": 18.75,
+          "cacheRead": 18.75,
+          "cacheWrite": 18.75,
+          "output": 18.75
         },
         "requestedEffort": "max",
         "references": [
@@ -20128,7 +20127,7 @@
         "publishedId": "anthropic/claude-sonnet-5.5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Claude Code",
         "identitySources": [
           "https://commandcode.ai/models/claude-sonnet-5-5",
@@ -20153,7 +20152,7 @@
         "publishedId": "Sonnet 5.5 + claude-sonnet-5.5",
         "effort": "max",
         "harness": "Claude Code / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -20171,7 +20170,7 @@
             "harness": "Claude Code",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -20191,7 +20190,7 @@
             "precision": 83.5,
             "bugsFound": 66,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -20200,11 +20199,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 6.680414,
-        "creditBurnUsd": 10.020621,
+        "planAdjustedUsd": 6.772063,
+        "creditBurnUsd": 10.158094,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -20442,7 +20441,7 @@
         "publishedId": "anthropic/claude-sonnet-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Claude Code",
         "identitySources": [
           "https://commandcode.ai/models/claude-sonnet-5",
@@ -20469,11 +20468,11 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 9.043635,
-        "creditBurnUsd": 9.043635,
+        "planAdjustedUsd": 11.535161,
+        "creditBurnUsd": 11.535161,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -20483,10 +20482,10 @@
         ],
         "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 50,
-          "cacheRead": 50,
-          "cacheWrite": 50,
-          "output": 50
+          "nonCacheInput": 86.25,
+          "cacheRead": 86.25,
+          "cacheWrite": 86.25,
+          "output": 86.25
         },
         "requestedEffort": "max",
         "references": [
@@ -20757,8 +20756,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 7.69335,
-        "creditBurnUsd": 7.69335,
+        "planAdjustedUsd": 7.730031,
+        "creditBurnUsd": 7.730031,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -20768,10 +20767,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "max",
         "references": [
@@ -21095,14 +21094,14 @@
         "harness": "Claude Code",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.274005,
-        "creditBurnUsd": 0.411007,
+        "planAdjustedUsd": 0.27513,
+        "creditBurnUsd": 0.412695,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -21349,11 +21348,11 @@
         "harness": "Claude Code",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.681588,
-        "creditBurnUsd": 1.681588,
+        "planAdjustedUsd": 1.942315,
+        "creditBurnUsd": 1.942315,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -21740,7 +21739,7 @@
         "publishedId": "gpt-6-astra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
         "release": "gpt-6-astra",
         "publishedEffort": "max"
@@ -21765,14 +21764,14 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 6.244667,
-        "creditBurnUsd": 6.244667,
+        "planAdjustedUsd": 5.881966,
+        "creditBurnUsd": 5.881966,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -22010,7 +22009,7 @@
         "publishedId": "GPT-6.3 Astra + gpt-6.3-astra",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -22028,7 +22027,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -22048,7 +22047,7 @@
             "precision": 74.2,
             "bugsFound": 144,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -22071,11 +22070,11 @@
         "effortBasis": "declared"
       },
       "taskCost": {
-        "planAdjustedUsd": 6.130936,
-        "creditBurnUsd": 6.130936,
+        "planAdjustedUsd": 6.467906,
+        "creditBurnUsd": 6.467906,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -22320,7 +22319,7 @@
         "publishedId": "gpt-6-2-astra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
         "release": "gpt-6-2-astra",
         "publishedEffort": "max"
@@ -22345,7 +22344,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "sciCode": {
         "value": 53.608247,
@@ -22362,11 +22361,11 @@
         "effortBasis": "assumed-route-maximum"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.997906,
-        "creditBurnUsd": 3.997906,
+        "planAdjustedUsd": 4.093999,
+        "creditBurnUsd": 4.093999,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -22604,7 +22603,7 @@
         "publishedId": "gpt-6-2-sol",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
         "release": "gpt-6-2-sol",
         "publishedEffort": "max"
@@ -22629,7 +22628,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "sciCode": {
         "value": 50.859107,
@@ -22646,11 +22645,11 @@
         "effortBasis": "assumed-route-maximum"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.01438,
-        "creditBurnUsd": 1.01438,
+        "planAdjustedUsd": 1.033103,
+        "creditBurnUsd": 1.033103,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -22888,7 +22887,7 @@
         "publishedId": "GPT-6.1 Sol + gpt-6.1-sol",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -22906,7 +22905,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -22926,7 +22925,7 @@
             "precision": 92.8,
             "bugsFound": 77,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -22935,11 +22934,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 1.272063,
-        "creditBurnUsd": 1.272063,
+        "planAdjustedUsd": 1.224502,
+        "creditBurnUsd": 1.224502,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -23186,14 +23185,14 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.961108,
-        "creditBurnUsd": 0.961108,
+        "planAdjustedUsd": 0.898671,
+        "creditBurnUsd": 0.898671,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -23438,7 +23437,7 @@
         "publishedId": "gpt-6-sol",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
         "release": "gpt-6-sol",
         "publishedEffort": "max"
@@ -23463,14 +23462,14 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.4658,
-        "creditBurnUsd": 2.4658,
+        "planAdjustedUsd": 2.099444,
+        "creditBurnUsd": 2.099444,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -23708,7 +23707,7 @@
         "publishedId": "gpt-6-luna",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
         "release": "gpt-6-luna",
         "publishedEffort": "max"
@@ -23731,7 +23730,7 @@
         "publishedId": "GPT-6 Luna + gpt-6-luna",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -23749,7 +23748,7 @@
             "harness": "Codex CLI",
             "runs": 5,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -23769,7 +23768,7 @@
             "precision": 84.6,
             "bugsFound": 11,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -23778,11 +23777,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.101304,
-        "creditBurnUsd": 0.151956,
+        "planAdjustedUsd": 0.093483,
+        "creditBurnUsd": 0.140225,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -24022,11 +24021,11 @@
         "harness": "Codex CLI",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 4.084235,
-        "creditBurnUsd": 6.126353,
+        "planAdjustedUsd": 3.551253,
+        "creditBurnUsd": 5.326879,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -24034,12 +24033,12 @@
           "cacheWrite",
           "output"
         ],
-        "exactTests": 6,
+        "exactTests": 5,
         "measuredPercent": {
-          "nonCacheInput": 60,
-          "cacheRead": 60,
-          "cacheWrite": 60,
-          "output": 60
+          "nonCacheInput": 63.75,
+          "cacheRead": 63.75,
+          "cacheWrite": 63.75,
+          "output": 63.75
         },
         "requestedEffort": "max",
         "references": [
@@ -24353,7 +24352,7 @@
         "publishedId": "gpt-5-6-terra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "bcf8db0a-3bb6-4d82-9516-0f57370c85a6",
         "release": "gpt-5-6-terra",
         "publishedEffort": "max"
@@ -24378,14 +24377,14 @@
         "harness": "Codex CLI",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.734902,
-        "creditBurnUsd": 3.734902,
+        "planAdjustedUsd": 3.089076,
+        "creditBurnUsd": 3.089076,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -24625,14 +24624,14 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 0.220842,
-        "creditBurnUsd": 0.331263,
+        "planAdjustedUsd": 0.250629,
+        "creditBurnUsd": 0.375944,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -24860,8 +24859,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 3.459585,
-        "creditBurnUsd": 3.459585,
+        "planAdjustedUsd": 3.747924,
+        "creditBurnUsd": 3.747924,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -24871,10 +24870,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "xhigh",
         "references": [
@@ -24892,7 +24891,6 @@
           "gpt-6-astra-xhigh",
           "gpt-6-luna-xhigh",
           "gpt-6-sol",
-          "gpt-6-sol-xhigh",
           "gpt-oss-120b",
           "gpt-oss-20b"
         ]
@@ -25188,8 +25186,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.3964,
-        "creditBurnUsd": 1.3964,
+        "planAdjustedUsd": 1.278976,
+        "creditBurnUsd": 1.278976,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -25588,8 +25586,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.395993,
-        "creditBurnUsd": 0.395993,
+        "planAdjustedUsd": 0.472712,
+        "creditBurnUsd": 0.472712,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -25621,7 +25619,6 @@
           "gpt-6-astra-high",
           "gpt-6-luna-high",
           "gpt-6-sol",
-          "gpt-6-sol-high",
           "gpt-oss-120b",
           "gpt-oss-20b"
         ]
@@ -25719,8 +25716,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.894873,
-        "creditBurnUsd": 1.894873,
+        "planAdjustedUsd": 1.685183,
+        "creditBurnUsd": 1.685183,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -25730,10 +25727,10 @@
         ],
         "exactTests": 1,
         "measuredPercent": {
-          "nonCacheInput": 15,
-          "cacheRead": 15,
-          "cacheWrite": 15,
-          "output": 15
+          "nonCacheInput": 18.75,
+          "cacheRead": 18.75,
+          "cacheWrite": 18.75,
+          "output": 18.75
         },
         "requestedEffort": "xhigh",
         "references": [
@@ -26112,7 +26109,7 @@
         "publishedId": "google/gemini-4-carbon",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/gemini-4-carbon",
@@ -26139,7 +26136,7 @@
         "harness": "Antigravity CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "aaLcr": {
         "value": 79.333333,
@@ -26149,11 +26146,11 @@
         "effortBasis": "declared"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.585182,
-        "creditBurnUsd": 3.877773,
+        "planAdjustedUsd": 2.565378,
+        "creditBurnUsd": 3.848067,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -26393,7 +26390,7 @@
         "harness": "Antigravity CLI",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "sciCode": {
         "value": 58.075601,
@@ -26410,11 +26407,11 @@
         "effortBasis": "assumed-route-maximum"
       },
       "taskCost": {
-        "planAdjustedUsd": 6.444838,
-        "creditBurnUsd": 6.444838,
+        "planAdjustedUsd": 5.697119,
+        "creditBurnUsd": 5.697119,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -26659,7 +26656,7 @@
         "publishedId": "Gemini 4 Argon",
         "effort": "high",
         "effortBasis": "published-protocol",
-        "capturedAt": "2026-12-17T13:41:56.391Z",
+        "capturedAt": "2026-12-17T14:20:46.499Z",
         "harness": "Antigravity",
         "edition": "December 16, 2026",
         "identitySources": [
@@ -26686,14 +26683,14 @@
         "harness": "Antigravity CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.530825,
-        "creditBurnUsd": 3.530825,
+        "planAdjustedUsd": 3.819146,
+        "creditBurnUsd": 3.819146,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -26931,7 +26928,7 @@
         "publishedId": "gemini-3-8-flash",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
         "release": "gemini-3-8-flash",
         "publishedEffort": "high"
@@ -26954,7 +26951,7 @@
         "publishedId": "Gemini 3.8 Flash + gemini-3.8-flash",
         "effort": "high",
         "harness": "Antigravity CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -26972,7 +26969,7 @@
             "harness": "Antigravity CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -26992,7 +26989,7 @@
             "precision": 68.4,
             "bugsFound": 26,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -27001,11 +26998,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 4.028964,
-        "creditBurnUsd": 6.043446,
+        "planAdjustedUsd": 4.977805,
+        "creditBurnUsd": 7.466708,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -27245,11 +27242,11 @@
         "harness": "Gemini CLI (retired) + model-pinning gateway",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.236968,
-        "creditBurnUsd": 1.855452,
+        "planAdjustedUsd": 1.165444,
+        "creditBurnUsd": 1.748166,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -27259,10 +27256,10 @@
         ],
         "exactTests": 1,
         "measuredPercent": {
-          "nonCacheInput": 5,
-          "cacheRead": 5,
-          "cacheWrite": 5,
-          "output": 35
+          "nonCacheInput": 11.875,
+          "cacheRead": 11.875,
+          "cacheWrite": 11.875,
+          "output": 56.25
         },
         "requestedEffort": "high",
         "references": [
@@ -27563,8 +27560,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 4.341147,
-        "creditBurnUsd": 4.341147,
+        "planAdjustedUsd": 5.951395,
+        "creditBurnUsd": 5.951395,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -27574,10 +27571,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "high",
         "references": [
@@ -27882,8 +27879,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 4.607824,
-        "creditBurnUsd": 4.607824,
+        "planAdjustedUsd": 5.786785,
+        "creditBurnUsd": 5.786785,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -27893,10 +27890,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "high",
         "references": [
@@ -28201,11 +28198,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.692902,
-        "creditBurnUsd": 0.692902,
+        "planAdjustedUsd": 1.015789,
+        "creditBurnUsd": 1.015789,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -28440,11 +28437,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.208445,
-        "creditBurnUsd": 0.208445,
+        "planAdjustedUsd": 0.340153,
+        "creditBurnUsd": 0.340153,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -28679,8 +28676,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 10.586203,
-        "creditBurnUsd": 10.586203,
+        "planAdjustedUsd": 9.898286,
+        "creditBurnUsd": 9.898286,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -29083,11 +29080,11 @@
         "harness": "Muse Code / Meta API",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 4.560546,
-        "creditBurnUsd": 4.560546,
+        "planAdjustedUsd": 3.80036,
+        "creditBurnUsd": 3.80036,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -29402,7 +29399,7 @@
         "publishedId": "Muse Ember 1.1 + muse-ember-1.1",
         "effort": "max",
         "harness": "Muse Code / Meta API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -29420,7 +29417,7 @@
             "harness": "Muse Code / Meta API",
             "runs": 5,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -29440,7 +29437,7 @@
             "precision": 56.3,
             "bugsFound": 103,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -29449,11 +29446,11 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 0.051515,
-        "creditBurnUsd": 0.077273,
+        "planAdjustedUsd": 0.044135,
+        "creditBurnUsd": 0.066203,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -29681,11 +29678,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.090624,
-        "creditBurnUsd": 0.135936,
+        "planAdjustedUsd": 0.076679,
+        "creditBurnUsd": 0.115019,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -29939,14 +29936,14 @@
         "harness": "Muse Code / Meta API",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 1.590521,
-        "creditBurnUsd": 2.385781,
+        "planAdjustedUsd": 1.801887,
+        "creditBurnUsd": 2.702831,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -30179,8 +30176,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 1.177117,
-        "creditBurnUsd": 1.765676,
+        "planAdjustedUsd": 1.281781,
+        "creditBurnUsd": 1.922671,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -30502,7 +30499,7 @@
         "publishedId": "Muse Spark 1.2 + muse-spark-1.2",
         "effort": "xhigh",
         "harness": "Claude Code / Meta API / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -30520,7 +30517,7 @@
             "harness": "Claude Code / Meta API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -30540,7 +30537,7 @@
             "precision": 48.5,
             "bugsFound": 65,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -30549,8 +30546,8 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 1.399229,
-        "creditBurnUsd": 2.098844,
+        "planAdjustedUsd": 1.346823,
+        "creditBurnUsd": 2.020235,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -30560,10 +30557,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "xhigh",
         "references": [
@@ -30856,8 +30853,8 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 2.460922,
-        "creditBurnUsd": 2.460922,
+        "planAdjustedUsd": 2.684609,
+        "creditBurnUsd": 2.684609,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -30867,10 +30864,10 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "xhigh",
         "references": [
@@ -31187,7 +31184,7 @@
         "publishedId": "grok-4-7",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "59627802-1546-422c-9a65-65b61c022d36",
         "release": "grok-4-7",
         "publishedEffort": "xhigh"
@@ -31212,14 +31209,14 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 5.181026,
-        "creditBurnUsd": 7.771539,
+        "planAdjustedUsd": 5.606527,
+        "creditBurnUsd": 8.40979,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -31457,7 +31454,7 @@
         "publishedId": "xai/grok-4.6",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:59.032Z",
+        "capturedAt": "2026-12-17T14:20:46.777Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/grok-4-6",
@@ -31484,14 +31481,14 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 3.119979,
-        "creditBurnUsd": 4.679968,
+        "planAdjustedUsd": 2.680815,
+        "creditBurnUsd": 4.021223,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -31731,11 +31728,11 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.909543,
-        "creditBurnUsd": 4.364314,
+        "planAdjustedUsd": 2.780624,
+        "creditBurnUsd": 4.170936,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -31745,14 +31742,13 @@
         ],
         "exactTests": 4,
         "measuredPercent": {
-          "nonCacheInput": 35,
-          "cacheRead": 35,
-          "cacheWrite": 35,
-          "output": 35
+          "nonCacheInput": 56.25,
+          "cacheRead": 56.25,
+          "cacheWrite": 56.25,
+          "output": 56.25
         },
         "requestedEffort": "high",
         "references": [
-          "grok-4-6",
           "grok-4-6-xhigh",
           "grok-4-7-high"
         ]
@@ -32058,7 +32054,7 @@
         "publishedId": "mistral-large-4",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T13:41:56.270Z",
+        "capturedAt": "2026-12-17T14:20:46.376Z",
         "modelUuid": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
         "release": "mistral-large-4",
         "publishedEffort": "high"
@@ -32083,14 +32079,14 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T13:41:56.818Z"
+        "capturedAt": "2026-12-17T14:20:46.924Z"
       },
       "taskCost": {
-        "planAdjustedUsd": 2.705678,
-        "creditBurnUsd": 4.058517,
+        "planAdjustedUsd": 1.975855,
+        "creditBurnUsd": 2.963782,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -32333,7 +32329,7 @@
         "publishedId": "Ergo 1.0 + amazon-ergo-1.0",
         "effort": "default",
         "harness": "OpenCode 2 / OpenRouter / Kodus balanced",
-        "capturedAt": "2026-12-17T13:41:56.818Z",
+        "capturedAt": "2026-12-17T14:20:46.924Z",
         "components": [
           {
             "source": "bughunt",
@@ -32351,7 +32347,7 @@
             "harness": "OpenCode 2 / OpenRouter",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:41:56.818Z"
+            "capturedAt": "2026-12-17T14:20:46.924Z"
           },
           {
             "source": "codereviewbench",
@@ -32371,7 +32367,7 @@
             "precision": 82.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T13:41:56.438Z"
+            "capturedAt": "2026-12-17T14:20:46.522Z"
           }
         ],
         "identitySources": [
@@ -32380,8 +32376,8 @@
         ]
       },
       "taskCost": {
-        "planAdjustedUsd": 1.042561,
-        "creditBurnUsd": 1.563841,
+        "planAdjustedUsd": 1.045472,
+        "creditBurnUsd": 1.568208,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -33034,8 +33030,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.785619,
-        "creditBurnUsd": 1.178428,
+        "planAdjustedUsd": 0.730717,
+        "creditBurnUsd": 1.096075,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -33345,8 +33341,8 @@
       },
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.342346,
-        "creditBurnUsd": 0.513519,
+        "planAdjustedUsd": 0.350187,
+        "creditBurnUsd": 0.52528,
         "tokenBasis": "estimated_model_task_tokens",
         "estimatedBuckets": [
           "nonCacheInput",
@@ -33651,11 +33647,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.901305,
-        "creditBurnUsd": 1.351958,
+        "planAdjustedUsd": 1.223529,
+        "creditBurnUsd": 1.835294,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
@@ -33890,11 +33886,11 @@
       "reference": null,
       "historicalCatalogueIntelligence": null,
       "taskCost": {
-        "planAdjustedUsd": 0.206152,
-        "creditBurnUsd": 0.309228,
+        "planAdjustedUsd": 0.261415,
+        "creditBurnUsd": 0.392122,
         "tokenBasis": "observed_model_task_tokens",
         "estimatedBuckets": [],
-        "exactTests": 9,
+        "exactTests": 8,
         "measuredPercent": {
           "nonCacheInput": 100,
           "cacheRead": 100,
