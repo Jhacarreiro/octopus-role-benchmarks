@@ -21,7 +21,7 @@ export function flightText(html){
   }
   return parts.join('');
 }
-const fields=['intelligenceIndex','intelligenceIndexIsEstimated','scicode','hle','gpqa','lcr','gdpval','briefcaseElo','automationBenchPartialScore','gdpPdfAllPass','terminalBench40','frontierCode20','hleDiamond','terminalBenchScience','critptAgenticHard','omniscience'];
+const fields=['intelligenceIndex','intelligenceIndexIsEstimated','scicode','hle','gpqa','lcr','gdpval','briefcaseElo','automationBenchPartialScore','gdpPdfAllPass','terminalBench40','terminalBench41','frontierCode20','hleDiamond','terminalBenchScience','critptAgenticHard','omniscience'];
 function canonical(value){
   if(Array.isArray(value))return value.map(canonical);
   if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])]));

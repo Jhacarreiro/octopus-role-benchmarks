@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "snapshotDate": "2026-12-17",
-  "generatedAt": "2026-12-17T13:05:21.645Z",
+  "generatedAt": "2026-12-17T13:41:53.590Z",
   "policySchemaVersion": 23,
   "applyAutomatically": false,
   "scope": "regenerate-full-portfolio",
@@ -132,12 +132,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 36,
+        "visitedNodes": 39,
         "initialCostUsd": 34.447373,
         "optimizedCostUsd": 28.454687,
         "savingPercent": 17.396642,
-        "positivePointLoss": 2.664941,
-        "meanPositivePointLoss": 0.333118,
+        "positivePointLoss": 2.866962,
+        "meanPositivePointLoss": 0.35837,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -158,13 +158,13 @@
             "role": "implementer-heavy",
             "from": "Gemini 4 Neon",
             "to": "Gemini 4 Carbon",
-            "initialQuality": 54.374709,
-            "quality": 52.642604,
-            "pointLoss": 1.732105,
+            "initialQuality": 54.98077,
+            "quality": 53.046644,
+            "pointLoss": 1.934126,
             "initialCostUsd": 6.444838,
             "costUsd": 2.585182,
             "savingPercent": 59.887557,
-            "requiredSavingPercent": 43.302625,
+            "requiredSavingPercent": 48.35315,
             "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
@@ -192,12 +192,12 @@
           },
           "implementer": {
             "model": "Claude Sonnet 5.5",
-            "quality": 53.405374,
+            "quality": 54.087192,
             "costUsd": 6.680414
           },
           "implementer-heavy": {
             "model": "Gemini 4 Neon",
-            "quality": 54.374709,
+            "quality": 54.98077,
             "costUsd": 6.444838
           },
           "synthesizer": {
@@ -377,12 +377,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 232,
+        "visitedNodes": 465,
         "initialCostUsd": 20.812589,
-        "optimizedCostUsd": 11.666354,
-        "savingPercent": 43.945685,
-        "positivePointLoss": 16.932759,
-        "meanPositivePointLoss": 2.116595,
+        "optimizedCostUsd": 10.793996,
+        "savingPercent": 48.137177,
+        "positivePointLoss": 21.385392,
+        "meanPositivePointLoss": 2.673174,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -402,44 +402,44 @@
           {
             "role": "strategist",
             "from": "Qwen 4 Max",
-            "to": "Muse Ember 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 55.416954,
-            "quality": 50.939159,
-            "pointLoss": 4.477795,
+            "quality": 49.938961,
+            "pointLoss": 5.477993,
             "initialCostUsd": 2.457075,
-            "costUsd": 0.051515,
-            "savingPercent": 97.903388,
-            "requiredSavingPercent": 44.77795,
-            "observedIntelligence": 40.76129367865,
-            "roleEvidence": "valid"
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 54.77993,
+            "observedIntelligence": null,
+            "roleEvidence": "estimated"
           },
           {
             "role": "implementer",
             "from": "Kimi K3.1 Pro",
-            "to": "MiniMax M4",
-            "initialQuality": 46.00305,
-            "quality": 41.768303,
-            "pointLoss": 4.234747,
+            "to": "DeepSeek V4.1 Flash (latest)",
+            "initialQuality": 46.457596,
+            "quality": 40.190414,
+            "pointLoss": 6.267182,
             "initialCostUsd": 2.454133,
-            "costUsd": 1.158184,
-            "savingPercent": 52.806802,
-            "requiredSavingPercent": 42.34747,
-            "observedIntelligence": 46.6982704751241,
-            "roleEvidence": "estimated"
+            "costUsd": 0.285826,
+            "savingPercent": 88.353282,
+            "requiredSavingPercent": 62.67182,
+            "observedIntelligence": 40.6424255197576,
+            "roleEvidence": "valid"
           },
           {
             "role": "synthesizer",
             "from": "Muse Wonder",
-            "to": "SubQ Savant 1.4",
+            "to": "Muse Ember 1.1",
             "initialQuality": 44.0725,
-            "quality": 40.5275,
-            "pointLoss": 3.545,
+            "quality": 39.1075,
+            "pointLoss": 4.965,
             "initialCostUsd": 4.560546,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 35.45,
-            "observedIntelligence": null,
-            "roleEvidence": "estimated"
+            "costUsd": 0.051515,
+            "savingPercent": 98.870413,
+            "requiredSavingPercent": 49.65,
+            "observedIntelligence": 40.76129367865,
+            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
@@ -465,12 +465,12 @@
           },
           "implementer": {
             "model": "Kimi K3.1 Pro",
-            "quality": 46.00305,
+            "quality": 46.457596,
             "costUsd": 2.454133
           },
           "implementer-heavy": {
             "model": "Gemini 4 Carbon",
-            "quality": 52.642604,
+            "quality": 53.046644,
             "costUsd": 2.585182
           },
           "synthesizer": {

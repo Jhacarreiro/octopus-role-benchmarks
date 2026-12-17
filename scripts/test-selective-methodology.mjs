@@ -22,6 +22,7 @@ const inputs=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/202
 inputs.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
 inputs.reviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-review-boards.json')));
 inputs.codeReviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-17-code-review-boards.json')));
+for(const o of inputs.observations)if(o.terminalBench41===undefined&&o.terminalBench40!=null)o.terminalBench41=o.terminalBench40;
 const config=JSON.parse(fs.readFileSync(path.join(root,'config/roles-v10.json')));
 const policy=JSON.parse(fs.readFileSync(path.join(root,'config/lineup-policy.json')));
 // The same questions and unit prices can produce different task costs. AA's
@@ -220,6 +221,7 @@ for(const [version,terminal,field] of [['5.0.2','4.1','terminalBench41'],['5.12.
   assert.equal(intelligenceEvidence(row),'versioned-source-complete-suite');
   assert.equal(row.intelligenceIndex,42);
   assert.equal(row.terminalBench40,.8,'The independently versioned role metric keeps its original score');
+  if(field==='terminalBench41')assert.equal(row.terminalBench41,0,'Terminal-Bench 4.1 parses independently of 4.0');
   assert.equal(row.intelligenceIndexEvaluations.find(e=>e.sourceField===field).score,0);
 }
 for(const row of [{...scalar,terminalBench41:null},{...scalar,terminalBench41:33},{...scalar,intelligenceIndexIsEstimated:true},{...scalar,intelligenceIndexEvaluations:[]}]){
@@ -245,8 +247,8 @@ assert.throws(()=>validateRoleSnapshot(forged,config),/Intelligence evidence/);
 assert.equal(normalizeObservation(1500,config.benchmarks.briefcase),50);
 assert.equal(normalizeObservation(-100,config.benchmarks.omniscience),0);
 assert.equal(normalizeObservation(0,config.benchmarks.omniscience),50);
-assert.throws(()=>normalizeObservation(45,config.benchmarks.terminalBench40),/Out-of-scale/);
-const corrupt=structuredClone(inputs);corrupt.observations[0].terminalBench40=45;
+assert.throws(()=>normalizeObservation(45,config.benchmarks.terminalBench41),/Out-of-scale/);
+const corrupt=structuredClone(inputs);corrupt.observations[0].terminalBench41=45;
 assert.throws(()=>build(corrupt),/Out-of-scale/,'Scale corruption is an integrity failure');
 const olderIndex=structuredClone(inputs);const older=olderIndex.observations.find(r=>Number.isFinite(r.intelligenceIndex));older.intelligenceIndexVersion='4.3';
 assert.equal(build(olderIndex).models.find(m=>m.aaModel?.slug===older.slug).aaModel.intelligenceIndex,null,'Old Intelligence cannot enter v5 eligibility');
@@ -311,11 +313,11 @@ for(const name of ['Step 3.7 Flash','Claude Haiku 4.5']){
   const hybrid=snapshot.models.find(m=>m.name===name),measured=measuredOnly.models.find(m=>m.name===name);
   assert.ok(hybrid.aaModel,'Partial measured identity must remain intact');
   assert.equal(hybrid.aaModel.intelligenceIndex,null,'Analogy Intelligence must not be stored as an AA observation');
-  assert.equal(hybrid.benchmarks.terminalBench40,undefined,'Missing observed benchmark stays missing');
+  assert.equal(hybrid.benchmarks.terminalBench41,undefined,'Missing observed benchmark stays missing');
   assert.deepEqual(hybrid.roleScores.implementer.observedRole,measured.roleScores.implementer,'Original partial score remains recoverable');
   assert.ok(hybrid.roleScores.implementer.rankingQuality>=measured.roleScores.implementer.scoreRange.lower,'Known observed contribution cannot be erased by the haircut');
 }
-const completedTarget=structuredClone(inputs);completedTarget.observations.find(r=>r.slug==='step-3-7-flash').terminalBench40=.2;
+const completedTarget=structuredClone(inputs);completedTarget.observations.find(r=>r.slug==='step-3-7-flash').terminalBench41=.2;
 completedTarget.observations.find(r=>r.slug==='step-3-7-flash').hleDiamond=.35;
 completedTarget.observations.find(r=>r.slug==='step-3-7-flash').frontierCode20=.25;
 assert.equal(build(completedTarget).models.find(m=>m.name==='Step 3.7 Flash').roleScores.implementer.status,'valid','A new complete observed role supersedes its analogy');
@@ -338,7 +340,7 @@ const missingAnchor=structuredClone(inputs);missingAnchor.observations=missingAn
 assert.equal(build(missingAnchor).models.find(m=>m.name===prime.name).approximation,undefined,'Missing source is not another proxy opportunity');
 const badEstimate=structuredClone(snapshot);badEstimate.models.find(m=>m.name===prime.name).roleScores.implementer.rankingQuality=99;
 assert.throws(()=>validateRoleSnapshot(badEstimate,config),/approximation/);
-const fakeRaw=structuredClone(snapshot);fakeRaw.models.find(m=>m.name===prime.name).benchmarks.terminalBench40=90;
+const fakeRaw=structuredClone(snapshot);fakeRaw.models.find(m=>m.name===prime.name).benchmarks.terminalBench41=90;
 assert.throws(()=>validateRoleSnapshot(fakeRaw,config),/approximation/);
 const badSecurity=structuredClone(config);badSecurity.approximations.recipes[0].roles.push('security-reviewer');
 assert.throws(()=>build(inputs,badSecurity),/evidence or role/);

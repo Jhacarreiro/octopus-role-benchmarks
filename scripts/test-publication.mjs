@@ -12,6 +12,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/20
 fixture.deepsecBenchAA=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-deepsecbench-aa.json')));
 fixture.reviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-14-review-boards.json')));
 fixture.codeReviewBoards=JSON.parse(fs.readFileSync(path.join(root,'methodology/fixtures/2026-12-17-code-review-boards.json')));
+for(const o of fixture.observations)if(o.terminalBench41===undefined&&o.terminalBench40!=null)o.terminalBench41=o.terminalBench40;
 const files=['data/catalogue-assessment.json','site/data/catalogue-assessment.json','data/latest.json',`data/${fixture.generatedAt.slice(0,10)}.json`,'site/data/latest.json','site/data/lineups.json','data/lineup-opportunities.json','site/data/octopus-routing.json','data/deployment-validation.json'];
 const hash=rel=>fs.existsSync(path.join(root,rel))?crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex'):null;
 const before=files.map(hash),temp=fs.mkdtempSync(path.join(os.tmpdir(),'benchmark-publication-'));

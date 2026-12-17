@@ -9,7 +9,7 @@ const review=data.securityReviewSources?prepareReview(data.securityReviewSources
 const sources={
   briefcase:'aa-briefcase',gdpPdfAllPass:'gdp-pdf',lcr:'artificial-analysis-long-context-reasoning',
   hleDiamond:'hle-diamond',automationBenchPartialScore:'automationbench-aa',
-  omniscience:'omniscience',terminalBench40:'terminalbench-4-0',scicode:'scicode',
+  omniscience:'omniscience',terminalBench40:'terminalbench-4-0',terminalBench41:'terminalbench-4-1',scicode:'scicode',
   cyberIndex:'artificial-analysis-cyber-index',deepsecBenchAA:'deepsecbench-aa',securityReview:'deepsecbench-aa'
 };
 const keys=[...new Set(data.roles.flatMap(r=>Object.keys(r.weights??{})))];

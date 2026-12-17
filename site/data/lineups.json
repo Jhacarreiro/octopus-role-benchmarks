@@ -1,7 +1,7 @@
 {
   "schemaVersion": 23,
   "snapshotDate": "2026-12-17",
-  "generatedAt": "2026-12-17T13:05:21.645Z",
+  "generatedAt": "2026-12-17T13:41:53.590Z",
   "policy": {
     "latestGenerationOnly": false,
     "roleCandidateScope": "all-active-after-price",
@@ -146,10 +146,10 @@
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
           "DeepSeek V4.1 Flash Ultrafast",
-          "SubQ Savant 1.4",
           "Muse Ember 1.1",
           "Ergo 1.0",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Grok 4.6",
           "Qwen 3.8 Max 0902",
           "Qwen 3.8 Max Prime",
@@ -211,27 +211,27 @@
           "Claude Fable 5.2",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
-          "SubQ Savant 1.4",
-          "Claude Haiku 5.5",
-          "Step 5",
-          "MiniMax M4",
-          "Muse Wonder",
           "Claude Opus 5",
           "Tencent Hy4",
-          "GLM-5.4",
-          "Tencent Hy4 Preview",
-          "Muse Ember",
-          "GLM-5.3",
-          "Fugu Ultra",
-          "Qwen 4 Max",
-          "Claude Fable 5.1",
-          "Qwen 3.8 Max",
+          "SubQ Savant 1.4",
           "Muse Ember 1.1",
+          "Claude Haiku 5.5",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
-          "Ergo 1.0",
+          "Step 5",
+          "MiniMax M4",
           "DeepSeek V4.1 Flash Ultrafast",
+          "Qwen 4 Max",
+          "GLM-5.4",
+          "Muse Wonder",
+          "Tencent Hy4 Preview",
+          "Muse Ember",
+          "Ergo 1.0",
+          "GLM-5.3",
+          "Fugu Ultra",
+          "Claude Fable 5.1",
+          "Qwen 3.8 Max",
           "Grok 4.6",
           "Claude Sonnet 5",
           "MiMo V2.6 Flash",
@@ -277,6 +277,7 @@
           "Claude Fable 5.2",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
+          "Qwen 4 Max",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
@@ -296,7 +297,6 @@
           "Grok 4.6",
           "GLM-5.4",
           "Step 5",
-          "Qwen 4 Max",
           "Claude Opus 5",
           "Qwen 3.8 Flash",
           "Qwen 3.8 Max",
@@ -344,9 +344,9 @@
           "Claude Haiku 4.5"
         ],
         "implementer": [
+          "GPT-6.3 Astra",
           "Claude Fable 5.2",
           "GPT-6.2 Astra",
-          "GPT-6.3 Astra",
           "Gemini 4 Neon",
           "Gemini 4 Carbon",
           "Claude Opus 5.5",
@@ -354,48 +354,48 @@
           "Claude Sonnet 5.5",
           "Kimi K3.1 Pro",
           "Claude Fable 5.1",
-          "Gemini 4 Argon",
           "MiniMax M4",
+          "Gemini 4 Argon",
           "Claude Opus 5",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash (latest)",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash Fast (latest)",
+          "DeepSeek V4.1 Flash Ultrafast",
           "Qwen 4 Max",
+          "GLM-5.4",
+          "Ergo 1.0",
           "Step 5",
           "Tencent Hy4",
+          "Muse Ember",
           "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Wonder",
-          "Muse Ember",
           "Qwen 3.8 Max 0902",
           "Qwen 3.8 Max Prime",
           "Tencent Hy4 Preview",
           "GLM-5.3",
           "Muse Spark 1.3",
-          "GLM-5.4",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Fugu Ultra",
           "Grok 4.7",
-          "Qwen 3.8 Omni Flash",
-          "Qwen 3.8 Flash",
+          "Ling 3.1 Flash 1019",
           "GLM-5.3 Flash",
           "GLM-5.3 FlashX",
           "Ling 3.1 Flash",
-          "Ling 3.1 Flash 1019",
+          "Qwen 3.8 Omni Flash",
+          "Qwen 3.8 Flash",
           "MiniMax M3.1 Flash",
-          "DeepSeek V4.1 Flash (latest)",
-          "DeepSeek V4.1 Flash 1214",
-          "DeepSeek V4.1 Flash Fast (latest)",
-          "DeepSeek V4.1 Flash Ultrafast",
-          "Muse Ember 1.1",
-          "Gemini 3.8 Flash",
           "MiMo V2.6 Flash",
+          "Gemini 3.8 Flash",
           "Inkling 2 Small",
           "Mistral Large 4",
-          "Ergo 1.0",
           "Grok 4.6",
           "Tencent Hy4 Flash",
           "Kimi K3",
-          "DeepSeek V4 Pro (latest)",
           "Claude Sonnet 5",
+          "DeepSeek V4 Pro (latest)",
           "DeepSeek V4 Flash Vision (exp)",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -411,30 +411,37 @@
           "LongCat 2.0",
           "Beam 1.0 Contributor",
           "Inkling Small",
+          "Inkling",
           "Nemotron 3.5 Super VL",
           "Ornith 1.5 122B",
-          "Inkling",
           "Nemotron 3 Ultra"
         ],
         "implementer-heavy": [
-          "Claude Fable 5.2",
           "GPT-6.3 Astra",
-          "Claude Opus 5.5",
-          "GPT-6.2 Astra",
+          "Claude Fable 5.2",
           "Gemini 4 Neon",
+          "GPT-6.2 Astra",
           "Claude Sonnet 5.5",
+          "Claude Opus 5.5",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
           "Kimi K3.1 Pro",
-          "Claude Fable 5.1",
           "MiniMax M4",
+          "Claude Fable 5.1",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash (latest)",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash Fast (latest)",
+          "DeepSeek V4.1 Flash Ultrafast",
           "Claude Opus 5",
           "Gemini 4 Argon",
+          "Ergo 1.0",
+          "GLM-5.4",
           "Qwen 4 Max",
-          "Step 5",
           "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
+          "Step 5",
           "Tencent Hy4",
           "Muse Wonder",
           "Qwen 3.8 Max 0902",
@@ -444,24 +451,17 @@
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
-          "Grok 4.7",
-          "GLM-5.4",
           "Fugu Ultra",
+          "Grok 4.7",
           "Qwen 3.8 Omni Flash",
           "Qwen 3.8 Flash",
           "Ling 3.1 Flash 1019",
           "Ling 3.1 Flash",
-          "Muse Ember 1.1",
-          "DeepSeek V4.1 Flash (latest)",
-          "DeepSeek V4.1 Flash 1214",
-          "DeepSeek V4.1 Flash Fast (latest)",
-          "DeepSeek V4.1 Flash Ultrafast",
           "GLM-5.3 Flash",
           "GLM-5.3 FlashX",
           "MiniMax M3.1 Flash",
           "MiMo V2.6 Flash",
           "Inkling 2 Small",
-          "Ergo 1.0",
           "Grok 4.6",
           "Mistral Large 4",
           "Tencent Hy4 Flash",
@@ -474,9 +474,9 @@
           "DeepSeek V4 Flash Fast",
           "Step 3.7 Flash",
           "Claude Haiku 4.5",
-          "Muse Spark 1.2",
           "Flint 1.1",
           "Qwen 3.8 27B",
+          "Muse Spark 1.2",
           "Qwen 3.8 Max",
           "Inkling 2 Mini",
           "Muse Spark Open",
@@ -506,7 +506,6 @@
           "Claude Opus 5",
           "Muse Spark 1.3",
           "MiniMax M4",
-          "SubQ Savant 1.4",
           "Grok 4.7",
           "Kimi K3",
           "Inkling 2 Small",
@@ -518,6 +517,7 @@
           "Grok 4.6",
           "Qwen 3.8 Max 0902",
           "Qwen 3.8 Max Prime",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
           "Ergo 1.0",
@@ -639,8 +639,8 @@
       "candidateFamilies": 24,
       "priceFilter": null,
       "familyCount": 4,
-      "totalRoleQuality": 526.172,
-      "totalBalanced": 621.185,
+      "totalRoleQuality": 527.435,
+      "totalBalanced": 618.039,
       "placementInversionCost": 267.652999,
       "placementInversionCount": 19,
       "pureBalancedOptimum": null,
@@ -676,25 +676,25 @@
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "gpt-6-2-astra",
               "gemini-4-carbon",
+              "gpt-6-2-astra",
               "gpt-6-2-sol"
             ],
             "evidenceIds": [
               "aa:gemini-4-neon",
-              "aa:gpt-6-2-astra",
               "aa:gemini-4-carbon",
+              "aa:gpt-6-2-astra",
               "aa:gpt-6-2-sol"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+                "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -723,16 +723,30 @@
                 "briefcase": 59.5695,
                 "gdpPdfAllPass": 28,
                 "automationBenchPartialScore": 79.338044,
-                "terminalBench40": 63.636364,
                 "omniscience": 77.383333,
                 "frontierCode20": 44.41053,
                 "hleDiamond": 71.3,
-                "critptAgenticHard": 60.5
+                "critptAgenticHard": 60.5,
+                "terminalBench41": 65.151515
               },
               "seedIdentities": [
                 "gemini-4-neon"
               ],
               "anchors": [
+                {
+                  "slug": "gemini-4-carbon",
+                  "distance": 2.769099,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "omniscience",
+                    "frontierCode20",
+                    "hleDiamond",
+                    "critptAgenticHard",
+                    "terminalBench41"
+                  ]
+                },
                 {
                   "slug": "gpt-6-2-astra",
                   "distance": 2.791399,
@@ -740,39 +754,25 @@
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
-                  ]
-                },
-                {
-                  "slug": "gemini-4-carbon",
-                  "distance": 2.832231,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "omniscience",
-                    "frontierCode20",
-                    "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "gpt-6-2-sol",
-                  "distance": 4.28504,
+                  "distance": 4.474434,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
@@ -897,7 +897,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T13:05:24.777Z",
+            "capturedAt": "2026-12-17T13:41:56.270Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -933,14 +933,14 @@
             "kind": "partial-observed-profile",
             "anchors": [
               "gpt-6-2-astra",
-              "claude-opus-5-5",
-              "gemini-4-carbon"
+              "gemini-4-carbon",
+              "claude-opus-5-5"
             ],
             "evidenceIds": [
               "aa:gpt-6-3-astra",
               "aa:gpt-6-2-astra",
-              "aa:claude-opus-5-5",
-              "aa:gemini-4-carbon"
+              "aa:gemini-4-carbon",
+              "aa:claude-opus-5-5"
             ],
             "margin": 25,
             "sources": [
@@ -950,21 +950,19 @@
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               }
             ],
             "reviewAfter": "2027-01-16",
             "scope": [
-              "security-reviewer",
-              "implementer",
-              "implementer-heavy"
+              "security-reviewer"
             ],
             "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
             "portfolioAllowed": true,
@@ -984,7 +982,8 @@
                 "omniscience": 71.6,
                 "frontierCode20": 48.361995,
                 "hleDiamond": 73.9,
-                "critptAgenticHard": 72
+                "critptAgenticHard": 72,
+                "terminalBench41": 66.161616
               },
               "seedIdentities": [
                 "gpt-6-3-astra"
@@ -992,7 +991,7 @@
               "anchors": [
                 {
                   "slug": "gpt-6-2-astra",
-                  "distance": 2.451434,
+                  "distance": 2.334399,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1000,25 +999,13 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
-                  ]
-                },
-                {
-                  "slug": "claude-opus-5-5",
-                  "distance": 3.984604,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "omniscience",
-                    "frontierCode20",
-                    "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "gemini-4-carbon",
-                  "distance": 4.664619,
+                  "distance": 4.081542,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -1026,14 +1013,27 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
+                  ]
+                },
+                {
+                  "slug": "claude-opus-5-5",
+                  "distance": 4.370367,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "omniscience",
+                    "frontierCode20",
+                    "hleDiamond",
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
               "scope": [
-                "security-reviewer",
-                "implementer",
-                "implementer-heavy"
+                "security-reviewer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -1046,7 +1046,7 @@
             "completeness": "complete",
             "score": 96.875,
             "rankingQuality": 96.875,
-            "rankingValue": 79.65116279069767,
+            "rankingValue": 79.54545454545455,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
@@ -1062,7 +1062,7 @@
               }
             ],
             "balancedQualityPercentile": 100,
-            "balancedAffordabilityPercentile": 18.6046511627907
+            "balancedAffordabilityPercentile": 18.181818181818176
           },
           "source": "codeReview",
           "benchmarkProvenance": {
@@ -1083,7 +1083,7 @@
             "publishedId": "GPT-6.3 Astra + gpt-6.3-astra",
             "effort": "max",
             "harness": "Codex CLI / Kodus balanced",
-            "capturedAt": "2026-12-17T13:05:25.106Z",
+            "capturedAt": "2026-12-17T13:41:56.818Z",
             "components": [
               {
                 "source": "bughunt",
@@ -1101,7 +1101,7 @@
                 "harness": "Codex CLI",
                 "runs": 3,
                 "falsePositiveFixes": 0,
-                "capturedAt": "2026-12-17T13:05:25.106Z"
+                "capturedAt": "2026-12-17T13:41:56.818Z"
               },
               {
                 "source": "codereviewbench",
@@ -1121,7 +1121,7 @@
                 "precision": 74.2,
                 "bugsFound": 144,
                 "bugsTotal": 245,
-                "capturedAt": "2026-12-17T13:05:24.791Z"
+                "capturedAt": "2026-12-17T13:41:56.438Z"
               }
             ],
             "identitySources": [
@@ -1144,7 +1144,7 @@
           "benchmarkIdentity": "aa:gemini-4-carbon",
           "benchmarkReasoningEffort": "high",
           "selectableReasoningEffort": "high",
-          "quality": 55.907,
+          "quality": 56.362,
           "costPerTaskUsd": 3.877773,
           "taskTokenBasis": "observed_model_task_tokens",
           "creditBurnPerTaskUsd": 3.877773,
@@ -1170,7 +1170,7 @@
           "benchmarkIdentity": "aa:claude-fable-5-2",
           "benchmarkReasoningEffort": "max",
           "selectableReasoningEffort": "max",
-          "quality": 55.349,
+          "quality": 56.157,
           "costPerTaskUsd": 26.5147,
           "taskTokenBasis": "observed_model_task_tokens",
           "creditBurnPerTaskUsd": 26.5147,
@@ -1185,25 +1185,25 @@
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "claude-opus-5-5",
               "gpt-6-2-astra",
+              "claude-opus-5-5",
               "gemini-4-carbon"
             ],
             "evidenceIds": [
               "aa:claude-fable-5-2",
-              "aa:claude-opus-5-5",
               "aa:gpt-6-2-astra",
+              "aa:claude-opus-5-5",
               "aa:gemini-4-carbon"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -1232,56 +1232,56 @@
                 "briefcase": 63.7905,
                 "gdpPdfAllPass": 24.2,
                 "automationBenchPartialScore": 76.422338,
-                "terminalBench40": 59.59596,
                 "omniscience": 83.383333,
                 "frontierCode20": 48.759722,
                 "hleDiamond": 80.2,
-                "critptAgenticHard": 76.5
+                "critptAgenticHard": 76.5,
+                "terminalBench41": 61.616162
               },
               "seedIdentities": [
                 "claude-fable-5-2"
               ],
               "anchors": [
                 {
-                  "slug": "claude-opus-5-5",
-                  "distance": 5.198454,
+                  "slug": "gpt-6-2-astra",
+                  "distance": 5.140466,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
-                  "slug": "gpt-6-2-astra",
-                  "distance": 5.32986,
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.51411,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "gemini-4-carbon",
-                  "distance": 6.605159,
+                  "distance": 6.478896,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
@@ -1297,14 +1297,14 @@
           "roleEstimate": {
             "status": "valid",
             "completeness": "complete",
-            "score": 55.348834,
-            "rankingQuality": 55.348834,
-            "rankingValue": 75,
+            "score": 56.156915,
+            "rankingQuality": 56.156915,
+            "rankingValue": 73.25581395348837,
             "coverageWeight": 1,
             "missingComponents": [],
             "scoreRange": {
-              "lower": 55.348834,
-              "upper": 55.348834
+              "lower": 56.156915,
+              "upper": 56.156915
             },
             "inputs": [
               {
@@ -1314,19 +1314,19 @@
                 "status": "observed"
               },
               {
-                "benchmark": "terminalBench40",
-                "weight": 0.4,
-                "value": 59.59596,
-                "status": "observed"
-              },
-              {
                 "benchmark": "briefcase",
                 "weight": 0.15,
                 "value": 63.7905,
                 "status": "observed"
+              },
+              {
+                "benchmark": "terminalBench41",
+                "weight": 0.4,
+                "value": 61.616162,
+                "status": "observed"
               }
             ],
-            "balancedQualityPercentile": 100,
+            "balancedQualityPercentile": 97.67441860465115,
             "balancedAffordabilityPercentile": 0
           },
           "source": "scored",
@@ -1387,25 +1387,25 @@
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
-              "claude-opus-5-5",
               "gpt-6-2-astra",
+              "claude-opus-5-5",
               "gemini-4-carbon"
             ],
             "evidenceIds": [
               "aa:claude-fable-5-2",
-              "aa:claude-opus-5-5",
               "aa:gpt-6-2-astra",
+              "aa:claude-opus-5-5",
               "aa:gemini-4-carbon"
             ],
             "margin": 25,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+                "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -1434,56 +1434,56 @@
                 "briefcase": 63.7905,
                 "gdpPdfAllPass": 24.2,
                 "automationBenchPartialScore": 76.422338,
-                "terminalBench40": 59.59596,
                 "omniscience": 83.383333,
                 "frontierCode20": 48.759722,
                 "hleDiamond": 80.2,
-                "critptAgenticHard": 76.5
+                "critptAgenticHard": 76.5,
+                "terminalBench41": 61.616162
               },
               "seedIdentities": [
                 "claude-fable-5-2"
               ],
               "anchors": [
                 {
-                  "slug": "claude-opus-5-5",
-                  "distance": 5.198454,
+                  "slug": "gpt-6-2-astra",
+                  "distance": 5.140466,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
-                  "slug": "gpt-6-2-astra",
-                  "distance": 5.32986,
+                  "slug": "claude-opus-5-5",
+                  "distance": 5.51411,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "gemini-4-carbon",
-                  "distance": 6.605159,
+                  "distance": 6.478896,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
@@ -1646,10 +1646,10 @@
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
           "DeepSeek V4.1 Flash Ultrafast",
-          "SubQ Savant 1.4",
           "Muse Ember 1.1",
           "Ergo 1.0",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Grok 4.6",
           "Qwen 3.8 Max 0902",
           "Step 5",
@@ -1707,24 +1707,24 @@
           "GPT-6.3 Astra",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
-          "SubQ Savant 1.4",
-          "Claude Haiku 5.5",
-          "Step 5",
-          "MiniMax M4",
-          "Muse Wonder",
           "Tencent Hy4",
-          "GLM-5.4",
-          "Tencent Hy4 Preview",
-          "Muse Ember",
-          "GLM-5.3",
-          "Qwen 4 Max",
-          "Qwen 3.8 Max",
+          "SubQ Savant 1.4",
           "Muse Ember 1.1",
+          "Claude Haiku 5.5",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
-          "Ergo 1.0",
+          "Step 5",
+          "MiniMax M4",
           "DeepSeek V4.1 Flash Ultrafast",
+          "Qwen 4 Max",
+          "GLM-5.4",
+          "Muse Wonder",
+          "Tencent Hy4 Preview",
+          "Muse Ember",
+          "Ergo 1.0",
+          "GLM-5.3",
+          "Qwen 3.8 Max",
           "Grok 4.6",
           "Claude Sonnet 5",
           "MiMo V2.6 Flash",
@@ -1768,6 +1768,7 @@
           "Gemini 4 Neon",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
+          "Qwen 4 Max",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
@@ -1785,7 +1786,6 @@
           "Grok 4.6",
           "GLM-5.4",
           "Step 5",
-          "Qwen 4 Max",
           "Qwen 3.8 Flash",
           "Qwen 3.8 Max",
           "Qwen 3.8 Max 0902",
@@ -1830,52 +1830,52 @@
           "Claude Haiku 4.5"
         ],
         "implementer": [
-          "GPT-6.2 Astra",
           "GPT-6.3 Astra",
+          "GPT-6.2 Astra",
           "Gemini 4 Neon",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
           "Claude Sonnet 5.5",
           "Kimi K3.1 Pro",
-          "Gemini 4 Argon",
           "MiniMax M4",
-          "Qwen 4 Max",
-          "Step 5",
-          "Tencent Hy4",
-          "SubQ Savant 1.4",
-          "Claude Haiku 5.5",
-          "Muse Wonder",
-          "Muse Ember",
-          "Qwen 3.8 Max 0902",
-          "Tencent Hy4 Preview",
-          "GLM-5.3",
-          "Muse Spark 1.3",
-          "GLM-5.4",
-          "MiMo V2.6 Pro",
-          "MiMo V2.6 Pro UltraSpeed",
-          "Grok 4.7",
-          "Qwen 3.8 Omni Flash",
-          "Qwen 3.8 Flash",
-          "GLM-5.3 Flash",
-          "GLM-5.3 FlashX",
-          "Ling 3.1 Flash",
-          "Ling 3.1 Flash 1019",
-          "MiniMax M3.1 Flash",
+          "Gemini 4 Argon",
+          "Muse Ember 1.1",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
           "DeepSeek V4.1 Flash Ultrafast",
-          "Muse Ember 1.1",
-          "Gemini 3.8 Flash",
+          "Qwen 4 Max",
+          "GLM-5.4",
+          "Ergo 1.0",
+          "Step 5",
+          "Tencent Hy4",
+          "Muse Ember",
+          "SubQ Savant 1.4",
+          "Claude Haiku 5.5",
+          "Muse Wonder",
+          "Qwen 3.8 Max 0902",
+          "Tencent Hy4 Preview",
+          "GLM-5.3",
+          "Muse Spark 1.3",
+          "MiMo V2.6 Pro",
+          "MiMo V2.6 Pro UltraSpeed",
+          "Grok 4.7",
+          "Ling 3.1 Flash 1019",
+          "GLM-5.3 Flash",
+          "GLM-5.3 FlashX",
+          "Ling 3.1 Flash",
+          "Qwen 3.8 Omni Flash",
+          "Qwen 3.8 Flash",
+          "MiniMax M3.1 Flash",
           "MiMo V2.6 Flash",
+          "Gemini 3.8 Flash",
           "Inkling 2 Small",
           "Mistral Large 4",
-          "Ergo 1.0",
           "Grok 4.6",
           "Tencent Hy4 Flash",
           "Kimi K3",
-          "DeepSeek V4 Pro (latest)",
           "Claude Sonnet 5",
+          "DeepSeek V4 Pro (latest)",
           "DeepSeek V4 Flash Vision (exp)",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -1891,26 +1891,33 @@
           "LongCat 2.0",
           "Beam 1.0 Contributor",
           "Inkling Small",
+          "Inkling",
           "Nemotron 3.5 Super VL",
           "Ornith 1.5 122B",
-          "Inkling",
           "Nemotron 3 Ultra"
         ],
         "implementer-heavy": [
           "GPT-6.3 Astra",
-          "GPT-6.2 Astra",
           "Gemini 4 Neon",
+          "GPT-6.2 Astra",
           "Claude Sonnet 5.5",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
           "Kimi K3.1 Pro",
           "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash (latest)",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash Fast (latest)",
+          "DeepSeek V4.1 Flash Ultrafast",
           "Gemini 4 Argon",
+          "Ergo 1.0",
+          "GLM-5.4",
           "Qwen 4 Max",
-          "Step 5",
           "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
+          "Step 5",
           "Tencent Hy4",
           "Muse Wonder",
           "Qwen 3.8 Max 0902",
@@ -1920,22 +1927,15 @@
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
           "Grok 4.7",
-          "GLM-5.4",
           "Qwen 3.8 Omni Flash",
           "Qwen 3.8 Flash",
           "Ling 3.1 Flash 1019",
           "Ling 3.1 Flash",
-          "Muse Ember 1.1",
-          "DeepSeek V4.1 Flash (latest)",
-          "DeepSeek V4.1 Flash 1214",
-          "DeepSeek V4.1 Flash Fast (latest)",
-          "DeepSeek V4.1 Flash Ultrafast",
           "GLM-5.3 Flash",
           "GLM-5.3 FlashX",
           "MiniMax M3.1 Flash",
           "MiMo V2.6 Flash",
           "Inkling 2 Small",
-          "Ergo 1.0",
           "Grok 4.6",
           "Mistral Large 4",
           "Tencent Hy4 Flash",
@@ -1948,9 +1948,9 @@
           "DeepSeek V4 Flash Fast",
           "Step 3.7 Flash",
           "Claude Haiku 4.5",
-          "Muse Spark 1.2",
           "Flint 1.1",
           "Qwen 3.8 27B",
+          "Muse Spark 1.2",
           "Qwen 3.8 Max",
           "Inkling 2 Mini",
           "Muse Spark Open",
@@ -1976,7 +1976,6 @@
           "Qwen 4 Max",
           "Muse Spark 1.3",
           "MiniMax M4",
-          "SubQ Savant 1.4",
           "Grok 4.7",
           "Kimi K3",
           "Inkling 2 Small",
@@ -1987,6 +1986,7 @@
           "GLM-5.4",
           "Grok 4.6",
           "Qwen 3.8 Max 0902",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
           "Ergo 1.0",
@@ -2201,12 +2201,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 36,
+        "visitedNodes": 39,
         "initialCostUsd": 34.447373,
         "optimizedCostUsd": 28.454687,
         "savingPercent": 17.396642,
-        "positivePointLoss": 2.664941,
-        "meanPositivePointLoss": 0.333118,
+        "positivePointLoss": 2.866962,
+        "meanPositivePointLoss": 0.35837,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -2227,13 +2227,13 @@
             "role": "implementer-heavy",
             "from": "Gemini 4 Neon",
             "to": "Gemini 4 Carbon",
-            "initialQuality": 54.374709,
-            "quality": 52.642604,
-            "pointLoss": 1.732105,
+            "initialQuality": 54.98077,
+            "quality": 53.046644,
+            "pointLoss": 1.934126,
             "initialCostUsd": 6.444838,
             "costUsd": 2.585182,
             "savingPercent": 59.887557,
-            "requiredSavingPercent": 43.302625,
+            "requiredSavingPercent": 48.35315,
             "observedIntelligence": 60.1267489305361,
             "roleEvidence": "valid"
           }
@@ -2261,12 +2261,12 @@
           },
           "implementer": {
             "model": "Claude Sonnet 5.5",
-            "quality": 53.405374,
+            "quality": 54.087192,
             "costUsd": 6.680414
           },
           "implementer-heavy": {
             "model": "Gemini 4 Neon",
-            "quality": 54.374709,
+            "quality": 54.98077,
             "costUsd": 6.444838
           },
           "synthesizer": {
@@ -2282,8 +2282,8 @@
         }
       },
       "familyCount": 5,
-      "totalRoleQuality": 510.283,
-      "totalBalanced": 603.16,
+      "totalRoleQuality": 511.369,
+      "totalBalanced": 602.481,
       "placementInversionCost": 38.767825,
       "placementInversionCount": 16,
       "pureBalancedOptimum": null,
@@ -2345,18 +2345,23 @@
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
+              "glm-5-4",
               "claude-opus-5",
-              "kimi-k3-1-pro",
-              "claude-fable-5-1"
+              "kimi-k3-1-pro"
             ],
             "evidenceIds": [
               "aa:qwen4-max",
+              "aa:glm-5-4",
               "aa:claude-opus-5",
-              "aa:kimi-k3-1-pro",
-              "aa:claude-fable-5-1"
+              "aa:kimi-k3-1-pro"
             ],
             "margin": 25,
             "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/glm-5-4",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-17"
+              },
               {
                 "url": "https://artificialanalysis.ai/models/claude-opus-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
@@ -2366,17 +2371,11 @@
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-17"
               }
             ],
             "reviewAfter": "2027-01-16",
             "scope": [
-              "security-reviewer",
-              "code-reviewer"
+              "security-reviewer"
             ],
             "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
             "portfolioAllowed": true,
@@ -2393,62 +2392,61 @@
                 "briefcase": 58.9395,
                 "gdpPdfAllPass": 26.2,
                 "automationBenchPartialScore": 72.561194,
-                "terminalBench40": 48.484848,
                 "omniscience": 63.85,
                 "frontierCode20": 26.45346,
                 "hleDiamond": 44.9,
-                "critptAgenticHard": 43
+                "critptAgenticHard": 43,
+                "terminalBench41": 47.474747
               },
               "seedIdentities": [
                 "qwen4-max"
               ],
               "anchors": [
                 {
-                  "slug": "claude-opus-5",
-                  "distance": 4.921661,
+                  "slug": "glm-5-4",
+                  "distance": 4.269489,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
+                  ]
+                },
+                {
+                  "slug": "claude-opus-5",
+                  "distance": 5.047923,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "omniscience",
+                    "frontierCode20",
+                    "hleDiamond",
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "kimi-k3-1-pro",
-                  "distance": 5.191029,
+                  "distance": 5.443555,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
-                  ]
-                },
-                {
-                  "slug": "claude-fable-5-1",
-                  "distance": 7.049499,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "terminalBench40",
-                    "omniscience",
-                    "frontierCode20",
-                    "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
               "scope": [
-                "security-reviewer",
-                "code-reviewer"
+                "security-reviewer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -2542,7 +2540,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T13:05:24.777Z",
+            "capturedAt": "2026-12-17T13:41:56.270Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -2592,7 +2590,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:05:25.106Z"
+            "capturedAt": "2026-12-17T13:41:56.818Z"
           },
           "free": false,
           "discountPercent": null,
@@ -2609,7 +2607,7 @@
           "benchmarkIdentity": "aa:claude-sonnet-5-5",
           "benchmarkReasoningEffort": "max",
           "selectableReasoningEffort": "max",
-          "quality": 53.405,
+          "quality": 54.087,
           "costPerTaskUsd": 10.020621,
           "taskTokenBasis": "observed_model_task_tokens",
           "creditBurnPerTaskUsd": 10.020621,
@@ -2635,7 +2633,7 @@
           "benchmarkIdentity": "aa:gemini-4-carbon",
           "benchmarkReasoningEffort": "high",
           "selectableReasoningEffort": "high",
-          "quality": 52.643,
+          "quality": 53.047,
           "costPerTaskUsd": 3.877773,
           "taskTokenBasis": "observed_model_task_tokens",
           "creditBurnPerTaskUsd": 3.877773,
@@ -2796,10 +2794,10 @@
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
           "DeepSeek V4.1 Flash Ultrafast",
-          "SubQ Savant 1.4",
           "Muse Ember 1.1",
           "Ergo 1.0",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Grok 4.6",
           "Step 5",
           "Muse Ember",
@@ -2851,23 +2849,23 @@
           "Gemini 4 Argon",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
-          "SubQ Savant 1.4",
-          "Claude Haiku 5.5",
-          "Step 5",
-          "MiniMax M4",
-          "Muse Wonder",
           "Tencent Hy4",
-          "GLM-5.4",
-          "Tencent Hy4 Preview",
-          "Muse Ember",
-          "GLM-5.3",
-          "Qwen 4 Max",
+          "SubQ Savant 1.4",
           "Muse Ember 1.1",
+          "Claude Haiku 5.5",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
-          "Ergo 1.0",
+          "Step 5",
+          "MiniMax M4",
           "DeepSeek V4.1 Flash Ultrafast",
+          "Qwen 4 Max",
+          "GLM-5.4",
+          "Muse Wonder",
+          "Tencent Hy4 Preview",
+          "Muse Ember",
+          "Ergo 1.0",
+          "GLM-5.3",
           "Grok 4.6",
           "MiMo V2.6 Flash",
           "MiniMax M3.1 Flash",
@@ -2907,6 +2905,7 @@
           "GPT-6.2 Astra",
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
+          "Qwen 4 Max",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
@@ -2923,7 +2922,6 @@
           "Grok 4.6",
           "GLM-5.4",
           "Step 5",
-          "Qwen 4 Max",
           "Qwen 3.8 Flash",
           "MiMo V2.6 Flash",
           "SubQ Savant 1.4",
@@ -2969,39 +2967,39 @@
           "Gemini 4 Carbon",
           "GPT-6.2 Sol",
           "Kimi K3.1 Pro",
-          "Gemini 4 Argon",
           "MiniMax M4",
-          "Qwen 4 Max",
-          "Step 5",
-          "Tencent Hy4",
-          "SubQ Savant 1.4",
-          "Claude Haiku 5.5",
-          "Muse Wonder",
-          "Muse Ember",
-          "Tencent Hy4 Preview",
-          "GLM-5.3",
-          "Muse Spark 1.3",
-          "GLM-5.4",
-          "MiMo V2.6 Pro",
-          "MiMo V2.6 Pro UltraSpeed",
-          "Grok 4.7",
-          "Qwen 3.8 Omni Flash",
-          "Qwen 3.8 Flash",
-          "GLM-5.3 Flash",
-          "GLM-5.3 FlashX",
-          "Ling 3.1 Flash",
-          "Ling 3.1 Flash 1019",
-          "MiniMax M3.1 Flash",
+          "Gemini 4 Argon",
+          "Muse Ember 1.1",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
           "DeepSeek V4.1 Flash Fast (latest)",
           "DeepSeek V4.1 Flash Ultrafast",
-          "Muse Ember 1.1",
-          "Gemini 3.8 Flash",
+          "Qwen 4 Max",
+          "GLM-5.4",
+          "Ergo 1.0",
+          "Step 5",
+          "Tencent Hy4",
+          "Muse Ember",
+          "SubQ Savant 1.4",
+          "Claude Haiku 5.5",
+          "Muse Wonder",
+          "Tencent Hy4 Preview",
+          "GLM-5.3",
+          "Muse Spark 1.3",
+          "MiMo V2.6 Pro",
+          "MiMo V2.6 Pro UltraSpeed",
+          "Grok 4.7",
+          "Ling 3.1 Flash 1019",
+          "GLM-5.3 Flash",
+          "GLM-5.3 FlashX",
+          "Ling 3.1 Flash",
+          "Qwen 3.8 Omni Flash",
+          "Qwen 3.8 Flash",
+          "MiniMax M3.1 Flash",
           "MiMo V2.6 Flash",
+          "Gemini 3.8 Flash",
           "Inkling 2 Small",
           "Mistral Large 4",
-          "Ergo 1.0",
           "Grok 4.6",
           "Tencent Hy4 Flash",
           "Kimi K3",
@@ -3020,9 +3018,9 @@
           "LongCat 2.0",
           "Beam 1.0 Contributor",
           "Inkling Small",
+          "Inkling",
           "Nemotron 3.5 Super VL",
           "Ornith 1.5 122B",
-          "Inkling",
           "Nemotron 3 Ultra"
         ],
         "implementer-heavy": [
@@ -3031,12 +3029,19 @@
           "GPT-6.2 Sol",
           "Kimi K3.1 Pro",
           "MiniMax M4",
+          "Muse Ember 1.1",
+          "DeepSeek V4.1 Flash (latest)",
+          "DeepSeek V4.1 Flash 1214",
+          "DeepSeek V4.1 Flash Fast (latest)",
+          "DeepSeek V4.1 Flash Ultrafast",
           "Gemini 4 Argon",
+          "Ergo 1.0",
+          "GLM-5.4",
           "Qwen 4 Max",
-          "Step 5",
           "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
+          "Step 5",
           "Tencent Hy4",
           "Muse Wonder",
           "Tencent Hy4 Preview",
@@ -3045,22 +3050,15 @@
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
           "Grok 4.7",
-          "GLM-5.4",
           "Qwen 3.8 Omni Flash",
           "Qwen 3.8 Flash",
           "Ling 3.1 Flash 1019",
           "Ling 3.1 Flash",
-          "Muse Ember 1.1",
-          "DeepSeek V4.1 Flash (latest)",
-          "DeepSeek V4.1 Flash 1214",
-          "DeepSeek V4.1 Flash Fast (latest)",
-          "DeepSeek V4.1 Flash Ultrafast",
           "GLM-5.3 Flash",
           "GLM-5.3 FlashX",
           "MiniMax M3.1 Flash",
           "MiMo V2.6 Flash",
           "Inkling 2 Small",
-          "Ergo 1.0",
           "Grok 4.6",
           "Mistral Large 4",
           "Tencent Hy4 Flash",
@@ -3072,9 +3070,9 @@
           "DeepSeek V4 Flash Fast",
           "Step 3.7 Flash",
           "Claude Haiku 4.5",
-          "Muse Spark 1.2",
           "Flint 1.1",
           "Qwen 3.8 27B",
+          "Muse Spark 1.2",
           "Inkling 2 Mini",
           "Muse Spark Open",
           "Tencent Hy3",
@@ -3096,7 +3094,6 @@
           "Qwen 4 Max",
           "Muse Spark 1.3",
           "MiniMax M4",
-          "SubQ Savant 1.4",
           "Grok 4.7",
           "Kimi K3",
           "Inkling 2 Small",
@@ -3106,6 +3103,7 @@
           "Muse Spark Open",
           "GLM-5.4",
           "Grok 4.6",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Muse Ember",
           "Ergo 1.0",
@@ -3362,12 +3360,12 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 232,
+        "visitedNodes": 465,
         "initialCostUsd": 20.812589,
-        "optimizedCostUsd": 11.666354,
-        "savingPercent": 43.945685,
-        "positivePointLoss": 16.932759,
-        "meanPositivePointLoss": 2.116595,
+        "optimizedCostUsd": 10.793996,
+        "savingPercent": 48.137177,
+        "positivePointLoss": 21.385392,
+        "meanPositivePointLoss": 2.673174,
         "intelligenceExceptions": [],
         "changes": [
           {
@@ -3387,44 +3385,44 @@
           {
             "role": "strategist",
             "from": "Qwen 4 Max",
-            "to": "Muse Ember 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 55.416954,
-            "quality": 50.939159,
-            "pointLoss": 4.477795,
+            "quality": 49.938961,
+            "pointLoss": 5.477993,
             "initialCostUsd": 2.457075,
-            "costUsd": 0.051515,
-            "savingPercent": 97.903388,
-            "requiredSavingPercent": 44.77795,
-            "observedIntelligence": 40.76129367865,
-            "roleEvidence": "valid"
+            "costUsd": 0,
+            "savingPercent": 100,
+            "requiredSavingPercent": 54.77993,
+            "observedIntelligence": null,
+            "roleEvidence": "estimated"
           },
           {
             "role": "implementer",
             "from": "Kimi K3.1 Pro",
-            "to": "MiniMax M4",
-            "initialQuality": 46.00305,
-            "quality": 41.768303,
-            "pointLoss": 4.234747,
+            "to": "DeepSeek V4.1 Flash (latest)",
+            "initialQuality": 46.457596,
+            "quality": 40.190414,
+            "pointLoss": 6.267182,
             "initialCostUsd": 2.454133,
-            "costUsd": 1.158184,
-            "savingPercent": 52.806802,
-            "requiredSavingPercent": 42.34747,
-            "observedIntelligence": 46.6982704751241,
-            "roleEvidence": "estimated"
+            "costUsd": 0.285826,
+            "savingPercent": 88.353282,
+            "requiredSavingPercent": 62.67182,
+            "observedIntelligence": 40.6424255197576,
+            "roleEvidence": "valid"
           },
           {
             "role": "synthesizer",
             "from": "Muse Wonder",
-            "to": "SubQ Savant 1.4",
+            "to": "Muse Ember 1.1",
             "initialQuality": 44.0725,
-            "quality": 40.5275,
-            "pointLoss": 3.545,
+            "quality": 39.1075,
+            "pointLoss": 4.965,
             "initialCostUsd": 4.560546,
-            "costUsd": 0,
-            "savingPercent": 100,
-            "requiredSavingPercent": 35.45,
-            "observedIntelligence": null,
-            "roleEvidence": "estimated"
+            "costUsd": 0.051515,
+            "savingPercent": 98.870413,
+            "requiredSavingPercent": 49.65,
+            "observedIntelligence": 40.76129367865,
+            "roleEvidence": "valid"
           }
         ],
         "initialSelections": {
@@ -3450,12 +3448,12 @@
           },
           "implementer": {
             "model": "Kimi K3.1 Pro",
-            "quality": 46.00305,
+            "quality": 46.457596,
             "costUsd": 2.454133
           },
           "implementer-heavy": {
             "model": "Gemini 4 Carbon",
-            "quality": 52.642604,
+            "quality": 53.046644,
             "costUsd": 2.585182
           },
           "synthesizer": {
@@ -3471,20 +3469,20 @@
         }
       },
       "familyCount": 6,
-      "totalRoleQuality": 476.566,
-      "totalBalanced": 599.238,
-      "placementInversionCost": 25.705016,
+      "totalRoleQuality": 472.972,
+      "totalBalanced": 591.172,
+      "placementInversionCost": 23.868011,
       "placementInversionCount": 14,
       "pureBalancedOptimum": null,
       "balancedObjectiveLossPercent": null,
-      "totalCostPerTaskUsd": 14.993388,
-      "totalCreditBurnPerPortfolioUsd": 14.993388,
-      "totalPlanAdjustedCostPerPortfolioUsd": 11.666354,
-      "standardCreditBurnPerPortfolioUsd": 9.981102,
+      "totalCostPerTaskUsd": 13.684851,
+      "totalCreditBurnPerPortfolioUsd": 13.684851,
+      "totalPlanAdjustedCostPerPortfolioUsd": 10.793996,
+      "standardCreditBurnPerPortfolioUsd": 8.672565,
       "premiumCreditBurnPerPortfolioUsd": 5.012286,
-      "max10MonthlyIncludedUtilization": 0.066541,
-      "max10EstimatedCompletePortfoliosPerMonth": 15.028,
-      "max20EstimatedCompletePortfoliosPerMonth": 30.057,
+      "max10MonthlyIncludedUtilization": 0.057817,
+      "max10EstimatedCompletePortfoliosPerMonth": 17.296,
+      "max20EstimatedCompletePortfoliosPerMonth": 34.592,
       "selections": {
         "architect": {
           "model": "Claude Haiku 5.5",
@@ -3510,13 +3508,13 @@
             "anchors": [
               "mimo-v2-6-pro",
               "grok-4-7",
-              "claude-opus-5"
+              "glm-5-4"
             ],
             "evidenceIds": [
               "aa:claude-haiku-5-5",
               "aa:mimo-v2-6-pro",
               "aa:grok-4-7",
-              "aa:claude-opus-5"
+              "aa:glm-5-4"
             ],
             "margin": 25,
             "sources": [
@@ -3531,7 +3529,7 @@
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/claude-opus-5",
+                "url": "https://artificialanalysis.ai/models/glm-5-4",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               }
@@ -3555,11 +3553,11 @@
                 "briefcase": 53.3635,
                 "gdpPdfAllPass": 20.8,
                 "automationBenchPartialScore": 35.411015,
-                "terminalBench40": 32.828283,
                 "omniscience": 56.15,
                 "frontierCode20": 34.932551,
                 "hleDiamond": 29.6,
-                "critptAgenticHard": 43.5
+                "critptAgenticHard": 43.5,
+                "terminalBench41": 33.333333
               },
               "seedIdentities": [
                 "claude-haiku-5-5"
@@ -3572,39 +3570,39 @@
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "grok-4-7",
-                  "distance": 9.134793,
+                  "distance": 9.387319,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
-                  "slug": "claude-opus-5",
-                  "distance": 10.041498,
+                  "slug": "glm-5-4",
+                  "distance": 9.636346,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
@@ -3669,41 +3667,62 @@
           "mappingStatus": "partial_approximated"
         },
         "strategist": {
-          "model": "Muse Ember 1.1",
-          "family": "meta",
-          "vendor": "Meta",
-          "benchmarkIdentity": "aa:muse-ember-1-1",
-          "benchmarkReasoningEffort": "max",
+          "model": "SubQ Savant 1.4",
+          "family": "subquadratic",
+          "vendor": "Subquadratic",
+          "benchmarkIdentity": "model:SubQ Savant 1.4",
+          "benchmarkReasoningEffort": null,
           "selectableReasoningEffort": "max",
-          "quality": 50.939,
-          "costPerTaskUsd": 0.077273,
-          "taskTokenBasis": "observed_model_task_tokens",
-          "creditBurnPerTaskUsd": 0.077273,
-          "planAdjustedCostPerTaskUsd": 0.051515,
-          "billingCategory": "standard",
-          "max10MonthlyUsageLimitUsd": 150,
-          "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 40.7613,
-          "measurementKind": "observed",
+          "quality": 49.939,
+          "costPerTaskUsd": 0,
+          "taskTokenBasis": "estimated_model_task_tokens",
+          "creditBurnPerTaskUsd": 0,
+          "planAdjustedCostPerTaskUsd": 0,
+          "billingCategory": "free",
+          "max10MonthlyUsageLimitUsd": 0,
+          "max20MonthlyUsageLimitUsd": 0,
+          "intelligenceIndex": 16.535,
+          "measurementKind": "estimated",
           "approximation": {
             "status": "estimated",
-            "method": "observed-profile-envelope-v1",
-            "kind": "partial-observed-profile",
+            "method": "anchor-envelope-v1",
+            "kind": "external-comparison",
             "anchors": [
-              "kimi-k3-1-pro",
-              "grok-4-7",
-              "grok-4-6-xhigh"
+              "claude-haiku-5-5"
             ],
             "evidenceIds": [
-              "aa:muse-ember-1-1",
-              "aa:kimi-k3-1-pro",
+              "aa:claude-haiku-5-5",
+              "aa:mimo-v2-6-pro",
               "aa:grok-4-7",
-              "aa:grok-4-6-xhigh"
+              "aa:glm-5-4"
             ],
-            "margin": 25,
+            "margin": 20,
             "sources": [
               {
-                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+                "url": "https://subq.ai/",
+                "summary": "Official Subquadratic launch table reports AA-LCR 84.5 vs Haiku 5.5 81.8, DeepSWE 66.4 vs 59.9, GPQA Diamond 92.4 vs 89.6, and RULER 4M 92.6.",
+                "capturedAt": "2026-12-17",
+                "claims": [
+                  "AA-LCR",
+                  "84.5",
+                  "DeepSWE",
+                  "66.4",
+                  "GPQA Diamond",
+                  "92.4",
+                  "Haiku 5.5"
+                ]
+              },
+              {
+                "url": "https://commandcode.ai/models/subq-savant-1-4",
+                "summary": "Catalog route subquadratic/subq-savant-1.4 with 4.19M context matches SubQ Savant 1.4.",
+                "capturedAt": "2026-12-17",
+                "claims": [
+                  "subquadratic/subq-savant-1.4",
+                  "4.19M"
+                ]
+              },
+              {
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -3713,44 +3732,50 @@
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
+                "url": "https://artificialanalysis.ai/models/glm-5-4",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               }
             ],
-            "reviewAfter": "2027-01-16",
+            "reviewAfter": "2026-12-17",
             "scope": [
-              "security-reviewer",
               "implementer",
-              "implementer-heavy"
+              "implementer-heavy",
+              "researcher",
+              "architect",
+              "strategist",
+              "security-reviewer",
+              "code-reviewer",
+              "synthesizer"
             ],
-            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
+            "reason": "Subquadratic publishes head-to-head results on subq.ai comparing SubQ Savant 1.4 against Claude Haiku 5.5 on DeepSWE (66.4 vs 59.9), AA-LCR (84.5 vs 81.8) and GPQA Diamond (92.4 vs 89.6). Use Claude Haiku 5.5 conservatively without assuming unverified gains; remaining roles use peer completion.",
             "portfolioAllowed": true,
             "intelligence": {
-              "status": "unavailable",
+              "status": "estimated",
               "referenceVersion": "5.0.2",
-              "estimate": null,
-              "cutoffLowerBound": null,
-              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
+              "estimate": 36.535049,
+              "cutoffLowerBound": 16.535049,
+              "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
             },
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 53.415,
-                "gdpPdfAllPass": 27.4,
-                "automationBenchPartialScore": 71.593834,
-                "omniscience": 53.416667,
-                "frontierCode20": 29.731288,
-                "hleDiamond": 29,
-                "critptAgenticHard": 46.5
+                "briefcase": 53.3635,
+                "gdpPdfAllPass": 20.8,
+                "automationBenchPartialScore": 35.411015,
+                "omniscience": 56.15,
+                "frontierCode20": 34.932551,
+                "hleDiamond": 29.6,
+                "critptAgenticHard": 43.5,
+                "terminalBench41": 33.333333
               },
               "seedIdentities": [
-                "muse-ember-1-1"
+                "claude-haiku-5-5"
               ],
               "anchors": [
                 {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 5.372055,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 9.127419,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3758,12 +3783,13 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "grok-4-7",
-                  "distance": 6.910908,
+                  "distance": 9.387319,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3771,12 +3797,13 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
-                  "slug": "grok-4-6-xhigh",
-                  "distance": 7.063721,
+                  "slug": "glm-5-4",
+                  "distance": 9.636346,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3784,14 +3811,17 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
               "scope": [
+                "architect",
+                "strategist",
                 "security-reviewer",
-                "implementer",
-                "implementer-heavy"
+                "code-reviewer",
+                "synthesizer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -3800,55 +3830,163 @@
             }
           },
           "roleEstimate": {
-            "status": "valid",
-            "completeness": "complete",
-            "score": 50.939159,
-            "rankingQuality": 50.939159,
-            "rankingValue": 63.6904761904762,
-            "coverageWeight": 1,
-            "missingComponents": [],
+            "status": "estimated",
+            "completeness": "estimated",
+            "measurementKind": "estimated",
+            "score": 49.938961,
+            "rankingQuality": 49.938961,
+            "rankingValue": 62.5,
+            "coverageWeight": 0,
+            "missingComponents": [
+              "briefcase",
+              "gdpPdfAllPass",
+              "automationBenchPartialScore",
+              "omniscience"
+            ],
             "scoreRange": {
-              "lower": 50.939159,
-              "upper": 50.939159
+              "lower": 9.03697,
+              "upper": 91.246525
+            },
+            "observedRole": {
+              "status": "partial",
+              "completeness": "unavailable",
+              "coverageWeight": 0,
+              "missingComponents": [
+                "briefcase",
+                "gdpPdfAllPass",
+                "automationBenchPartialScore",
+                "omniscience"
+              ],
+              "score": null,
+              "rankingQuality": null,
+              "rankingValue": null,
+              "scoreRange": {
+                "lower": 0,
+                "upper": 100
+              }
+            },
+            "provenance": {
+              "method": "observed-profile-envelope-v1",
+              "anchors": [
+                "mimo-v2-6-pro",
+                "grok-4-7",
+                "glm-5-4"
+              ],
+              "sources": [
+                {
+                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-17"
+                },
+                {
+                  "url": "https://artificialanalysis.ai/models/grok-4-7",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-17"
+                },
+                {
+                  "url": "https://artificialanalysis.ai/models/glm-5-4",
+                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                  "capturedAt": "2026-12-17"
+                }
+              ],
+              "margin": 40,
+              "observedComponents": [],
+              "estimatedComponents": {
+                "briefcase": {
+                  "reference": 56.501,
+                  "lower": 10.4225,
+                  "upper": 97.61449999999999,
+                  "weight": 0.45,
+                  "aggregation": "median"
+                },
+                "gdpPdfAllPass": {
+                  "reference": 20,
+                  "lower": 0,
+                  "upper": 61.6,
+                  "weight": 0.2,
+                  "aggregation": "median"
+                },
+                "automationBenchPartialScore": {
+                  "reference": 58.623409,
+                  "lower": 18.623409000000002,
+                  "upper": 100,
+                  "weight": 0.15,
+                  "aggregation": "minimum"
+                },
+                "omniscience": {
+                  "reference": 58.6,
+                  "lower": 7.766666999999998,
+                  "upper": 100,
+                  "weight": 0.2,
+                  "aggregation": "median"
+                }
+              },
+              "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
             },
             "inputs": [
               {
                 "benchmark": "briefcase",
                 "weight": 0.45,
-                "value": 53.415,
-                "status": "observed"
+                "value": 56.501,
+                "status": "estimated",
+                "anchors": [
+                  "mimo-v2-6-pro",
+                  "grok-4-7",
+                  "glm-5-4"
+                ]
               },
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.2,
-                "value": 27.4,
-                "status": "observed"
+                "value": 20,
+                "status": "estimated",
+                "anchors": [
+                  "mimo-v2-6-pro",
+                  "grok-4-7",
+                  "glm-5-4"
+                ]
               },
               {
                 "benchmark": "automationBenchPartialScore",
                 "weight": 0.15,
-                "value": 71.593834,
-                "status": "observed"
+                "value": 58.623409,
+                "status": "estimated",
+                "anchors": [
+                  "mimo-v2-6-pro",
+                  "grok-4-7",
+                  "glm-5-4"
+                ]
               },
               {
                 "benchmark": "omniscience",
                 "weight": 0.2,
-                "value": 53.416667,
-                "status": "observed"
+                "value": 58.6,
+                "status": "estimated",
+                "anchors": [
+                  "mimo-v2-6-pro",
+                  "grok-4-7",
+                  "glm-5-4"
+                ]
               }
             ],
-            "balancedQualityPercentile": 52.38095238095239,
-            "balancedAffordabilityPercentile": 97.61904761904762
+            "rankingBasis": "point-estimate",
+            "uncertainty": {
+              "estimatedWeight": 1,
+              "downsidePoints": 40.901991,
+              "appliedPenalty": 0
+            },
+            "balancedQualityPercentile": 50,
+            "balancedAffordabilityPercentile": 100
           },
-          "source": "scored",
+          "source": "estimated-role-quality",
           "benchmarkProvenance": null,
-          "free": false,
+          "free": true,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 150,
-          "max20EffectiveUsageUsd": 300,
-          "mappingStatus": "partial_approximated"
+          "max10EffectiveUsageUsd": 0,
+          "max20EffectiveUsageUsd": 0,
+          "mappingStatus": "approximated"
         },
         "security-reviewer": {
           "model": "GPT-6.2 Sol",
@@ -3885,7 +4023,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T13:05:24.777Z",
+            "capturedAt": "2026-12-17T13:41:56.270Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -3935,7 +4073,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T13:05:25.106Z"
+            "capturedAt": "2026-12-17T13:41:56.818Z"
           },
           "free": false,
           "discountPercent": null,
@@ -3946,39 +4084,44 @@
           "mappingStatus": "exact"
         },
         "implementer": {
-          "model": "MiniMax M4",
-          "family": "minimax",
-          "vendor": "MiniMax",
-          "benchmarkIdentity": "aa:minimax-m4",
+          "model": "DeepSeek V4.1 Flash (latest)",
+          "family": "deepseek",
+          "vendor": "DeepSeek",
+          "benchmarkIdentity": "aa:deepseek-v4-1-flash",
           "benchmarkReasoningEffort": "max",
           "selectableReasoningEffort": "max",
-          "quality": 41.768,
-          "costPerTaskUsd": 1.737276,
+          "quality": 40.19,
+          "costPerTaskUsd": 0.428739,
           "taskTokenBasis": "observed_model_task_tokens",
-          "creditBurnPerTaskUsd": 1.737276,
-          "planAdjustedCostPerTaskUsd": 1.158184,
+          "creditBurnPerTaskUsd": 0.428739,
+          "planAdjustedCostPerTaskUsd": 0.285826,
           "billingCategory": "standard",
           "max10MonthlyUsageLimitUsd": 150,
           "max20MonthlyUsageLimitUsd": 300,
-          "intelligenceIndex": 46.6983,
-          "measurementKind": "estimated",
+          "intelligenceIndex": 40.6424,
+          "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
             "method": "observed-profile-envelope-v1",
             "kind": "partial-observed-profile",
             "anchors": [
+              "glm-5-4",
               "kimi-k3-1-pro",
-              "claude-opus-5",
-              "claude-sonnet-5-5"
+              "claude-opus-5"
             ],
             "evidenceIds": [
-              "aa:minimax-m4",
+              "aa:deepseek-v4-1-flash",
+              "aa:glm-5-4",
               "aa:kimi-k3-1-pro",
-              "aa:claude-opus-5",
-              "aa:claude-sonnet-5-5"
+              "aa:claude-opus-5"
             ],
             "margin": 25,
             "sources": [
+              {
+                "url": "https://artificialanalysis.ai/models/glm-5-4",
+                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
+                "capturedAt": "2026-12-17"
+              },
               {
                 "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
@@ -3988,18 +4131,11 @@
                 "url": "https://artificialanalysis.ai/models/claude-opus-5",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-                "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                "capturedAt": "2026-12-17"
               }
             ],
             "reviewAfter": "2027-01-16",
             "scope": [
-              "security-reviewer",
-              "implementer",
-              "implementer-heavy"
+              "security-reviewer"
             ],
             "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
             "portfolioAllowed": true,
@@ -4013,21 +4149,22 @@
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 56.3305,
-                "gdpPdfAllPass": 27.4,
-                "automationBenchPartialScore": 70.589907,
-                "omniscience": 58.2,
-                "frontierCode20": 32.919621,
-                "hleDiamond": 43.7,
-                "critptAgenticHard": 49
+                "briefcase": 56.791,
+                "gdpPdfAllPass": 22.8,
+                "automationBenchPartialScore": 73.421896,
+                "omniscience": 49.733333,
+                "frontierCode20": 28.404444,
+                "hleDiamond": 33.1,
+                "critptAgenticHard": 42,
+                "terminalBench41": 53.030303
               },
               "seedIdentities": [
-                "minimax-m4"
+                "deepseek-v4-1-flash"
               ],
               "anchors": [
                 {
-                  "slug": "kimi-k3-1-pro",
-                  "distance": 4.242545,
+                  "slug": "glm-5-4",
+                  "distance": 4.433926,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -4035,12 +4172,27 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
+                  ]
+                },
+                {
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 6.894588,
+                  "sharedBenchmarks": [
+                    "briefcase",
+                    "gdpPdfAllPass",
+                    "automationBenchPartialScore",
+                    "omniscience",
+                    "frontierCode20",
+                    "hleDiamond",
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "claude-opus-5",
-                  "distance": 5.056321,
+                  "distance": 8.032065,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -4048,27 +4200,13 @@
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
-                  ]
-                },
-                {
-                  "slug": "claude-sonnet-5-5",
-                  "distance": 6.759236,
-                  "sharedBenchmarks": [
-                    "briefcase",
-                    "gdpPdfAllPass",
-                    "automationBenchPartialScore",
-                    "omniscience",
-                    "frontierCode20",
-                    "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
               "scope": [
-                "security-reviewer",
-                "implementer",
-                "implementer-heavy"
+                "security-reviewer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -4077,110 +4215,41 @@
             }
           },
           "roleEstimate": {
-            "status": "estimated",
-            "completeness": "estimated",
-            "measurementKind": "estimated",
-            "score": 41.768303,
-            "rankingQuality": 41.768303,
-            "rankingValue": 69.8529411764706,
-            "coverageWeight": 0.55,
-            "missingComponents": [
-              "terminalBench40"
-            ],
+            "status": "valid",
+            "completeness": "complete",
+            "score": 40.190414,
+            "rankingQuality": 40.190414,
+            "rankingValue": 67.85714285714286,
+            "coverageWeight": 1,
+            "missingComponents": [],
             "scoreRange": {
-              "lower": 30.518303,
-              "upper": 61.200121
-            },
-            "observedRole": {
-              "status": "partial",
-              "completeness": "partial",
-              "score": null,
-              "rankingQuality": null,
-              "rankingValue": null,
-              "coverageWeight": 0.55,
-              "missingComponents": [
-                "terminalBench40"
-              ],
-              "scoreRange": {
-                "lower": 19.722848,
-                "upper": 64.722848
-              }
-            },
-            "provenance": {
-              "method": "observed-profile-envelope-v1",
-              "anchors": [
-                "kimi-k3-1-pro",
-                "claude-opus-5",
-                "claude-sonnet-5-5"
-              ],
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                },
-                {
-                  "url": "https://artificialanalysis.ai/models/claude-opus-5",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                },
-                {
-                  "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                }
-              ],
-              "margin": 25,
-              "observedComponents": [
-                "frontierCode20",
-                "hleDiamond"
-              ],
-              "estimatedComponents": {
-                "terminalBench40": {
-                  "reference": 48.989899,
-                  "lower": 23.989899,
-                  "upper": 92.171717,
-                  "weight": 0.45,
-                  "aggregation": "minimum"
-                }
-              },
-              "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
+              "lower": 40.190414,
+              "upper": 40.190414
             },
             "inputs": [
               {
                 "benchmark": "frontierCode20",
                 "weight": 0.4,
-                "value": 32.919621,
+                "value": 28.404444,
                 "status": "observed"
               },
               {
                 "benchmark": "hleDiamond",
                 "weight": 0.15,
-                "value": 43.7,
+                "value": 33.1,
                 "status": "observed"
               },
               {
-                "benchmark": "terminalBench40",
+                "benchmark": "terminalBench41",
                 "weight": 0.45,
-                "value": 48.989899,
-                "status": "estimated",
-                "anchors": [
-                  "kimi-k3-1-pro",
-                  "claude-opus-5",
-                  "claude-sonnet-5-5"
-                ]
+                "value": 53.030303,
+                "status": "observed"
               }
             ],
-            "rankingBasis": "point-estimate",
-            "uncertainty": {
-              "estimatedWeight": 0.45,
-              "downsidePoints": 11.25,
-              "appliedPenalty": 0
-            },
-            "balancedQualityPercentile": 73.52941176470588,
-            "balancedAffordabilityPercentile": 58.82352941176471
+            "balancedQualityPercentile": 63.095238095238095,
+            "balancedAffordabilityPercentile": 82.14285714285714
           },
-          "source": "estimated-role-quality",
+          "source": "scored",
           "benchmarkProvenance": null,
           "free": false,
           "discountPercent": null,
@@ -4197,7 +4266,7 @@
           "benchmarkIdentity": "aa:gemini-4-carbon",
           "benchmarkReasoningEffort": "high",
           "selectableReasoningEffort": "high",
-          "quality": 52.643,
+          "quality": 53.047,
           "costPerTaskUsd": 3.877773,
           "taskTokenBasis": "observed_model_task_tokens",
           "creditBurnPerTaskUsd": 3.877773,
@@ -4217,67 +4286,46 @@
           "mappingStatus": "exact"
         },
         "synthesizer": {
-          "model": "SubQ Savant 1.4",
-          "family": "subquadratic",
-          "vendor": "Subquadratic",
-          "benchmarkIdentity": "model:SubQ Savant 1.4",
-          "benchmarkReasoningEffort": null,
+          "model": "Muse Ember 1.1",
+          "family": "meta",
+          "vendor": "Meta",
+          "benchmarkIdentity": "aa:muse-ember-1-1",
+          "benchmarkReasoningEffort": "max",
           "selectableReasoningEffort": "max",
-          "quality": 40.528,
-          "costPerTaskUsd": 0,
-          "taskTokenBasis": "estimated_model_task_tokens",
-          "creditBurnPerTaskUsd": 0,
-          "planAdjustedCostPerTaskUsd": 0,
-          "billingCategory": "free",
-          "max10MonthlyUsageLimitUsd": 0,
-          "max20MonthlyUsageLimitUsd": 0,
-          "intelligenceIndex": 16.535,
-          "measurementKind": "estimated",
+          "quality": 39.108,
+          "costPerTaskUsd": 0.077273,
+          "taskTokenBasis": "observed_model_task_tokens",
+          "creditBurnPerTaskUsd": 0.077273,
+          "planAdjustedCostPerTaskUsd": 0.051515,
+          "billingCategory": "standard",
+          "max10MonthlyUsageLimitUsd": 150,
+          "max20MonthlyUsageLimitUsd": 300,
+          "intelligenceIndex": 40.7613,
+          "measurementKind": "observed",
           "approximation": {
             "status": "estimated",
-            "method": "anchor-envelope-v1",
-            "kind": "external-comparison",
+            "method": "observed-profile-envelope-v1",
+            "kind": "partial-observed-profile",
             "anchors": [
-              "claude-haiku-5-5"
+              "glm-5-4",
+              "kimi-k3-1-pro",
+              "claude-opus-5"
             ],
             "evidenceIds": [
-              "aa:claude-haiku-5-5",
-              "aa:mimo-v2-6-pro",
-              "aa:grok-4-7",
+              "aa:muse-ember-1-1",
+              "aa:glm-5-4",
+              "aa:kimi-k3-1-pro",
               "aa:claude-opus-5"
             ],
-            "margin": 20,
+            "margin": 25,
             "sources": [
               {
-                "url": "https://subq.ai/",
-                "summary": "Official Subquadratic launch table reports AA-LCR 84.5 vs Haiku 5.5 81.8, DeepSWE 66.4 vs 59.9, GPQA Diamond 92.4 vs 89.6, and RULER 4M 92.6.",
-                "capturedAt": "2026-12-17",
-                "claims": [
-                  "AA-LCR",
-                  "84.5",
-                  "DeepSWE",
-                  "66.4",
-                  "GPQA Diamond",
-                  "92.4",
-                  "Haiku 5.5"
-                ]
-              },
-              {
-                "url": "https://commandcode.ai/models/subq-savant-1-4",
-                "summary": "Catalog route subquadratic/subq-savant-1.4 with 4.19M context matches SubQ Savant 1.4.",
-                "capturedAt": "2026-12-17",
-                "claims": [
-                  "subquadratic/subq-savant-1.4",
-                  "4.19M"
-                ]
-              },
-              {
-                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                "url": "https://artificialanalysis.ai/models/glm-5-4",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/grok-4-7",
+                "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -4287,91 +4335,80 @@
                 "capturedAt": "2026-12-17"
               }
             ],
-            "reviewAfter": "2026-12-17",
+            "reviewAfter": "2027-01-16",
             "scope": [
-              "implementer",
-              "implementer-heavy",
-              "researcher",
-              "architect",
-              "strategist",
-              "security-reviewer",
-              "code-reviewer",
-              "synthesizer"
+              "security-reviewer"
             ],
-            "reason": "Subquadratic publishes head-to-head results on subq.ai comparing SubQ Savant 1.4 against Claude Haiku 5.5 on DeepSWE (66.4 vs 59.9), AA-LCR (84.5 vs 81.8) and GPQA Diamond (92.4 vs 89.6). Use Claude Haiku 5.5 conservatively without assuming unverified gains; remaining roles use peer completion.",
+            "reason": "Missing role contributions use a conservative envelope of nearby, fully measured profiles. Cross-role transfer is heuristic.",
             "portfolioAllowed": true,
             "intelligence": {
-              "status": "estimated",
+              "status": "unavailable",
               "referenceVersion": "5.0.2",
-              "estimate": 36.535049,
-              "cutoffLowerBound": 16.535049,
-              "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
+              "estimate": null,
+              "cutoffLowerBound": null,
+              "reason": "Role completion does not estimate Intelligence. Observed target Intelligence remains authoritative."
             },
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 53.3635,
-                "gdpPdfAllPass": 20.8,
-                "automationBenchPartialScore": 35.411015,
-                "terminalBench40": 32.828283,
-                "omniscience": 56.15,
-                "frontierCode20": 34.932551,
-                "hleDiamond": 29.6,
-                "critptAgenticHard": 43.5
+                "briefcase": 53.415,
+                "gdpPdfAllPass": 27.4,
+                "automationBenchPartialScore": 71.593834,
+                "omniscience": 53.416667,
+                "frontierCode20": 29.731288,
+                "hleDiamond": 29,
+                "critptAgenticHard": 46.5,
+                "terminalBench41": 54.040404
               },
               "seedIdentities": [
-                "claude-haiku-5-5"
+                "muse-ember-1-1"
               ],
               "anchors": [
                 {
-                  "slug": "mimo-v2-6-pro",
-                  "distance": 9.127419,
+                  "slug": "glm-5-4",
+                  "distance": 4.984119,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
-                  "slug": "grok-4-7",
-                  "distance": 9.134793,
+                  "slug": "kimi-k3-1-pro",
+                  "distance": 6.468225,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 },
                 {
                   "slug": "claude-opus-5",
-                  "distance": 10.041498,
+                  "distance": 8.250548,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
                     "automationBenchPartialScore",
-                    "terminalBench40",
                     "omniscience",
                     "frontierCode20",
                     "hleDiamond",
-                    "critptAgenticHard"
+                    "critptAgenticHard",
+                    "terminalBench41"
                   ]
                 }
               ],
               "scope": [
-                "architect",
-                "strategist",
-                "security-reviewer",
-                "code-reviewer",
-                "synthesizer"
+                "security-reviewer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -4380,123 +4417,43 @@
             }
           },
           "roleEstimate": {
-            "status": "estimated",
-            "completeness": "estimated",
-            "measurementKind": "estimated",
-            "score": 40.5275,
-            "rankingQuality": 40.5275,
-            "rankingValue": 73.21428571428572,
-            "coverageWeight": 0,
-            "missingComponents": [
-              "gdpPdfAllPass",
-              "omniscience"
-            ],
+            "status": "valid",
+            "completeness": "complete",
+            "score": 39.1075,
+            "rankingQuality": 39.1075,
+            "rankingValue": 69.04761904761905,
+            "coverageWeight": 1,
+            "missingComponents": [],
             "scoreRange": {
-              "lower": 3.495,
-              "upper": 78.88
-            },
-            "observedRole": {
-              "status": "partial",
-              "completeness": "unavailable",
-              "coverageWeight": 0,
-              "missingComponents": [
-                "gdpPdfAllPass",
-                "omniscience"
-              ],
-              "score": null,
-              "rankingQuality": null,
-              "rankingValue": null,
-              "scoreRange": {
-                "lower": 0,
-                "upper": 100
-              }
-            },
-            "provenance": {
-              "method": "observed-profile-envelope-v1",
-              "anchors": [
-                "mimo-v2-6-pro",
-                "grok-4-7",
-                "claude-opus-5"
-              ],
-              "sources": [
-                {
-                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                },
-                {
-                  "url": "https://artificialanalysis.ai/models/grok-4-7",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                },
-                {
-                  "url": "https://artificialanalysis.ai/models/claude-opus-5",
-                  "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
-                  "capturedAt": "2026-12-17"
-                }
-              ],
-              "margin": 40,
-              "observedComponents": [],
-              "estimatedComponents": {
-                "gdpPdfAllPass": {
-                  "reference": 20,
-                  "lower": 0,
-                  "upper": 61.6,
-                  "weight": 0.55,
-                  "aggregation": "median"
-                },
-                "omniscience": {
-                  "reference": 65.616667,
-                  "lower": 7.766666999999998,
-                  "upper": 100,
-                  "weight": 0.45,
-                  "aggregation": "median"
-                }
-              },
-              "interpretation": "Observed contributions keep their measured values. Missing contributions use the documented reference values. The uncertainty range is heuristic."
+              "lower": 39.1075,
+              "upper": 39.1075
             },
             "inputs": [
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.55,
-                "value": 20,
-                "status": "estimated",
-                "anchors": [
-                  "mimo-v2-6-pro",
-                  "grok-4-7",
-                  "claude-opus-5"
-                ]
+                "value": 27.4,
+                "status": "observed"
               },
               {
                 "benchmark": "omniscience",
                 "weight": 0.45,
-                "value": 65.616667,
-                "status": "estimated",
-                "anchors": [
-                  "mimo-v2-6-pro",
-                  "grok-4-7",
-                  "claude-opus-5"
-                ]
+                "value": 53.416667,
+                "status": "observed"
               }
             ],
-            "rankingBasis": "point-estimate",
-            "uncertainty": {
-              "estimatedWeight": 1,
-              "downsidePoints": 37.0325,
-              "appliedPenalty": 0
-            },
-            "balancedQualityPercentile": 64.28571428571429,
-            "balancedAffordabilityPercentile": 100
+            "balancedQualityPercentile": 59.523809523809526,
+            "balancedAffordabilityPercentile": 97.61904761904762
           },
-          "source": "estimated-role-quality",
+          "source": "scored",
           "benchmarkProvenance": null,
-          "free": true,
+          "free": false,
           "discountPercent": null,
           "dealDiscountPercent": null,
           "dealMultiplier": 1,
-          "max10EffectiveUsageUsd": 0,
-          "max20EffectiveUsageUsd": 0,
-          "mappingStatus": "approximated"
+          "max10EffectiveUsageUsd": 150,
+          "max20EffectiveUsageUsd": 300,
+          "mappingStatus": "partial_approximated"
         },
         "researcher": {
           "model": "Gemini 4 Carbon",
@@ -4528,8 +4485,8 @@
     }
   },
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-12-17T13:05:21.645Z",
-  "taskUsageCapturedAt": "2026-12-17T13:05:26.383Z",
+  "snapshotGeneratedAt": "2026-12-17T13:41:53.590Z",
+  "taskUsageCapturedAt": "2026-12-17T13:42:00.362Z",
   "intelligenceIndexVersion": "5.0.2",
   "approximationPolicy": {
     "enabled": true,

@@ -91,7 +91,7 @@
       "multiplier": 100,
       "offset": 0,
       "scale": "0-100",
-      "lifecycle": "current",
+      "lifecycle": "legacy",
       "experimental": false
     },
     "lcr": {
@@ -280,6 +280,21 @@
       "experimental": false,
       "external": true,
       "normalization": "matched-release-percentile-v1"
+    },
+    "terminalBench41": {
+      "sourceField": "terminalBench41",
+      "label": "Terminal-Bench 4.1 (AA)",
+      "version": "4.1",
+      "implementation": "Artificial Analysis",
+      "rawRange": [
+        0,
+        1
+      ],
+      "multiplier": 100,
+      "offset": 0,
+      "scale": "0-100",
+      "lifecycle": "current",
+      "experimental": false
     }
   },
   "roles": [
@@ -334,9 +349,9 @@
       "label": "Implementer",
       "purpose": "Normal coding implementation and iterative patch/test work.",
       "weights": {
-        "terminalBench40": 0.45,
         "frontierCode20": 0.4,
-        "hleDiamond": 0.15
+        "hleDiamond": 0.15,
+        "terminalBench41": 0.45
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
@@ -348,8 +363,8 @@
       "purpose": "Greenfield builds, large refactors and complex implementation work.",
       "weights": {
         "frontierCode20": 0.45,
-        "terminalBench40": 0.4,
-        "briefcase": 0.15
+        "briefcase": 0.15,
+        "terminalBench41": 0.4
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
