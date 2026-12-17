@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T14:20:43.863Z",
+  "generatedAt": "2026-12-17T14:46:06.661Z",
   "methodologyVersion": 10,
   "rawOffers": 116,
   "assessedOffers": 116,
@@ -46,7 +46,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -64,7 +64,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -84,7 +84,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -1435,7 +1435,7 @@
         "publishedId": "tencent-hy4",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
         "release": "tencent-hy4",
         "publishedEffort": null,
@@ -1695,7 +1695,7 @@
         "publishedId": "Hy4 Preview",
         "effort": "high",
         "effortBasis": "published-protocol",
-        "capturedAt": "2026-12-17T14:20:46.499Z",
+        "capturedAt": "2026-12-17T14:46:09.946Z",
         "harness": "opencode",
         "edition": "December 16, 2026",
         "identitySources": [
@@ -2361,7 +2361,7 @@
         "publishedId": "kimi-k3-1-pro",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
         "release": "kimi-k3-1-pro",
         "publishedEffort": "max"
@@ -2384,7 +2384,7 @@
         "publishedId": "Kimi K3.1 Pro + kimi-k3.1-pro",
         "effort": "max",
         "harness": "Claude Code / Moonshot API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -2402,7 +2402,7 @@
             "harness": "Claude Code / Moonshot API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -2422,7 +2422,7 @@
             "precision": 75.2,
             "bugsFound": 127,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -2673,7 +2673,7 @@
         "publishedId": "kimi-k3",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "f7d2fc3e-1f7b-405f-818c-07952a4af78f",
         "release": "kimi-k3",
         "publishedEffort": "max"
@@ -2698,7 +2698,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.954361,
@@ -4336,7 +4336,7 @@
         "publishedId": "zai/glm-5.4",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/glm-5-4",
@@ -4363,7 +4363,7 @@
         "harness": "Claude Code / Z.ai API",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 3.095807,
@@ -4608,7 +4608,7 @@
         "publishedId": "glm-5-3-flash",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
         "release": "glm-5-3-flash",
         "publishedEffort": "max"
@@ -4631,7 +4631,7 @@
         "publishedId": "GLM-5.3 Flash + glm-5.3-flash",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -4649,7 +4649,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -4669,7 +4669,7 @@
             "precision": 69.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -4920,7 +4920,7 @@
         "publishedId": "glm-5-3-flash",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "19496b81-9f41-4214-a77a-1df803b3c5ae",
         "release": "glm-5-3-flash",
         "publishedEffort": "max"
@@ -4943,7 +4943,7 @@
         "publishedId": "GLM-5.3 Flash + glm-5.3-flash",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -4961,7 +4961,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -4981,7 +4981,7 @@
             "precision": 69.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -5232,7 +5232,7 @@
         "publishedId": "glm-5-3",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "cd684ea4-b475-4269-b001-d469d06d8a7a",
         "release": "glm-5-3",
         "publishedEffort": "max"
@@ -5255,7 +5255,7 @@
         "publishedId": "GLM-5.3 + glm-5.3",
         "effort": "max",
         "harness": "Claude Code / Z.ai API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -5273,7 +5273,7 @@
             "harness": "Claude Code / Z.ai API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -5293,7 +5293,7 @@
             "precision": 74.8,
             "bugsFound": 86,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -6953,7 +6953,7 @@
         "harness": "Claude Code / MiniMax API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.154433,
@@ -7451,7 +7451,7 @@
         "harness": "Kodus balanced",
         "recall": 15.1,
         "precision": 58.7,
-        "capturedAt": "2026-12-17T14:20:46.522Z"
+        "capturedAt": "2026-12-17T14:46:09.962Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.784869,
@@ -8817,7 +8817,7 @@
         "publishedId": "DeepSeek V4-Pro + deepseek-v4-pro",
         "effort": "max",
         "harness": "Claude Code / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -8835,7 +8835,7 @@
             "harness": "Claude Code / DeepSeek API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -8855,7 +8855,7 @@
             "precision": 70.7,
             "bugsFound": 58,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -9115,7 +9115,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.132651,
@@ -9742,7 +9742,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.766693,
@@ -10071,7 +10071,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -10089,7 +10089,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -10109,7 +10109,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -10367,7 +10367,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -10385,7 +10385,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -10405,7 +10405,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -10663,7 +10663,7 @@
         "publishedId": "DeepSeek V4.1 Flash 1214 + deepseek-v4.1-flash-1214",
         "effort": "max",
         "harness": "DeepSeek Harness / DeepSeek API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -10681,7 +10681,7 @@
             "harness": "DeepSeek Harness / DeepSeek API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -10701,7 +10701,7 @@
             "precision": 66.2,
             "bugsFound": 92,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -10961,7 +10961,7 @@
         "harness": "Kodus balanced",
         "recall": 40,
         "precision": 70,
-        "capturedAt": "2026-12-17T14:20:46.522Z"
+        "capturedAt": "2026-12-17T14:46:09.962Z"
       },
       "taskCost": {
         "planAdjustedUsd": 2.382281,
@@ -11869,7 +11869,7 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 6.418434,
@@ -12126,7 +12126,7 @@
         "publishedId": "alibaba/qwen3.8-max",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/qwen3-8-max",
@@ -12153,7 +12153,7 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "aaLcr": {
         "value": 78.666667,
@@ -12539,7 +12539,7 @@
         "publishedId": "qwen3-8-27b",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "b01dee41-c62b-48ed-8d16-984adc405e5c",
         "release": "qwen3-8-27b",
         "publishedEffort": "xhigh"
@@ -12562,7 +12562,7 @@
         "publishedId": "Qwen3.8-27B + qwen3.8-27b",
         "effort": "xhigh",
         "harness": "Claude Code / Alibaba API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -12580,7 +12580,7 @@
             "harness": "Claude Code / Alibaba API",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -12600,7 +12600,7 @@
             "precision": 69.7,
             "bugsFound": 46,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -14216,7 +14216,7 @@
         "harness": "Claude Code / Alibaba API",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.428213,
@@ -16676,7 +16676,7 @@
         "publishedId": "mimo-v2-6-pro",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
         "release": "mimo-v2-6-pro",
         "publishedEffort": null,
@@ -16706,7 +16706,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.169562,
@@ -16958,7 +16958,7 @@
         "publishedId": "mimo-v2-6-pro",
         "effort": "high",
         "effortBasis": "single-enabled-setting",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
         "release": "mimo-v2-6-pro",
         "publishedEffort": null,
@@ -16988,7 +16988,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.695621,
@@ -17242,7 +17242,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.076941,
@@ -17494,7 +17494,7 @@
         "publishedId": "nvidia-nemotron-3-ultra-550b-a55b",
         "effort": null,
         "effortBasis": "fixed",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "5b52def2-ac9b-4465-ad80-91ea8079e253",
         "release": "nemotron-3-ultra-550b-a55b",
         "publishedEffort": null
@@ -17990,7 +17990,7 @@
         "harness": "Claude Code",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 31.544047,
@@ -18242,7 +18242,7 @@
         "publishedId": "claude-fable-5-1",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "3e87c73e-a257-495e-9730-367a66229811",
         "release": "claude-fable-5-1",
         "publishedEffort": "max"
@@ -18267,7 +18267,7 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 13.888543,
@@ -18514,7 +18514,7 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 26.555914,
@@ -18846,7 +18846,7 @@
         "publishedId": "claude-opus-5-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "2f3c4dc9-a450-4303-8697-0237257cf08f",
         "release": "claude-opus-5-5",
         "publishedEffort": "max"
@@ -18869,7 +18869,7 @@
         "publishedId": "Opus 5.5 + claude-opus-5.5",
         "effort": "max",
         "harness": "Claude Code / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -18887,7 +18887,7 @@
             "harness": "Claude Code",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -18907,7 +18907,7 @@
             "precision": 75.3,
             "bugsFound": 73,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -19158,7 +19158,7 @@
         "publishedId": "claude-opus-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "b8fc61f7-5e9a-49e6-8547-6ac56db24627",
         "release": "claude-opus-5",
         "publishedEffort": "max"
@@ -19183,7 +19183,7 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 11.336973,
@@ -19430,7 +19430,7 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 12.935199,
@@ -20127,7 +20127,7 @@
         "publishedId": "anthropic/claude-sonnet-5.5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Claude Code",
         "identitySources": [
           "https://commandcode.ai/models/claude-sonnet-5-5",
@@ -20152,7 +20152,7 @@
         "publishedId": "Sonnet 5.5 + claude-sonnet-5.5",
         "effort": "max",
         "harness": "Claude Code / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -20170,7 +20170,7 @@
             "harness": "Claude Code",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -20190,7 +20190,7 @@
             "precision": 83.5,
             "bugsFound": 66,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -20441,7 +20441,7 @@
         "publishedId": "anthropic/claude-sonnet-5",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Claude Code",
         "identitySources": [
           "https://commandcode.ai/models/claude-sonnet-5",
@@ -20468,7 +20468,7 @@
         "harness": "Claude Code",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 11.535161,
@@ -21094,7 +21094,7 @@
         "harness": "Claude Code",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.27513,
@@ -21348,7 +21348,7 @@
         "harness": "Claude Code",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.942315,
@@ -21739,7 +21739,7 @@
         "publishedId": "gpt-6-astra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
         "release": "gpt-6-astra",
         "publishedEffort": "max"
@@ -21764,7 +21764,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 5.881966,
@@ -22009,7 +22009,7 @@
         "publishedId": "GPT-6.3 Astra + gpt-6.3-astra",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -22027,7 +22027,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -22047,7 +22047,7 @@
             "precision": 74.2,
             "bugsFound": 144,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -22319,7 +22319,7 @@
         "publishedId": "gpt-6-2-astra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "75c1b0b8-9db3-4c7e-95be-d74e59defee4",
         "release": "gpt-6-2-astra",
         "publishedEffort": "max"
@@ -22344,7 +22344,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "sciCode": {
         "value": 53.608247,
@@ -22603,7 +22603,7 @@
         "publishedId": "gpt-6-2-sol",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
         "release": "gpt-6-2-sol",
         "publishedEffort": "max"
@@ -22628,7 +22628,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "sciCode": {
         "value": 50.859107,
@@ -22887,7 +22887,7 @@
         "publishedId": "GPT-6.1 Sol + gpt-6.1-sol",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -22905,7 +22905,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -22925,7 +22925,7 @@
             "precision": 92.8,
             "bugsFound": 77,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -23185,7 +23185,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.898671,
@@ -23437,7 +23437,7 @@
         "publishedId": "gpt-6-sol",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "c50ea08c-88c0-4eb7-85b8-27f2bbf6d527",
         "release": "gpt-6-sol",
         "publishedEffort": "max"
@@ -23462,7 +23462,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 2.099444,
@@ -23707,7 +23707,7 @@
         "publishedId": "gpt-6-luna",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
         "release": "gpt-6-luna",
         "publishedEffort": "max"
@@ -23730,7 +23730,7 @@
         "publishedId": "GPT-6 Luna + gpt-6-luna",
         "effort": "max",
         "harness": "Codex CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -23748,7 +23748,7 @@
             "harness": "Codex CLI",
             "runs": 5,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -23768,7 +23768,7 @@
             "precision": 84.6,
             "bugsFound": 11,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -24021,7 +24021,7 @@
         "harness": "Codex CLI",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 3.551253,
@@ -24352,7 +24352,7 @@
         "publishedId": "gpt-5-6-terra",
         "effort": "max",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "bcf8db0a-3bb6-4d82-9516-0f57370c85a6",
         "release": "gpt-5-6-terra",
         "publishedEffort": "max"
@@ -24377,7 +24377,7 @@
         "harness": "Codex CLI",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 3.089076,
@@ -24624,7 +24624,7 @@
         "harness": "Codex CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 0.250629,
@@ -26109,7 +26109,7 @@
         "publishedId": "google/gemini-4-carbon",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/gemini-4-carbon",
@@ -26136,7 +26136,7 @@
         "harness": "Antigravity CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "aaLcr": {
         "value": 79.333333,
@@ -26390,7 +26390,7 @@
         "harness": "Antigravity CLI",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "sciCode": {
         "value": 58.075601,
@@ -26656,7 +26656,7 @@
         "publishedId": "Gemini 4 Argon",
         "effort": "high",
         "effortBasis": "published-protocol",
-        "capturedAt": "2026-12-17T14:20:46.499Z",
+        "capturedAt": "2026-12-17T14:46:09.946Z",
         "harness": "Antigravity",
         "edition": "December 16, 2026",
         "identitySources": [
@@ -26683,7 +26683,7 @@
         "harness": "Antigravity CLI",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 3.819146,
@@ -26928,7 +26928,7 @@
         "publishedId": "gemini-3-8-flash",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "8a999846-4c1d-4ce7-a8b7-1310a7166fd7",
         "release": "gemini-3-8-flash",
         "publishedEffort": "high"
@@ -26951,7 +26951,7 @@
         "publishedId": "Gemini 3.8 Flash + gemini-3.8-flash",
         "effort": "high",
         "harness": "Antigravity CLI / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -26969,7 +26969,7 @@
             "harness": "Antigravity CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -26989,7 +26989,7 @@
             "precision": 68.4,
             "bugsFound": 26,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -27242,7 +27242,7 @@
         "harness": "Gemini CLI (retired) + model-pinning gateway",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.165444,
@@ -29080,7 +29080,7 @@
         "harness": "Muse Code / Meta API",
         "runs": 2,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 3.80036,
@@ -29399,7 +29399,7 @@
         "publishedId": "Muse Ember 1.1 + muse-ember-1.1",
         "effort": "max",
         "harness": "Muse Code / Meta API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -29417,7 +29417,7 @@
             "harness": "Muse Code / Meta API",
             "runs": 5,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -29437,7 +29437,7 @@
             "precision": 56.3,
             "bugsFound": 103,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -29936,7 +29936,7 @@
         "harness": "Muse Code / Meta API",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.801887,
@@ -30499,7 +30499,7 @@
         "publishedId": "Muse Spark 1.2 + muse-spark-1.2",
         "effort": "xhigh",
         "harness": "Claude Code / Meta API / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -30517,7 +30517,7 @@
             "harness": "Claude Code / Meta API",
             "runs": 1,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -30537,7 +30537,7 @@
             "precision": 48.5,
             "bugsFound": 65,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [
@@ -31184,7 +31184,7 @@
         "publishedId": "grok-4-7",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "59627802-1546-422c-9a65-65b61c022d36",
         "release": "grok-4-7",
         "publishedEffort": "xhigh"
@@ -31209,7 +31209,7 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 5,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 5.606527,
@@ -31454,7 +31454,7 @@
         "publishedId": "xai/grok-4.6",
         "effort": "xhigh",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.777Z",
+        "capturedAt": "2026-12-17T14:46:10.192Z",
         "harness": "Pi",
         "identitySources": [
           "https://commandcode.ai/models/grok-4-6",
@@ -31481,7 +31481,7 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 2.680815,
@@ -31728,7 +31728,7 @@
         "harness": "Grok Build CLI (ACP)",
         "runs": 1,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 2.780624,
@@ -32054,7 +32054,7 @@
         "publishedId": "mistral-large-4",
         "effort": "high",
         "effortBasis": "declared",
-        "capturedAt": "2026-12-17T14:20:46.376Z",
+        "capturedAt": "2026-12-17T14:46:10.246Z",
         "modelUuid": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
         "release": "mistral-large-4",
         "publishedEffort": "high"
@@ -32079,7 +32079,7 @@
         "harness": "Claude Code / OpenRouter",
         "runs": 3,
         "falsePositiveFixes": 0,
-        "capturedAt": "2026-12-17T14:20:46.924Z"
+        "capturedAt": "2026-12-17T14:46:10.281Z"
       },
       "taskCost": {
         "planAdjustedUsd": 1.975855,
@@ -32329,7 +32329,7 @@
         "publishedId": "Ergo 1.0 + amazon-ergo-1.0",
         "effort": "default",
         "harness": "OpenCode 2 / OpenRouter / Kodus balanced",
-        "capturedAt": "2026-12-17T14:20:46.924Z",
+        "capturedAt": "2026-12-17T14:46:10.281Z",
         "components": [
           {
             "source": "bughunt",
@@ -32347,7 +32347,7 @@
             "harness": "OpenCode 2 / OpenRouter",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T14:20:46.924Z"
+            "capturedAt": "2026-12-17T14:46:10.281Z"
           },
           {
             "source": "codereviewbench",
@@ -32367,7 +32367,7 @@
             "precision": 82.4,
             "bugsFound": 75,
             "bugsTotal": 245,
-            "capturedAt": "2026-12-17T14:20:46.522Z"
+            "capturedAt": "2026-12-17T14:46:09.962Z"
           }
         ],
         "identitySources": [

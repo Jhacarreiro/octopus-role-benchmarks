@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 24,
+  "schemaVersion": 25,
   "poolPrecheck": {
     "floorStep": 0.005
   },
@@ -27,7 +27,7 @@
     },
     "balanced": {
       "label": "Balanced",
-      "description": "Balanced skips the highest price tier and prices more than one standard deviation above the remaining mean for each role's workload profile. Each quality point lost must save at least 25% on that role.",
+      "description": "Balanced skips the highest price tier and prices more than one standard deviation above the remaining mean. Each quality point lost must save at least 25% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {
@@ -59,7 +59,7 @@
     },
     "budget": {
       "label": "Budget",
-      "description": "Budget skips the two highest price tiers and prices more than half a standard deviation above the remaining mean for each role's workload profile. Each quality point lost must save at least 10% on that role.",
+      "description": "Budget skips the two highest price tiers and prices more than half a standard deviation above the remaining mean. Each quality point lost must save at least 10% on that role.",
       "requestedIntelligenceFloor": 0,
       "objective": "initial-role-quality-then-score-price-exchange",
       "priceOutlierFilter": {

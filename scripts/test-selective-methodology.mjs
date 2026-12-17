@@ -398,43 +398,24 @@ try{
     const reviewer=snapshot.models.find(m=>m.name===picks['code-reviewer'].model);
     for(const worker of [impl,heavy])assert.ok(portfolioRoleQuality(reviewer,'code-reviewer')+1e-6>=portfolioRoleQuality(worker,'code-reviewer')+2,'Reviewer must exceed both workers on the same reviewer metric');
     assert.ok(heavy.roleScores.implementer.rankingQuality+1e-6>=impl.roleScores.implementer.rankingQuality+2,'Heavy must improve the Implementer score by two points');
-    const sigma=policy.modes[modeId].priceOutlierFilter?.standardDeviations;
-    if(mode.priceFilter?.byProfile){
-      const expectedByProfile={};
-      for(const [profileId,pf] of Object.entries(mode.priceFilter.byProfile)){
-        const rankExcluded=new Set(pf.rankFilter.excluded);
-        const reference=snapshot.models.filter(m=>m.modelEligibility.eligible&&!rankExcluded.has(m.name));
-        const prices=reference.map(m=>Number(m.taskEfficiency.byProfile[profileId].planAdjustedCostPerTaskUsd.toFixed(6)));
-        const mean=prices.reduce((sum,cost)=>sum+cost,0)/prices.length;
-        const variance=prices.reduce((sum,cost)=>sum+(cost-mean)**2,0)/prices.length;
-        assert.equal(pf.referenceModels,prices.length);
-        const cutoff=mean+sigma*Math.sqrt(variance);
-        assert.ok(Math.abs(pf.cutoffCostPerTaskUsd-cutoff)<1e-6);
-        expectedByProfile[profileId]=reference.filter((_,i)=>prices[i]<=cutoff+1e-12).map(m=>m.name).sort();
-      }
-      for(const role of snapshot.roles){
-        const expected=expectedByProfile[mode.priceFilter.byRole[role.id]];
-        assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
-        if(mode.postSelectionOptimization)assert.equal(mode.postSelectionOptimization.consideredByRole[role.id],expected.length);
-      }
-    }else{
-      const excluded=new Set((mode.priceFilter?.excluded??[]).map(row=>row.model));
-      const expected=snapshot.models.filter(m=>m.modelEligibility.eligible&&!excluded.has(m.name)).map(m=>m.name).sort();
-      if(mode.priceFilter){
-        const rankExcluded=new Set(mode.priceFilter.rankFilter.excluded);
-        const reference=snapshot.models.filter(m=>m.modelEligibility.eligible&&!rankExcluded.has(m.name));
-        const prices=reference.map(m=>Number(m.taskEfficiency.planAdjustedCostPerTaskUsd.toFixed(6)));
-        const mean=prices.reduce((sum,cost)=>sum+cost,0)/prices.length;
-        const variance=prices.reduce((sum,cost)=>sum+(cost-mean)**2,0)/prices.length;
-        assert.equal(mode.priceFilter.referenceModels,prices.length);
-        const cutoff=mean+sigma*Math.sqrt(variance);
-        assert.ok(Math.abs(mode.priceFilter.cutoffCostPerTaskUsd-cutoff)<1e-6);
-        assert.deepEqual(expected,reference.filter((_,i)=>prices[i]<=cutoff+1e-12).map(m=>m.name).sort());
-      }
-      for(const role of snapshot.roles){
-        assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
-        if(mode.postSelectionOptimization)assert.equal(mode.postSelectionOptimization.consideredByRole[role.id],expected.length);
-      }
+    const excluded=new Set((mode.priceFilter?.excluded??[]).map(row=>row.model));
+    const expected=snapshot.models.filter(m=>m.modelEligibility.eligible&&!excluded.has(m.name)).map(m=>m.name).sort();
+    if(mode.priceFilter){
+      assert.equal(mode.priceFilter.byProfile,undefined);
+      const rankExcluded=new Set(mode.priceFilter.rankFilter.excluded);
+      const reference=snapshot.models.filter(m=>m.modelEligibility.eligible&&!rankExcluded.has(m.name));
+      const prices=reference.map(m=>Number(m.taskEfficiency.planAdjustedCostPerTaskUsd.toFixed(6)));
+      const mean=prices.reduce((sum,cost)=>sum+cost,0)/prices.length;
+      const variance=prices.reduce((sum,cost)=>sum+(cost-mean)**2,0)/prices.length;
+      assert.equal(mode.priceFilter.referenceModels,prices.length);
+      const sigma=policy.modes[modeId].priceOutlierFilter.standardDeviations;
+      const cutoff=mean+sigma*Math.sqrt(variance);
+      assert.ok(Math.abs(mode.priceFilter.cutoffCostPerTaskUsd-cutoff)<1e-6);
+      assert.deepEqual(expected,reference.filter((_,i)=>prices[i]<=cutoff+1e-12).map(m=>m.name).sort());
+    }
+    for(const role of snapshot.roles){
+      assert.deepEqual([...mode.candidatesByRole[role.id]].sort(),expected);
+      if(mode.postSelectionOptimization)assert.equal(mode.postSelectionOptimization.consideredByRole[role.id],expected.length);
     }
   }
   // A deliberately strong hypothetical candidate proves that estimates can
