@@ -145,7 +145,6 @@ assert.equal(Object.values(assessment.counts).reduce((a,b)=>a+b,0),inputs.offers
 for(const entry of assessment.entries)if(entry.status!=='superseded')assert.equal(Object.keys(entry.roles).length,8,'Every retained offer accounts for all eight roles');
 assert.equal(assessment.entries.find(e=>e.name==='Jev').status,'non-comparable');
 const hy3=snapshot.models.find(m=>m.aaModel?.slug==='hy3');
-assert.equal(hy3.roleScores.implementer.status,'valid','Missing factuality must not erase independently observed implementation capability');
 assert.equal(hy3.roleScores.strategist.status,'estimated','Missing role components receive a labeled analogy');
 assert.ok(Number.isFinite(hy3.roleScores.strategist.rankingValue));
 assert.ok(hy3.roleScores.strategist.observedRole.missingComponents.includes('omniscience'));
@@ -169,6 +168,7 @@ missingTarget.omniscience=null;
 const completed=build(missingOmni).models.find(m=>m.aaModel?.slug===missingTarget.slug);
 assert.equal(completed.aaModel.intelligenceIndex,missingTarget.intelligenceIndex,'Role completion cannot replace Intelligence');
 assert.equal(completed.benchmarks.omniscience,undefined,'Profile completion does not invent measurements');
+assert.equal(completed.roleScores.implementer.status,'valid','Missing factuality must not erase independently observed implementation capability');
 assert.ok(snapshot.roles.every(r=>Number.isFinite(portfolioRoleQuality(completed,r.id))));
 const sparse=structuredClone(inputs),sparseTarget=sparse.observations.find(r=>r.slug==='gpt-6-1-sol');
 for(const spec of Object.values(config.benchmarks))sparseTarget[spec.sourceField]=null;
@@ -180,7 +180,7 @@ const peers=hy3.approximation.profileCompletion.anchors.map(a=>snapshot.models.f
 assert.ok(peers.every(m=>snapshot.roles.every(r=>m.roleScores[r.id].status==='valid')),'Only measured profiles can anchor completion');
 assert.equal(independentEvidence(snapshot.models.find(m=>m.name==='Claude Sonnet 5.5'),snapshot.models.find(m=>m.name==='Gemini 4 Argon'),'implementer','code-reviewer'),true,'Unrelated estimated security roles cannot couple measured coding evidence');
 
-const diagnosticOnly=structuredClone(inputs);for(const r of diagnosticOnly.observations){r.frontierCode20=null;r.terminalBenchScience=null;}
+const diagnosticOnly=structuredClone(inputs);for(const r of diagnosticOnly.observations){r.terminalBenchScience=null;}
 assert.deepEqual(build(diagnosticOnly).models.map(m=>m.roleScores),snapshot.models.map(m=>m.roleScores),'Experimental coverage must not affect core ranks');
 const withOtherEffort=inputs.observations.find(r=>r.slug==='claude-opus-5-5');
 const target={...withOtherEffort,slug:'fixture-low',id:'fixture-low-id',scicode:null,name:'name with {braces}'};
@@ -317,6 +317,7 @@ for(const name of ['Step 3.7 Flash','Claude Haiku 4.5']){
 }
 const completedTarget=structuredClone(inputs);completedTarget.observations.find(r=>r.slug==='step-3-7-flash').terminalBench40=.2;
 completedTarget.observations.find(r=>r.slug==='step-3-7-flash').hleDiamond=.35;
+completedTarget.observations.find(r=>r.slug==='step-3-7-flash').frontierCode20=.25;
 assert.equal(build(completedTarget).models.find(m=>m.name==='Step 3.7 Flash').roleScores.implementer.status,'valid','A new complete observed role supersedes its analogy');
 const failedPartial=structuredClone(inputs);failedPartial.observations.find(r=>r.slug==='step-3-7-flash').hle=null;
 assert.equal(build(failedPartial).models.find(m=>m.name==='Step 3.7 Flash').approximation.kind,'partial-observed-profile','Insufficient recipe evidence uses the broader measured-profile policy rather than claiming the narrow recipe');
@@ -473,13 +474,13 @@ console.log('ok: complete model profiles, versions, scales, identity, disabled e
   const base='deepseek-v4-1-flash';
   const page=(tag,releaseDate,extra={})=>{
     const slug=base+'-'+tag;
-    const row={id:slug,slug,name:slug,release:{slug},releaseDate,effort:{slug:'max'},intelligenceIndex:null,scicode:0.5,lcr:0.5,...extra};
+    const row={id:slug,slug,name:slug,release:{slug},releaseDate,effort:{slug:'max'},intelligenceIndex:null,scicode:0.5,gdpPdfAllPass:0.5,...extra};
     return [slug,[parseModelObservations(duplicateHtml([row]),slug)]];
   };
   const pages=new Map([
     page('0105','2027-01-05'),page('1214','2026-12-14'),page('1017','2026-10-17'),
     page('1231','2025-12-31'),page('0106','2027-01-06',{effort:{slug:'high'}}),
-    page('0107','2027-01-07',{scicode:null,lcr:null,hle:0.6,terminalBenchScience:0.5}),page('0108','2027-01-09'),
+    page('0107','2027-01-07',{scicode:null,gdpPdfAllPass:null,hle:0.6,terminalBenchScience:0.5}),page('0108','2027-01-09'),
     page('0109-max','2027-01-09'),page('0230','2027-02-30'),page('0110',null)
   ]);
   const other='deepseek-v4-2-flash-0111';

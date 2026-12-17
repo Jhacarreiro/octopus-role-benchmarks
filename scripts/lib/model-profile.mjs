@@ -18,6 +18,8 @@ export function applyModelProfiles(models,config,generatedAt,routeCoverageVersio
       features.hle=target.benchmarks.hle;
     if(Object.keys(features).length<policy.minSharedBenchmarks&&finite(target.benchmarks.scicode))
       features.scicode=target.benchmarks.scicode;
+    if(Object.keys(features).length<policy.minSharedBenchmarks&&finite(target.benchmarks.lcr))
+      features.lcr=target.benchmarks.lcr;
   }
   const anchors=[...new Map(models.filter(m=>m.generationEligibility?.eligible!==false&&m.aaModel&&roles.every(r=>m.roleScores[r.id]?.status==='valid')).map(m=>[m.aaModel.slug,m])).values()].sort((a,b)=>a.aaModel.slug.localeCompare(b.aaModel.slug));
   const evidence=[...models,...referenceModels];

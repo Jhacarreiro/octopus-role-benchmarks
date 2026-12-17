@@ -184,7 +184,7 @@
       "offset": 0,
       "scale": "0-100",
       "lifecycle": "current",
-      "experimental": true
+      "experimental": false
     },
     "hleDiamond": {
       "sourceField": "hleDiamond",
@@ -229,7 +229,7 @@
       "offset": 0,
       "scale": "0-100",
       "lifecycle": "current",
-      "experimental": true
+      "experimental": false
     },
     "gdpval": {
       "sourceField": "gdpval",
@@ -288,10 +288,10 @@
       "label": "Architect",
       "purpose": "Architecture, decomposition, design trade-offs and high-level technical judgment.",
       "weights": {
-        "briefcase": 0.45,
-        "gdpPdfAllPass": 0.25,
-        "lcr": 0.2,
-        "hleDiamond": 0.1
+        "briefcase": 0.35,
+        "frontierCode20": 0.25,
+        "gdpPdfAllPass": 0.2,
+        "hleDiamond": 0.2
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
@@ -334,8 +334,8 @@
       "label": "Implementer",
       "purpose": "Normal coding implementation and iterative patch/test work.",
       "weights": {
-        "terminalBench40": 0.6,
-        "lcr": 0.25,
+        "terminalBench40": 0.45,
+        "frontierCode20": 0.4,
         "hleDiamond": 0.15
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
@@ -347,9 +347,9 @@
       "label": "Implementer Heavy",
       "purpose": "Greenfield builds, large refactors and complex implementation work.",
       "weights": {
-        "terminalBench40": 0.45,
-        "briefcase": 0.35,
-        "lcr": 0.2
+        "frontierCode20": 0.45,
+        "terminalBench40": 0.4,
+        "briefcase": 0.15
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
@@ -360,9 +360,8 @@
       "label": "Synthesizer",
       "purpose": "Aggregate many inputs into a coherent, faithful final output.",
       "weights": {
-        "gdpPdfAllPass": 0.45,
-        "lcr": 0.25,
-        "omniscience": 0.3
+        "gdpPdfAllPass": 0.55,
+        "omniscience": 0.45
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
@@ -373,10 +372,10 @@
       "label": "Researcher",
       "purpose": "Broad research, evidence synthesis and difficult question answering.",
       "weights": {
-        "gdpPdfAllPass": 0.3,
-        "lcr": 0.25,
+        "hleDiamond": 0.3,
+        "critptAgenticHard": 0.25,
         "omniscience": 0.25,
-        "hleDiamond": 0.2
+        "gdpPdfAllPass": 0.2
       },
       "note": "Observed contributions remain exact; missing contributions use explicitly labeled profile estimates with separate uncertainty. A model is eligible for all eight roles or excluded entirely.",
       "codingAgentEvidence": false,
@@ -847,8 +846,7 @@
       "https://commandcode.ai/models/muse-spark-open": [
         "meta/muse-spark-open",
         "Muse Spark 1.3",
-        "scientific coding",
-        "v4.3"
+        "scientific coding"
       ],
       "https://subq.ai/": [
         "AA-LCR",
@@ -937,8 +935,7 @@
             "claims": [
               "meta/muse-spark-open",
               "Muse Spark 1.3",
-              "scientific coding",
-              "v4.3"
+              "scientific coding"
             ]
           }
         ],
@@ -1016,10 +1013,9 @@
     "medianBenchmarks": [
       "briefcase",
       "gdpPdfAllPass",
-      "lcr",
       "hleDiamond",
-      "scicode",
-      "omniscience"
+      "omniscience",
+      "critptAgenticHard"
     ],
     "method": "observed-profile-envelope-v1",
     "minSharedBenchmarks": 2,

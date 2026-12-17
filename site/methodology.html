@@ -116,8 +116,8 @@
             <div class="copy" id="validation">
               <p>We keep every measured input and its weight. To fill a gap, we compare the model with up to three peers that have measurements for every role. They must share at least two measured benchmarks with the model.</p>
               <ul>
-                <li>With three peers we use the median for Briefcase, GDP PDF All Pass, AA-LCR, HLE Diamond, SciCode and Omniscience.</li>
-                <li>We use the lowest result for Automation, Terminal Bench, Code Reviewer and Security Reviewer, and whenever only two peers qualify.</li>
+                <li>With three peers we use the median for Briefcase, GDP PDF All Pass, HLE Diamond, Omniscience and CritPt v2 Hard.</li>
+                <li>We use the lowest result for Automation, Terminal Bench, FrontierCode 2.0, Code Reviewer and Security Reviewer, and whenever only two peers qualify.</li>
                 <li>Models without a direct match require documented evidence, such as a verified external comparison. Offers without public evidence stay excluded.</li>
               </ul>
               <p>The point estimate counts toward quality. The ranking shows the estimated share, the distance to the lower bound and the penalty, currently zero. Margins of 25, 35 or 40 points describe uncertainty. These ranges are heuristic and should not be read as statistical confidence intervals.</p>
@@ -128,8 +128,8 @@
             <summary>Which tests supply the scores?</summary>
             <div class="copy">
               <p><strong>SciCode and long-context reasoning.</strong> When Artificial Analysis lacks a score, we check Kaggle’s <a href="https://www.kaggle.com/benchmarks/open-benchmarks/scicode-subproblem-with-background">SciCode Subproblem With Background</a> and the overall result for all 100 tasks on <a href="https://www.kaggle.com/benchmarks/artificial-analysis/aa-lcr/versions/1">AA-LCR</a>. A published effort must match the route maximum. If Kaggle omits it, the ranking flags the assumed maximum.</p>
-              <p><strong>HLE Diamond.</strong> It contributes 10% to Architect, 15% to Implementer and 20% to Researcher. The older HLE can help match a model to peers when data is sparse, but carries no weight.</p>
-              <p>FrontierCode 2.0 and Terminal-Bench-Science are diagnostics. The Coding Agent Index has no weight in this version. We disable statistical estimators for that index and the Intelligence Index.</p>
+              <p><strong>HLE Diamond, FrontierCode 2.0 and CritPt v2 Hard.</strong> HLE Diamond contributes 20% to Architect, 15% to Implementer and 30% to Researcher; FrontierCode 2.0 contributes 25% to Architect, 40% to Implementer and 45% to Implementer Heavy; CritPt v2 Hard contributes 25% to Researcher. Legacy HLE, AA-LCR and SciCode can help match sparse profiles to peers, but carry no role weight.</p>
+              <p>Terminal-Bench-Science remains diagnostic. The Coding Agent Index has no weight in this version. We disable statistical estimators for that index and the Intelligence Index.</p>
             </div>
           </details>
           <details>

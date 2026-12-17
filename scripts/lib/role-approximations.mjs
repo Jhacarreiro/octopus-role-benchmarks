@@ -60,7 +60,7 @@ export function applyRoleApproximations(models,policy,generatedAt,roles=[],refer
       const range={lower:round(clamp(central-recipe.margin)),upper:round(clamp(Math.max(...values)+recipe.margin))};
       m.roleScores[role]={status:'estimated',completeness:'estimated',measurementKind:'estimated',score:central,rankingQuality:range.lower,rankingValue:null,scoreRange:range,missingComponents:[],provenance:{method:policy.method,anchors:recipe.anchors,sources:recipe.sources,margin:recipe.margin,interpretation:'Heuristic role analogy. Ranking uses the lower policy value. No raw benchmark is imputed; range is not a confidence interval.'}};
     }
-    if(recipe.kind==='same-release-effort'||Object.values(m.roleScores).some(s=>s.status==='estimated')){m.mapping.status=partial?'partial_approximated':'approximated';m.mapping.reason=recipe.reason;}
+    if(recipe.kind==='same-release-effort'||recipe.kind==='external-launch-version'||Object.values(m.roleScores).some(s=>s.status==='estimated')){m.mapping.status=partial?'partial_approximated':'approximated';m.mapping.reason=recipe.reason;}
     else {delete m.approximation;m.approximationUnavailableReason='No complete observed anchor role';}
   }
   return models;
