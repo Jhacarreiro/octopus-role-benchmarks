@@ -620,42 +620,6 @@
         ]
       },
       {
-        "model": "Glyph Cluster",
-        "kind": "external-task-suite",
-        "anchors": [
-          "nvidia-nemotron-3-ultra-550b-a55b",
-          "inkling-small"
-        ],
-        "roles": [
-          "implementer"
-        ],
-        "margin": 30,
-        "reviewAfter": "2026-11-17",
-        "reason": "Nine published task results include SVG construction and sequential games. Only a weak normal-implementation analogy is permitted; hidden provider identity is not guessed, and no broad intelligence, heavy-agent or security measurement is asserted.",
-        "sources": [
-          {
-            "url": "https://stealthmodels.com/benchmarks/models/glyph-cluster",
-            "summary": "Rechecked named task artifacts: StealthMark18.9, General12.0, Visual29.8 across seven SVG tasks and two games. Identity remains anonymous; this is a narrow, low-confidence analogy.",
-            "capturedAt": "2026-11-10"
-          },
-          {
-            "url": "https://stealthmodels.com/benchmarks",
-            "summary": "Same benchmark scores Nemotron3Ultra16.7 and InklingSmall27.6. They are conservative reference points, not equivalent AA measurements.",
-            "capturedAt": "2026-10-28"
-          },
-          {
-            "url": "https://vercel.com/changelog/glyph-cluster-is-now-available-in-stealth-for-free-on-ai-gateway",
-            "summary": "Published stable route stealth/glyph-cluster; underlying provider remains unverified.",
-            "capturedAt": "2026-10-28"
-          },
-          {
-            "url": "https://commandcode.ai/models/glyph-cluster-free",
-            "summary": "Catalog route stealth/glyph-cluster:free matches the evaluated named product.",
-            "capturedAt": "2026-10-28"
-          }
-        ]
-      },
-      {
         "model": "Fugu Ultra",
         "kind": "external-launch-version",
         "anchors": [
@@ -748,6 +712,33 @@
             "capturedAt": "2026-11-10"
           }
         ]
+      },
+      {
+        "model": "SubQ Savant 1.4",
+        "kind": "external-comparison",
+        "anchors": [
+          "claude-haiku-5-5"
+        ],
+        "roles": [
+          "implementer",
+          "implementer-heavy",
+          "researcher"
+        ],
+        "margin": 20,
+        "reviewAfter": "2027-01-16",
+        "reason": "Subquadratic publishes head-to-head results on subq.ai comparing SubQ Savant 1.4 against Claude Haiku 5.5 on DeepSWE (66.4 vs 59.9), AA-LCR (84.5 vs 81.8) and GPQA Diamond (92.4 vs 89.6). Use Claude Haiku 5.5 conservatively without assuming unverified gains; remaining roles use peer completion.",
+        "sources": [
+          {
+            "url": "https://subq.ai/",
+            "summary": "Official Subquadratic launch table reports AA-LCR 84.5 vs Haiku 5.5 81.8, DeepSWE 66.4 vs 59.9, GPQA Diamond 92.4 vs 89.6, and RULER 4M 92.6.",
+            "capturedAt": "2026-12-17"
+          },
+          {
+            "url": "https://commandcode.ai/models/subq-savant-1-4",
+            "summary": "Catalog route subquadratic/subq-savant-1.4 with 4.19M context matches SubQ Savant 1.4.",
+            "capturedAt": "2026-12-17"
+          }
+        ]
       }
     ],
     "pending": [],
@@ -810,25 +801,6 @@
         "qwen/qwen3.7-flash",
         "Qwen"
       ],
-      "https://stealthmodels.com/benchmarks/models/glyph-cluster": [
-        "Glyph Cluster benchmark scoresStealthMark17.5",
-        "General Intelligence11.5",
-        "Visual Intelligence27.9"
-      ],
-      "https://stealthmodels.com/benchmarks/models/nemotron-3-ultra-550b-a55b": [
-        "Nemotron 3 Ultra benchmark scoresStealthMark14.4"
-      ],
-      "https://stealthmodels.com/benchmarks/models/inkling-small": [
-        "Inkling-Small benchmark scoresStealthMark26.5"
-      ],
-      "https://vercel.com/changelog/glyph-cluster-is-now-available-in-stealth-for-free-on-ai-gateway": [
-        "stealth/glyph-cluster",
-        "Gateway"
-      ],
-      "https://commandcode.ai/models/glyph-cluster-free": [
-        "stealth/glyph-cluster:free",
-        "Glyph"
-      ],
       "https://arxiv.org/html/2606.21228v1": [
         "73.7",
         "82.1",
@@ -877,69 +849,22 @@
         "Muse Spark 1.3",
         "scientific coding",
         "v4.3"
+      ],
+      "https://subq.ai/": [
+        "AA-LCR",
+        "84.5",
+        "DeepSWE",
+        "66.4",
+        "GPQA Diamond",
+        "92.4",
+        "Haiku 5.5"
+      ],
+      "https://commandcode.ai/models/subq-savant-1-4": [
+        "subquadratic/subq-savant-1.4",
+        "4.19M"
       ]
     },
     "routeRecipeOverrides": [
-      {
-        "model": "Glyph Cluster",
-        "kind": "external-task-suite",
-        "anchors": [
-          "nvidia-nemotron-3-ultra-550b-a55b",
-          "inkling-small"
-        ],
-        "roles": [
-          "implementer"
-        ],
-        "margin": 30,
-        "reviewAfter": "2026-11-17",
-        "reason": "Ten published task results include SVG construction and sequential games. Only a weak normal-implementation analogy is permitted; hidden provider identity is not guessed, and no broad intelligence, heavy-agent or security measurement is asserted.",
-        "sources": [
-          {
-            "url": "https://stealthmodels.com/benchmarks/models/glyph-cluster",
-            "claims": [
-              "Glyph Cluster benchmark scoresStealthMark17.5",
-              "General Intelligence11.5",
-              "Visual Intelligence27.9"
-            ],
-            "summary": "Glyph Cluster has 10 task results including game and SVG tasks. StealthMark 17.5, general 11.5 and visual 27.9.",
-            "capturedAt": "2026-12-03"
-          },
-          {
-            "url": "https://stealthmodels.com/benchmarks/models/nemotron-3-ultra-550b-a55b",
-            "claims": [
-              "Nemotron 3 Ultra benchmark scoresStealthMark14.4"
-            ],
-            "summary": "Same ten-task benchmark, Nemotron 3 Ultra observed at 14.4.",
-            "capturedAt": "2026-12-03"
-          },
-          {
-            "url": "https://stealthmodels.com/benchmarks/models/inkling-small",
-            "claims": [
-              "Inkling-Small benchmark scoresStealthMark26.5"
-            ],
-            "summary": "Same ten-task benchmark, Inkling Small observed at 26.5.",
-            "capturedAt": "2026-12-03"
-          },
-          {
-            "url": "https://vercel.com/changelog/glyph-cluster-is-now-available-in-stealth-for-free-on-ai-gateway",
-            "summary": "Published stable route stealth/glyph-cluster; underlying provider remains unverified.",
-            "capturedAt": "2026-10-28",
-            "claims": [
-              "stealth/glyph-cluster",
-              "Gateway"
-            ]
-          },
-          {
-            "url": "https://commandcode.ai/models/glyph-cluster-free",
-            "summary": "Catalog route stealth/glyph-cluster:free matches the evaluated named product.",
-            "capturedAt": "2026-10-28",
-            "claims": [
-              "stealth/glyph-cluster:free",
-              "Glyph"
-            ]
-          }
-        ]
-      },
       {
         "model": "GLM-5.4",
         "kind": "external-comparison",

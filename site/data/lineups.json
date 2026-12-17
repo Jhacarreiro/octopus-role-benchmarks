@@ -1,7 +1,7 @@
 {
   "schemaVersion": 23,
   "snapshotDate": "2026-12-17",
-  "generatedAt": "2026-12-17T10:52:29.459Z",
+  "generatedAt": "2026-12-17T11:16:59.630Z",
   "policy": {
     "latestGenerationOnly": false,
     "roleCandidateScope": "all-active-after-price",
@@ -49,7 +49,7 @@
       "effectiveIntelligenceFloor": 0,
       "bestEligibleIntelligenceIndex": 64.7656,
       "intelligenceThreshold": 0,
-      "candidateModels": 70,
+      "candidateModels": 71,
       "candidatesByRole": {
         "architect": [
           "GPT-6.3 Astra",
@@ -89,6 +89,7 @@
           "MiniMax M3.1 Flash",
           "Ergo 1.0",
           "Qwen 3.8 Flash",
+          "SubQ Savant 1.4",
           "Fugu Ultra",
           "Ling 3.1 Flash 1019",
           "Qwen 3.8 Omni Flash",
@@ -159,6 +160,7 @@
           "Tencent Hy4",
           "Fugu Ultra",
           "Ling 3.1 Flash 1019",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Claude Haiku 5.5",
@@ -229,6 +231,7 @@
           "DeepSeek V4.1 Flash Ultrafast",
           "Grok 4.6",
           "Claude Sonnet 5",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Flash",
           "Muse Ember",
           "Claude Haiku 5.5",
@@ -305,6 +308,7 @@
           "Fugu Ultra",
           "Claude Haiku 5.5",
           "Kimi K3",
+          "SubQ Savant 1.4",
           "Muse Ember",
           "MiniMax M3.1 Flash",
           "Qwen 3.8 Omni Flash",
@@ -361,6 +365,7 @@
           "Qwen 3.8 Max 0902",
           "Qwen 3.8 Max Prime",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
@@ -435,6 +440,7 @@
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Tencent Hy4",
           "Ling 3.1 Flash 1019",
@@ -525,6 +531,7 @@
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Fugu Ultra",
+          "SubQ Savant 1.4",
           "Mistral Large 4",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -578,6 +585,7 @@
           "GLM-5.4",
           "Muse Ember 1.1",
           "Step 5",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Grok 4.7",
           "Tencent Hy4",
@@ -628,7 +636,7 @@
           "LongCat 2.0"
         ]
       },
-      "candidateFamilies": 23,
+      "candidateFamilies": 24,
       "priceFilter": null,
       "familyCount": 4,
       "totalRoleQuality": 561.217,
@@ -1037,7 +1045,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T10:52:32.381Z",
+            "capturedAt": "2026-12-17T11:17:02.331Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -1219,7 +1227,7 @@
             "publishedId": "GPT-6.3 Astra + gpt-6.3-astra",
             "effort": "max",
             "harness": "Codex CLI / Kodus balanced",
-            "capturedAt": "2026-12-17T10:52:32.734Z",
+            "capturedAt": "2026-12-17T11:17:02.834Z",
             "components": [
               {
                 "source": "bughunt",
@@ -1237,7 +1245,7 @@
                 "harness": "Codex CLI",
                 "runs": 3,
                 "falsePositiveFixes": 0,
-                "capturedAt": "2026-12-17T10:52:32.734Z"
+                "capturedAt": "2026-12-17T11:17:02.834Z"
               },
               {
                 "source": "codereviewbench",
@@ -1257,7 +1265,7 @@
                 "precision": 74.2,
                 "bugsFound": 144,
                 "bugsTotal": 245,
-                "capturedAt": "2026-12-17T10:52:32.677Z"
+                "capturedAt": "2026-12-17T11:17:02.531Z"
               }
             ],
             "identitySources": [
@@ -1541,7 +1549,7 @@
       "effectiveIntelligenceFloor": 0,
       "bestEligibleIntelligenceIndex": 64.0301,
       "intelligenceThreshold": 0,
-      "candidateModels": 64,
+      "candidateModels": 65,
       "candidatesByRole": {
         "architect": [
           "GPT-6.3 Astra",
@@ -1576,6 +1584,7 @@
           "MiniMax M3.1 Flash",
           "Ergo 1.0",
           "Qwen 3.8 Flash",
+          "SubQ Savant 1.4",
           "Ling 3.1 Flash 1019",
           "Qwen 3.8 Omni Flash",
           "Tencent Hy4 Preview",
@@ -1639,6 +1648,7 @@
           "MiniMax M3.1 Flash",
           "Tencent Hy4",
           "Ling 3.1 Flash 1019",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Claude Haiku 5.5",
@@ -1704,6 +1714,7 @@
           "DeepSeek V4.1 Flash Ultrafast",
           "Grok 4.6",
           "Claude Sonnet 5",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Flash",
           "Muse Ember",
           "Claude Haiku 5.5",
@@ -1773,6 +1784,7 @@
           "MiMo V2.6 Pro UltraSpeed",
           "Claude Haiku 5.5",
           "Kimi K3",
+          "SubQ Savant 1.4",
           "Muse Ember",
           "MiniMax M3.1 Flash",
           "Qwen 3.8 Omni Flash",
@@ -1824,6 +1836,7 @@
           "Tencent Hy4",
           "Qwen 3.8 Max 0902",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
@@ -1891,6 +1904,7 @@
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Tencent Hy4",
           "Ling 3.1 Flash 1019",
@@ -1975,6 +1989,7 @@
           "Claude Sonnet 5",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
+          "SubQ Savant 1.4",
           "Mistral Large 4",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -2024,6 +2039,7 @@
           "GLM-5.4",
           "Muse Ember 1.1",
           "Step 5",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Grok 4.7",
           "Tencent Hy4",
@@ -2072,7 +2088,7 @@
           "LongCat 2.0"
         ]
       },
-      "candidateFamilies": 22,
+      "candidateFamilies": 23,
       "priceFilter": {
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
@@ -2087,7 +2103,7 @@
           "requestedPriceLevels": 1,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 70,
+          "referenceModels": 71,
           "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147
@@ -2097,12 +2113,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 69,
-        "referenceFamilies": 23,
+        "referenceModels": 70,
+        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.590503,
-        "populationStdDevCostPerTaskUsd": 3.303575,
-        "cutoffCostPerTaskUsd": 9.197652,
+        "meanCostPerTaskUsd": 2.553496,
+        "populationStdDevCostPerTaskUsd": 3.294267,
+        "cutoffCostPerTaskUsd": 9.14203,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
         "excluded": [
           {
@@ -2164,14 +2180,14 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 64,
-          "strategist": 64,
-          "security-reviewer": 64,
-          "code-reviewer": 64,
-          "implementer": 64,
-          "implementer-heavy": 64,
-          "synthesizer": 64,
-          "researcher": 64
+          "architect": 65,
+          "strategist": 65,
+          "security-reviewer": 65,
+          "code-reviewer": 65,
+          "implementer": 65,
+          "implementer-heavy": 65,
+          "synthesizer": 65,
+          "researcher": 65
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
@@ -2518,7 +2534,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T10:52:32.381Z",
+            "capturedAt": "2026-12-17T11:17:02.331Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -2568,7 +2584,7 @@
             "harness": "Codex CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T10:52:32.734Z"
+            "capturedAt": "2026-12-17T11:17:02.834Z"
           },
           "free": false,
           "discountPercent": null,
@@ -2725,6 +2741,7 @@
           "MiniMax M3.1 Flash",
           "Ergo 1.0",
           "Qwen 3.8 Flash",
+          "SubQ Savant 1.4",
           "Ling 3.1 Flash 1019",
           "Qwen 3.8 Omni Flash",
           "Tencent Hy4 Preview",
@@ -2735,7 +2752,6 @@
           "GLM-5.3 FlashX",
           "GLM-5.3",
           "Ornith 1.5 122B",
-          "Qwen 3.8 Max",
           "Qwen 3.8 27B",
           "DeepSeek V4 Flash Vision (exp)",
           "Step 3.7 Flash",
@@ -2783,6 +2799,7 @@
           "MiniMax M3.1 Flash",
           "Tencent Hy4",
           "Ling 3.1 Flash 1019",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Claude Haiku 5.5",
@@ -2793,7 +2810,6 @@
           "Qwen 3.8 Flash",
           "GLM-5.3 Flash",
           "GLM-5.3 FlashX",
-          "Qwen 3.8 Max",
           "MiMo V2.6 Flash",
           "Step 3.7 Flash",
           "Claude Haiku 4.5",
@@ -2834,7 +2850,6 @@
           "GLM-5.4",
           "Tencent Hy4 Preview",
           "GLM-5.3",
-          "Qwen 3.8 Max",
           "Muse Ember 1.1",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
@@ -2843,6 +2858,7 @@
           "Ergo 1.0",
           "DeepSeek V4.1 Flash Ultrafast",
           "Grok 4.6",
+          "SubQ Savant 1.4",
           "MiMo V2.6 Flash",
           "Muse Ember",
           "Claude Haiku 5.5",
@@ -2901,12 +2917,12 @@
           "Step 5",
           "Qwen 4 Max",
           "Qwen 3.8 Flash",
-          "Qwen 3.8 Max",
           "MiMo V2.6 Flash",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Claude Haiku 5.5",
           "Kimi K3",
+          "SubQ Savant 1.4",
           "Muse Ember",
           "MiniMax M3.1 Flash",
           "Qwen 3.8 Omni Flash",
@@ -2953,6 +2969,7 @@
           "GLM-5.3",
           "Tencent Hy4",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
@@ -2987,7 +3004,6 @@
           "DeepSeek V4 Flash Fast",
           "Muse Spark Open",
           "Muse Spark 1.2",
-          "Qwen 3.8 Max",
           "Flint 1.1",
           "Inkling 2 Mini",
           "Qwen 3.8 27B",
@@ -3015,6 +3031,7 @@
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
           "Muse Spark 1.3",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Tencent Hy4",
           "Ling 3.1 Flash 1019",
@@ -3040,7 +3057,6 @@
           "Ergo 1.0",
           "Kimi K3",
           "Inkling 2 Small",
-          "Qwen 3.8 Max",
           "Tencent Hy4 Flash",
           "DeepSeek V4 Flash Vision (exp)",
           "Gemini 3.8 Flash",
@@ -3085,7 +3101,6 @@
           "Ergo 1.0",
           "Muse Ember",
           "Muse Spark 1.2",
-          "Qwen 3.8 Max",
           "Tencent Hy4",
           "DeepSeek V4.1 Flash (latest)",
           "DeepSeek V4.1 Flash 1214",
@@ -3093,6 +3108,7 @@
           "DeepSeek V4.1 Flash Ultrafast",
           "MiMo V2.6 Pro",
           "MiMo V2.6 Pro UltraSpeed",
+          "SubQ Savant 1.4",
           "Mistral Large 4",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -3139,6 +3155,7 @@
           "GLM-5.4",
           "Muse Ember 1.1",
           "Step 5",
+          "SubQ Savant 1.4",
           "Claude Haiku 5.5",
           "Grok 4.7",
           "Tencent Hy4",
@@ -3151,7 +3168,6 @@
           "Muse Ember",
           "Ergo 1.0",
           "Muse Spark 1.2",
-          "Qwen 3.8 Max",
           "MiniMax M3.1 Flash",
           "DeepSeek V4 Flash (latest)",
           "DeepSeek V4 Flash Fast",
@@ -3185,7 +3201,7 @@
           "LongCat 2.0"
         ]
       },
-      "candidateFamilies": 22,
+      "candidateFamilies": 23,
       "priceFilter": {
         "method": "mean-plus-population-standard-deviations",
         "costMetric": "planAdjustedCostPerTaskUsd",
@@ -3200,7 +3216,7 @@
           "requestedPriceLevels": 2,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 70,
+          "referenceModels": 71,
           "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147,
@@ -3212,12 +3228,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 68,
-        "referenceFamilies": 23,
+        "referenceModels": 69,
+        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.415696,
-        "populationStdDevCostPerTaskUsd": 2.994266,
-        "cutoffCostPerTaskUsd": 5.409962,
+        "meanCostPerTaskUsd": 2.380686,
+        "populationStdDevCostPerTaskUsd": 2.986476,
+        "cutoffCostPerTaskUsd": 5.367162,
         "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
           {
@@ -3243,6 +3259,14 @@
             "billingCategory": "standard",
             "creditBurnPerTaskUsd": 10.028465,
             "planAdjustedCostPerTaskUsd": 6.685643
+          },
+          {
+            "model": "Qwen 3.8 Max",
+            "reason": "statistical-outlier",
+            "family": "alibaba",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 8.109197,
+            "planAdjustedCostPerTaskUsd": 5.406131
           },
           {
             "model": "Claude Fable 5.1",
@@ -3330,25 +3354,25 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 84,
+        "visitedNodes": 120,
         "initialCostUsd": 18.788206,
         "optimizedCostUsd": 8.277775,
         "savingPercent": 55.941645,
-        "positivePointLoss": 32.309327,
-        "meanPositivePointLoss": 4.038666,
+        "positivePointLoss": 28.775202,
+        "meanPositivePointLoss": 3.5969,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "MiniMax M4",
-            "to": "Flint 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 53.102058,
-            "quality": 43.306,
-            "pointLoss": 9.796058,
+            "quality": 45.310125,
+            "pointLoss": 7.791933,
             "initialCostUsd": 1.158184,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 97.96058,
+            "requiredSavingPercent": 77.91933,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           },
@@ -3397,14 +3421,14 @@
           {
             "role": "synthesizer",
             "from": "Muse Spark 1.3",
-            "to": "Flint 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 51.08,
-            "quality": 42.21,
-            "pointLoss": 8.87,
+            "quality": 43.74,
+            "pointLoss": 7.34,
             "initialCostUsd": 1.590521,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 88.7,
+            "requiredSavingPercent": 73.4,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           },
@@ -3467,8 +3491,8 @@
         }
       },
       "familyCount": 6,
-      "totalRoleQuality": 509.536,
-      "totalBalanced": 573.614,
+      "totalRoleQuality": 513.07,
+      "totalBalanced": 576.114,
       "placementInversionCost": 19.810927,
       "placementInversionCount": 16,
       "pureBalancedOptimum": null,
@@ -3483,13 +3507,13 @@
       "max20EstimatedCompletePortfoliosPerMonth": 32.005,
       "selections": {
         "architect": {
-          "model": "Flint 1.1",
-          "family": "recursive",
-          "vendor": "Recursive",
-          "benchmarkIdentity": "model:Flint 1.1",
+          "model": "SubQ Savant 1.4",
+          "family": "subquadratic",
+          "vendor": "Subquadratic",
+          "benchmarkIdentity": "model:SubQ Savant 1.4",
           "benchmarkReasoningEffort": null,
-          "selectableReasoningEffort": null,
-          "quality": 43.306,
+          "selectableReasoningEffort": "max",
+          "quality": 45.31,
           "costPerTaskUsd": 0,
           "taskTokenBasis": "estimated_model_task_tokens",
           "creditBurnPerTaskUsd": 0,
@@ -3497,45 +3521,48 @@
           "billingCategory": "free",
           "max10MonthlyUsageLimitUsd": 0,
           "max20MonthlyUsageLimitUsd": 0,
-          "intelligenceIndex": 0,
+          "intelligenceIndex": 16.535,
           "measurementKind": "estimated",
           "approximation": {
             "status": "estimated",
             "method": "anchor-envelope-v1",
             "kind": "external-comparison",
             "anchors": [
-              "qwen3-8-27b"
+              "claude-haiku-5-5"
             ],
             "evidenceIds": [
-              "aa:qwen3-8-27b",
+              "aa:claude-haiku-5-5",
+              "aa:mimo-v2-6-pro",
               "aa:glm-5-3-flash",
-              "aa:mimo-v2-6-pro"
+              "aa:grok-4-7"
             ],
-            "margin": 30,
+            "margin": 20,
             "sources": [
               {
-                "url": "https://recursive.com/updates/introducing-recursive-flint",
-                "summary": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences.",
+                "url": "https://subq.ai/",
+                "summary": "Official Subquadratic launch table reports AA-LCR 84.5 vs Haiku 5.5 81.8, DeepSWE 66.4 vs 59.9, GPQA Diamond 92.4 vs 89.6, and RULER 4M 92.6.",
                 "capturedAt": "2026-12-17",
                 "claims": [
-                  "Flint",
-                  "25–40",
-                  "Terminal-Bench 2.1",
-                  "mini-swe-agent"
+                  "AA-LCR",
+                  "84.5",
+                  "DeepSWE",
+                  "66.4",
+                  "GPQA Diamond",
+                  "92.4",
+                  "Haiku 5.5"
                 ]
               },
               {
-                "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-                "summary": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+                "url": "https://commandcode.ai/models/subq-savant-1-4",
+                "summary": "Catalog route subquadratic/subq-savant-1.4 with 4.19M context matches SubQ Savant 1.4.",
                 "capturedAt": "2026-12-17",
                 "claims": [
-                  "Compared with Flint",
-                  "64.5% on Terminal-Bench 2.1",
-                  "91.5% on SWE-bench Pro v2"
+                  "subquadratic/subq-savant-1.4",
+                  "4.19M"
                 ]
               },
               {
-                "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -3545,7 +3572,7 @@
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                "url": "https://artificialanalysis.ai/models/grok-4-7",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               }
@@ -3554,40 +3581,40 @@
             "scope": [
               "implementer",
               "implementer-heavy",
+              "researcher",
               "architect",
               "strategist",
               "security-reviewer",
               "code-reviewer",
-              "synthesizer",
-              "researcher"
+              "synthesizer"
             ],
-            "reason": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+            "reason": "Subquadratic publishes head-to-head results on subq.ai comparing SubQ Savant 1.4 against Claude Haiku 5.5 on DeepSWE (66.4 vs 59.9), AA-LCR (84.5 vs 81.8) and GPQA Diamond (92.4 vs 89.6). Use Claude Haiku 5.5 conservatively without assuming unverified gains; remaining roles use peer completion.",
             "portfolioAllowed": true,
             "intelligence": {
               "status": "estimated",
               "referenceVersion": "5.0.2",
-              "estimate": 20.106876,
-              "cutoffLowerBound": 0,
+              "estimate": 36.535049,
+              "cutoffLowerBound": 16.535049,
               "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
             },
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 44.568,
-                "gdpPdfAllPass": 16.4,
-                "automationBenchPartialScore": 48.242444,
-                "terminalBench40": 5.555556,
-                "lcr": 82,
-                "omniscience": 46.816667,
-                "hleDiamond": 15.3
+                "briefcase": 53.3635,
+                "gdpPdfAllPass": 20.8,
+                "automationBenchPartialScore": 35.411015,
+                "terminalBench40": 32.828283,
+                "lcr": 82.666667,
+                "omniscience": 56.15,
+                "hleDiamond": 29.6
               },
               "seedIdentities": [
-                "qwen3-8-27b"
+                "claude-haiku-5-5"
               ],
               "anchors": [
                 {
-                  "slug": "qwen3-8-27b",
-                  "distance": 0,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 8.031942,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3600,7 +3627,7 @@
                 },
                 {
                   "slug": "glm-5-3-flash",
-                  "distance": 7.361082,
+                  "distance": 8.04635,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3612,8 +3639,8 @@
                   ]
                 },
                 {
-                  "slug": "mimo-v2-6-pro",
-                  "distance": 7.673104,
+                  "slug": "grok-4-7",
+                  "distance": 9.003173,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -3630,8 +3657,7 @@
                 "strategist",
                 "security-reviewer",
                 "code-reviewer",
-                "synthesizer",
-                "researcher"
+                "synthesizer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -3643,8 +3669,8 @@
             "status": "estimated",
             "completeness": "estimated",
             "measurementKind": "estimated",
-            "score": 43.306,
-            "rankingQuality": 43.306,
+            "score": 45.310125,
+            "rankingQuality": 45.310125,
             "rankingValue": 55.882352941176464,
             "coverageWeight": 0,
             "missingComponents": [
@@ -3654,8 +3680,8 @@
               "hleDiamond"
             ],
             "scoreRange": {
-              "lower": 10.0556,
-              "upper": 81.310125
+              "lower": 10.609333,
+              "upper": 84.74545
             },
             "observedRole": {
               "status": "partial",
@@ -3678,13 +3704,13 @@
             "provenance": {
               "method": "observed-profile-envelope-v1",
               "anchors": [
-                "qwen3-8-27b",
+                "mimo-v2-6-pro",
                 "glm-5-3-flash",
-                "mimo-v2-6-pro"
+                "grok-4-7"
               ],
               "sources": [
                 {
-                  "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                   "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                   "capturedAt": "2026-12-17"
                 },
@@ -3694,7 +3720,7 @@
                   "capturedAt": "2026-12-17"
                 },
                 {
-                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                  "url": "https://artificialanalysis.ai/models/grok-4-7",
                   "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                   "capturedAt": "2026-12-17"
                 }
@@ -3703,30 +3729,30 @@
               "observedComponents": [],
               "estimatedComponents": {
                 "briefcase": {
-                  "reference": 47.28,
-                  "lower": 4.567999999999998,
-                  "upper": 90.4225,
+                  "reference": 50.4225,
+                  "lower": 7.280000000000001,
+                  "upper": 96.501,
                   "weight": 0.45,
                   "aggregation": "median"
                 },
                 "gdpPdfAllPass": {
-                  "reference": 16.4,
+                  "reference": 19.2,
                   "lower": 0,
-                  "upper": 59.2,
+                  "upper": 60,
                   "weight": 0.25,
                   "aggregation": "median"
                 },
                 "lcr": {
-                  "reference": 82,
-                  "lower": 40,
+                  "reference": 80,
+                  "lower": 36.666667000000004,
                   "upper": 100,
                   "weight": 0.2,
                   "aggregation": "median"
                 },
                 "hleDiamond": {
-                  "reference": 15.3,
+                  "reference": 18.2,
                   "lower": 0,
-                  "upper": 58.2,
+                  "upper": 63.2,
                   "weight": 0.1,
                   "aggregation": "median"
                 }
@@ -3737,52 +3763,52 @@
               {
                 "benchmark": "briefcase",
                 "weight": 0.45,
-                "value": 47.28,
+                "value": 50.4225,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               },
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.25,
-                "value": 16.4,
+                "value": 19.2,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               },
               {
                 "benchmark": "lcr",
                 "weight": 0.2,
-                "value": 82,
+                "value": 80,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               },
               {
                 "benchmark": "hleDiamond",
                 "weight": 0.1,
-                "value": 15.3,
+                "value": 18.2,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               }
             ],
             "rankingBasis": "point-estimate",
             "uncertainty": {
               "estimatedWeight": 1,
-              "downsidePoints": 33.2504,
+              "downsidePoints": 34.700792,
               "appliedPenalty": 0
             },
             "balancedQualityPercentile": 41.17647058823529,
@@ -4013,7 +4039,7 @@
             "publishedId": "gpt-6-2-sol",
             "effort": "max",
             "effortBasis": "declared",
-            "capturedAt": "2026-12-17T10:52:32.381Z",
+            "capturedAt": "2026-12-17T11:17:02.331Z",
             "modelUuid": "a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4",
             "release": "gpt-6-2-sol",
             "publishedEffort": "max"
@@ -4063,7 +4089,7 @@
             "harness": "Antigravity CLI",
             "runs": 3,
             "falsePositiveFixes": 0,
-            "capturedAt": "2026-12-17T10:52:32.734Z"
+            "capturedAt": "2026-12-17T11:17:02.834Z"
           },
           "free": false,
           "discountPercent": null,
@@ -4356,13 +4382,13 @@
           "mappingStatus": "exact"
         },
         "synthesizer": {
-          "model": "Flint 1.1",
-          "family": "recursive",
-          "vendor": "Recursive",
-          "benchmarkIdentity": "model:Flint 1.1",
+          "model": "SubQ Savant 1.4",
+          "family": "subquadratic",
+          "vendor": "Subquadratic",
+          "benchmarkIdentity": "model:SubQ Savant 1.4",
           "benchmarkReasoningEffort": null,
-          "selectableReasoningEffort": null,
-          "quality": 42.21,
+          "selectableReasoningEffort": "max",
+          "quality": 43.74,
           "costPerTaskUsd": 0,
           "taskTokenBasis": "estimated_model_task_tokens",
           "creditBurnPerTaskUsd": 0,
@@ -4370,45 +4396,48 @@
           "billingCategory": "free",
           "max10MonthlyUsageLimitUsd": 0,
           "max20MonthlyUsageLimitUsd": 0,
-          "intelligenceIndex": 0,
+          "intelligenceIndex": 16.535,
           "measurementKind": "estimated",
           "approximation": {
             "status": "estimated",
             "method": "anchor-envelope-v1",
             "kind": "external-comparison",
             "anchors": [
-              "qwen3-8-27b"
+              "claude-haiku-5-5"
             ],
             "evidenceIds": [
-              "aa:qwen3-8-27b",
+              "aa:claude-haiku-5-5",
+              "aa:mimo-v2-6-pro",
               "aa:glm-5-3-flash",
-              "aa:mimo-v2-6-pro"
+              "aa:grok-4-7"
             ],
-            "margin": 30,
+            "margin": 20,
             "sources": [
               {
-                "url": "https://recursive.com/updates/introducing-recursive-flint",
-                "summary": "Recursive compares Flint with dense 25–40B coding models including Qwen 3.8 27B in its evaluation chart. The analogy uses a large margin for performance and harness differences.",
+                "url": "https://subq.ai/",
+                "summary": "Official Subquadratic launch table reports AA-LCR 84.5 vs Haiku 5.5 81.8, DeepSWE 66.4 vs 59.9, GPQA Diamond 92.4 vs 89.6, and RULER 4M 92.6.",
                 "capturedAt": "2026-12-17",
                 "claims": [
-                  "Flint",
-                  "25–40",
-                  "Terminal-Bench 2.1",
-                  "mini-swe-agent"
+                  "AA-LCR",
+                  "84.5",
+                  "DeepSWE",
+                  "66.4",
+                  "GPQA Diamond",
+                  "92.4",
+                  "Haiku 5.5"
                 ]
               },
               {
-                "url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-                "summary": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+                "url": "https://commandcode.ai/models/subq-savant-1-4",
+                "summary": "Catalog route subquadratic/subq-savant-1.4 with 4.19M context matches SubQ Savant 1.4.",
                 "capturedAt": "2026-12-17",
                 "claims": [
-                  "Compared with Flint",
-                  "64.5% on Terminal-Bench 2.1",
-                  "91.5% on SWE-bench Pro v2"
+                  "subquadratic/subq-savant-1.4",
+                  "4.19M"
                 ]
               },
               {
-                "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               },
@@ -4418,7 +4447,7 @@
                 "capturedAt": "2026-12-17"
               },
               {
-                "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                "url": "https://artificialanalysis.ai/models/grok-4-7",
                 "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                 "capturedAt": "2026-12-17"
               }
@@ -4427,40 +4456,40 @@
             "scope": [
               "implementer",
               "implementer-heavy",
+              "researcher",
               "architect",
               "strategist",
               "security-reviewer",
               "code-reviewer",
-              "synthesizer",
-              "researcher"
+              "synthesizer"
             ],
-            "reason": "Recursive reports higher coding results for Flint 1.1 than Flint. Retain the earlier conservative coding comparison with Qwen 3.8 27B without assuming a measured gain.",
+            "reason": "Subquadratic publishes head-to-head results on subq.ai comparing SubQ Savant 1.4 against Claude Haiku 5.5 on DeepSWE (66.4 vs 59.9), AA-LCR (84.5 vs 81.8) and GPQA Diamond (92.4 vs 89.6). Use Claude Haiku 5.5 conservatively without assuming unverified gains; remaining roles use peer completion.",
             "portfolioAllowed": true,
             "intelligence": {
               "status": "estimated",
               "referenceVersion": "5.0.2",
-              "estimate": 20.106876,
-              "cutoffLowerBound": 0,
+              "estimate": 36.535049,
+              "cutoffLowerBound": 16.535049,
               "reason": "Minimum observed anchor Intelligence minus policy margin; heuristic, not a confidence bound"
             },
             "profileCompletion": {
               "method": "observed-profile-envelope-v1",
               "features": {
-                "briefcase": 44.568,
-                "gdpPdfAllPass": 16.4,
-                "automationBenchPartialScore": 48.242444,
-                "terminalBench40": 5.555556,
-                "lcr": 82,
-                "omniscience": 46.816667,
-                "hleDiamond": 15.3
+                "briefcase": 53.3635,
+                "gdpPdfAllPass": 20.8,
+                "automationBenchPartialScore": 35.411015,
+                "terminalBench40": 32.828283,
+                "lcr": 82.666667,
+                "omniscience": 56.15,
+                "hleDiamond": 29.6
               },
               "seedIdentities": [
-                "qwen3-8-27b"
+                "claude-haiku-5-5"
               ],
               "anchors": [
                 {
-                  "slug": "qwen3-8-27b",
-                  "distance": 0,
+                  "slug": "mimo-v2-6-pro",
+                  "distance": 8.031942,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -4473,7 +4502,7 @@
                 },
                 {
                   "slug": "glm-5-3-flash",
-                  "distance": 7.361082,
+                  "distance": 8.04635,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -4485,8 +4514,8 @@
                   ]
                 },
                 {
-                  "slug": "mimo-v2-6-pro",
-                  "distance": 7.673104,
+                  "slug": "grok-4-7",
+                  "distance": 9.003173,
                   "sharedBenchmarks": [
                     "briefcase",
                     "gdpPdfAllPass",
@@ -4503,8 +4532,7 @@
                 "strategist",
                 "security-reviewer",
                 "code-reviewer",
-                "synthesizer",
-                "researcher"
+                "synthesizer"
               ],
               "margin": 25,
               "securityMargin": 35,
@@ -4516,9 +4544,9 @@
             "status": "estimated",
             "completeness": "estimated",
             "measurementKind": "estimated",
-            "score": 42.21,
-            "rankingQuality": 42.21,
-            "rankingValue": 50,
+            "score": 43.74,
+            "rankingQuality": 43.74,
+            "rankingValue": 52.5,
             "coverageWeight": 0,
             "missingComponents": [
               "gdpPdfAllPass",
@@ -4526,8 +4554,8 @@
               "omniscience"
             ],
             "scoreRange": {
-              "lower": 12.045,
-              "upper": 78.74
+              "lower": 11.496667,
+              "upper": 82
             },
             "observedRole": {
               "status": "partial",
@@ -4549,13 +4577,13 @@
             "provenance": {
               "method": "observed-profile-envelope-v1",
               "anchors": [
-                "qwen3-8-27b",
+                "mimo-v2-6-pro",
                 "glm-5-3-flash",
-                "mimo-v2-6-pro"
+                "grok-4-7"
               ],
               "sources": [
                 {
-                  "url": "https://artificialanalysis.ai/models/qwen3-8-27b",
+                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
                   "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                   "capturedAt": "2026-12-17"
                 },
@@ -4565,7 +4593,7 @@
                   "capturedAt": "2026-12-17"
                 },
                 {
-                  "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+                  "url": "https://artificialanalysis.ai/models/grok-4-7",
                   "summary": "Observed complete eight-role anchor; scores are not claims about the target.",
                   "capturedAt": "2026-12-17"
                 }
@@ -4574,23 +4602,23 @@
               "observedComponents": [],
               "estimatedComponents": {
                 "gdpPdfAllPass": {
-                  "reference": 16.4,
+                  "reference": 19.2,
                   "lower": 0,
-                  "upper": 59.2,
+                  "upper": 60,
                   "weight": 0.45,
                   "aggregation": "median"
                 },
                 "lcr": {
-                  "reference": 82,
-                  "lower": 40,
+                  "reference": 80,
+                  "lower": 36.666667000000004,
                   "upper": 100,
                   "weight": 0.25,
                   "aggregation": "median"
                 },
                 "omniscience": {
-                  "reference": 47.766667,
-                  "lower": 6.8166670000000025,
-                  "upper": 90.33333300000001,
+                  "reference": 50.333333,
+                  "lower": 7.766666999999998,
+                  "upper": 100,
                   "weight": 0.3,
                   "aggregation": "median"
                 }
@@ -4601,44 +4629,44 @@
               {
                 "benchmark": "gdpPdfAllPass",
                 "weight": 0.45,
-                "value": 16.4,
+                "value": 19.2,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               },
               {
                 "benchmark": "lcr",
                 "weight": 0.25,
-                "value": 82,
+                "value": 80,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               },
               {
                 "benchmark": "omniscience",
                 "weight": 0.3,
-                "value": 47.766667,
+                "value": 50.333333,
                 "status": "estimated",
                 "anchors": [
-                  "qwen3-8-27b",
+                  "mimo-v2-6-pro",
                   "glm-5-3-flash",
-                  "mimo-v2-6-pro"
+                  "grok-4-7"
                 ]
               }
             ],
             "rankingBasis": "point-estimate",
             "uncertainty": {
               "estimatedWeight": 1,
-              "downsidePoints": 30.165,
+              "downsidePoints": 32.243333,
               "appliedPenalty": 0
             },
-            "balancedQualityPercentile": 33.33333333333333,
+            "balancedQualityPercentile": 36.666666666666664,
             "balancedAffordabilityPercentile": 100
           },
           "source": "estimated-role-quality",
@@ -4681,8 +4709,8 @@
     }
   },
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-12-17T10:52:29.459Z",
-  "taskUsageCapturedAt": "2026-12-17T10:52:33.688Z",
+  "snapshotGeneratedAt": "2026-12-17T11:16:59.630Z",
+  "taskUsageCapturedAt": "2026-12-17T11:17:03.812Z",
   "intelligenceIndexVersion": "5.0.2",
   "approximationPolicy": {
     "enabled": true,

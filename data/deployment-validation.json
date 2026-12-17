@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "methodologyVersion": 10,
-  "snapshotGeneratedAt": "2026-12-17T10:52:29.459Z",
-  "sourceBaseRevision": "f09004d54f6a9a50e6cc0f476300c2fd6e42b7cc",
+  "snapshotGeneratedAt": "2026-12-17T11:16:59.630Z",
+  "sourceBaseRevision": "6a6b0f8394134d7b624829ff3327430c8847e1f0",
   "sourceSha256": {
     "scripts/refresh.mjs": "188655bb2e8668c175767ba436f6de928c42622163744f9eb1a94a5eb5433070",
     "scripts/update.mjs": "d0b66d76fa532ce23a20ea8217b8bc98bb89151295d9663b81a80395e159cb1f",
@@ -34,31 +34,31 @@
     "scripts/build-lineups.mjs": "569daa082a9943e41151c00a52cd6ce867910536f6232deb908d54f97f93f5b4",
     "scripts/evaluate-lineup-swaps.mjs": "c218087d8ba34ae9fb11cd7109985ed6d1d08de8b723023c31bd49cd6f46ab62",
     "scripts/build-octopus-routing.mjs": "3866139118bc5302280daeddecd8b87627cbda622e43d197865a16237217ca33",
-    "config/roles-v10.json": "d821767d7e79996aa280658785939509130ecf5194bb5a13e9a47ba2f42a56d1",
+    "config/roles-v10.json": "d8a65ff4e959327476a681c1f51fefc3949e7eca9699b7c6aca58c265d44a9e3",
     "config/active-methodology.json": "1f7f8e8452bcf8d5fa2e8fe9b3a32a7ae1770ad51f37c791efe2218c5fa480f4",
     "config/lineup-policy.json": "e8ea9fb0b5ce591580b8b40a1ae0971bf4b03c95291fa702947a650ec95ee6ef",
     "config/octopus-routing-models.json": "9a06c00b3245f9df58e5b4f723b63609efcd573b9cbe48482f3f0cf368560f50",
     "package.json": "671b39ed17799b34554dbb5ad08634313ce57d47ba0f092df8a066b975f98fbd"
   },
   "statisticalIntelligenceEstimator": false,
-  "previousSnapshotSha256": "de7714fc5e71aec80c847aca9e4701f5361780251311d7ce034a5ad255edaf30",
+  "previousSnapshotSha256": "58124f4154e7c052409dd864ecd12d19d0780ab5e8f89f649575d857d50a18fa",
   "artifactSha256": {
-    "data/catalogue-assessment.json": "87fe00cbdd755e5b25cd07b65a944b1c9259091fad4d62be86f0f72d35fe474b",
-    "site/data/catalogue-assessment.json": "87fe00cbdd755e5b25cd07b65a944b1c9259091fad4d62be86f0f72d35fe474b",
-    "data/2026-12-17.json": "58124f4154e7c052409dd864ecd12d19d0780ab5e8f89f649575d857d50a18fa",
-    "data/latest.json": "58124f4154e7c052409dd864ecd12d19d0780ab5e8f89f649575d857d50a18fa",
-    "site/data/latest.json": "58124f4154e7c052409dd864ecd12d19d0780ab5e8f89f649575d857d50a18fa",
-    "site/data/lineups.json": "e420ff51a4d93486133702c63428995273890579c9f1e130d9813082a1119023",
-    "data/lineup-opportunities.json": "d484c32e427a5124db2edc1154186d13c4fbfe4c2ff73df931eb89f7eef81af5",
-    "site/data/octopus-routing.json": "d7a7343049f63b95bd5ab243519dda6e315669dc6e68f937e7ec4b08ae08479b"
+    "data/catalogue-assessment.json": "6f859cfeda6d30126dfa4ddf4baa18c7025e0c5072fd92b3ab9895935d87fb72",
+    "site/data/catalogue-assessment.json": "6f859cfeda6d30126dfa4ddf4baa18c7025e0c5072fd92b3ab9895935d87fb72",
+    "data/2026-12-17.json": "7e459c486287c652c0b73e56fb5da729082b97d4627075cc88eff38833d53970",
+    "data/latest.json": "7e459c486287c652c0b73e56fb5da729082b97d4627075cc88eff38833d53970",
+    "site/data/latest.json": "7e459c486287c652c0b73e56fb5da729082b97d4627075cc88eff38833d53970",
+    "site/data/lineups.json": "b76a69a238c0563c274241ee592497018b150b50d5567ba26d8a1ee4da0e9e34",
+    "data/lineup-opportunities.json": "e85aea475f6e4cccf22706e15d4b0312deb6d41706bcb53ed33cef483c37f29b",
+    "site/data/octopus-routing.json": "60b4d48b6add82bca573780dd1286eec727cb34908fe11d19ce072bf8a67231d"
   },
   "counts": {
     "commandCodeRows": 116,
     "retainedRows": 115,
     "activeRows": 75,
     "historicalRows": 40,
-    "approximatedRows": 87,
-    "approximationPortfolioCandidates": 28,
+    "approximatedRows": 88,
+    "approximationPortfolioCandidates": 29,
     "mappedRows": 53,
     "mappedFamilies": 47,
     "observedOnlyRows": 18,
@@ -69,7 +69,7 @@
     "partialRows": 57,
     "sourceIncompleteRows": 0,
     "unmatchedRows": 22,
-    "unscoredRows": 5,
-    "unrankedRows": 5
+    "unscoredRows": 4,
+    "unrankedRows": 4
   }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "snapshotDate": "2026-12-17",
-  "generatedAt": "2026-12-17T10:52:29.459Z",
+  "generatedAt": "2026-12-17T11:16:59.630Z",
   "policySchemaVersion": 23,
   "applyAutomatically": false,
   "scope": "regenerate-full-portfolio",
@@ -44,7 +44,7 @@
           "requestedPriceLevels": 1,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 70,
+          "referenceModels": 71,
           "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147
@@ -54,12 +54,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 69,
-        "referenceFamilies": 23,
+        "referenceModels": 70,
+        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.590503,
-        "populationStdDevCostPerTaskUsd": 3.303575,
-        "cutoffCostPerTaskUsd": 9.197652,
+        "meanCostPerTaskUsd": 2.553496,
+        "populationStdDevCostPerTaskUsd": 3.294267,
+        "cutoffCostPerTaskUsd": 9.14203,
         "postFilterBestEligibleIntelligenceIndex": 64.0301,
         "excluded": [
           {
@@ -121,14 +121,14 @@
         "maxSwaps": null,
         "measuredReplacementsOnly": false,
         "consideredByRole": {
-          "architect": 64,
-          "strategist": 64,
-          "security-reviewer": 64,
-          "code-reviewer": 64,
-          "implementer": 64,
-          "implementer-heavy": 64,
-          "synthesizer": 64,
-          "researcher": 64
+          "architect": 65,
+          "strategist": 65,
+          "security-reviewer": 65,
+          "code-reviewer": 65,
+          "implementer": 65,
+          "implementer-heavy": 65,
+          "synthesizer": 65,
+          "researcher": 65
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
@@ -239,7 +239,7 @@
           "requestedPriceLevels": 2,
           "tiePrecisionDecimals": 6,
           "referencePopulation": "portfolio-candidates-before-intelligence-floor",
-          "referenceModels": 70,
+          "referenceModels": 71,
           "referencePriceLevels": 68,
           "excludedPriceLevels": [
             26.5147,
@@ -251,12 +251,12 @@
           ]
         },
         "referencePopulation": "all-portfolio-candidates-after-ranked-price-exclusions",
-        "referenceModels": 68,
-        "referenceFamilies": 23,
+        "referenceModels": 69,
+        "referenceFamilies": 24,
         "preFilterBestEligibleIntelligenceIndex": 64.7656,
-        "meanCostPerTaskUsd": 2.415696,
-        "populationStdDevCostPerTaskUsd": 2.994266,
-        "cutoffCostPerTaskUsd": 5.409962,
+        "meanCostPerTaskUsd": 2.380686,
+        "populationStdDevCostPerTaskUsd": 2.986476,
+        "cutoffCostPerTaskUsd": 5.367162,
         "postFilterBestEligibleIntelligenceIndex": 62.1893,
         "excluded": [
           {
@@ -282,6 +282,14 @@
             "billingCategory": "standard",
             "creditBurnPerTaskUsd": 10.028465,
             "planAdjustedCostPerTaskUsd": 6.685643
+          },
+          {
+            "model": "Qwen 3.8 Max",
+            "reason": "statistical-outlier",
+            "family": "alibaba",
+            "billingCategory": "standard",
+            "creditBurnPerTaskUsd": 8.109197,
+            "planAdjustedCostPerTaskUsd": 5.406131
           },
           {
             "model": "Claude Fable 5.1",
@@ -369,25 +377,25 @@
         },
         "maxIntelligenceExceptions": null,
         "searchCompleted": true,
-        "visitedNodes": 84,
+        "visitedNodes": 120,
         "initialCostUsd": 18.788206,
         "optimizedCostUsd": 8.277775,
         "savingPercent": 55.941645,
-        "positivePointLoss": 32.309327,
-        "meanPositivePointLoss": 4.038666,
+        "positivePointLoss": 28.775202,
+        "meanPositivePointLoss": 3.5969,
         "intelligenceExceptions": [],
         "changes": [
           {
             "role": "architect",
             "from": "MiniMax M4",
-            "to": "Flint 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 53.102058,
-            "quality": 43.306,
-            "pointLoss": 9.796058,
+            "quality": 45.310125,
+            "pointLoss": 7.791933,
             "initialCostUsd": 1.158184,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 97.96058,
+            "requiredSavingPercent": 77.91933,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           },
@@ -436,14 +444,14 @@
           {
             "role": "synthesizer",
             "from": "Muse Spark 1.3",
-            "to": "Flint 1.1",
+            "to": "SubQ Savant 1.4",
             "initialQuality": 51.08,
-            "quality": 42.21,
-            "pointLoss": 8.87,
+            "quality": 43.74,
+            "pointLoss": 7.34,
             "initialCostUsd": 1.590521,
             "costUsd": 0,
             "savingPercent": 100,
-            "requiredSavingPercent": 88.7,
+            "requiredSavingPercent": 73.4,
             "observedIntelligence": null,
             "roleEvidence": "estimated"
           },

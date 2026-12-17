@@ -102,6 +102,14 @@ if(isSelective){
   for(const m of snapshot.models.filter(m=>m.generationEligibility?.eligible===false))if(one('#rows').innerHTML.includes(`>${m.name}</span>`))throw new Error('Historical model leaked into current ranking');
   if(snapshot.models.some(m=>m.roleScores.implementer?.status==='estimated')&&(!one('#rows').innerHTML.includes('ESTIMATED')||!one('#rows').innerHTML.includes('Benchmark provenance: estimated role analogy')))throw new Error('Role approximations must retain their label and explanation');
   if(snapshot.coverageScope==='all-roles'){
+    const excludedActive=snapshot.models.filter(m=>m.generationEligibility?.eligible!==false&&m.modelEligibility?.eligible===false&&m.mapping?.identityStatus!=='external_verified_noncomparable');
+    if(excludedActive.length){
+      if(one('#modelNotices').hidden)throw Error('Homepage notice banner must be visible when active models are excluded');
+      for(const m of excludedActive){
+        if(!one('#modelNotices').innerHTML.includes(m.name)||!one('#modelNotices').innerHTML.includes('stealthmodels.com/benchmarks/models/'))
+          throw Error('Missing homepage stealth notice or check link for '+m.name);
+      }
+    }else if(!one('#modelNotices').hidden)throw Error('Homepage notice banner must stay hidden when no active models are excluded');
     const expected=snapshot.models.filter(m=>m.modelEligibility?.eligible).length;
     for(const role of snapshot.roles){
       one('#roles').trigger('click',{target:{closest:()=>({dataset:{role:role.id}})}});
